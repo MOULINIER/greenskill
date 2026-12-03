@@ -96,6 +96,51 @@ def native_declaration(ctx: FileContext, name: str, type_pattern: str, before: i
             found = m
     return found
 
+
+def cpp_small_array(ctx: FileContext, name: str, before: int) -> bool:
+    """Recognize a fixed array of at most eight elements, including simple CTAD."""
+    name = re.escape(name)
+    pattern = (r"\bstd\s*::\s*array\s*(?:<[^;{}()]+?,\s*([1-8])\s*>\s*)?"
+               r"(?:const\s+)?\b" + name + r"\s*(?=[=;{),])"
+               r"|\b(?:bool|char|short|int|long|float|double|size_t)\s+(?:const\s+)?"
+               + name + r"\s*\[\s*([1-8])\s*\]")
+    visible = [*ctx.index.chain(before), ctx.index.root]
+    for decl in reversed(list(re.compile(pattern).finditer(ctx.masked, 0, before))):
+        if not all(scope in visible or (scope.head == "namespace" and scope.parent in visible)
+                   for scope in ctx.index.chain(decl.start())):
+            continue
+        if decl[1] or decl[2]:
+            return True
+        init = re.match(r"\{([^{}()\[\]<>]+)\}", ctx.masked[decl.end():before])
+        if not init:
+            continue
+        # Literal contents are masked, including embedded commas. Count only the outer separators.
+        original = ctx.text[decl.end() + 1:decl.end() + init.end() - 1].strip()
+        return bool(original) and 1 + init[1].count(",") - original.endswith(",") <= 8
+    return False
+
+NATIVE_SLEEP = re.compile(
+    r"\b(?P<api>usleep|Sleep)\s*\(\s*(?P<value>[\d']+)\s*\)|"
+    r"\bnanosleep\s*\(\s*&\s*\(\s*struct\s+timespec\s*\)\s*\{\s*(?P<sec>[\d']+)\s*,\s*(?P<nsec>[\d']+)\s*\}|"
+    r"\bstd\s*::\s*this_thread\s*::\s*sleep_for\s*\(\s*(?:std\s*::\s*chrono\s*::\s*"
+    r"(?P<unit>milliseconds|microseconds|nanoseconds|seconds)\s*[({]\s*(?P<count>[\d']+)\s*[)}]|"
+    r"(?P<literal>[\d']+)\s*(?P<suffix>ms|us|ns|s)\s*\))"
+)
+
+
+def native_sleep_ms(m: re.Match[str]) -> float:
+    def number(group: str) -> int:
+        return int(m.group(group).replace("'", ""))
+
+    if m.group("api"):
+        return number("value") / (1000 if m.group("api") == "usleep" else 1)
+    if m.group("sec"):
+        return 1000 * number("sec") + number("nsec") / 1_000_000
+    ratio = {"milliseconds": 1, "ms": 1, "microseconds": 0.001, "us": 0.001,
+             "nanoseconds": 0.000001, "ns": 0.000001, "seconds": 1000, "s": 1000}
+    return number("count" if m.group("unit") else "literal") * ratio[m.group("unit") or m.group("suffix")]
+
+
 _compiled: dict[tuple[str, str], re.Pattern[str]] = {}
 
 

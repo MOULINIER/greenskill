@@ -5,9 +5,10 @@ from __future__ import annotations
 import ast
 import re
 
+from ..lexer import Region
 from ..pyctx import dotted
 from ..registry import FileContext, detector
-from .common import C_FAMILY, JS
+from .common import C_FAMILY, JS, cpp_small_array, native_declaration
 
 # ---------------------------------------------------------------------------------------------------------
 # GS201 - whole file read into memory then split
@@ -17,11 +18,23 @@ def gs201_native(ctx: FileContext) -> None:
     src = ctx.masked
     if ctx.lang == "cpp":
         # Two stream iterators initialize a complete copy of the input.
-        for m in re.finditer(r"\bstd\s*::\s*(?:string|vector\s*<\s*char\s*>)\s+\w+\s*[({]\s*"
+        for m in re.finditer(r"\bstd\s*::\s*string\s+(\w+)\s*[({]\s*"
                              r"std\s*::\s*istreambuf_iterator\s*<\s*char\s*>\s*[({]", src):
-            if re.match(r"\s*\w+\s*[)}]\s*,\s*(?:std\s*::\s*istreambuf_iterator\s*<\s*char\s*>\s*"
-                        r"(?:\(\s*\)|\{\s*\})|\{\s*\})", src[m.end():m.end() + 180]):
-                ctx.report("GS201", m.start(), conf="medium", op="copie complète via istreambuf_iterator")
+            end_iterator = re.match(r"\s*(\w+)\s*[)}]\s*,\s*(?:std\s*::\s*istreambuf_iterator\s*<\s*char\s*>\s*"
+                                    r"(?:\(\s*\)|\{\s*\})|\{\s*\})\s*[)}]\s*;", src[m.end():m.end() + 180])
+            fn = ctx.index.function(m.start())
+            if not end_iterator or fn is None:
+                continue
+            data, source = map(re.escape, (m[1], end_iterator[1]))
+            rest = src[m.end() + end_iterator.end():fn.end]
+            replay = re.search(r"\bstd\s*::\s*istringstream\s+(\w+)\s*[({]\s*" + data + r"\s*[)}]\s*;", rest)
+            if not replay:
+                continue
+            stream = re.escape(replay[1])
+            if (not re.search(r"\b" + data + r"\b", rest[:replay.start()] + rest[replay.end():])
+                    and not re.search(r"\b" + source + r"\b", rest)
+                    and re.search(r"\bstd\s*::\s*getline\s*\(\s*" + stream + r"\s*,", rest[replay.end():])):
+                ctx.report("GS201", m.start(), conf="medium", op="copie via istreambuf_iterator avant getline")
     else:
         for m in re.finditer(r"\b(\w+)\s*=\s*ftell\s*\(\s*(\w+)\s*\)", src):
             size, stream = map(re.escape, m.groups())
@@ -137,6 +150,42 @@ _GS202_ADD = {"java": r"\.\s*(?:add|put|append)\s*\(", "csharp": r"\.\s*(?:Add|A
               "go": r"=\s*append\s*\(", "rust": r"\.\s*(?:push|push_str|insert)\s*\(",
               "cpp": r"\.\s*(?:push_back|emplace_back)\s*\("}
 
+_CPP_SIZED = r"\bstd\s*::\s*(?:(?:array|vector|deque|list|map|unordered_map|set|unordered_set|span)\s*<[^;{}()]+>|string\b)"
+
+
+def _cpp_append_bound(ctx: FileContext, loop: Region, name: str) -> str | None:
+    iterable = loop.iterable
+    if ";" not in loop.head:
+        if not re.fullmatch(r"\w+(?:\.\w+)*", iterable):
+            return None
+        if re.fullmatch(r"\w+", iterable):
+            if cpp_small_array(ctx, iterable, loop.head_start):
+                return None
+            if native_declaration(ctx, iterable, _CPP_SIZED, loop.head_start):
+                return "medium"
+        return "low"
+    counter = re.escape(loop.loop_vars[0])
+    counted = re.fullmatch(r"for\s*\([^;]+?\b" + counter + r"\s*=\s*0\s*;\s*" + counter +
+                           r"\s*<\s*(.+?)\s*;\s*(?:\+\+\s*" + counter + "|" + counter + r"\s*\+\+)\s*\)", loop.head)
+    body = ctx.index.body(loop)
+    if not counted or re.search(r"(?:\+\+|--)\s*\b" + counter + r"\b|\b" + counter +
+                                r"\s*(?:\+\+|--|[+*/%&|^-]=|=(?!=))", body):
+        return None
+    bound = counted[1]
+    if re.fullmatch(r"[0-9][0-9']*[uUlL]*", bound):
+        digits = bound.replace("'", "").rstrip("uUlL")
+        # Avoid suggesting reserve for tiny loops or interpreting an octal constant as decimal.
+        return "medium" if not digits.startswith("0") and len(digits) >= 2 else None
+    size = re.fullmatch(r"(\w+(?:\s*\.\s*\w+)*)\s*\.\s*size\s*\(\s*\)", bound)
+    if size and re.sub(r"\s+", "", size[1]) != name:
+        receiver = r"\s*\.\s*".join(map(re.escape, re.split(r"\s*\.\s*", size[1])))
+        mentions = re.compile(r"\b" + receiver + r"\b")
+        # Indexing can touch elements, but does not change the container's cardinality.
+        remainder = re.sub(mentions.pattern + r"\s*\[\s*" + counter + r"\s*\]", "", body)
+        if not mentions.search(remainder):
+            return "medium"
+    return "low" if re.fullmatch(r"[A-Za-z_]\w*", bound) else None
+
 
 @detector("GS202", ("java", "csharp", "go", "rust", "cpp"))
 def gs202(ctx: FileContext) -> None:
@@ -162,17 +211,23 @@ def gs202(ctx: FileContext) -> None:
             continue
         if lang in ("java", "csharp", "rust", "cpp") and not lp.loop_vars:
             continue
+        confidence = "high" if lang == "go" else "medium"
         if lang == "cpp":
-            # Only suggest reserving for a simple range or a counted loop with a clear bound.
-            range_bound = ";" not in lp.head and re.fullmatch(r"\w+(?:\.\w+)*", lp.iterable)
-            counter_bound = re.fullmatch(r"\s*" + re.escape(lp.loop_vars[0]) + r"\s*<\s*\w+\s*", lp.iterable)
-            if len(loops) != 1 or not (range_bound or counter_bound):
+            if len(loops) != 1 or fn is None or idx.function(am.start()) is not fn:
                 continue
-            if fn is None or idx.function(am.start()) is not fn or re.search(
-                    r"\b" + re.escape(name) + r"\s*\.\s*(?:reserve|resize|swap)\s*\(", src[m.end():am.start()]):
+            if re.search(r"\b" + re.escape(name) + r"\s*\.\s*(?:reserve|resize|swap)\s*\(", src[m.end():am.start()]):
                 continue
-            if re.search(r"\b(?:break|continue|return)\b", idx.body(lp)):
+            body = idx.body(lp)
+            if re.search(r"\b(?:break|continue|return|goto|throw)\b", body):
                 continue
+            start = max(lp.start - 1, *(src.rfind(c, lp.start, am.start()) for c in ";{}"))
+            if src[start + 1:am.start()].strip():
+                continue  # includes unbraced if/else before the append
+            confidence = _cpp_append_bound(ctx, lp, name)
+            if confidence is None:
+                continue
+            if add_re.search(src, am.end(), end):
+                confidence = "low"
         # unconditional append: no if/else/switch/continue between loop and append
         conditional = False
         for r in idx.chain(am.start()):
@@ -185,7 +240,12 @@ def gs202(ctx: FileContext) -> None:
         if re.match(r"\s*(?:while|for\s*\(\s*;)", lp.head) or lp.head.startswith("while"):
             continue
         at = am.start() if lang == "go" else m.start()
-        ctx.report("GS202", at, conf="medium" if lang != "go" else "high", ctx_off=am.start())
+        if lang == "cpp" and confidence == "low":
+            ctx.report("GS202", at, conf=confidence, ctx_off=am.start(),
+                       message="Vector alimenté en boucle : réserve à envisager si le nombre d'ajouts est connu",
+                       fix="Mesurer les réallocations et réserver une capacité basée sur un cardinal vérifié.")
+        else:
+            ctx.report("GS202", at, conf=confidence, ctx_off=am.start())
 
 
 # ---------------------------------------------------------------------------------------------------------

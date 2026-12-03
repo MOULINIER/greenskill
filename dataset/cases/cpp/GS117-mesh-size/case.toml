@@ -1,0 +1,16 @@
+rule = "GS117"
+language = "cpp"
+title = "Compter les sommets d'un maillage"
+description = "Lire le nombre de sommets à travers un appel indirect de contrôle d'un export."
+runnable = true
+bench_n = [2000, 16000, 64000]
+default_n = 16000
+timeout_s = 10
+build = "g++"
+myth = false
+note = "L'appel indirect est identique dans les deux variantes. Il modélise une frontière de compilation. Mesure GCC 16.2.1, -O2, 5 exécutions par variante : à N=64000, ×26136 sur le noyau (12.62 ms contre 483 ns), ×68.9 sur le temps CPU du processus. Le noyau corrigé se résume à 512 lectures indirectes."
+
+[[expected]]
+file = "bad.cpp"
+line = 14
+rule = "GS117"

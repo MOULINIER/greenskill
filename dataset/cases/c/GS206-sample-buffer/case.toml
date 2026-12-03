@@ -1,0 +1,21 @@
+rule = "GS206"
+language = "c"
+title = "Conserver les relevés d'un capteur"
+description = "Accumuler des relevés de durée inconnue et contrôler les valeurs enregistrées."
+runnable = true
+bench_n = [40000, 260000, 850000]
+default_n = 260000
+timeout_s = 10
+build = "gcc"
+myth = false
+note = "Deux tableaux grandissent indépendamment. Le coût des déplacements dépend de l'allocateur. Mesure GCC 16.2.1, -O2, 5 exécutions par variante : noyau ×4.12 à N=260000, ×4.32 à N=850000."
+
+[[expected]]
+file = "bad.c"
+line = 10
+rule = "GS206"
+
+[[expected]]
+file = "bad.c"
+line = 13
+rule = "GS206"

@@ -1,0 +1,3 @@
+language = "c"
+trap_for = ["GS206"]
+why_ok = "L'agrandissement a lieu à saturation et double la capacité."

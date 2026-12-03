@@ -7,7 +7,7 @@ import re
 from ..lexer import Region
 from ..registry import FileContext, detector
 from .common import (ALL_CODE, C_FAMILY, HTTP_CALL, JS, LLM_HINT, args_with_holes, depends_on, local_calls,
-                     loop_names, native_declaration, rx, summaries)
+                     NATIVE_SLEEP, loop_names, native_declaration, native_sleep_ms, rx, summaries)
 
 _TELEMETRY = re.compile(r"(?i)sample|reading|measure|telemetr|sensor|metric|point|event|mesure|capteur|tick|frame|"
                         r"position|gps|beat")
@@ -249,27 +249,6 @@ _SLEEP = {
     "rust": r"\bsleep\s*\(\s*Duration::from_(millis|secs)\s*\(\s*(\d+)",
     "php": r"\b(u?sleep)\s*\(\s*(\d+)",
 }
-_NATIVE_SLEEP = (
-    r"\b(?P<api>usleep|Sleep)\s*\(\s*(?P<value>[\d']+)\s*\)|"
-    r"\bnanosleep\s*\(\s*&\s*\(\s*struct\s+timespec\s*\)\s*\{\s*(?P<sec>[\d']+)\s*,\s*(?P<nsec>[\d']+)\s*\}|"
-    r"\bstd\s*::\s*this_thread\s*::\s*sleep_for\s*\(\s*(?:std\s*::\s*chrono\s*::\s*"
-    r"(?P<unit>milliseconds|microseconds|nanoseconds|seconds)\s*[({]\s*(?P<count>[\d']+)\s*[)}]|"
-    r"(?P<literal>[\d']+)\s*(?P<suffix>ms|us|ns|s)\s*\))"
-)
-
-
-def _native_sleep_ms(m: re.Match[str]) -> float:
-    def number(group: str) -> int:
-        return int(m.group(group).replace("'", ""))
-
-    if m.group("api"):
-        return number("value") / (1000 if m.group("api") == "usleep" else 1)
-    if m.group("sec"):
-        return 1000 * number("sec") + number("nsec") / 1_000_000
-    ratio = {"milliseconds": 1, "ms": 1, "microseconds": 0.001, "us": 0.001,
-             "nanoseconds": 0.000001, "ns": 0.000001, "seconds": 1000, "s": 1000}
-    return number("count" if m.group("unit") else "literal") * ratio[m.group("unit") or m.group("suffix")]
-
 
 @detector(("GS401", "GS405"), C_FAMILY)
 def remote_calls_native(ctx: FileContext) -> None:
@@ -285,8 +264,8 @@ def remote_calls_native(ctx: FileContext) -> None:
         if lp.infinite or re.match(r"^(?:while|do)\b", lp.head):
             if lp.start in reported:
                 continue
-            waits = list(re.finditer(_NATIVE_SLEEP, ctx.index.body(lp)))
-            if len(waits) == 1 and (ms := _native_sleep_ms(waits[0])) <= 10_000:
+            waits = list(NATIVE_SLEEP.finditer(ctx.index.body(lp)))
+            if len(waits) == 1 and (ms := native_sleep_ms(waits[0])) <= 10_000:
                 reported.add(lp.start)
                 ctx.report("GS405", lp.head_start, conf="high", op=f"requête toutes les {ms:g} ms", ctx_off=lp.start)
         elif not re.search(r"(?i)chunk|batch|page|slice|window", " ".join(lp.loop_vars) + " " + lp.iterable):

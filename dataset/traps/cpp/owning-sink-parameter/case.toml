@@ -1,0 +1,3 @@
+language = "cpp"
+trap_for = ["GS117"]
+why_ok = "Le paramètre par valeur est transféré au champ par déplacement."

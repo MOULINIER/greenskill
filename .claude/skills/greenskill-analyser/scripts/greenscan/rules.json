@@ -102,6 +102,8 @@
         "network": 0
       },
       "languages": [
+        "c",
+        "cpp",
         "csharp",
         "go",
         "java",
@@ -386,6 +388,50 @@
       "title": "Retrait ou insertion répétée en tête de liste",
       "title_en": "Repeated insertion or removal at the front"
     },
+    "GS117": {
+      "category": "cpu",
+      "detection": "heuristic",
+      "fix": "Passer le paramètre par référence constante si sa copie indépendante est inutile. Adapter les déclarations, les types de fonction et les appels concernés.",
+      "impact": {
+        "cpu": 2,
+        "io": 0,
+        "memory": 2,
+        "network": 0
+      },
+      "languages": [
+        "cpp"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Copie d'un conteneur en paramètre de lecture",
+      "title_en": "Copying a read-only container parameter"
+    },
+    "GS118": {
+      "category": "cpu",
+      "detection": "heuristic",
+      "fix": "Utiliser const auto& si le corps lit seulement les éléments et n'a pas besoin d'un instantané. Vérifier la durée de vie de l'emprunt et les opérations susceptibles d'invalider la référence.",
+      "impact": {
+        "cpu": 2,
+        "io": 0,
+        "memory": 2,
+        "network": 0
+      },
+      "languages": [
+        "cpp"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Copie d'éléments non triviaux dans un range-for",
+      "title_en": "Copying nontrivial elements in a range-for"
+    },
     "GS201": {
       "category": "memory",
       "detection": "static",
@@ -536,6 +582,28 @@
       "title": "Rétention de données sans limite",
       "title_en": "Unbounded data retention"
     },
+    "GS206": {
+      "category": "memory",
+      "detection": "heuristic",
+      "fix": "Allouer la taille finale si elle est connue. Sinon maintenir taille et capacité séparément, agrandir géométriquement à saturation, vérifier les débordements et tester le pointeur temporaire avant de remplacer le tampon.",
+      "impact": {
+        "cpu": 3,
+        "io": 0,
+        "memory": 2,
+        "network": 0
+      },
+      "languages": [
+        "c"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Tampon agrandi par pas constant dans une boucle",
+      "title_en": "Growing a buffer by constant steps in a loop"
+    },
     "GS301": {
       "category": "io",
       "detection": "heuristic",
@@ -650,6 +718,28 @@
       "severity": "major",
       "title": "Logs fréquents ou formatés avant filtrage",
       "title_en": "Hot-loop or eagerly formatted logging"
+    },
+    "GS305": {
+      "category": "io",
+      "detection": "heuristic",
+      "fix": "Insérer un caractère de fin de ligne et laisser le tampon agir. Vider le flux à la frontière requise, par exemple à la fin de l'export, et conserver la gestion des erreurs.",
+      "impact": {
+        "cpu": 1,
+        "io": 2,
+        "memory": 0,
+        "network": 0
+      },
+      "languages": [
+        "cpp"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "minor",
+      "title": "Vidage explicite d'un flux après chaque ligne",
+      "title_en": "Explicitly flushing a stream on every line"
     },
     "GS401": {
       "category": "network",
@@ -1556,6 +1646,8 @@
         "network": 0
       },
       "languages": [
+        "c",
+        "cpp",
         "csharp",
         "go",
         "java",
@@ -1649,6 +1741,29 @@
       "severity": "major",
       "title": "Capteurs actifs en continu ou précision excessive",
       "title_en": "Always-on or high-accuracy sensors"
+    },
+    "GS705": {
+      "category": "idle",
+      "detection": "heuristic",
+      "fix": "Conserver plusieurs jeux de ressources en vol et attendre seulement la fence du jeu à réutiliser. Garder les dépendances, la synchronisation de présentation et la gestion des erreurs.",
+      "impact": {
+        "cpu": 2,
+        "io": 0,
+        "memory": 0,
+        "network": 0
+      },
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Attente GPU synchrone dans le rendu répété",
+      "title_en": "Synchronous GPU waits in repeated rendering"
     },
     "GS801": {
       "category": "infra",

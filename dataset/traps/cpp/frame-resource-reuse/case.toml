@@ -1,0 +1,3 @@
+language = "cpp"
+trap_for = ["GS705"]
+why_ok = "La fence est attendue avant de réutiliser le slot. Le GPU entier est attendu uniquement lors d'un redimensionnement."

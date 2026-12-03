@@ -1,11 +1,11 @@
 {
   "overall": {
-    "tp": 172,
+    "tp": 180,
     "fp": 0,
     "fn": 15,
     "precision": 1.0,
-    "recall": 0.9197860962566845,
-    "f1": 0.958217270194986
+    "recall": 0.9230769230769231,
+    "f1": 0.96
   },
   "by_rule": {
     "GS101": {
@@ -33,7 +33,7 @@
       "f1": 1.0
     },
     "GS104": {
-      "tp": 1,
+      "tp": 2,
       "fp": 0,
       "fn": 0,
       "precision": 1.0,
@@ -120,6 +120,22 @@
       "recall": 1.0,
       "f1": 1.0
     },
+    "GS117": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "GS118": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
     "GS201": {
       "tp": 4,
       "fp": 0,
@@ -137,6 +153,14 @@
       "f1": 1.0
     },
     "GS203": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "GS206": {
       "tp": 2,
       "fp": 0,
       "fn": 0,
@@ -170,6 +194,14 @@
     },
     "GS304": {
       "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "GS305": {
+      "tp": 1,
       "fp": 0,
       "fn": 0,
       "precision": 1.0,
@@ -409,7 +441,7 @@
       "f1": 1.0
     },
     "GS701": {
-      "tp": 2,
+      "tp": 3,
       "fp": 0,
       "fn": 0,
       "precision": 1.0,
@@ -426,6 +458,14 @@
     },
     "GS704": {
       "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "GS705": {
+      "tp": 1,
       "fp": 0,
       "fn": 0,
       "precision": 1.0,
@@ -475,7 +515,7 @@
       "f1": 1.0
     },
     "c": {
-      "tp": 6,
+      "tp": 9,
       "fp": 0,
       "fn": 0,
       "precision": 1.0,
@@ -483,7 +523,7 @@
       "f1": 1.0
     },
     "cpp": {
-      "tp": 9,
+      "tp": 14,
       "fp": 0,
       "fn": 0,
       "precision": 1.0,
@@ -820,6 +860,16 @@
     },
     {
       "rule": "GS104",
+      "language": "c",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "rule": "GS104",
       "language": "php",
       "tp": 1,
       "fp": 0,
@@ -1079,6 +1129,26 @@
       "f1": 1.0
     },
     {
+      "rule": "GS117",
+      "language": "cpp",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "rule": "GS118",
+      "language": "cpp",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
       "rule": "GS201",
       "language": "c",
       "tp": 1,
@@ -1189,6 +1259,16 @@
       "f1": 1.0
     },
     {
+      "rule": "GS206",
+      "language": "c",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
       "rule": "GS301",
       "language": "c",
       "tp": 1,
@@ -1281,6 +1361,16 @@
     {
       "rule": "GS304",
       "language": "python",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "rule": "GS305",
+      "language": "cpp",
       "tp": 1,
       "fp": 0,
       "fn": 0,
@@ -1890,6 +1980,16 @@
     },
     {
       "rule": "GS701",
+      "language": "cpp",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "rule": "GS701",
       "language": "python",
       "tp": 2,
       "fp": 0,
@@ -1912,6 +2012,16 @@
       "rule": "GS704",
       "language": "javascript",
       "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "rule": "GS705",
+      "language": "cpp",
+      "tp": 1,
       "fp": 0,
       "fn": 0,
       "precision": 1.0,
@@ -2005,6 +2115,8 @@
       "typescript"
     ],
     "GS104": [
+      "c",
+      "cpp",
       "csharp",
       "go",
       "java",
@@ -2085,6 +2197,12 @@
       "rust",
       "typescript"
     ],
+    "GS117": [
+      "cpp"
+    ],
+    "GS118": [
+      "cpp"
+    ],
     "GS201": [
       "c",
       "cpp",
@@ -2118,6 +2236,9 @@
       "javascript",
       "python",
       "typescript"
+    ],
+    "GS206": [
+      "c"
     ],
     "GS301": [
       "c",
@@ -2156,6 +2277,9 @@
       "python",
       "rust",
       "typescript"
+    ],
+    "GS305": [
+      "cpp"
     ],
     "GS401": [
       "c",
@@ -2385,6 +2509,8 @@
       "html"
     ],
     "GS701": [
+      "c",
+      "cpp",
       "csharp",
       "go",
       "java",
@@ -2412,6 +2538,10 @@
     "GS704": [
       "javascript",
       "typescript"
+    ],
+    "GS705": [
+      "c",
+      "cpp"
     ],
     "GS801": [
       "dockerfile"
@@ -2461,7 +2591,7 @@
   ],
   "unknown_coverage": [],
   "traps": {
-    "total": 48,
+    "total": 58,
     "triggered": 0,
     "targeted_findings": 0,
     "other_findings": 2,
@@ -2569,10 +2699,10 @@
     }
   },
   "stats": {
-    "scans": 185,
-    "cases": 134,
-    "files": 353,
-    "loc": 11906
+    "scans": 202,
+    "cases": 141,
+    "files": 377,
+    "loc": 12609
   },
   "issues": [
     {

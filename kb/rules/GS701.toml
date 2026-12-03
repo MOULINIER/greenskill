@@ -4,7 +4,7 @@ title_en = "Busy waiting for a condition"
 category = "idle"
 severity = "major"
 detection = "static"
-languages = ["csharp","go","java","javascript","php","python","rust","typescript"]
+languages = ["c","cpp","csharp","go","java","javascript","php","python","rust","typescript"]
 complexity = "Un cœur potentiellement saturé pendant l’attente"
 impact = { cpu = 3, memory = 0, io = 0, network = 0 }
 why = "Une boucle qui vérifie sans bloquer empêche le cœur de rester inactif et concurrence du travail utile. Une attente de 5 s peut consommer 5 s de CPU sur un cœur."
@@ -93,4 +93,38 @@ while !ready.load(Ordering::Acquire) { std::hint::spin_loop(); }
 good = '''
 let guard = mutex.lock()?;
 let _guard = event.wait_while(guard, |ready| !*ready)?;
+'''
+
+[[examples]]
+language = "c"
+framework = "Threads C11, start_worker lance le producteur qui écrit ready et, dans la variante corrigée, signale cv sous verrou"
+bad = '''
+void wait_ready(void) {
+    atomic_bool ready = false;
+    start_worker(&ready);
+    while (!atomic_load(&ready)) {}
+}
+'''
+good = '''
+void wait_ready(void) {
+    atomic_bool ready = false;
+    start_worker_with_event(&ready, &lock, &cv);
+    mtx_lock(&lock);
+    while (!atomic_load(&ready)) cnd_wait(&cv, &lock);
+    mtx_unlock(&lock);
+}
+'''
+
+[[examples]]
+language = "cpp"
+framework = "C++20, le producteur écrit true dans ready puis appelle ready.notify_one()"
+bad = '''
+void wait_ready(std::atomic<bool>& ready) {
+    while (!ready.load(std::memory_order_acquire)) {}
+}
+'''
+good = '''
+void wait_ready(std::atomic<bool>& ready) {
+    ready.wait(false, std::memory_order_acquire);
+}
 '''

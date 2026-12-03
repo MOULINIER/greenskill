@@ -478,17 +478,56 @@ function matching(codes: string[], expr: string) {
 
 cpu · major · heuristic · (n+1) évaluations → 1
 
-**Pourquoi** - Une condition de `for` est réévaluée avant chaque tour. Si elle relance un parcours, une requête DOM ou un `count()` ORM, l’opération entière peut être répétée n+1 fois.
+**Pourquoi** - Une condition de `for` est réévaluée avant chaque tour. Si elle relance un parcours, une requête DOM un `strlen` C ou un `count()` ORM, l’opération entière peut être répétée n+1 fois.
 
 **Correction** - Sortir uniquement le calcul pur qui dépend de données stables. Utiliser une propriété de taille constante quand elle existe et préférer l’itération directe lorsque l’indice est inutile.
 
-**Quand conserver le code** - `strlen` sur une chaîne et `count` sur un tableau PHP sont constants. Conserver une condition dynamique si le corps modifie le DOM ou la collection à observer.
+**Quand conserver le code** - `strlen` sur une chaîne et `count` sur un tableau PHP sont constants. Conserver une condition dynamique si la chaîne, le DOM ou la collection peut changer. En C et C++, le compilateur peut déjà sortir le calcul de la boucle en mode optimisé si la chaîne est prouvée invariante.
 
 **Références** - creedengo `GCI3` `GCI69`
 
 **Cas de référence**
 
+- [c/GS104-copy-transcript](../../../../../dataset/cases/c/GS104-copy-transcript)
 - [php/GS104-reading-count](../../../../../dataset/cases/php/GS104-reading-count)
+
+**c**
+
+Avant
+
+```c
+for (size_t i = 0; i < strlen(text); ++i) {
+    fputc(text[i], stream);
+}
+```
+
+Après
+
+```c
+const size_t length = strlen(text);
+for (size_t i = 0; i < length; ++i) {
+    fputc(text[i], stream);
+}
+```
+
+**cpp**
+
+Avant
+
+```cpp
+for (std::size_t i = 0; i < std::wcslen(text); ++i) {
+    write_character(text[i]);
+}
+```
+
+Après
+
+```cpp
+const auto length = std::wcslen(text);
+for (std::size_t i = 0; i < length; ++i) {
+    write_character(text[i]);
+}
+```
 
 **csharp**
 
@@ -1661,5 +1700,79 @@ Après
 function drain(events: Event[]) {
   for (const event of events) handle(event);
   events.length = 0;
+}
+```
+
+## GS117
+
+**Copie d'un conteneur en paramètre de lecture**
+
+cpu · major · heuristic · Copie d'une lvalue en O(n) → emprunt en O(1)
+
+**Pourquoi** - Un paramètre conteneur par valeur peut recopier tous ses éléments à l'appel. Le scanner cible des paramètres const dont le corps lit uniquement des propriétés scalaires.
+
+**Correction** - Passer le paramètre par référence constante si sa copie indépendante est inutile. Adapter les déclarations, les types de fonction et les appels concernés.
+
+**Quand conserver le code** - Conserver la valeur si la fonction prend possession de l'objet ou a besoin d'un instantané. Une prvalue peut être construite directement dans le paramètre en C++17. Une chaîne courte peut être copiée sans allocation grâce à la SSO. Vérifier les contraintes d'ABI et les interfaces virtuelles.
+
+**Références** - Linters `clang-tidy:performance-unnecessary-value-param` · Autres <https://clang.llvm.org/extra/clang-tidy/checks/performance/unnecessary-value-param.html> <https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#f16-for-in-parameters-pass-cheaply-copied-types-by-value-and-others-by-reference-to-const>
+
+**Cas de référence**
+
+- [cpp/GS117-mesh-size](../../../../../dataset/cases/cpp/GS117-mesh-size)
+
+**cpp**
+
+Avant
+
+```cpp
+bool has_entries(const std::vector<Entry> entries) {
+    return !entries.empty();
+}
+```
+
+Après
+
+```cpp
+bool has_entries(const std::vector<Entry>& entries) {
+    return !entries.empty();
+}
+```
+
+## GS118
+
+**Copie d'éléments non triviaux dans un range-for**
+
+cpu · major · heuristic · Une copie par élément → une référence par élément
+
+**Pourquoi** - Une variable par valeur construite à partir d'un élément de conteneur recopie celui-ci à chaque tour. Les chaînes et conteneurs possédant de la mémoire peuvent allouer pendant cette copie.
+
+**Correction** - Utiliser const auto& si le corps lit seulement les éléments et n'a pas besoin d'un instantané. Vérifier la durée de vie de l'emprunt et les opérations susceptibles d'invalider la référence.
+
+**Quand conserver le code** - Garder la valeur pour un type trivial ou une copie locale destinée à être modifiée. Les chaînes courtes peuvent éviter l'allocation grâce à la SSO. L'élision des prvalues ne supprime pas en général la copie d'un élément lvalue. Mesurer en release.
+
+**Références** - Linters `clang-tidy:performance-for-range-copy` · Autres <https://clang.llvm.org/extra/clang-tidy/checks/performance/for-range-copy.html>
+
+**Cas de référence**
+
+- [cpp/GS118-label-lengths](../../../../../dataset/cases/cpp/GS118-label-lengths)
+
+**cpp · labels est un std::vector<std::string>**
+
+Avant
+
+```cpp
+std::size_t total = 0;
+for (auto label : labels) {
+    total += label.size();
+}
+```
+
+Après
+
+```cpp
+std::size_t total = 0;
+for (const auto& label : labels) {
+    total += label.size();
 }
 ```

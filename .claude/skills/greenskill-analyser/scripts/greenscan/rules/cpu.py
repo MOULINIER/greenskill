@@ -7,7 +7,7 @@ import re
 from ..pyctx import ScopeTypes, dotted, kind_of_expr, walk_with_func
 from ..registry import FileContext, call_rule, detector
 from .common import BRACE, C_FAMILY, JS, depends_on, first_ident, last_ident, loop_names
-from .common import native_declaration, receiver_before, var_kind
+from .common import cpp_small_array, native_declaration, receiver_before, var_kind
 
 # ---------------------------------------------------------------------------------------------------------
 # Shared helpers
@@ -157,6 +157,8 @@ def gs102_native(ctx: FileContext) -> None:
             op = re.sub(r"\s+", "", m.group(2)) + "()"
         if operands:
             haystack = operands.group(1)
+            if not m.group(1) and cpp_small_array(ctx, haystack, m.start()):
+                continue
             names = loop_names(ctx, loops, loops[0].end)
             mutation = (r"\b" + re.escape(haystack) + r"\s*\.\s*"
                         r"(?:assign|clear|emplace(?:_back)?|erase|insert|push_back|pop_back|resize|swap)\s*\(")

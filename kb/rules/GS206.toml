@@ -1,0 +1,38 @@
+id = "GS206"
+title = "Tampon agrandi par pas constant dans une boucle"
+title_en = "Growing a buffer by constant steps in a loop"
+category = "memory"
+severity = "major"
+detection = "heuristic"
+languages = ["c"]
+complexity = "O(n) redimensionnements et jusqu'à O(n²) octets copiés → O(log n) redimensionnements et O(n) octets copiés"
+impact = { cpu = 3, memory = 2, io = 0, network = 0 }
+why = "Demander régulièrement quelques éléments supplémentaires multiplie les appels à l'allocateur. Si le bloc ne peut pas grandir sur place, realloc doit le déplacer et recopier son contenu."
+fix = "Allouer la taille finale si elle est connue. Sinon maintenir taille et capacité séparément, agrandir géométriquement à saturation, vérifier les débordements et tester le pointeur temporaire avant de remplacer le tampon."
+when_not_to_fix = "Une limite stricte de mémoire peut exclure la capacité excédentaire. Selon l'allocateur et la disposition du tas, une croissance sur place peut éviter les copies. Mesurer la mémoire et le temps en release."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = [], other = ["https://www.gnu.org/software/libc/manual/html_node/Changing-Block-Size.html"] }
+
+[[examples]]
+language = "c"
+framework = "capacité initiale positive, entrées bornées pour exclure les débordements"
+bad = '''
+for (size_t n = 0; next(&entry); ++n) {
+    int *p = realloc(entries, (n + 1) * sizeof *entries);
+    if (!p) { free(entries); return 0; }
+    entries = p;
+    entries[n] = entry;
+}
+'''
+good = '''
+for (size_t n = 0; next(&entry); ++n) {
+    if (n == capacity) {
+        size_t next_capacity = 2 * capacity;
+        int *p = realloc(entries, next_capacity * sizeof *entries);
+        if (!p) { free(entries); return 0; }
+        entries = p;
+        capacity = next_capacity;
+    }
+    entries[n] = entry;
+}
+'''

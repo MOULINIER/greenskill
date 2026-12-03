@@ -56,14 +56,18 @@ Un ID = un **concept** d'anti-pattern, décliné par langage. Catégories :
 | GS113 | Copie profonde par sérialisation (`JSON.parse(JSON.stringify())`, `deepcopy` en boucle) | js/ts, py |
 | GS114 | Accumulation par recopie (spread/concat dans boucle ou reduce, `lst = lst + [x]`) → O(n²) | js/ts, py |
 | GS115 | Retrait/insertion en tête de liste en boucle (`shift()`, `pop(0)`, `insert(0,`) → deque | js/ts, py, java |
+| GS117 | Conteneur C++ passé par valeur pour des lectures scalaires | cpp |
+| GS118 | Élément non trivial recopié dans un range-for | cpp |
 | GS201 | Lecture complète en mémoire d'un fichier/flux potentiellement gros puis découpage → streaming | tous |
 | GS202 | Collection/builder sans capacité initiale alors que la taille est connue | java, cs, go, rust |
 | GS203 | Matérialisation inutile (liste au lieu de générateur/itérateur, `.ToList()` avant foreach) | py, cs, java, js |
 | GS204 | Croissance non bornée (cache global sans éviction, listeners jamais retirés) | tous |
+| GS206 | Croissance de tampon par pas constant dans une boucle | c |
 | GS301 | Ouverture/lecture du même fichier (ou config) dans une boucle / à chaque requête | tous |
 | GS302 | E/S non bufferisées (écriture octet par octet, FileReader sans Buffered, Go sans bufio) | java, cs, go, rust, py |
 | GS303 | E/S bloquante synchrone dans contexte async/handler (`readFileSync`, `requests` dans `async def`, `time.sleep`) | js/ts, py, cs |
 | GS304 | Logs/prints dans une boucle chaude ou formatage eager des logs | tous |
+| GS305 | Vidage explicite d’un flux à chaque ligne dans une boucle | cpp |
 | GS401 | Appel HTTP/web service dans une boucle (N+1 API) → endpoint batch / cache | tous |
 | GS402 | `await` séquentiels indépendants dans une boucle | js/ts, py, cs |
 | GS403 | Appel distant répété sans cache (même ressource à chaque requête) | tous |
@@ -91,6 +95,7 @@ Un ID = un **concept** d'anti-pattern, décliné par langage. Catégories :
 | GS702 | Timers jamais arrêtés / trop fréquents / actifs onglet caché | js/ts |
 | GS703 | Thread créé par tâche au lieu d'un pool | java, cs, py |
 | GS704 | Capteurs/GPS haute précision en continu (`watchPosition` enableHighAccuracy, devicemotion permanent) | js/ts |
+| GS705 | Attente GPU synchrone dans le rendu répété | c, cpp |
 | GS801 | Image Docker lourde / pas de multi-stage / cache non nettoyé | dockerfile |
 | GS802 | Mode debug / dev en production (DEBUG=True, sourcemaps, NODE_ENV) | tous |
 | GS901 | Appel LLM/IA dans une boucle sans batch/cache, sans `max_tokens`, modèle surdimensionné | py, js/ts |
