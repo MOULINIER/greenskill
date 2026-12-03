@@ -1,0 +1,13 @@
+rule = "GS301"
+language = "php"
+title = "Calibration file reads"
+description = "Apply a deployment's JSON sensor offsets to one batch of cockpit telemetry."
+runnable = false
+build = "none"
+myth = false
+note = "Treat the deployment file as a snapshot for the batch."
+
+[[expected]]
+file = "bad.php"
+line = 13
+rule = "GS301"

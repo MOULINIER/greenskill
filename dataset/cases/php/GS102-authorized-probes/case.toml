@@ -1,0 +1,13 @@
+rule = "GS102"
+language = "php"
+title = "Sensor allowlist lookup"
+description = "Select readings from the expedition's registered string sensor codes."
+runnable = false
+build = "none"
+myth = false
+note = "The registry and readings use string sensor codes such as probe-021. Preserve strict typing if this schema is widened to accept mixed values."
+
+[[expected]]
+file = "bad.php"
+line = 9
+rule = "GS102"

@@ -1,0 +1,13 @@
+rule = "GS504"
+language = "php"
+title = "Telemetry import transaction"
+description = "Store a cockpit upload of timestamped temperature readings via PDO in exception mode."
+runnable = false
+build = "none"
+myth = false
+note = "The import owns its transaction. A successful upload inserts the same rows. A failed upload rolls back the entire batch."
+
+[[expected]]
+file = "bad.php"
+line = 15
+rule = "GS504"

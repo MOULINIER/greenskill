@@ -1,0 +1,13 @@
+rule = "GS501"
+language = "php"
+title = "Exhibit room template lookups"
+description = "Render an Eloquent exhibit collection in a PHP template with room names."
+runnable = false
+build = "none"
+myth = false
+note = "PHP template equivalent of a Blade foreach. The room relationship is populated before rendering."
+
+[[expected]]
+file = "bad.php"
+line = 13
+rule = "GS501"

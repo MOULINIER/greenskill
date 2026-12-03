@@ -1,0 +1,13 @@
+rule = "GS502"
+language = "php"
+title = "Surf spot profile projection"
+description = "Return the public fields for one surf spot from a Symfony controller."
+runnable = false
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.php"
+line = 15
+rule = "GS502"

@@ -1,0 +1,13 @@
+rule = "GS503"
+language = "php"
+title = "Published exhibit count"
+description = "Compute the public exhibit count displayed on the Laravel museum home page."
+runnable = false
+build = "none"
+myth = false
+note = "The status column stores canonical lowercase labels and maps directly to the model attribute."
+
+[[expected]]
+file = "bad.php"
+line = 9
+rule = "GS503"

@@ -1,0 +1,16 @@
+rule = "GS103"
+language = "go"
+title = "Telemetry frame recognition"
+description = "Validate hexadecimal telemetry frame payloads decoded by the expedition gateway."
+runnable = true
+bench_n = [3000, 12000, 16000]
+default_n = 12000
+timeout_s = 10
+build = "go"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.go"
+line = 16
+rule = "GS103"

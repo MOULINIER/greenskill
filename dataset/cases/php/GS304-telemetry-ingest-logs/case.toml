@@ -1,0 +1,13 @@
+rule = "GS304"
+language = "php"
+title = "Telemetry ingest logging"
+description = "Summarize cockpit telemetry while reporting batch-level operational volume."
+runnable = false
+build = "none"
+myth = false
+note = "The per-reading messages are diagnostic. The ingest output stays the same and the log now reports batch and sensor counts."
+
+[[expected]]
+file = "bad.php"
+line = 9
+rule = "GS304"

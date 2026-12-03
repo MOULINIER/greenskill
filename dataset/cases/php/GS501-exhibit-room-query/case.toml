@@ -1,0 +1,13 @@
+rule = "GS501"
+language = "php"
+title = "Museum room lookups"
+description = "Attach room names to exhibits for one gallery wing using PDO."
+runnable = false
+build = "none"
+myth = false
+note = "The left join preserves exhibits with missing rooms and keeps the existing result order."
+
+[[expected]]
+file = "bad.php"
+line = 13
+rule = "GS501"

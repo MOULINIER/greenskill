@@ -1,0 +1,16 @@
+rule = "GS404"
+language = "go"
+title = "Swell forecast HTTP client lifetime"
+description = "Read surf forecasts from an in-process server with 2 ms of simulated response latency over loopback HTTP."
+runnable = true
+bench_n = [8, 24, 48]
+default_n = 24
+timeout_s = 10
+build = "go"
+myth = false
+note = "Each kernel issues the same number of requests. Loopback HTTP has no TLS and the fixed response latency can dominate the wall time."
+
+[[expected]]
+file = "bad.go"
+line = 37
+rule = "GS404"

@@ -1,0 +1,13 @@
+rule = "GS511"
+language = "php"
+title = "Eager loading surf spots"
+description = "Render a Laravel activity summary with the name of each session's surf spot."
+runnable = false
+build = "none"
+myth = false
+note = "The Session model defines spot as a belongsTo relationship. The optional lookup preserves a null label for a missing spot."
+
+[[expected]]
+file = "bad.php"
+line = 13
+rule = "GS511"

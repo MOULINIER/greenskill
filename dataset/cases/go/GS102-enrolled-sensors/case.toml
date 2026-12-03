@@ -1,0 +1,16 @@
+rule = "GS102"
+language = "go"
+title = "Telemetry sensor membership"
+description = "Keep only readings whose sensor ID is enrolled on the Namib expedition dashboard."
+runnable = true
+bench_n = [300000, 4500000, 5500000]
+default_n = 4500000
+timeout_s = 10
+build = "go"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.go"
+line = 19
+rule = "GS102"

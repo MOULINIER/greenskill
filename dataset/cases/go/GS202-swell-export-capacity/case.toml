@@ -1,0 +1,16 @@
+rule = "GS202"
+language = "go"
+title = "Surf session export capacity"
+description = "Build one compact surf export record for every session in an archive snapshot."
+runnable = true
+bench_n = [500000, 10000000, 11000000]
+default_n = 10000000
+timeout_s = 10
+build = "go"
+myth = false
+note = "The correction preserves append and reserves one slot per input row. Benefits depend on workload size and allocator behavior."
+
+[[expected]]
+file = "bad.go"
+line = 28
+rule = "GS202"

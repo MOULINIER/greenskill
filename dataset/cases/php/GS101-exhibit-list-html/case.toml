@@ -1,0 +1,13 @@
+rule = "GS101"
+language = "php"
+title = "Exhibit list HTML assembly"
+description = "Render a museum gallery navigation list from exhibit titles."
+runnable = false
+build = "none"
+myth = true
+note = "Myth for this unshared accumulator. PHP can resize it in place, and allocator reuse can amortise growth. implode expresses the join directly and retains the intermediate strings. No PHP timings were collected."
+
+[[expected]]
+file = "bad.php"
+line = 10
+rule = "GS101"

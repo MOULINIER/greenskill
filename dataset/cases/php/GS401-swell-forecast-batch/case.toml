@@ -1,0 +1,13 @@
+rule = "GS401"
+language = "php"
+title = "Surf spot forecast batching"
+description = "Retrieve a swell forecast for each spot in a regional surf dashboard selection."
+runnable = false
+build = "none"
+myth = false
+note = "The provider's batch endpoint accepts the dashboard's bounded spot selection and returns an object keyed by spot code."
+
+[[expected]]
+file = "bad.php"
+line = 9
+rule = "GS401"

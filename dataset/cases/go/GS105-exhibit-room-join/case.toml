@@ -1,0 +1,16 @@
+rule = "GS105"
+language = "go"
+title = "Museum exhibit-to-room join"
+description = "Join exhibit traffic with room capacity to estimate load across the museum floor plan."
+runnable = true
+bench_n = [500000, 4800000, 5400000]
+default_n = 4800000
+timeout_s = 10
+build = "go"
+myth = false
+note = "Room codes are unique. Exhibits with missing room records contribute zero in both variants."
+
+[[expected]]
+file = "bad.go"
+line = 24
+rule = "GS105"

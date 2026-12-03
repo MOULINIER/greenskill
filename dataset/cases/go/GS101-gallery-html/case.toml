@@ -1,0 +1,16 @@
+rule = "GS101"
+language = "go"
+title = "Gallery HTML assembly"
+description = "Render compact HTML lists for museum galleries from escaped exhibit titles."
+runnable = true
+bench_n = [15000, 45000, 55000]
+default_n = 45000
+timeout_s = 10
+build = "go"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.go"
+line = 15
+rule = "GS101"

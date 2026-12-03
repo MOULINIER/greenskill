@@ -1,0 +1,13 @@
+rule = "GS507"
+language = "php"
+title = "Shared PDO connection for probe statuses"
+description = "Read the health flags for a requested set of probes during a cockpit refresh."
+runnable = false
+build = "none"
+myth = false
+note = "Reusing the connection isolates connection setup. The status lookups could be batched in a separate change."
+
+[[expected]]
+file = "bad.php"
+line = 7
+rule = "GS507"

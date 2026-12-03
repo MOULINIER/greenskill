@@ -1,0 +1,13 @@
+rule = "GS403"
+language = "php"
+title = "Beach weather caching"
+description = "Serve beach weather for the main surf dashboard from a provider with five-minute update tolerance."
+runnable = false
+build = "none"
+myth = false
+note = "APCu shares a successful forecast between requests using the same cache for up to 300 seconds. Concurrent misses can fetch independently, and deployments without APCu fetch directly."
+
+[[expected]]
+file = "bad.php"
+line = 8
+rule = "GS403"

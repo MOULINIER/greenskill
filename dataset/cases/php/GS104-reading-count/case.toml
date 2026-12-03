@@ -1,0 +1,13 @@
+rule = "GS104"
+language = "php"
+title = "Invariant reading count"
+description = "Count temperature readings above the cockpit's alert threshold in a dense PHP list."
+runnable = false
+build = "none"
+myth = false
+note = "Creedengo GCI69 covers invariant loop conditions. PHP stores the element count, so hoisting a constant-time count removes repeated calls. Timing is unmeasured."
+
+[[expected]]
+file = "bad.php"
+line = 8
+rule = "GS104"

@@ -1,0 +1,13 @@
+rule = "GS505"
+language = "php"
+title = "Paginated exhibit catalog"
+description = "Expose the museum exhibit catalog as a Laravel JSON endpoint with stable ordering."
+runnable = false
+build = "none"
+myth = false
+note = "The endpoint keeps records under data and adds pagination metadata. Clients request subsequent pages to retrieve the full catalog."
+
+[[expected]]
+file = "bad.php"
+line = 10
+rule = "GS505"
