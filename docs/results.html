@@ -275,7 +275,7 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
     <p class="muted" style="font-size:0.9rem">Après cette mesure, greenscan 1.1.0 a corrigé plusieurs fausses alertes et monte à 62,5&nbsp;% sur les mêmes 60 alertes. Ces alertes ont guidé les corrections, donc ce chiffre n'est plus une mesure à l'aveugle. Le chiffre honnête reste 54&nbsp;%.</p>
   </section>
 
-  <section>
+  <section id="banc">
     <div>
       <h2>Un banc d'essai de 3 applications pour mesurer le gain maximal</h2>
       <p class="muted" style="margin-top:8px">Nous avons écrit 3 applications complètes sur des sujets de la Nuit de l'Info, chacune dans un langage courant (JavaScript, Python, C#), avec une interface, une API, une base de données et des services externes simulés. Nous y avons volontairement semé 14 défauts réalistes chacune pour savoir exactement ce qu'il y a à trouver. Les barres montrent le gain maximal atteignable par la solution de référence, à empreinte de sortie (checksum) identique. La section suivante mesure quelle part de ce gain l'agent récupère.</p>
@@ -346,14 +346,14 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
   <section>
     <div>
       <h2>Ce que coûte un passage du skill, et quand il se rembourse</h2>
-      <p class="muted" style="margin-top:8px">Nous avons lancé GreenSkill sur un vrai projet open source de la Nuit de l'Info 2026, <a href="https://github.com/Middl-War-s/musee-2046">musee-2046</a> (React), jamais utilisé pour écrire le skill. Nous le comparons au site du musée de notre banc d'essai. L'énergie d'un appel au modèle n'est pas publiée pour Claude : nous donnons une fourchette tirée des chiffres publiés par Google et Epoch AI.</p>
+      <p class="muted" style="margin-top:8px">Nous avons lancé GreenSkill sur un vrai projet open source de la Nuit de l'Info 2026, <a href="https://github.com/Middl-War-s/musee-2046">musee-2046</a> (React), jamais utilisé pour écrire le skill. Nous le comparons au <a href="#banc">site du musée de notre banc d'essai</a>, l'application de test décrite plus haut, que nous avons écrite avec 14 défauts semés. Ses chiffres sont la moyenne des 2 essais GreenSkill v1.1 de la comparaison A/B, et le gain est mesuré par le scénario de 50 visites rejoué avant et après. L'énergie d'un appel au modèle n'est pas publiée pour Claude : nous donnons une fourchette tirée des chiffres publiés par Google et Epoch AI.</p>
     </div>
     <div class="tablewrap">
       <table>
         <thead><tr><th>Projet</th><th>Tokens</th><th>Coût</th><th>Gain obtenu</th><th>Énergie du passage</th><th>Remboursé après</th></tr></thead>
         <tbody>
-          <tr><td>musee-2046, projet réel d'une autre équipe</td><td>178&nbsp;k</td><td>0,11&nbsp;$</td><td>3 recherches en boucle corrigées, gain faible annoncé par le skill</td><td>0,25&nbsp;à&nbsp;35&nbsp;Wh</td><td><span class="pill ko">jamais</span></td></tr>
-          <tr class="ours"><td>Notre site du musée, banc d'essai</td><td>449&nbsp;k</td><td>0,30&nbsp;$</td><td>1,7&nbsp;Mo et 600 requêtes SQL en moins par visite</td><td>1,2&nbsp;à&nbsp;130&nbsp;Wh</td><td><span class="pill ok">10 à 5 000 visites</span></td></tr>
+          <tr><td>musee-2046<br><span class="muted">projet réel d'une autre équipe</span></td><td>178&nbsp;k</td><td>0,11&nbsp;$</td><td>3 recherches en boucle corrigées, gain faible annoncé par le skill</td><td>0,25&nbsp;à&nbsp;35&nbsp;Wh</td><td><span class="pill ko">jamais</span></td></tr>
+          <tr class="ours"><td>Notre site du musée, banc d'essai<br><span class="muted">écrit par nous, 14 défauts semés</span></td><td>449&nbsp;k</td><td>0,30&nbsp;$</td><td>1,7&nbsp;Mo et 600 requêtes SQL en moins par visite (83&nbsp;Mo et 30&nbsp;600 requêtes sur 50 visites)</td><td>1,2&nbsp;à&nbsp;130&nbsp;Wh</td><td><span class="pill ok">10 à 5 000 visites</span></td></tr>
         </tbody>
       </table>
     </div>
