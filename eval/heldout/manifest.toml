@@ -1,0 +1,158 @@
+# Échantillon de projets publics sélectionnés le 3 décembre 2026.
+version = 1
+
+[[repos]]
+url = "https://github.com/YounesAbdennadher/moth"
+commit = "dfb892135779c075cf92145dea65c392a0b2fc37"
+year = 2018
+year_confidence = "high"
+subject = "Assistance numérique à un explorateur en conditions extrêmes (tableau de bord, tâches et santé)"
+stack = "Angular et Flutter"
+main_languages = ["TypeScript","Dart"]
+license = "NOASSERTION"
+exclude = ["flutter/moth/android/*","flutter/moth/ios/*"]
+loc_total = 2323
+loc = { "CSS" = 177, "Dart" = 699, "HTML" = 162, "JavaScript" = 59, "SCSS" = 107, "TypeScript" = 1119 }
+
+[[repos]]
+url = "https://github.com/ythepaut/nuit-info-2019"
+commit = "e6a54a4919cef15662ec9cc3cfe5affbeadbe12d"
+year = 2019
+year_confidence = "high"
+subject = "Accès aux ressources pour les étudiants en situation de précarité"
+stack = "PHP sans framework"
+main_languages = ["PHP","JavaScript"]
+license = "MIT"
+exclude = ["css/libs/*"]
+loc_total = 1791
+loc = { "CSS" = 487, "JavaScript" = 284, "PHP" = 1020 }
+
+[[repos]]
+url = "https://github.com/rigwild/nuit-info-2020"
+commit = "fc5e60c59b7a812c00c004b10f6ce7323bd15152"
+year = 2020
+year_confidence = "high"
+subject = "Suivi des activités des surfeurs et de leur exposition au milieu marin (Surfrider Foundation)"
+stack = "Vue et Express"
+main_languages = ["Vue","TypeScript","JavaScript"]
+license = "NOASSERTION"
+exclude = ["srv/*"]
+loc_total = 1388
+loc = { "CSS" = 6, "HTML" = 15, "JavaScript" = 163, "SQL" = 59, "TypeScript" = 214, "Vue" = 931 }
+
+[[repos]]
+url = "https://github.com/flifloo/nuitdelinfo_2021"
+commit = "8959be4930835554744ce3901cb942b2882e7da1"
+year = 2021
+year_confidence = "high"
+subject = "Histoire des sauvetages en mer"
+stack = "Django"
+main_languages = ["Python","HTML","SCSS"]
+license = "NOASSERTION"
+exclude = ["*/migrations/*","db.sql","static/css/*"]
+loc_total = 1956
+loc = { "HTML" = 676, "JavaScript" = 50, "Python" = 624, "SCSS" = 606 }
+
+[[repos]]
+url = "https://github.com/vanilla-extracts/API-NuitDeLinfo"
+commit = "f5881592d84e60cc2c1e8d0b0ad18ad936b8195e"
+year = 2022
+year_confidence = "high"
+subject = "SexInfo : prévention par le jeu, avec un quiz de désinformation"
+stack = "Spark Java et Vue"
+main_languages = ["Java","Vue"]
+license = "NOASSERTION"
+exclude = ["*/ExampleHelpers.java"]
+loc_total = 1756
+loc = { "HTML" = 24, "Java" = 977, "JavaScript" = 81, "SCSS" = 27, "Vue" = 647 }
+
+[[repos]]
+url = "https://github.com/Les-bros-en-Nympho/NDL-2023"
+commit = "ccb5cc00e537cbc6000fc1eb5e25b2201707ee9f"
+year = 2023
+year_confidence = "high"
+subject = "Sensibilisation au changement climatique"
+stack = "ASP.NET Core et React"
+main_languages = ["C#","TypeScript"]
+license = "NOASSERTION"
+exclude = ["NDL-2023.Server/Migrations/*"]
+loc_total = 2352
+loc = { "C#" = 830, "HTML" = 14, "JavaScript" = 18, "SCSS" = 650, "TypeScript" = 840 }
+
+[[repos]]
+url = "https://github.com/VoidLR/NDI-2023"
+commit = "6ed99930cb938b47917be8efef2dcf227e420788"
+year = 2023
+year_confidence = "high"
+subject = "Changement climatique : distinguer le vrai du faux"
+stack = "Symfony et Twig"
+main_languages = ["PHP","Twig","JavaScript"]
+license = "MIT"
+exclude = ["sfapp/migrations/*"]
+loc_total = 1693
+loc = { "JavaScript" = 249, "PHP" = 773, "SCSS" = 46, "Twig" = 625 }
+
+[[repos]]
+url = "https://github.com/colindmg/ocean-heartbeat"
+commit = "82e4ead42fce776fd74442800119bfd82d211b43"
+year = 2024
+year_confidence = "high"
+subject = "Parallèles entre l’océan et le corps humain, dans une expérience interactive en 3D"
+stack = "React, React Three Fiber et GSAP"
+main_languages = ["JavaScript"]
+license = "NOASSERTION"
+exclude = []
+loc_total = 1369
+loc = { "CSS" = 9, "HTML" = 13, "JavaScript" = 1347 }
+
+[[repos]]
+url = "https://github.com/Augustin-Erceville/Nuit2Info2025"
+commit = "3e82d6eb4eed4c8e0e3b1ed887eba09dbe8f10e4"
+year = 2025
+year_confidence = "high"
+subject = "Village Numérique Résistant : ressources et outils pour les établissements scolaires"
+stack = "PHP sans framework"
+main_languages = ["PHP","CSS"]
+license = "NOASSERTION"
+exclude = ["src/Bdd/schemat.sql","src/Bdd/config.php","src/bdd/config.php"]
+loc_total = 12573
+loc = { "CSS" = 574, "PHP" = 11999 }
+
+[[repos]]
+url = "https://github.com/NerionSoft/nuit-de-l-info"
+commit = "34edbe6eff623790d204c63160a5d17d2100361d"
+year = 2025
+year_confidence = "high"
+subject = "Simulateur Linux pour l’initiation des étudiants"
+stack = "Next.js et React"
+main_languages = ["TypeScript"]
+license = "NOASSERTION"
+exclude = [".claude/*"]
+loc_total = 7462
+loc = { "CSS" = 95, "JavaScript" = 25, "TypeScript" = 7342 }
+
+[[repos]]
+url = "https://github.com/alama24246/nuit-info-2026"
+commit = "7e55c78f148b510234594194f7ebef7c82e98b4c"
+year = 2026
+year_confidence = "high"
+subject = "Jumeau numérique pour le défi Ctrl+Alt+Lab"
+stack = "Next.js et React"
+main_languages = ["TypeScript","CSS"]
+license = "NOASSERTION"
+exclude = []
+loc_total = 3049
+loc = { "CSS" = 200, "JavaScript" = 18, "TypeScript" = 2831 }
+
+[[repos]]
+url = "https://github.com/Middl-War-s/musee-2046"
+commit = "f4e7c1fd2951ef068d5d957bc61fd0e53bacc640"
+year = 2026
+year_confidence = "high"
+subject = "Musée virtuel 3D Humanity 2046"
+stack = "Next.js et React Three Fiber"
+main_languages = ["TypeScript","CSS"]
+license = "NOASSERTION"
+exclude = []
+loc_total = 4227
+loc = { "CSS" = 765, "JavaScript" = 18, "TypeScript" = 3444 }
