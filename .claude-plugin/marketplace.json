@@ -9,7 +9,7 @@
       "name": "greenskill",
       "source": "./",
       "description": "Détecte, corrige et mesure le code surconsommateur (CPU, mémoire, E/S, réseau, BDD) + hook « garde vert ».",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "development"
     }
   ]
