@@ -261,7 +261,7 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
       </ul>
       <details>
         <summary><span><span class="show">Afficher</span><span class="hide">Masquer</span> le sujet de chaque projet et un exemple</span></summary>
-        <p class="muted">Environ 5 alertes tirées au hasard par projet, au plus 5 par type de défaut. Projets jamais utilisés pour construire le scanner (37 300 lignes au total). Après cette mesure, une version 1.1.0 du scanner a corrigé des fausses alertes et monte à 62,5&nbsp;% de vraies alertes, mais elle a été ajustée sur ces mêmes alertes : le chiffre mesuré à l'aveugle reste 20 sur 37 cas tranchés, soit 54&nbsp;%.</p>
+        <p class="muted">Environ 5 alertes tirées au hasard par projet, au plus 5 par type de défaut. Projets jamais utilisés pour construire le scanner (37 300 lignes au total). Après cette mesure, une version 1.1.0 du scanner a corrigé des fausses alertes et monte à 62,5&nbsp;% de vraies alertes, mais elle a été ajustée sur ces mêmes alertes. Le chiffre mesuré à l'aveugle reste 20 sur 37 cas tranchés, soit 54&nbsp;%.</p>
     <div class="tablewrap">
       <table class="map repos">
         <thead><tr><th>Projet</th><th>Année</th><th>Sujet et technologies</th><th>Vrais problèmes</th><th>Exemple de problème confirmé</th></tr></thead>
@@ -296,7 +296,7 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
         <p class="muted">Projet réel d'une autre équipe (2026). Code déjà sobre.</p>
         <dl>
           <dt>Coût</dt><dd>178&nbsp;k tokens · 0,11&nbsp;$ · 44&nbsp;s</dd>
-          <dt>Gain</dt><dd>Presque rien : 3 petites recherches corrigées. Le skill l'a dit lui-même et n'a pas forcé.</dd>
+          <dt>Gain</dt><dd>Presque rien, 3 petites recherches corrigées.</dd>
         </dl>
         <p class="verdict ko">Pas rentable, et le rapport le signale</p>
       </article>
@@ -323,7 +323,7 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
 
   <section id="banc">
     <div>
-      <h2>Nos 3 applications de test : ce qu'il y avait à gagner</h2>
+      <h2>Ce qu'il y avait à gagner sur nos 3 applications de test</h2>
       <p class="sub">Pour savoir exactement ce qu'il faut trouver, nous avons écrit 3 applications réalistes et caché 14 défauts dans chacune. Orange : l'application livrée. Vert : après notre correction de référence.</p>
     </div>
     <div class="apps">
@@ -375,12 +375,12 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
     </div>
     <ul class="plain">
       <li>Site du musée : 1,7 fois plus de défauts corrigés qu'avec Claude seul, et l'application n'est jamais cassée. Claude seul la casse une fois sur deux.</li>
-      <li>Sur les 3 applications au total, égalité : Claude seul s'en sort déjà bien sur ce type de code.</li>
+      <li>Sur les 3 applications au total, GreenSkill fait jeu égal avec Claude seul, qui s'en sort déjà bien sur ce type de code.</li>
     </ul>
     <details>
       <summary><span><span class="show">Afficher</span><span class="hide">Masquer</span> les précautions de lecture</span></summary>
       <ul class="plain">
-        <li>1 ou 2 essais par case : ce sont des tendances, pas des résultats statistiquement significatifs.</li>
+        <li>1 ou 2 essais par case. Ce sont des tendances, pas des résultats statistiquement significatifs.</li>
         <li>La v1 proposait les regroupements d'appels sans les appliquer. La v1.1 corrige cette consigne sans mentionner les applications de test, mais elle a été écrite après le premier tour.</li>
         <li>Sur le carnet de surf, GreenSkill a ajouté une compression HTTP, refusée par le test qui vérifie les octets de sortie. Nous n'avons pas modifié ce test.</li>
         <li>Le contrôle automatique « garde vert » était inactif pendant ces essais. C'est corrigé depuis, sans changer les consignes du skill.</li>
@@ -389,10 +389,7 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
   </section>
 
   <section>
-    <div>
-      <h2>Le scanner, testé contre des pièges</h2>
-      <p class="sub">Le scanner tourne avant Claude, en Python, sans consommer de tokens. S'il se trompe, Claude perd du temps : nous l'avons donc testé.</p>
-    </div>
+    <h2>Le scanner, testé contre des pièges</h2>
     <div class="kpis three">
       <div class="kpi"><div class="v">0<small> fausse alerte</small></div><p>sur 45 bouts de code qui ressemblent à du gaspillage sans en être.</p></div>
       <div class="kpi"><div class="v">155<small> / 170</small></div><p>défauts trouvés dans notre jeu de test, sans aucune fausse alerte.</p></div>
@@ -403,7 +400,7 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
   <section>
     <div>
       <h2>Une seule correction peut accélérer le code jusqu'à 1&nbsp;442 fois</h2>
-      <p class="sub">Mesuré sur 117 exemples de code lent puis corrigé, dans 12 langages. Chaque graduation multiplie par 10.</p>
+      <p class="sub">Mesuré sur 117 exemples de code lent puis corrigé, dans 12 langages.</p>
     </div>
     <div class="speed" role="img" aria-label="Huit accélérations mesurées sur une échelle logarithmique, de 50 fois à 1 442 fois">
       <div class="sp"><span>Récursion sans mémoïsation (Python)</span><div class="bar"><i style="width:79.0%"></i></div><b>×1 442</b></div>
@@ -472,7 +469,7 @@ python3 eval/llm_ab/run_ab.py --reps 1          # comparaison avec Claude seul (
     <div style="display:grid;gap:12px;align-content:start">
       <h3>Limites</h3>
       <ul class="plain">
-        <li>Sur du code réel, plus d'une alerte sur trois est juste mais sans grand impact : Claude relit chaque zone avant de corriger.</li>
+        <li>Sur du code réel, plus d'une alerte sur trois est juste mais sans grand impact. Claude relit chaque zone avant de corriger.</li>
         <li>L'énergie est estimée par un modèle, pas mesurée au wattmètre.</li>
       </ul>
     </div>
