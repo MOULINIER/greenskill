@@ -35,11 +35,22 @@
         "*.map",
         "mavenwrapperdownloader.java"
       ],
-      "findings": 0,
-      "findings_per_kloc": 0.0,
-      "by_rule": {},
-      "by_category": {},
-      "by_severity": {}
+      "findings": 11,
+      "findings_per_kloc": 3.884180790960452,
+      "by_rule": {
+        "GS105": 5,
+        "GS115": 1,
+        "GS610": 4,
+        "GS702": 1
+      },
+      "by_category": {
+        "cpu": 6,
+        "frontend": 4,
+        "idle": 1
+      },
+      "by_severity": {
+        "major": 11
+      }
     },
     "Augustin-Erceville__Nuit2Info2025": {
       "files": 112,
@@ -79,11 +90,29 @@
         "src/Bdd/config.php",
         "src/bdd/config.php"
       ],
-      "findings": 0,
-      "findings_per_kloc": 0.0,
-      "by_rule": {},
-      "by_category": {},
-      "by_severity": {}
+      "findings": 131,
+      "findings_per_kloc": 11.628939192188193,
+      "by_rule": {
+        "GS101": 11,
+        "GS106": 1,
+        "GS501": 2,
+        "GS502": 45,
+        "GS506": 1,
+        "GS601": 8,
+        "GS610": 6,
+        "GS611": 10,
+        "GS612": 42,
+        "GS802": 5
+      },
+      "by_category": {
+        "cpu": 12,
+        "db": 48,
+        "frontend": 66,
+        "infra": 5
+      },
+      "by_severity": {
+        "major": 131
+      }
     },
     "colindmg__ocean-heartbeat": {
       "files": 47,
@@ -120,11 +149,21 @@
         "*.map",
         "mavenwrapperdownloader.java"
       ],
-      "findings": 0,
-      "findings_per_kloc": 0.0,
-      "by_rule": {},
-      "by_category": {},
-      "by_severity": {}
+      "findings": 7,
+      "findings_per_kloc": 5.524861878453039,
+      "by_rule": {
+        "GS602": 1,
+        "GS605": 1,
+        "GS606": 1,
+        "GS607": 1,
+        "GS611": 3
+      },
+      "by_category": {
+        "frontend": 7
+      },
+      "by_severity": {
+        "major": 7
+      }
     },
     "flifloo__nuitdelinfo_2021": {
       "files": 103,
@@ -164,11 +203,22 @@
         "db.sql",
         "static/css/*"
       ],
-      "findings": 0,
-      "findings_per_kloc": 0.0,
-      "by_rule": {},
-      "by_category": {},
-      "by_severity": {}
+      "findings": 11,
+      "findings_per_kloc": 6.351039260969977,
+      "by_rule": {
+        "GS505": 3,
+        "GS611": 1,
+        "GS612": 6,
+        "GS802": 1
+      },
+      "by_category": {
+        "db": 3,
+        "frontend": 7,
+        "infra": 1
+      },
+      "by_severity": {
+        "major": 11
+      }
     },
     "Les-bros-en-Nympho__NDL-2023": {
       "files": 58,
@@ -206,11 +256,26 @@
         "mavenwrapperdownloader.java",
         "NDL-2023.Server/Migrations/*"
       ],
-      "findings": 0,
-      "findings_per_kloc": 0.0,
-      "by_rule": {},
-      "by_category": {},
-      "by_severity": {}
+      "findings": 8,
+      "findings_per_kloc": 3.6429872495446265,
+      "by_rule": {
+        "GS105": 1,
+        "GS110": 1,
+        "GS203": 1,
+        "GS407": 1,
+        "GS605": 1,
+        "GS607": 2,
+        "GS612": 1
+      },
+      "by_category": {
+        "cpu": 2,
+        "frontend": 4,
+        "memory": 1,
+        "network": 1
+      },
+      "by_severity": {
+        "major": 8
+      }
     },
     "Middl-War-s__musee-2046": {
       "files": 64,
@@ -247,11 +312,21 @@
         "*.map",
         "mavenwrapperdownloader.java"
       ],
-      "findings": 0,
-      "findings_per_kloc": 0.0,
-      "by_rule": {},
-      "by_category": {},
-      "by_severity": {}
+      "findings": 14,
+      "findings_per_kloc": 3.5833120040952138,
+      "by_rule": {
+        "GS102": 3,
+        "GS607": 1,
+        "GS610": 7,
+        "GS611": 3
+      },
+      "by_category": {
+        "cpu": 3,
+        "frontend": 11
+      },
+      "by_severity": {
+        "major": 14
+      }
     },
     "NerionSoft__nuit-de-l-info": {
       "files": 54,
@@ -289,11 +364,23 @@
         "mavenwrapperdownloader.java",
         ".claude/*"
       ],
-      "findings": 0,
-      "findings_per_kloc": 0.0,
-      "by_rule": {},
-      "by_category": {},
-      "by_severity": {}
+      "findings": 9,
+      "findings_per_kloc": 1.3311640289897944,
+      "by_rule": {
+        "GS102": 3,
+        "GS113": 1,
+        "GS114": 2,
+        "GS607": 2,
+        "GS702": 1
+      },
+      "by_category": {
+        "cpu": 6,
+        "frontend": 2,
+        "idle": 1
+      },
+      "by_severity": {
+        "major": 9
+      }
     },
     "rigwild__nuit-info-2020": {
       "files": 29,
@@ -331,11 +418,26 @@
         "mavenwrapperdownloader.java",
         "srv/*"
       ],
-      "findings": 0,
-      "findings_per_kloc": 0.0,
-      "by_rule": {},
-      "by_category": {},
-      "by_severity": {}
+      "findings": 7,
+      "findings_per_kloc": 5.335365853658536,
+      "by_rule": {
+        "GS304": 1,
+        "GS407": 2,
+        "GS502": 1,
+        "GS601": 1,
+        "GS603": 1,
+        "GS704": 1
+      },
+      "by_category": {
+        "db": 1,
+        "frontend": 2,
+        "idle": 1,
+        "io": 1,
+        "network": 2
+      },
+      "by_severity": {
+        "major": 7
+      }
     },
     "vanilla-extracts__API-NuitDeLinfo": {
       "files": 28,
@@ -373,11 +475,21 @@
         "mavenwrapperdownloader.java",
         "*/ExampleHelpers.java"
       ],
-      "findings": 0,
-      "findings_per_kloc": 0.0,
-      "by_rule": {},
-      "by_category": {},
-      "by_severity": {}
+      "findings": 4,
+      "findings_per_kloc": 2.609262883235486,
+      "by_rule": {
+        "GS202": 1,
+        "GS203": 1,
+        "GS502": 1,
+        "GS507": 1
+      },
+      "by_category": {
+        "db": 2,
+        "memory": 2
+      },
+      "by_severity": {
+        "major": 4
+      }
     },
     "VoidLR__NDI-2023": {
       "files": 58,
@@ -415,11 +527,21 @@
         "mavenwrapperdownloader.java",
         "sfapp/migrations/*"
       ],
-      "findings": 0,
-      "findings_per_kloc": 0.0,
-      "by_rule": {},
-      "by_category": {},
-      "by_severity": {}
+      "findings": 22,
+      "findings_per_kloc": 14.267185473411155,
+      "by_rule": {
+        "GS601": 18,
+        "GS611": 2,
+        "GS612": 1,
+        "GS802": 1
+      },
+      "by_category": {
+        "frontend": 21,
+        "infra": 1
+      },
+      "by_severity": {
+        "major": 22
+      }
     },
     "YounesAbdennadher__moth": {
       "files": 61,
@@ -458,11 +580,20 @@
         "flutter/moth/android/*",
         "flutter/moth/ios/*"
       ],
-      "findings": 0,
-      "findings_per_kloc": 0.0,
-      "by_rule": {},
-      "by_category": {},
-      "by_severity": {}
+      "findings": 10,
+      "findings_per_kloc": 6.8119891008174385,
+      "by_rule": {
+        "GS601": 5,
+        "GS606": 1,
+        "GS611": 3,
+        "GS612": 1
+      },
+      "by_category": {
+        "frontend": 10
+      },
+      "by_severity": {
+        "major": 10
+      }
     },
     "ythepaut__nuit-info-2019": {
       "files": 26,
@@ -500,18 +631,75 @@
         "mavenwrapperdownloader.java",
         "css/libs/*"
       ],
-      "findings": 0,
-      "findings_per_kloc": 0.0,
-      "by_rule": {},
-      "by_category": {},
-      "by_severity": {}
+      "findings": 44,
+      "findings_per_kloc": 29.891304347826086,
+      "by_rule": {
+        "GS101": 31,
+        "GS501": 2,
+        "GS502": 6,
+        "GS606": 1,
+        "GS607": 1,
+        "GS611": 1,
+        "GS612": 1,
+        "GS802": 1
+      },
+      "by_category": {
+        "cpu": 31,
+        "db": 8,
+        "frontend": 4,
+        "infra": 1
+      },
+      "by_severity": {
+        "major": 44
+      }
     }
   },
   "problems": [],
-  "top_rules": [],
+  "top_rules": [
+    {
+      "rule": "GS502",
+      "count": 53
+    },
+    {
+      "rule": "GS612",
+      "count": 52
+    },
+    {
+      "rule": "GS101",
+      "count": 42
+    },
+    {
+      "rule": "GS601",
+      "count": 32
+    },
+    {
+      "rule": "GS611",
+      "count": 23
+    },
+    {
+      "rule": "GS610",
+      "count": 17
+    },
+    {
+      "rule": "GS802",
+      "count": 8
+    },
+    {
+      "rule": "GS607",
+      "count": 7
+    },
+    {
+      "rule": "GS105",
+      "count": 6
+    },
+    {
+      "rule": "GS102",
+      "count": 6
+    }
+  ],
   "sample": {
     "seed": 20261203,
     "max_per_rule": 5,
-    "count": 0
+    "count": 60
   }
 }

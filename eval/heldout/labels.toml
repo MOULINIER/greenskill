@@ -1,3 +1,543 @@
 # Échantillon de greenscan. Renseigner verdict (tp, fp, debatable) et comment.
 seed = 20261203
 max_per_rule = 5
+
+[[sample]]
+repo = "Middl-War-s__musee-2046"
+file = "src/features/passport/PassportBadge.tsx"
+line = 17
+rule = "GS102"
+snippet = "   14   }\n   15   \n   16   function isRoomComplete(ids: string[], seen: string[]): boolean {\n   17 >   return ids.every((id) => seen.includes(id));\n   18   }\n   19   \n   20   export default function PassportBadge() {"
+verdict = "debatable"
+comment = "Recherche r?p?t?e, mais seulement vingt expositions r?parties entre quatre salles."
+
+[[sample]]
+repo = "rigwild__nuit-info-2020"
+file = "server/index.ts"
+line = 12
+rule = "GS407"
+snippet = "    9   \n   10   const dist = resolve(__dirname, '../../dist'); // Resolved from server/dist/index.js\n   11   \n   12 > app.use(express.static(dist));\n   13   \n   14   const apiErrorHandler: express.ErrorRequestHandler = (error, req, res, next) => res.status(500).json({\n   15     error: {"
+verdict = "tp"
+comment = "Les fichiers statiques sont revalid?s faute de dur?e de fra?cheur configur?e."
+
+[[sample]]
+repo = "alama24246__nuit-info-2026"
+file = "components/twin/TwinProvider.tsx"
+line = 69
+rule = "GS115"
+snippet = "   66         const s = DEVICE.sensors.find((x) => x.id === r.sensorId)!;\n   67         const worse = RANK[r.status] > RANK[before];\n   68         const value = r.value === null ? \"—\" : `${r.value.toFixed(s.decimals)} ${s.unit}`;\n   69 >       entries.unshift({\n   70           id: nextId++,\n   71           t: snap.t,\n   72           sensorId: s.id,"
+verdict = "debatable"
+comment = "Insertion en t?te, mais le lot temporaire contient au plus cinq changements."
+
+[[sample]]
+repo = "flifloo__nuitdelinfo_2021"
+file = "templates/article/edit.html"
+line = 6
+rule = "GS612"
+snippet = "    3   <head>\n    4       <link rel=\"stylesheet\" type=\"text/css\" href=\"{% static 'css/style.css' %}\">\n    5       <link href=\"https://fonts.googleapis.com/icon?family=Material+Icons\" rel=\"stylesheet\">\n    6 >     <script src=\"{% static 'js/script.js' %}\"></script>\n    7       {{ form.media }}\n    8   </head>\n    9   "
+verdict = "tp"
+comment = "Une requ?te bloquante dans le head charge un script qui ?crit seulement dans la console."
+
+[[sample]]
+repo = "NerionSoft__nuit-de-l-info"
+file = "src/components/apps/Terminal.tsx"
+line = 238
+rule = "GS114"
+snippet = "  235   \n  236           for (const c of codes) {\n  237             if (colorMap[c]) {\n  238 >             currentStyle = { ...currentStyle, color: colorMap[c] };\n  239             }\n  240           }\n  241   "
+verdict = "fp"
+comment = "Le spread remplace une propri?t? dans un objet de style de taille constante."
+
+[[sample]]
+repo = "VoidLR__NDI-2023"
+file = "sfapp/public/assets/easter-egg/background.jpg"
+line = 1
+rule = "GS611"
+snippet = "    1 > ����\u0000\u0010JFIF\u0000\u0001\u0001\u0001\u0001,\u0001,\u0000\u0000��\u001b�Exif\u0000\u0000II*\u0000\b\u0000\u0000\u0000\n    2   \u0000\u000f\u0001\u0002\u0000\u0006\u0000\u0000\u0000�\u0000\u0000\u0000\u0010\u0001\u0002\u0000\u0014\u0000\u0000\u0000�\u0000\u0000\u0000\u0012\u0001\u0003\u0000\u0001\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u001a\u0001\u0005\u0000\u0001\u0000\u0000\u0000�\u0000\u0000\u0000\u001b\u0001\u0005\u0000\u0001\u0000\u0000\u0000�\u0000\u0000\u0000(\u0001\u0003\u0000\u0001\u0000\u0000\u0000\u0002\u0000\u0000\u00001\u0001\u0002\u0000\n    3   \u0000\u0000\u0000�\u0000\u0000\u00002\u0001\u0002\u0000\u0014\u0000\u0000\u0000�\u0000\u0000\u0000;\u0001\u0002\u0000\n    4   \u0000\u0000\u0000�\u0000\u0000\u0000��\u0002\u0000\u0017\u0000\u0000\u0000�\u0000\u0000\u0000i�\u0004\u0000\u0001\u0000\u0000\u0000\u0012\u0001\u0000\u0000L\u0003\u0000\u0000Canon\u0000Canon EOS REBEL T1i\u0000,\u0001\u0000\u0000\u0001\u0000\u0000\u0000,\u0001\u0000\u0000\u0001\u0000\u0000\u0000GIMP 2.10.30\u0000\u00002023:12:08 00:24:49\u0000Photographer:Nikk Valentine\u0000Copyright:N. Valentine\u0000\u0000\u001f\u0000��\u0005\u0000\u0001\u0000\u0000\u0000�\u0002\u0000\u0000��\u0005\u0000\u0001\u0000\u0000\u0000�\u0002\u0000\u0000\"�\u0003\u0000\u0001\u0000\u0000\u0000\u0001\u0000\u0000\u0000'�\u0003\u0000\u0001\u0000\u0000\u0000�"
+verdict = "tp"
+comment = "Le fond d?coratif de 4752 ? 3168 pixels alourdit le transfert et le d?codage."
+
+[[sample]]
+repo = "ythepaut__nuit-info-2019"
+file = "index.php"
+line = 5
+rule = "GS802"
+snippet = "    2   session_start();\n    3   \n    4   #Affichage des message de debug\n    5 > ini_set('display_errors', 1);\n    6   ini_set('display_startup_errors', 1);\n    7   error_reporting(E_ALL);\n    8   "
+verdict = "debatable"
+comment = "Diagnostics activ?s dans la page publique, mais le surco?t d?pend des erreurs d?clench?es."
+
+[[sample]]
+repo = "Les-bros-en-Nympho__NDL-2023"
+file = "NDL-2023.Server/Services/Class/TrueOrFalseService.cs"
+line = 25
+rule = "GS110"
+snippet = "   22           bool success = false;\n   23           while (!success)\n   24           {\n   25 >             randomElement = _context.TrueOrFalses.ElementAt(new Random().Next(1, nb));\n   26               success = lastTrueOrFalseId is null || !randomElement.id.Equals(lastTrueOrFalseId);\n   27           }\n   28   "
+verdict = "debatable"
+comment = "Le g?n?rateur est recr??, mais les retirages sont rares et l?acc?s SQL domine."
+
+[[sample]]
+repo = "Augustin-Erceville__Nuit2Info2025"
+file = "view/user/moduleMateriel/moduleMaterielMain.php"
+line = 257
+rule = "GS601"
+snippet = "  254                  class=\"card bg-transparent text-light border-light text-decoration-none h-100 d-flex flex-column\"\n  255                  style=\"min-height: 320px;\">\n  256                   <div class=\"card-body d-flex align-items-center justify-content-center flex-grow-1\">\n  257 >                     <img src=\"../../../src/img/webcam.png\" class=\"img-fluid\" alt=\"Webcam\">\n  258                   </div>\n  259                   <div class=\"card-footer bg-transparent border-0 text-center mt-auto\">\n  260                       <h3 class=\"mb-0\">Webcam</h3>"
+verdict = "tp"
+comment = "La vignette webcam charge un PNG de 2,6 Mo pour une carte ?troite."
+
+[[sample]]
+repo = "colindmg__ocean-heartbeat"
+file = "src/components/elements/Sand.jsx"
+line = 2
+rule = "GS602"
+snippet = "    1   import { useTexture } from \"@react-three/drei\";\n    2 > import * as THREE from \"three\";\n    3   \n    4   const Sand = () => {\n    5     const normalMapTexture = useTexture("
+verdict = "fp"
+comment = "Vite peut ?liminer les exports ESM inutilis?s, seule RepeatWrapping est r?f?renc?e ici."
+
+[[sample]]
+repo = "vanilla-extracts__API-NuitDeLinfo"
+file = "server/src/main/java/gay/bacoin/api/handlers/DatabaseHandler.java"
+line = 75
+rule = "GS502"
+snippet = "   72       }\n   73   \n   74       public ArrayList<Score> getLeaderBoard() {\n   75 >         String sql = \"select * from leaderboard SORT ORDER BY score DESC LIMIT 10\";\n   76           ArrayList<Score> s = new ArrayList<>();\n   77           ResultSet rs = databaseLite.getResult(sql);\n   78           while (true) {"
+verdict = "fp"
+comment = "La syntaxe SQLite invalide avec SORT ORDER BY emp?che toute lecture de la projection."
+
+[[sample]]
+repo = "YounesAbdennadher__moth"
+file = "angular/moth/src/styles.css"
+line = 4
+rule = "GS606"
+snippet = "    1   /* You can add global styles to this file, and also import other style files */\n    2   @import '@angular/material/prebuilt-themes/deeppurple-amber.css';\n    3   \n    4 > @import url('https://fonts.googleapis.com/css?family=Open+Sans');\n    5   \n    6   * {\n    7     box-sizing: border-box;"
+verdict = "tp"
+comment = "Chaque page demande une feuille Google Fonts pour une police de secours peu utilis?e."
+
+[[sample]]
+repo = "VoidLR__NDI-2023"
+file = "sfapp/templates/solutions/index.html.twig"
+line = 187
+rule = "GS601"
+snippet = "  184               <div class=\"flex flex-row-reverse justify-between items-center\">\n  185   \n  186   \n  187 >                 <img class=\"w-64 h-64 border-8 border-green-800 rounded-full img-ring-after bg-white\" src=\"assets/icons/batiment.png\">\n  188   \n  189   \n  190                   <p class=\"w-3/5 p-10\">"
+verdict = "debatable"
+comment = "Ic?ne hors ?cran charg?e imm?diatement, mais elle ne p?se que 7 Ko."
+
+[[sample]]
+repo = "vanilla-extracts__API-NuitDeLinfo"
+file = "server/src/main/java/gay/bacoin/api/handlers/GovernmentalApiHandler.java"
+line = 30
+rule = "GS202"
+snippet = "   27       private final HttpClient client = HttpClient.newHttpClient();\n   28       private final Type listOfDiseasesType = new TypeToken<ArrayList<Disease>>() {\n   29       }.getType();\n   30 >     private final HashMap<String, Disease> diseasesMap = new HashMap<>();\n   31       private ArrayList<Disease> allDiseases = new ArrayList<>();\n   32   \n   33   "
+verdict = "debatable"
+comment = "Le lot fournit une borne, mais les r?allocations surviennent une fois au d?marrage."
+
+[[sample]]
+repo = "ythepaut__nuit-info-2019"
+file = "includes/classes/display.php"
+line = 61
+rule = "GS501"
+snippet = "   58           // récupération du nom du proprio\n   59           $query2 = $connection->prepare(\"SELECT username FROM nuitinfo_users WHERE id = ?\");\n   60           $query2->bind_param(\"i\", $job[\"owner\"]);\n   61 >         $query2->execute();\n   62           $result2 = $query2->get_result();\n   63           $query2->close();\n   64           $owner = $result2->fetch_assoc();"
+verdict = "tp"
+comment = "Chaque annonce d?clenche une requ?te suppl?mentaire pour son propri?taire, ?vitable par une jointure."
+
+[[sample]]
+repo = "Middl-War-s__musee-2046"
+file = "src/features/ui/effects.css"
+line = 371
+rule = "GS610"
+snippet = "  368   \n  369   @keyframes revive-card {\n  370     30% {\n  371 >     box-shadow:\n  372         0 0 0 2px color-mix(in oklab, var(--domain) 80%, transparent),\n  373         0 0 64px 10px color-mix(in oklab, var(--domain) 50%, transparent);\n  374     }"
+verdict = "debatable"
+comment = "Le halo anim? repeint pendant une seconde et respecte le r?glage de mouvement r?duit."
+
+[[sample]]
+repo = "NerionSoft__nuit-de-l-info"
+file = "src/lib/fileSystem.ts"
+line = 156
+rule = "GS113"
+snippet = "  153     private currentPath: string;\n  154   \n  155     constructor() {\n  156 >     this.root = JSON.parse(JSON.stringify(initialFileSystem));\n  157       this.currentPath = '/home/user';\n  158     }\n  159   "
+verdict = "fp"
+comment = "Chaque syst?me de fichiers n?cessite une copie ind?pendante ? sa cr?ation, hors boucle."
+
+[[sample]]
+repo = "YounesAbdennadher__moth"
+file = "angular/moth/src/assets/resources/chatbot-xmas.png"
+line = 1
+rule = "GS611"
+snippet = "    1 > �PNG\n    2   \u001a\n    3   \u0000\u0000\u0000\n    4   IHDR\u0000\u0000\u0005\u0006\u0000\u0000\u0005\u0007\b\u0006\u0000\u0000\u0000\b��\b\u0000\u0000\u0000\u0001sRGB\u0000��"
+verdict = "tp"
+comment = "L?avatar No?l de 340 Ko est distribu? pour un affichage de 80 pixels."
+
+[[sample]]
+repo = "rigwild__nuit-info-2020"
+file = "src/components/DoingActivity.vue"
+line = 3
+rule = "GS603"
+snippet = "    1   <template>\n    2     <div class=\"container text-center\">\n    3 >     <img src=\"https://media1.giphy.com/media/5nh8FKSRtxFEyuajGc/giphy.gif\">\n    4       <h4 class=\"my-4\">Enjoy your activity! 🏄</h4>\n    5       <div class=\"mt-5\">\n    6         <button @click=\"$emit('finish')\" type=\"button\" class=\"btn btn-primary btn-lg\">I finished my activity! 🌊</button>"
+verdict = "tp"
+comment = "Un GIF d?coratif d?marre automatiquement pendant l?activit? et boucle tant que l??cran reste ouvert."
+
+[[sample]]
+repo = "flifloo__nuitdelinfo_2021"
+file = "rescue/views.py"
+line = 20
+rule = "GS505"
+snippet = "   17   \n   18   \n   19   def index(request):\n   20 >     return render(request, \"article/articles.html\", {\"rescues\": Rescue.objects.all()})\n   21   \n   22   \n   23   def details(request, rescue_id: int):"
+verdict = "tp"
+comment = "La page mat?rialise et affiche tous les sauvetages, sans pagination."
+
+[[sample]]
+repo = "colindmg__ocean-heartbeat"
+file = "src/hooks/useMouse.js"
+line = 20
+rule = "GS607"
+snippet = "   17     };\n   18   \n   19     useEffect(() => {\n   20 >     window.addEventListener(\"mousemove\", mouseMove);\n   21       return () => window.removeEventListener(\"mousemove\", mouseMove);\n   22     });\n   23   "
+verdict = "debatable"
+comment = "Le gestionnaire actualise deux valeurs l?g?res que la cam?ra lit ? chaque image."
+
+[[sample]]
+repo = "alama24246__nuit-info-2026"
+file = "components/twin/useAlertSignals.ts"
+line = 69
+rule = "GS702"
+snippet = "   66         return;\n   67       }\n   68       let on = false;\n   69 >     const id = setInterval(() => {\n   70         on = !on;\n   71         document.title = on ? `🚨 ALERTE — ${base}` : base;\n   72       }, 800);"
+verdict = "fp"
+comment = "Le clignotement sert explicitement aux onglets masqu?s et le minuteur est nettoy?."
+
+[[sample]]
+repo = "Augustin-Erceville__Nuit2Info2025"
+file = "view/user/qcm.php"
+line = 840
+rule = "GS106"
+snippet = "  837               <div class=\"quiz-card\" style=\"animation-delay: 0.2s;\">\n  838                   <h3 class=\"mb-4\"><i class=\"bi bi-stars me-2 text-warning\"></i>Recommandations</h3>\n  839                   <?php\n  840 >                 asort($percent);\n  841                   $weakest = array_key_first($percent);\n  842                   echo '<div class=\"alert alert-info\" role=\"alert\">';\n  843                   echo '<h5 class=\"alert-heading\"><i class=\"bi bi-bullseye me-2\"></i>Priorité</h5>';"
+verdict = "debatable"
+comment = "Un seul minimum est lu, mais le tri concerne quelques cat?gories fixes."
+
+[[sample]]
+repo = "Les-bros-en-Nympho__NDL-2023"
+file = "ndl-2023.client/vite.config.ts"
+line = 14
+rule = "GS203"
+snippet = "   11           ? `${process.env.APPDATA}/ASP.NET/https`\n   12           : `${process.env.HOME}/.aspnet/https`;\n   13   \n   14 > const certificateArg = process.argv.map(arg => arg.match(/--name=(?<value>.+)/i)).filter(Boolean)[0];\n   15   const certificateName = certificateArg ? certificateArg.groups.value : \"ndl-2023.client\";\n   16   \n   17   if (!certificateName) {"
+verdict = "fp"
+comment = "La conversion des arguments ne s?ex?cute qu?au chargement de la configuration Vite."
+
+[[sample]]
+repo = "flifloo__nuitdelinfo_2021"
+file = "people/views.py"
+line = 21
+rule = "GS505"
+snippet = "   18   \n   19   def index(request):\n   20       return render(request, \"people/peoples.html\", {\n   21 >         \"peoples\": People.objects.all()\n   22       })\n   23   \n   24   "
+verdict = "tp"
+comment = "La liste des personnes mat?rialise et rend toute la table sans pagination."
+
+[[sample]]
+repo = "Middl-War-s__musee-2046"
+file = "src/features/ui/effects.css"
+line = 276
+rule = "GS610"
+snippet = "  273     }\n  274     30% {\n  275       filter: brightness(1.35) saturate(1.3);\n  276 >     box-shadow: 0 0 48px 6px color-mix(in oklab, var(--domain) 55%, transparent);\n  277     }\n  278     100% {\n  279       filter: brightness(1) saturate(1);"
+verdict = "debatable"
+comment = "L?ombre d?clenche des peintures, mais l?animation ponctuelle dure une seconde."
+
+[[sample]]
+repo = "VoidLR__NDI-2023"
+file = "sfapp/templates/base.html.twig"
+line = 14
+rule = "GS612"
+snippet = "   11           {% block javascripts %}\n   12               {{ encore_entry_script_tags('app') }}\n   13           {% endblock %}\n   14 >         <script src=\"/konami.js\"></script>\n   15       </head>\n   16       <body>\n   17           <div class=\"min-h-screen flex flex-col justify-between\">"
+verdict = "tp"
+comment = "Le script de l?easter egg bloque l?analyse HTML sur toutes les pages du gabarit."
+
+[[sample]]
+repo = "YounesAbdennadher__moth"
+file = "angular/moth/src/app/components/chatbot/chatbot.component.html"
+line = 5
+rule = "GS601"
+snippet = "    2     <div class=\"chatBotTitle\">\n    3       <img *ngIf=\"img == 0\" (click)=\"changeImg()\" src=\"assets/resources/chatbot-basic.png\" alt=\"basic_bot\"\n    4         title=\"Chatbot\" style=\"width:80px;\">\n    5 >     <img *ngIf=\"img == 1\" (click)=\"changeImg()\" src=\"assets/resources/chatbot-halloween.png\" alt=\"halloween_bot\"\n    6         title=\"Halloween Chatbot\" style=\"width:80px;\">\n    7       <img *ngIf=\"img == 2\" (click)=\"changeImg()\" src=\"assets/resources/chatbot-moustache.png\" alt=\"moustache_bot\"\n    8         title=\"Moustache Chatbot\" style=\"width:80px;\">"
+verdict = "tp"
+comment = "L?avatar Halloween de 327 Ko et 1175 pixels de large s?affiche ? 80 pixels."
+
+[[sample]]
+repo = "ythepaut__nuit-info-2019"
+file = "includes/classes/display.php"
+line = 28
+rule = "GS101"
+snippet = "   25           $res .= '<div class=\"list-element\">';\n   26           $res .= '<div>';\n   27           $res .= '<h2>'.$service[\"title\"].'</h2>';\n   28 >         $res .= '<p>'.$service[\"categorie\"].'</p>';\n   29           $res .= '<br/>';\n   30           $res .= '<p>'.$service[\"description\"].'</p>';\n   31           $res .= '<p> de '.$owner[\"username\"].'</p>';"
+verdict = "fp"
+comment = "PHP peut agrandir directement la cha?ne locale non partag?e via l?op?rateur point-?gal."
+
+[[sample]]
+repo = "Augustin-Erceville__Nuit2Info2025"
+file = "src/repository/RessourceContenuRepository.php"
+line = 267
+rule = "GS506"
+snippet = "  264                                    (SELECT 0 as N UNION SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6 UNION SELECT 7 UNION SELECT 8 UNION SELECT 9) b\n  265                                ORDER BY n\n  266                            ) numbers\n  267 >                          WHERE n <= 1 + LENGTH(mots_cles) - LENGTH(REPLACE(mots_cles, ',', ''))\n  268                            AND est_public = 1\n  269                        ) mots\n  270                        WHERE mot_cle != ''"
+verdict = "fp"
+comment = "Le pr?dicat co?teux appartient ? une m?thode sans appel dans le d?p?t."
+
+[[sample]]
+repo = "NerionSoft__nuit-de-l-info"
+file = "src/components/apps/Terminal.tsx"
+line = 221
+rule = "GS102"
+snippet = "  218             currentStyle = {};\n  219           }\n  220           // Bold\n  221 >         if (codes.includes(1)) {\n  222             currentStyle = { ...currentStyle, fontWeight: 'bold' };\n  223           }\n  224           // Colors"
+verdict = "fp"
+comment = "Deux recherches sur un nouveau tableau par s?quence, sans rescanner une collection partag?e."
+
+[[sample]]
+repo = "vanilla-extracts__API-NuitDeLinfo"
+file = "server/src/main/java/gay/bacoin/api/database/DatabaseLite.java"
+line = 23
+rule = "GS507"
+snippet = "   20       public DatabaseLite(String file) {\n   21           try {\n   22               Class.forName(\"org.sqlite.JDBC\");\n   23 >             this.connection = DriverManager.getConnection(\"jdbc:sqlite:\" + file);\n   24           } catch (SQLException e) {\n   25               throw new RuntimeException(e.getMessage());\n   26           } catch (ClassNotFoundException e) {"
+verdict = "fp"
+comment = "Le gestionnaire singleton conserve et r?utilise la m?me connexion SQLite."
+
+[[sample]]
+repo = "colindmg__ocean-heartbeat"
+file = "src/hooks/useMouse.js"
+line = 19
+rule = "GS605"
+snippet = "   16       mouse.y.set(-((clientY / innerHeight) * 2 - 1));\n   17     };\n   18   \n   19 >   useEffect(() => {\n   20       window.addEventListener(\"mousemove\", mouseMove);\n   21       return () => window.removeEventListener(\"mousemove\", mouseMove);\n   22     });"
+verdict = "debatable"
+comment = "Le listener est r?install? ? chaque rendu, mais ce composant se rerend rarement."
+
+[[sample]]
+repo = "rigwild__nuit-info-2020"
+file = "src/components/GameOfLife.vue"
+line = 200
+rule = "GS304"
+snippet = "  197         for (let i = figure.length - 1; i >= 0; i--) {\n  198           x = figure[i][0] + milieu_x;\n  199           y = figure[i][1] + milieu_y;\n  200 >         console.log(`x: ${x}, y: ${y}`);\n  201           grille[x][y] = 1;\n  202           grille_prec[x][y] = 1;\n  203           dessiner(x, y);"
+verdict = "debatable"
+comment = "Le journal imprime seulement les cellules du motif initial, hors boucle de simulation."
+
+[[sample]]
+repo = "Les-bros-en-Nympho__NDL-2023"
+file = "NDL-2023.Server/Data/EntityContext.cs"
+line = 144
+rule = "GS105"
+snippet = "  141   \n  142               foreach (var value in defaultValues)\n  143               {\n  144 >                 if (!TrueOrFalses.Where(t => t.statement == value.statement).Any())\n  145                   {\n  146                       TrueOrFalses.Add(value);\n  147                   }"
+verdict = "fp"
+comment = "Any ex?cute un test SQL d?existence ? l?amor?age, sans jointure de collections en m?moire."
+
+[[sample]]
+repo = "alama24246__nuit-info-2026"
+file = "components/site/AlertsView.tsx"
+line = 79
+rule = "GS105"
+snippet = "   76             <Card title=\"Seuils configurés\">\n   77               <ul className=\"space-y-3 text-sm\">\n   78                 {DEVICE.sensors.map((s) => {\n   79 >                 const r = last?.readings.find((x) => x.sensorId === s.id);\n   80                   const Icon = SENSOR_ICON[s.id];\n   81                   return (\n   82                     <li key={s.id} className=\"flex items-start gap-3\">"
+verdict = "debatable"
+comment = "La jointure lin?aire se limite aux cinq capteurs configur?s."
+
+[[sample]]
+repo = "alama24246__nuit-info-2026"
+file = "app/globals.css"
+line = 149
+rule = "GS610"
+snippet = "  146   }\n  147   \n  148   .alarm-glow {\n  149 >   animation: alarm-glow 1.2s ease-out infinite;\n  150   }\n  151   \n  152   /* ---------- transitions et micro-interactions ---------- */"
+verdict = "tp"
+comment = "Le halo critique repeint en boucle tant que l?alerte reste active."
+
+[[sample]]
+repo = "rigwild__nuit-info-2020"
+file = "src/state.ts"
+line = 51
+rule = "GS704"
+snippet = "   48       pos => resolve(location.value = [pos.coords.latitude, pos.coords.longitude]),\n   49       err => reject(err),\n   50       {\n   51 >       enableHighAccuracy: true,\n   52         timeout: 10000,\n   53         maximumAge: 0\n   54       }"
+verdict = "debatable"
+comment = "Le relev? ponctuel demande une pr?cision potentiellement utile pour cartographier le signalement."
+
+[[sample]]
+repo = "flifloo__nuitdelinfo_2021"
+file = "Dockerfile"
+line = 9
+rule = "GS802"
+snippet = "    6        pip install --no-cache-dir -r requirements.txt && \\\n    7        apk --purge del .build-deps\n    8   RUN cp /nuitdelinfo_2021/nuitdelinfo_2021/settings.py.exemple /nuitdelinfo_2021/nuitdelinfo_2021/settings.py\n    9 > CMD [ \"python\", \"./manage.py\", \"runserver\", \"0.0.0.0:8000\"]"
+verdict = "tp"
+comment = "Le conteneur expos? d?marre Django avec l?autorechargement et les r?glages de d?bogage."
+
+[[sample]]
+repo = "Augustin-Erceville__Nuit2Info2025"
+file = "src/repository/ParcoursEtapeRepository.php"
+line = 179
+rule = "GS501"
+snippet = "  176               $stmt = $this->bdd->prepare($query);\n  177   \n  178               foreach ($newOrder as $position => $id_etape) {\n  179 >                 $stmt->execute([\n  180                       'ordre' => $position + 1,\n  181                       'id_etape' => $id_etape,\n  182                       'id_parcours' => $id_parcours"
+verdict = "fp"
+comment = "Les mises ? jour unitaires appartiennent ? une m?thode sans appel dans le d?p?t."
+
+[[sample]]
+repo = "VoidLR__NDI-2023"
+file = "sfapp/.env"
+line = 18
+rule = "GS802"
+snippet = "   15   # https://symfony.com/doc/current/best_practices.html#use-environment-variables-for-infrastructure-configuration\n   16   \n   17   ###> symfony/framework-bundle ###\n   18 > APP_ENV=dev\n   19   APP_SECRET=1a0021821b2a223e5cfb4771485e6df7\n   20   ###< symfony/framework-bundle ###\n   21   "
+verdict = "fp"
+comment = "Le conteneur de d?veloppement d?finit d?j? APP_ENV et pr?vaut sur ce fichier de secours."
+
+[[sample]]
+repo = "Les-bros-en-Nympho__NDL-2023"
+file = "ndl-2023.client/src/components/header/Header.tsx"
+line = 45
+rule = "GS605"
+snippet = "   42               if (window.innerWidth > mobileBreakpoint) setIsToggled(false);\n   43           }, 300);\n   44   \n   45 >     useEffect(() => {\n   46           window.addEventListener('scroll', handleScroll as EventListener)\n   47           window.addEventListener('resize', handleResize as EventListener)\n   48           DISPATCHER.on('login', toggleLogin);"
+verdict = "debatable"
+comment = "Trois abonnements sont r?install?s aux rendus, mais les changements d??tat sont peu fr?quents."
+
+[[sample]]
+repo = "NerionSoft__nuit-de-l-info"
+file = "src/components/tutorial/TutorialHighlight.tsx"
+line = 43
+rule = "GS607"
+snippet = "   40       updateRect();\n   41   \n   42       // Update on resize\n   43 >     window.addEventListener('resize', updateRect);\n   44   \n   45       // Update periodically in case element moves\n   46       const interval = setInterval(updateRect, 100);"
+verdict = "debatable"
+comment = "La mesure de g?om?trie r?agit au redimensionnement pendant une ?tape du tutoriel."
+
+[[sample]]
+repo = "YounesAbdennadher__moth"
+file = "flutter/moth/images/spanish_inquisition.png"
+line = 1
+rule = "GS611"
+snippet = "    1 > �PNG\n    2   \u001a\n    3   \u0000\u0000\u0000\n    4   IHDR\u0000\u0000\u0002}\u0000\u0000\u0001�\b\u0006\u0000\u0000\u0000"
+verdict = "tp"
+comment = "Le PNG d?coratif de 490 Ko alourdit le paquet Flutter pour les tiroirs."
+
+[[sample]]
+repo = "Middl-War-s__musee-2046"
+file = "src/features/passport/PassportBadge.tsx"
+line = 88
+rule = "GS607"
+snippet = "   85         }\n   86       }\n   87   \n   88 >     document.addEventListener(\"keydown\", onKeyDown);\n   89       document.addEventListener(\"pointerdown\", onPointerDown);\n   90       return () => {\n   91         document.removeEventListener(\"keydown\", onKeyDown);"
+verdict = "fp"
+comment = "?chap ferme le panneau au premier ?v?nement et le gestionnaire est ensuite retir?."
+
+[[sample]]
+repo = "colindmg__ocean-heartbeat"
+file = "src/index.css"
+line = 6
+rule = "GS606"
+snippet = "    3   @tailwind utilities;\n    4   \n    5   /* gianiteh.otf */\n    6 > @font-face {\n    7     font-family: \"Gianiteh\";\n    8     src: url(\"./fonts/gianiteh.otf\") format(\"opentype\");\n    9   }"
+verdict = "debatable"
+comment = "Une seule police d?corative de 62 Ko, compressible en WOFF2."
+
+[[sample]]
+repo = "ythepaut__nuit-info-2019"
+file = "includes/classes/display.php"
+line = 47
+rule = "GS502"
+snippet = "   44   \n   45   function jobsList($connection) {\n   46   \n   47 >     $query = $connection->prepare(\"SELECT * FROM nuitinfo_jobs\");\n   48       $query->execute();\n   49       $result = $query->get_result();\n   50   "
+verdict = "debatable"
+comment = "Six champs sont exploit?s et le sch?ma disponible ne confirme aucune colonne volumineuse superflue."
+
+[[sample]]
+repo = "vanilla-extracts__API-NuitDeLinfo"
+file = "server/src/main/java/gay/bacoin/api/handlers/LatinWordHandler.java"
+line = 41
+rule = "GS203"
+snippet = "   38           LOREM_IPSUM.trim()\n   39               .lines()\n   40               .map(s -> s.split(\" \"))\n   41 >             .collect(Collectors.toList())\n   42               .stream()\n   43               .map(strings -> Arrays.stream(strings).filter(s -> s.length() > 5).map(s -> {\n   44                   if (!StringUtils.isAlpha(s.substring(s.length() - 1))) {"
+verdict = "debatable"
+comment = "La liste interm?diaire est ?vitable, mais cr??e une fois sur un petit texte fixe."
+
+[[sample]]
+repo = "VoidLR__NDI-2023"
+file = "sfapp/public/assets/easter-egg/earth.jpg"
+line = 1
+rule = "GS611"
+snippet = "    1 > ����\u0000\u0010JFIF\u0000\u0001\u0001\u0001\u0000H\u0000H\u0000\u0000��\u001a�Exif\u0000\u0000II*\u0000\b\u0000\u0000\u0000\u0007\u0000\u0012\u0001\u0003\u0000\u0001\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u001a\u0001\u0005\u0000\u0001\u0000\u0000\u0000b\u0000\u0000\u0000\u001b\u0001\u0005\u0000\u0001\u0000\u0000\u0000j\u0000\u0000\u0000(\u0001\u0003\u0000\u0001\u0000\u0000\u0000\u0002\u0000\u0000\u00001\u0001\u0002\u0000\n    2   \u0000\u0000\u0000r\u0000\u0000\u00002\u0001\u0002\u0000\u0014\u0000\u0000\u0000�\u0000\u0000\u0000i�\u0004\u0000\u0001\u0000\u0000\u0000�\u0000\u0000\u0000�\u0000\u0000\u0000H\u0000\u0000\u0000\u0001\u0000\u0000\u0000H\u0000\u0000\u0000\u0001\u0000\u0000\u0000GIMP 2.10.30\u0000\u00002023:12:07 23:05:46\u0000\u0001\u0000\u0001�\u0003\u0000\u0001\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\t\u0000�\u0000\u0004\u0000\u0001\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0001\u0004\u0000\u0001\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0001\u0001\u0004\u0000\u0001\u0000\u0000\u0000�\u0000\u0000\u0000\u0002\u0001\u0003\u0000\u0003\u0000\u0000\u0000\u0018\u0001\u0000\u0000\u0003\u0001\u0003\u0000\u0001\u0000\u0000\u0000\u0006\u0000\u0000\u0000\u0006\u0001\u0003\u0000\u0001\u0000\u0000\u0000\u0006\u0000\u0000\u0000\u0015\u0001\u0003\u0000\u0001\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0001\u0002\u0004\u0000\u0001\u0000\u0000\u0000\n    3   \u0001\u0000\u0000\u0002\u0002\u0004\u0000\u0001\u0000\u0000\u0000�\u0019\u0000\u0000\u0000\u0000\u0000\u0000\b\u0000\b\u0000\b\u0000����\u0000\u0010JFIF\u0000\u0001\u0001\u0000\u0000\u0001\u0000\u0001\u0000\u0000��\u0000C\u0000\b\u0006\u0006\u0007\u0006\u0005\b\u0007\u0007\u0007\t\t\b\n    4   "
+verdict = "debatable"
+comment = "La texture p?se 696 Ko, mais sa r?solution sert la vue 3D interactive."
+
+[[sample]]
+repo = "flifloo__nuitdelinfo_2021"
+file = "templates/base.html"
+line = 8
+rule = "GS612"
+snippet = "    5       <link rel=\"stylesheet\" type=\"text/css\" href=\"{% static 'css/style.css' %}\">\n    6       <link href=\"https://fonts.googleapis.com/icon?family=Material+Icons\" rel=\"stylesheet\">\n    7       <link rel = \"stylesheet\" href = \"http://cdn.leafletjs.com/leaflet-0.7.3/leaflet.css\" />\n    8 >     <script src=\"{% static 'js/script.js' %}\"></script>\n    9   </head>\n   10   \n   11   <body>"
+verdict = "tp"
+comment = "Le gabarit g?n?ral charge un script de journalisation inutile qui bloque le parseur."
+
+[[sample]]
+repo = "Middl-War-s__musee-2046"
+file = "src/features/passport/PassportBadge.tsx"
+line = 13
+rule = "GS102"
+snippet = "   10   const total = getExhibitions().length;\n   11   \n   12   function countSeen(ids: string[], seen: string[]): number {\n   13 >   return ids.filter((id) => seen.includes(id)).length;\n   14   }\n   15   \n   16   function isRoomComplete(ids: string[], seen: string[]): boolean {"
+verdict = "debatable"
+comment = "Le filtrage r?p?te la recherche, mais le catalogue fixe contient seulement vingt expositions."
+
+[[sample]]
+repo = "Les-bros-en-Nympho__NDL-2023"
+file = "NDL-2023.Server/Program.cs"
+line = 62
+rule = "GS407"
+snippet = "   59   var app = builder.Build();\n   60   \n   61   app.UseDefaultFiles();\n   62 > app.UseStaticFiles();\n   63   \n   64   // Configure the HTTP request pipeline.\n   65   if (app.Environment.IsDevelopment())"
+verdict = "tp"
+comment = "Les fichiers statiques diffus?s via ASP.NET n?ont pas de dur?e de fra?cheur explicite."
+
+[[sample]]
+repo = "NerionSoft__nuit-de-l-info"
+file = "src/components/tutorial/TutorialHighlight.tsx"
+line = 46
+rule = "GS702"
+snippet = "   43       window.addEventListener('resize', updateRect);\n   44   \n   45       // Update periodically in case element moves\n   46 >     const interval = setInterval(updateRect, 100);\n   47   \n   48       return () => {\n   49         window.removeEventListener('resize', updateRect);"
+verdict = "tp"
+comment = "Toutes les 100 ms, le tutoriel relit la g?om?trie et d?clenche un rendu m?me inchang?."
+
+[[sample]]
+repo = "ythepaut__nuit-info-2019"
+file = "includes/classes/display.php"
+line = 80
+rule = "GS101"
+snippet = "   77           $res .= '</div>';\n   78           $res .= '<div>';\n   79           $res .= '<img src=\"'.getSrc(\"./resources/img/plus.svg\").'\" alt=\"\">';\n   80 >         $res .= '</div>';\n   81           $res .= '</div>';\n   82       }\n   83       echo($res);"
+verdict = "fp"
+comment = "La cha?ne locale non partag?e peut cro?tre directement avec l?op?rateur point-?gal de PHP."
+
+[[sample]]
+repo = "alama24246__nuit-info-2026"
+file = "components/twin/TwinProvider.tsx"
+line = 66
+rule = "GS105"
+snippet = "   63     for (const r of snap.readings) {\n   64       const before = prevStatus[r.sensorId];\n   65       if (before && before !== r.status) {\n   66 >       const s = DEVICE.sensors.find((x) => x.id === r.sensorId)!;\n   67         const worse = RANK[r.status] > RANK[before];\n   68         const value = r.value === null ? \"—\" : `${r.value.toFixed(s.decimals)} ${s.unit}`;\n   69         entries.unshift({"
+verdict = "debatable"
+comment = "La recherche parcourt cinq capteurs et survient seulement au changement de statut."
+
+[[sample]]
+repo = "colindmg__ocean-heartbeat"
+file = "public/fonts/gianiteh.otf"
+line = 1
+rule = "GS611"
+snippet = "    1 > OTTO\u0000\n    2   \u0000�\u0000\u0003\u00000CFF :y\\J\u0000\u0000\n    3   `\u0000\u0000��FFTM��f%\u0000\u0000��\u0000\u0000\u0000\n    4   OS/2[%e?\u0000\u0000\u0001 \u0000\u0000\u0000`cmap�g.6\u0000\u0000\bt\u0000\u0000\u0001�head)���\u0000\u0000\u0000�\u0000\u0000\u00006hhea\u0012\u0013"
+verdict = "debatable"
+comment = "Police unique de 62 Ko, avec un gain de compression WOFF2 ? mesurer."
+
+[[sample]]
+repo = "YounesAbdennadher__moth"
+file = "angular/moth/src/app/components/chatbot/chatbot.component.html"
+line = 3
+rule = "GS601"
+snippet = "    1   <div class=\"container chat-container\">\n    2     <div class=\"chatBotTitle\">\n    3 >     <img *ngIf=\"img == 0\" (click)=\"changeImg()\" src=\"assets/resources/chatbot-basic.png\" alt=\"basic_bot\"\n    4         title=\"Chatbot\" style=\"width:80px;\">\n    5       <img *ngIf=\"img == 1\" (click)=\"changeImg()\" src=\"assets/resources/chatbot-halloween.png\" alt=\"halloween_bot\"\n    6         title=\"Halloween Chatbot\" style=\"width:80px;\">"
+verdict = "tp"
+comment = "L?avatar par d?faut affiche ? 80 pixels une image de 847 ? 793 pixels."
+
+[[sample]]
+repo = "Augustin-Erceville__Nuit2Info2025"
+file = "src/repository/ParcoursEtapeRepository.php"
+line = 150
+rule = "GS502"
+snippet = "  147       public function findEtapeSuivante(int $id_parcours, int $ordre_actuel): ?ParcoursEtape\n  148       {\n  149           try {\n  150 >             $query = \"SELECT * FROM parcours_etapes \n  151                        WHERE id_parcours = :id_parcours AND ordre > :ordre_actuel\n  152                        ORDER BY ordre ASC \n  153                        LIMIT 1\";"
+verdict = "fp"
+comment = "La m?thode est sans appel et hydrate l??tape enti?re ? partir de la projection."
+
+[[sample]]
+repo = "rigwild__nuit-info-2020"
+file = "server/index.ts"
+line = 8
+rule = "GS407"
+snippet = "    5   import products from './routers/products';\n    6   import report from './routers/report';\n    7   \n    8 > const app = express();\n    9   \n   10   const dist = resolve(__dirname, '../../dist'); // Resolved from server/dist/index.js\n   11   "
+verdict = "tp"
+comment = "Le serveur Express ?coute directement et sert les r?ponses textuelles sans middleware de compression."
+
+[[sample]]
+repo = "rigwild__nuit-info-2020"
+file = "back/activities.ts"
+line = 9
+rule = "GS502"
+snippet = "    6   }\n    7   \n    8   export async function activities(): Promise<Activity[]> {\n    9 >   return sql<Activity>`SELECT * FROM activity;`;\n   10   }"
+verdict = "fp"
+comment = "Le sch?ma ne contient que les deux colonnes expos?es par la r?ponse."
