@@ -139,13 +139,15 @@ table.repos td { font-size: 0.88rem; }
 .chips li { display: inline-flex; align-items: baseline; gap: 8px; padding: 6px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; font-size: 0.9rem; }
 .chips a { font-weight: 600; }
 .chips span { font: 0.78rem var(--mono); color: var(--muted); white-space: nowrap; }
-details > summary { cursor: pointer; color: var(--accent); font-weight: 600; }
-details[open] > summary { margin-bottom: 12px; }
-details.fold > summary { list-style: none; display: flex; align-items: baseline; gap: 10px; color: var(--ink); }
-details.fold > summary::-webkit-details-marker { display: none; }
-details.fold > summary::after { content: "Afficher"; font: 600 0.85rem var(--body); color: var(--accent); }
-details.fold[open] > summary::after { content: "Masquer"; }
-details.fold { display: grid; gap: 16px; }
+details > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "+"; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--bg); font: 700 1rem/1 var(--mono); flex: none; }
+details[open] > summary::before { content: "−"; }
+details > summary:hover { border-color: var(--ink); }
+details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+details[open] > summary { margin-bottom: 16px; }
+details > summary .hide, details[open] > summary .show { display: none; }
+details[open] > summary .hide { display: inline; }
 .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 ul.plain { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; }
 ul.plain li { max-width: 65ch; }
@@ -215,24 +217,25 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
       <div><span class="n">×1,7</span><p>défauts corrigés par Claude avec GreenSkill sur la plus grosse application de test (le site du musée), par rapport à Claude seul (68&nbsp;% contre 39&nbsp;%), sans casser l'application</p></div>
     </div>
     <div class="repolist">
-      <h3>Les 12 projets analysés, avec les vrais problèmes confirmés sur les alertes vérifiées</h3>
+      <h3>Les 12 projets analysés</h3>
+      <p class="muted" style="font-size:0.92rem;max-width:75ch">Le scanner lève de quelques alertes à plus d'une centaine par projet, trop pour tout relire. Nous en avons tiré 60 au hasard, environ 5 par projet et au plus 5 par type de défaut, puis nous les avons vérifiées une par une en lisant le code. « 5 sur 5 » veut dire que les 5 alertes tirées dans ce projet étaient toutes de vrais problèmes à corriger. « 1 sur 5 » veut dire qu'une seule l'était : les autres signalaient un motif réel sans impact notable, ou une fausse alerte.</p>
       <ul class="chips">
-        <li><a href="https://github.com/YounesAbdennadher/moth" title="Assistance numérique à un explorateur en conditions extrêmes (tableau de bord, tâches et santé)">moth</a><span>2018 · 5&nbsp;/&nbsp;5</span></li>
-        <li><a href="https://github.com/ythepaut/nuit-info-2019" title="Accès aux ressources pour les étudiants en situation de précarité">nuit-info-2019</a><span>2019 · 1&nbsp;/&nbsp;5</span></li>
-        <li><a href="https://github.com/rigwild/nuit-info-2020" title="Suivi des activités des surfeurs et de leur exposition au milieu marin (Surfrider Foundation)">nuit-info-2020</a><span>2020 · 3&nbsp;/&nbsp;6</span></li>
-        <li><a href="https://github.com/flifloo/nuitdelinfo_2021" title="Histoire des sauvetages en mer">nuitdelinfo_2021</a><span>2021 · 5&nbsp;/&nbsp;5</span></li>
-        <li><a href="https://github.com/vanilla-extracts/API-NuitDeLinfo" title="SexInfo : prévention par le jeu, avec un quiz de désinformation">API-NuitDeLinfo</a><span>2022 · 0&nbsp;/&nbsp;4</span></li>
-        <li><a href="https://github.com/Les-bros-en-Nympho/NDL-2023" title="Sensibilisation au changement climatique">NDL-2023</a><span>2023 · 1&nbsp;/&nbsp;5</span></li>
-        <li><a href="https://github.com/VoidLR/NDI-2023" title="Changement climatique : distinguer le vrai du faux">NDI-2023</a><span>2023 · 2&nbsp;/&nbsp;5</span></li>
-        <li><a href="https://github.com/colindmg/ocean-heartbeat" title="Parallèles entre l’océan et le corps humain, dans une expérience interactive en 3D">ocean-heartbeat</a><span>2024 · 0&nbsp;/&nbsp;5</span></li>
-        <li><a href="https://github.com/Augustin-Erceville/Nuit2Info2025" title="Village Numérique Résistant : ressources et outils pour les établissements scolaires">Nuit2Info2025</a><span>2025 · 1&nbsp;/&nbsp;5</span></li>
-        <li><a href="https://github.com/NerionSoft/nuit-de-l-info" title="Simulateur Linux pour l’initiation des étudiants">nuit-de-l-info</a><span>2025 · 1&nbsp;/&nbsp;5</span></li>
-        <li><a href="https://github.com/alama24246/nuit-info-2026" title="Jumeau numérique pour le défi Ctrl+Alt+Lab">nuit-info-2026</a><span>2026 · 1&nbsp;/&nbsp;5</span></li>
-        <li><a href="https://github.com/Middl-War-s/musee-2046" title="Musée virtuel 3D Humanity 2046">musee-2046</a><span>2026 · 0&nbsp;/&nbsp;5</span></li>
+        <li><a href="https://github.com/YounesAbdennadher/moth" title="Assistance numérique à un explorateur en conditions extrêmes (tableau de bord, tâches et santé)">moth</a><span>2018 · 5&nbsp;sur&nbsp;5</span></li>
+        <li><a href="https://github.com/ythepaut/nuit-info-2019" title="Accès aux ressources pour les étudiants en situation de précarité">nuit-info-2019</a><span>2019 · 1&nbsp;sur&nbsp;5</span></li>
+        <li><a href="https://github.com/rigwild/nuit-info-2020" title="Suivi des activités des surfeurs et de leur exposition au milieu marin (Surfrider Foundation)">nuit-info-2020</a><span>2020 · 3&nbsp;sur&nbsp;6</span></li>
+        <li><a href="https://github.com/flifloo/nuitdelinfo_2021" title="Histoire des sauvetages en mer">nuitdelinfo_2021</a><span>2021 · 5&nbsp;sur&nbsp;5</span></li>
+        <li><a href="https://github.com/vanilla-extracts/API-NuitDeLinfo" title="SexInfo : prévention par le jeu, avec un quiz de désinformation">API-NuitDeLinfo</a><span>2022 · 0&nbsp;sur&nbsp;4</span></li>
+        <li><a href="https://github.com/Les-bros-en-Nympho/NDL-2023" title="Sensibilisation au changement climatique">NDL-2023</a><span>2023 · 1&nbsp;sur&nbsp;5</span></li>
+        <li><a href="https://github.com/VoidLR/NDI-2023" title="Changement climatique : distinguer le vrai du faux">NDI-2023</a><span>2023 · 2&nbsp;sur&nbsp;5</span></li>
+        <li><a href="https://github.com/colindmg/ocean-heartbeat" title="Parallèles entre l’océan et le corps humain, dans une expérience interactive en 3D">ocean-heartbeat</a><span>2024 · 0&nbsp;sur&nbsp;5</span></li>
+        <li><a href="https://github.com/Augustin-Erceville/Nuit2Info2025" title="Village Numérique Résistant : ressources et outils pour les établissements scolaires">Nuit2Info2025</a><span>2025 · 1&nbsp;sur&nbsp;5</span></li>
+        <li><a href="https://github.com/NerionSoft/nuit-de-l-info" title="Simulateur Linux pour l’initiation des étudiants">nuit-de-l-info</a><span>2025 · 1&nbsp;sur&nbsp;5</span></li>
+        <li><a href="https://github.com/alama24246/nuit-info-2026" title="Jumeau numérique pour le défi Ctrl+Alt+Lab">nuit-info-2026</a><span>2026 · 1&nbsp;sur&nbsp;5</span></li>
+        <li><a href="https://github.com/Middl-War-s/musee-2046" title="Musée virtuel 3D Humanity 2046">musee-2046</a><span>2026 · 0&nbsp;sur&nbsp;5</span></li>
       </ul>
       <details>
-        <summary>Sujet de chaque projet et exemple de problème trouvé</summary>
-        <p class="muted">12 projets publics des Nuits de l'Info 2018 à 2026, soit 37 300 lignes de code, jamais utilisés pour construire le scanner. Pour chacun, nous avons fait vérifier jusqu'à 5 alertes une par une. La colonne « Vrais problèmes » compte celles qui méritent une correction.</p>
+        <summary><span><span class="show">Afficher</span><span class="hide">Masquer</span> le sujet et un exemple de problème pour chacun des 12 projets</span></summary>
+        <p class="muted">12 projets publics des Nuits de l'Info 2018 à 2026, soit 37 300 lignes de code, jamais utilisés pour construire le scanner. La colonne « Vrais problèmes » compte, parmi les alertes tirées dans le projet, celles qui méritent une correction.</p>
     <div class="tablewrap">
       <table class="map repos">
         <thead><tr><th>Projet</th><th>Année</th><th>Sujet et technologies</th><th>Vrais problèmes</th><th>Exemple de problème confirmé</th></tr></thead>
@@ -402,9 +405,12 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
   </section>
 
   <section>
-    <details class="fold">
-      <summary><h2>Ce que contient le projet</h2></summary>
-      <p class="muted">Le livrable est le skill. Le reste sert à le construire, à le vérifier et à prouver ses gains.</p>
+    <div>
+      <h2>Ce que contient le projet</h2>
+      <p class="muted" style="margin-top:8px">Le livrable est le skill. Le reste sert à le construire, à le vérifier et à prouver ses gains.</p>
+    </div>
+    <details>
+      <summary><span><span class="show">Afficher</span><span class="hide">Masquer</span> le contenu des 7 dossiers du projet</span></summary>
     <div class="tablewrap">
       <table class="map">
         <thead><tr><th>Dossier</th><th>Contenu</th></tr></thead>
@@ -449,7 +455,7 @@ greenscan.py --explain GS101           # fiche d'une règle</pre>
       </div>
     </div>
     <details>
-      <summary>Reproduire les chiffres de cette page</summary>
+      <summary><span><span class="show">Afficher</span><span class="hide">Masquer</span> les commandes pour reproduire les chiffres de cette page</span></summary>
 <pre>python3 tools/validate_dataset.py               # 165 éléments, 0 erreur
 python3 -m unittest discover -s tests/scanner   # tests du scanner
 python3 eval/scanner_eval.py                    # précision et rappel
