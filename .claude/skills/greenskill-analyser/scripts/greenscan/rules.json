@@ -1,0 +1,1760 @@
+{
+  "rules": {
+    "GS101": {
+      "category": "cpu",
+      "detection": "static",
+      "fix": "Accumuler les fragments pour joindre une fois ou utiliser un builder. Écrire directement dans un flux si le résultat peut être consommé progressivement.",
+      "impact": {
+        "cpu": 3,
+        "io": 0,
+        "memory": 2,
+        "network": 0
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [
+          "GCI105",
+          "GCI75"
+        ],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Concaténation de chaînes dans une boucle",
+      "title_en": "String concatenation in a loop"
+    },
+    "GS102": {
+      "category": "cpu",
+      "detection": "static",
+      "fix": "Construire un set hors boucle avec la même égalité. Parcourir la liste initiale si l’ordre ou les doublons en sortie comptent.",
+      "impact": {
+        "cpu": 3,
+        "io": 0,
+        "memory": 2,
+        "network": 0
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Recherche linéaire répétée dans une boucle",
+      "title_en": "Repeated linear membership tests"
+    },
+    "GS103": {
+      "category": "cpu",
+      "detection": "static",
+      "fix": "Compiler ou construire une fois hors boucle. Réinitialiser `lastIndex` ou éviter le flag `g`/`y` pour un test indépendant en JS. Réserver un cache borné aux motifs dynamiques récurrents.",
+      "impact": {
+        "cpu": 3,
+        "io": 0,
+        "memory": 2,
+        "network": 0
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [
+          "GCI77"
+        ],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Construction de regex dans une boucle",
+      "title_en": "Regex construction inside a loop"
+    },
+    "GS104": {
+      "category": "cpu",
+      "detection": "heuristic",
+      "fix": "Sortir uniquement le calcul pur qui dépend de données stables. Utiliser une propriété de taille constante quand elle existe et préférer l’itération directe lorsque l’indice est inutile.",
+      "impact": {
+        "cpu": 3,
+        "io": 0,
+        "memory": 0,
+        "network": 0
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "rust",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [
+          "GCI3",
+          "GCI69"
+        ],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Calcul invariant coûteux dans la condition de boucle",
+      "title_en": "Expensive loop condition invariant"
+    },
+    "GS105": {
+      "category": "cpu",
+      "detection": "static",
+      "fix": "Indexer par clé une fois. Si la clé de droite se répète, indexer par groupe et garder l’ordre du groupe. Les exemples supposent des clés de droite uniques.",
+      "impact": {
+        "cpu": 3,
+        "io": 0,
+        "memory": 2,
+        "network": 0
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Jointure par boucles imbriquées",
+      "title_en": "Nested-loop join"
+    },
+    "GS106": {
+      "category": "cpu",
+      "detection": "static",
+      "fix": "Utiliser min/max ou une recherche directe. Préserver le comportement sur vide, les égalités, les NaN et les effets de bord. Pour k résultats, envisager un tas borné.",
+      "impact": {
+        "cpu": 3,
+        "io": 0,
+        "memory": 1,
+        "network": 0
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "sql",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Tri complet pour extraire un extrême",
+      "title_en": "Sorting to obtain an extremum"
+    },
+    "GS107": {
+      "category": "cpu",
+      "detection": "static",
+      "fix": "Utiliser `Any`/`anyMatch` pour un test et une propriété `Count` sur une collection. Matérialiser une fois uniquement si un instantané réutilisé est voulu.",
+      "impact": {
+        "cpu": 3,
+        "io": 0,
+        "memory": 2,
+        "network": 0
+      },
+      "languages": [
+        "csharp",
+        "java"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Énumérations multiples et matérialisation LINQ/Stream",
+      "title_en": "Repeated LINQ or Stream enumeration"
+    },
+    "GS108": {
+      "category": "cpu",
+      "detection": "heuristic",
+      "fix": "Préférer une API de conversion sans exception ou reconnaître le format attendu et les bornes avant conversion. Garder la gestion des échecs rares réels.",
+      "impact": {
+        "cpu": 3,
+        "io": 0,
+        "memory": 2,
+        "network": 0
+      },
+      "languages": [
+        "csharp",
+        "java",
+        "python"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [
+          "GCI109"
+        ],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Exceptions comme contrôle de flux répétitif",
+      "title_en": "Exceptions used for repeated control flow"
+    },
+    "GS109": {
+      "category": "cpu",
+      "detection": "heuristic",
+      "fix": "Conserver un tableau de primitives, une collection générique .NET ou les streams primitifs Java. Convertir seulement à la frontière qui exige des objets.",
+      "impact": {
+        "cpu": 3,
+        "io": 0,
+        "memory": 2,
+        "network": 0
+      },
+      "languages": [
+        "csharp",
+        "java"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Boxing en boucle chaude",
+      "title_en": "Boxing in a hot loop"
+    },
+    "GS110": {
+      "category": "cpu",
+      "detection": "heuristic",
+      "fix": "Réutiliser par configuration stable, avec une durée de vie compatible avec le thread et les mutations. Préférer une fonction stateless ou un objet immutable.",
+      "impact": {
+        "cpu": 3,
+        "io": 0,
+        "memory": 2,
+        "network": 0
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Objet coûteux instancié dans une boucle",
+      "title_en": "Expensive object construction inside a loop"
+    },
+    "GS111": {
+      "category": "cpu",
+      "detection": "heuristic",
+      "fix": "Mémoriser par état stable ou calculer dans l’ordre des dépendances. Pour Fibonacci, une itération avec deux accumulateurs suffit.",
+      "impact": {
+        "cpu": 3,
+        "io": 0,
+        "memory": 2,
+        "network": 0
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Récursion sur sous-problèmes répétés",
+      "title_en": "Repeated recursive subproblems"
+    },
+    "GS113": {
+      "category": "cpu",
+      "detection": "heuristic",
+      "fix": "Projeter les champs nécessaires ou copier seulement le chemin modifié si les branches partagées restent immuables. Si le graphe doit être isolé, choisir une primitive de copie adaptée.",
+      "impact": {
+        "cpu": 3,
+        "io": 0,
+        "memory": 2,
+        "network": 0
+      },
+      "languages": [
+        "javascript",
+        "python",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Copie profonde répétée d’objets",
+      "title_en": "Repeated deep copies"
+    },
+    "GS114": {
+      "category": "cpu",
+      "detection": "static",
+      "fix": "Muter un accumulateur local avec `append`/`push` ou produire directement une collection avec `map`/compréhension. Publier l’instantané une fois en sortie.",
+      "impact": {
+        "cpu": 3,
+        "io": 0,
+        "memory": 3,
+        "network": 0
+      },
+      "languages": [
+        "javascript",
+        "python",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Accumulation par recopie de collection",
+      "title_en": "Accumulation by copying the collection"
+    },
+    "GS115": {
+      "category": "cpu",
+      "detection": "static",
+      "fix": "Utiliser `deque`/`ArrayDeque` ou un indice de lecture. Pour une file JS longue, libérer les références consommées et compacter ou utiliser un tampon circulaire.",
+      "impact": {
+        "cpu": 3,
+        "io": 0,
+        "memory": 2,
+        "network": 0
+      },
+      "languages": [
+        "java",
+        "javascript",
+        "python",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [
+          "GCI108"
+        ],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Retrait ou insertion répétée en tête de liste",
+      "title_en": "Repeated insertion or removal at the front"
+    },
+    "GS201": {
+      "category": "memory",
+      "detection": "static",
+      "fix": "Lire par itérateur, lignes ou blocs bornés et traiter au fil de l’eau. Borner la taille d’un enregistrement et fermer le flux même en cas d’erreur.",
+      "impact": {
+        "cpu": 2,
+        "io": 2,
+        "memory": 3,
+        "network": 0
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Lecture complète d’un flux volumineux",
+      "title_en": "Reading a large stream into memory"
+    },
+    "GS202": {
+      "category": "memory",
+      "detection": "heuristic",
+      "fix": "Réserver la taille connue avec `ArrayList(n)`, `List<T>(n)`, `make(..., 0, n)` ou `Vec::with_capacity(n)`. Utiliser une borne raisonnable quand peu d’éléments passent le filtre.",
+      "impact": {
+        "cpu": 2,
+        "io": 0,
+        "memory": 2,
+        "network": 0
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "rust"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [
+          "GCI32"
+        ],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Capacité connue mais collection sous-dimensionnée",
+      "title_en": "Missing capacity when size is known"
+    },
+    "GS203": {
+      "category": "memory",
+      "detection": "static",
+      "fix": "Chaîner un itérateur ou fusionner production et consommation. Utiliser `any`/`some` pour une question d’existence avec un prédicat pur.",
+      "impact": {
+        "cpu": 2,
+        "io": 0,
+        "memory": 3,
+        "network": 0
+      },
+      "languages": [
+        "csharp",
+        "java",
+        "javascript",
+        "python",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [
+          "GCI404"
+        ],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Matérialisation d’un intermédiaire inutile",
+      "title_en": "Unnecessary intermediate materialization"
+    },
+    "GS204": {
+      "category": "memory",
+      "detection": "heuristic",
+      "fix": "Borner par nombre ou poids avec éviction et TTL selon fraîcheur. Désabonner à la fin du cycle de vie, annuler les tâches et mesurer le taux de succès du cache.",
+      "impact": {
+        "cpu": 2,
+        "io": 0,
+        "memory": 3,
+        "network": 0
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [
+          "GCI89"
+        ],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Cache ou abonnements sans borne",
+      "title_en": "Unbounded cache or subscriptions"
+    },
+    "GS205": {
+      "category": "memory",
+      "detection": "llm",
+      "fix": "Définir une durée par classe de données et automatiser purge ou archivage. Agréger avant purge si l’historique est utile, puis appliquer le cycle de vie aux sauvegardes et réplicas.",
+      "impact": {
+        "cpu": 0,
+        "io": 3,
+        "memory": 2,
+        "network": 0
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "sql",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0023",
+          "RWEB_0079"
+        ],
+        "creedengo": [],
+        "rgesn": [
+          "7.2"
+        ]
+      },
+      "severity": "major",
+      "title": "Rétention de données sans limite",
+      "title_en": "Unbounded data retention"
+    },
+    "GS301": {
+      "category": "io",
+      "detection": "heuristic",
+      "fix": "Charger un instantané au démarrage ou hors boucle et le passer au consommateur. Prévoir un rechargement atomique par version si le fichier peut changer.",
+      "impact": {
+        "cpu": 1,
+        "io": 3,
+        "memory": 2,
+        "network": 0
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Relecture d’un fichier invariant",
+      "title_en": "Repeated reads of invariant files"
+    },
+    "GS302": {
+      "category": "io",
+      "detection": "static",
+      "fix": "Utiliser les flux bufferisés ou écrire un bloc complet. Vider explicitement aux frontières de protocole et vérifier les erreurs de flush ou fermeture.",
+      "impact": {
+        "cpu": 2,
+        "io": 3,
+        "memory": 0,
+        "network": 0
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "python",
+        "rust"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "E/S unitaires sans tampon",
+      "title_en": "Unbuffered byte-by-byte I/O"
+    },
+    "GS303": {
+      "category": "io",
+      "detection": "heuristic",
+      "fix": "Employer une API async et propager l’annulation. Déporter une bibliothèque synchrone dans un pool borné si aucune API async n’existe. Mesurer la saturation et les latences p95.",
+      "impact": {
+        "cpu": 2,
+        "io": 3,
+        "memory": 0,
+        "network": 1
+      },
+      "languages": [
+        "csharp",
+        "javascript",
+        "python",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0086"
+        ],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "E/S synchrone dans un contexte asynchrone",
+      "title_en": "Synchronous I/O in async code"
+    },
+    "GS304": {
+      "category": "io",
+      "detection": "heuristic",
+      "fix": "Utiliser le formatage différé ou `LoggerMessage`, garder les calculs coûteux derrière un test du niveau, puis échantillonner ou agréger les événements répétitifs.",
+      "impact": {
+        "cpu": 2,
+        "io": 3,
+        "memory": 1,
+        "network": 1
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0087"
+        ],
+        "creedengo": [
+          "GCI111"
+        ],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Logs fréquents ou formatés avant filtrage",
+      "title_en": "Hot-loop or eagerly formatted logging"
+    },
+    "GS401": {
+      "category": "network",
+      "detection": "heuristic",
+      "fix": "Dédupliquer les clés, appeler un endpoint batch par lots bornés, puis réassocier les résultats aux clés en conservant ordre et erreurs individuelles.",
+      "impact": {
+        "cpu": 2,
+        "io": 2,
+        "memory": 1,
+        "network": 3
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0021",
+          "RWEB_0047"
+        ],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Appels HTTP unitaires dans une boucle",
+      "title_en": "HTTP requests in a loop"
+    },
+    "GS402": {
+      "category": "network",
+      "detection": "heuristic",
+      "fix": "Préférer un batch si disponible. Sinon borner les tâches simultanées, agréger les résultats dans l’ordre requis et gérer annulation, erreurs, délais et limites serveur.",
+      "impact": {
+        "cpu": 1,
+        "io": 3,
+        "memory": 0,
+        "network": 2
+      },
+      "languages": [
+        "csharp",
+        "javascript",
+        "python",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Attentes séquentielles indépendantes",
+      "title_en": "Sequential waits for independent operations"
+    },
+    "GS403": {
+      "category": "network",
+      "detection": "llm",
+      "fix": "Mettre en cache par ressource, version, paramètres et périmètre d’accès. Borner taille et TTL, coalescer les miss concurrents et invalider sur écriture.",
+      "impact": {
+        "cpu": 2,
+        "io": 1,
+        "memory": 1,
+        "network": 3
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0016",
+          "RWEB_0025",
+          "RWEB_0072"
+        ],
+        "creedengo": [],
+        "rgesn": [
+          "7.1"
+        ]
+      },
+      "severity": "major",
+      "title": "Appel distant récurrent sans cache",
+      "title_en": "Repeated remote request without caching"
+    },
+    "GS404": {
+      "category": "network",
+      "detection": "heuristic",
+      "fix": "Partager un client ou un transport long-vivant, lire ou fermer correctement les réponses et borner les délais. En .NET, utiliser IHttpClientFactory ou PooledConnectionLifetime.",
+      "impact": {
+        "cpu": 2,
+        "io": 2,
+        "memory": 0,
+        "network": 3
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "python"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Client HTTP ou pool recréé par appel",
+      "title_en": "HTTP client or pool recreated per call"
+    },
+    "GS405": {
+      "category": "network",
+      "detection": "heuristic",
+      "fix": "Employer SSE, webhook ou WebSocket si la source publie ses changements. Sinon suspendre hors usage, espacer avec jitter, utiliser ETag et éviter les requêtes simultanées.",
+      "impact": {
+        "cpu": 2,
+        "io": 1,
+        "memory": 1,
+        "network": 3
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0047"
+        ],
+        "creedengo": [
+          "GCI536"
+        ],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Sondage réseau trop fréquent",
+      "title_en": "High-frequency network polling"
+    },
+    "GS406": {
+      "category": "network",
+      "detection": "llm",
+      "fix": "Définir un DTO ou une projection, une limite maximale et une pagination stable. Mesurer les octets transférés sur le fil et garder un export distinct si le volume complet est utile.",
+      "impact": {
+        "cpu": 2,
+        "io": 2,
+        "memory": 2,
+        "network": 3
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0017"
+        ],
+        "creedengo": [
+          "GCI13"
+        ],
+        "rgesn": [
+          "6.1"
+        ]
+      },
+      "severity": "major",
+      "title": "Réponse API surdimensionnée",
+      "title_en": "Oversized API response"
+    },
+    "GS407": {
+      "category": "network",
+      "detection": "heuristic",
+      "fix": "Négocier gzip ou Brotli, ajouter `Vary: Accept-Encoding` et mesurer le coût CPU. Donner un cache long aux assets à nom versionné et des validateurs ou un TTL adapté aux GET stables.",
+      "impact": {
+        "cpu": 2,
+        "io": 2,
+        "memory": 0,
+        "network": 3
+      },
+      "languages": [
+        "csharp",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0074",
+          "RWEB_0075",
+          "RWEB_0076"
+        ],
+        "creedengo": [],
+        "rgesn": [
+          "6.2",
+          "6.3"
+        ]
+      },
+      "severity": "major",
+      "title": "Compression HTTP et cache client absents",
+      "title_en": "Missing HTTP compression and client caching"
+    },
+    "GS408": {
+      "category": "network",
+      "detection": "llm",
+      "fix": "Tamponner par taille et délai, transmettre sur changement si toléré et inclure timestamp, séquence et reprise idempotente. Borner le buffer et vider selon la politique de perte.",
+      "impact": {
+        "cpu": 2,
+        "io": 2,
+        "memory": 1,
+        "network": 3
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0021"
+        ],
+        "creedengo": [],
+        "rgesn": [
+          "6.6"
+        ]
+      },
+      "severity": "major",
+      "title": "Télémétrie émise échantillon par échantillon",
+      "title_en": "One telemetry request per sample"
+    },
+    "GS501": {
+      "category": "db",
+      "detection": "heuristic",
+      "fix": "Charger les relations et projections par page avec un JOIN ou des lots IN. Vérifier le nombre de requêtes et la cardinalité, car joindre plusieurs collections multiplie les lignes.",
+      "impact": {
+        "cpu": 2,
+        "io": 3,
+        "memory": 2,
+        "network": 3
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "sql",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0065"
+        ],
+        "creedengo": [
+          "GCI1",
+          "GCI72"
+        ],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Requêtes SQL ou relations ORM dans une boucle",
+      "title_en": "SQL or ORM queries inside a loop"
+    },
+    "GS502": {
+      "category": "db",
+      "detection": "static",
+      "fix": "Lister les colonnes attendues avec alias explicites. Garder la projection cohérente avec le décodeur et le contrat du client.",
+      "impact": {
+        "cpu": 2,
+        "io": 3,
+        "memory": 2,
+        "network": 3
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "sql",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0017"
+        ],
+        "creedengo": [
+          "GCI74"
+        ],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Projection SQL trop large",
+      "title_en": "Overly broad SQL projection"
+    },
+    "GS503": {
+      "category": "db",
+      "detection": "heuristic",
+      "fix": "Appliquer `Where`, `Count`, `Exists` ou `GROUP BY` avant la matérialisation. Vérifier le SQL émis, la sémantique de NULL, le fuseau et la collation.",
+      "impact": {
+        "cpu": 2,
+        "io": 3,
+        "memory": 3,
+        "network": 3
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "sql",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0017",
+          "RWEB_0066"
+        ],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Filtre ou agrégat déplacé vers l’application",
+      "title_en": "Client-side filtering or aggregation"
+    },
+    "GS504": {
+      "category": "db",
+      "detection": "heuristic",
+      "fix": "Utiliser batch du driver, insert multi-valeurs, COPY ou BulkCopy selon le moteur. Borner le lot par paramètres et bytes, puis définir l’atomicité et le traitement des erreurs.",
+      "impact": {
+        "cpu": 2,
+        "io": 3,
+        "memory": 2,
+        "network": 3
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "sql",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0065"
+        ],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Insertions unitaires sans lot ni transaction",
+      "title_en": "Row-by-row inserts without batching or a transaction"
+    },
+    "GS505": {
+      "category": "db",
+      "detection": "heuristic",
+      "fix": "Borner la taille de page, imposer un ordre unique et retourner un curseur. Indexer l’ordre de pagination, par exemple `(date, id)` pour départager les égalités.",
+      "impact": {
+        "cpu": 2,
+        "io": 3,
+        "memory": 3,
+        "network": 3
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "sql",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0017"
+        ],
+        "creedengo": [
+          "GCI24"
+        ],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Liste de résultats sans limite",
+      "title_en": "Unbounded result list"
+    },
+    "GS506": {
+      "category": "db",
+      "detection": "heuristic",
+      "fix": "Réécrire une date en plage semi-ouverte sur la colonne brute, ou utiliser un index d’expression ou trigramme adapté. Comparer les plans réels avec les paramètres de production.",
+      "impact": {
+        "cpu": 3,
+        "io": 3,
+        "memory": 0,
+        "network": 0
+      },
+      "languages": [
+        "sql"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0066"
+        ],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Prédicat non exploitable par un index ordinaire",
+      "title_en": "Non-sargable SQL predicate"
+    },
+    "GS507": {
+      "category": "db",
+      "detection": "heuristic",
+      "fix": "Créer un pool borné au démarrage par périmètre de connexion et emprunter pour la durée de la transaction. Fermer le handle logique, remettre l’état de session à zéro et borner l’attente.",
+      "impact": {
+        "cpu": 2,
+        "io": 2,
+        "memory": 0,
+        "network": 3
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0024"
+        ],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Connexion à la base sans réutilisation",
+      "title_en": "Database connection opened without pooling"
+    },
+    "GS508": {
+      "category": "db",
+      "detection": "heuristic",
+      "fix": "Utiliser EXISTS pour un booléen. Pour la sélection aléatoire, préciser si l’uniformité et la taille sont requises, puis choisir un échantillonnage adapté ou un index auxiliaire.",
+      "impact": {
+        "cpu": 3,
+        "io": 2,
+        "memory": 1,
+        "network": 0
+      },
+      "languages": [
+        "sql"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0066"
+        ],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Tri aléatoire complet ou comptage pour tester l’existence",
+      "title_en": "Full random sort or counting for existence"
+    },
+    "GS509": {
+      "category": "db",
+      "detection": "heuristic",
+      "fix": "Vérifier le plan réel et la sélectivité. Indexer dans l’ordre des colonnes d’égalité puis plage ou tri, en tenant compte des index existants et du coût de migration.",
+      "impact": {
+        "cpu": 3,
+        "io": 3,
+        "memory": 0,
+        "network": 0
+      },
+      "languages": [
+        "sql"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0066"
+        ],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Index absent sur une requête fréquente",
+      "title_en": "Missing index for a frequent query"
+    },
+    "GS510": {
+      "category": "db",
+      "detection": "heuristic",
+      "fix": "Écrire `UPDATE` avec JOIN, `INSERT SELECT` ou une agrégation. Dédupliquer la source par clé, conserver la logique d’erreurs et vérifier le plan avec et sans inlining.",
+      "impact": {
+        "cpu": 3,
+        "io": 3,
+        "memory": 2,
+        "network": 0
+      },
+      "languages": [
+        "sql"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0066"
+        ],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Traitement SQL ligne par ligne",
+      "title_en": "Row-by-row SQL processing"
+    },
+    "GS511": {
+      "category": "db",
+      "detection": "heuristic",
+      "fix": "Projeter les champs lus et filtrer avant matérialisation. En EF, utiliser AsNoTracking pour les entités en lecture et AsSplitQuery pour plusieurs collections. Revoir la cohérence entre requêtes et le coût des allers-retours.",
+      "impact": {
+        "cpu": 2,
+        "io": 3,
+        "memory": 3,
+        "network": 3
+      },
+      "languages": [
+        "csharp",
+        "java",
+        "php",
+        "python"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Chargement et suivi ORM disproportionnés",
+      "title_en": "Excessive ORM loading and tracking"
+    },
+    "GS601": {
+      "category": "frontend",
+      "detection": "heuristic",
+      "fix": "Fournir tailles, `srcset` et `sizes`, utiliser un format compressé adapté et différer les images hors écran. Réserver la taille avec `width` et `height`.",
+      "impact": {
+        "cpu": 2,
+        "io": 2,
+        "memory": 2,
+        "network": 3
+      },
+      "languages": [
+        "html",
+        "javascript",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0048",
+          "RWEB_0049",
+          "RWEB_0051"
+        ],
+        "creedengo": [
+          "GCI31"
+        ],
+        "rgesn": [
+          "5.1",
+          "5.2",
+          "6.4",
+          "6.5"
+        ]
+      },
+      "severity": "major",
+      "title": "Images web non adaptées à l’affichage",
+      "title_en": "Images not optimized for display"
+    },
+    "GS602": {
+      "category": "frontend",
+      "detection": "heuristic",
+      "fix": "Utiliser l’API native ou un import d’entrée étroit. Vérifier le tree shaking avec le bundle de production et conserver les options de locale ou de précision métier.",
+      "impact": {
+        "cpu": 2,
+        "io": 1,
+        "memory": 2,
+        "network": 3
+      },
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0015"
+        ],
+        "creedengo": [
+          "GCI9"
+        ],
+        "rgesn": [
+          "6.5"
+        ]
+      },
+      "severity": "major",
+      "title": "Import complet d’une dépendance lourde",
+      "title_en": "Full import of a heavy dependency"
+    },
+    "GS603": {
+      "category": "frontend",
+      "detection": "heuristic",
+      "fix": "Afficher une miniature et laisser le lecteur natif démarrer sur action. Utiliser une vidéo compressée à la place d’un GIF lourd et désactiver les animations décoratives pour mouvement réduit.",
+      "impact": {
+        "cpu": 2,
+        "io": 2,
+        "memory": 1,
+        "network": 3
+      },
+      "languages": [
+        "css",
+        "html"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0099",
+          "RWEB_0106"
+        ],
+        "creedengo": [
+          "GCI36"
+        ],
+        "rgesn": [
+          "4.1",
+          "5.3",
+          "5.4"
+        ]
+      },
+      "severity": "major",
+      "title": "Vidéo ou animation chargée sans action",
+      "title_en": "Autoplay and eager animation loading"
+    },
+    "GS604": {
+      "category": "frontend",
+      "detection": "heuristic",
+      "fix": "Lire les dimensions en bloc puis appliquer les écritures. Lorsque le résultat dépend d’une écriture précédente, regrouper toutes ces écritures avant toutes les lectures. Insérer les nouveaux nœuds par lot.",
+      "impact": {
+        "cpu": 3,
+        "io": 0,
+        "memory": 2,
+        "network": 0
+      },
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0044",
+          "RWEB_0052",
+          "RWEB_0057"
+        ],
+        "creedengo": [
+          "GCI11",
+          "GCI12"
+        ],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Mutations DOM et mesures de layout entrelacées",
+      "title_en": "Interleaved DOM writes and layout reads"
+    },
+    "GS605": {
+      "category": "frontend",
+      "detection": "heuristic",
+      "fix": "Déclarer les valeurs réactives réellement utilisées et annuler les requêtes obsolètes. Calculer les valeurs dérivées pendant le rendu et mémoriser un calcul réellement coûteux si ses dépendances sont stables.",
+      "impact": {
+        "cpu": 2,
+        "io": 2,
+        "memory": 2,
+        "network": 3
+      },
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Effet React réexécuté à chaque rendu",
+      "title_en": "React effect repeated on every render"
+    },
+    "GS606": {
+      "category": "frontend",
+      "detection": "heuristic",
+      "fix": "Préférer une pile système ou servir quelques variantes WOFF2 et sous-ensembles réellement utiles. Prévoir des glyphes de repli et choisir `font-display` selon le rendu cible.",
+      "impact": {
+        "cpu": 2,
+        "io": 1,
+        "memory": 1,
+        "network": 3
+      },
+      "languages": [
+        "css",
+        "html"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0032"
+        ],
+        "creedengo": [],
+        "rgesn": [
+          "4.8"
+        ]
+      },
+      "severity": "major",
+      "title": "Polices web trop volumineuses",
+      "title_en": "Oversized web fonts"
+    },
+    "GS607": {
+      "category": "frontend",
+      "detection": "heuristic",
+      "fix": "Débouncer les recherches, annuler les anciennes demandes et ignorer les réponses obsolètes. Limiter les mises à jour visuelles à une par frame et utiliser `passive` pour les événements annulables non bloqués.",
+      "impact": {
+        "cpu": 2,
+        "io": 2,
+        "memory": 1,
+        "network": 3
+      },
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0014"
+        ],
+        "creedengo": [],
+        "rgesn": [
+          "4.9"
+        ]
+      },
+      "severity": "major",
+      "title": "Événements haute fréquence traités sans régulation",
+      "title_en": "Unthrottled high-frequency event handlers"
+    },
+    "GS609": {
+      "category": "frontend",
+      "detection": "heuristic",
+      "fix": "Inventorier usage et coût, retirer les doublons, charger les intégrations facultatives quand l’utilisateur les active et utiliser une alternative de mesure minimale si suffisante.",
+      "impact": {
+        "cpu": 2,
+        "io": 2,
+        "memory": 1,
+        "network": 3
+      },
+      "languages": [
+        "html"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0111"
+        ],
+        "creedengo": [],
+        "rgesn": [
+          "6.1",
+          "6.5"
+        ]
+      },
+      "severity": "major",
+      "title": "Scripts tiers chargés sans nécessité",
+      "title_en": "Unnecessary third-party scripts"
+    },
+    "GS610": {
+      "category": "frontend",
+      "detection": "heuristic",
+      "fix": "Préférer `transform` ou `opacity`, déclencher sur une action et limiter la durée. Prévoir `prefers-reduced-motion` et mesurer peinture, calques et batterie.",
+      "impact": {
+        "cpu": 3,
+        "io": 0,
+        "memory": 1,
+        "network": 0
+      },
+      "languages": [
+        "css"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0009",
+          "RWEB_0052"
+        ],
+        "creedengo": [
+          "GCI29"
+        ],
+        "rgesn": [
+          "4.1"
+        ]
+      },
+      "severity": "major",
+      "title": "Animation CSS continue ou coûteuse pour le layout",
+      "title_en": "Continuous or layout-heavy CSS animation"
+    },
+    "GS611": {
+      "category": "frontend",
+      "detection": "heuristic",
+      "fix": "Définir un budget par usage, générer des tailles adaptées en WebP/AVIF et convertir les polices web en WOFF2. Garder les originaux hors du build déployé et vérifier qualité et licences.",
+      "impact": {
+        "cpu": 2,
+        "io": 3,
+        "memory": 1,
+        "network": 3
+      },
+      "languages": [
+        "css",
+        "html"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0032",
+          "RWEB_0049"
+        ],
+        "creedengo": [
+          "GCI31"
+        ],
+        "rgesn": [
+          "5.1",
+          "5.2",
+          "6.1"
+        ]
+      },
+      "severity": "major",
+      "title": "Assets lourds conservés ou distribués",
+      "title_en": "Heavy assets stored or deployed"
+    },
+    "GS612": {
+      "category": "frontend",
+      "detection": "heuristic",
+      "fix": "Utiliser `defer` pour les scripts ordonnés et `async` pour les scripts indépendants. Inclure les styles utiles ou quelques SVG et contrôler l’ordre d’initialisation.",
+      "impact": {
+        "cpu": 2,
+        "io": 2,
+        "memory": 1,
+        "network": 3
+      },
+      "languages": [
+        "html"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0015",
+          "RWEB_0035",
+          "RWEB_0053"
+        ],
+        "creedengo": [
+          "GCI9"
+        ],
+        "rgesn": [
+          "6.5"
+        ]
+      },
+      "severity": "major",
+      "title": "Scripts bloquants ou packs CSS complets",
+      "title_en": "Parser-blocking scripts or full style packs"
+    },
+    "GS701": {
+      "category": "idle",
+      "detection": "static",
+      "fix": "Attendre un événement, une condition, un canal ou une promesse et conserver timeout et annulation. Sous verrou de condition, revérifier le prédicat après un réveil.",
+      "impact": {
+        "cpu": 3,
+        "io": 0,
+        "memory": 0,
+        "network": 0
+      },
+      "languages": [
+        "csharp",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Attente active sur une condition",
+      "title_en": "Busy waiting for a condition"
+    },
+    "GS702": {
+      "category": "idle",
+      "detection": "heuristic",
+      "fix": "Démarrer sur visibilité ou montage, arrêter sur masquage et démontage et annuler l’E/S en cours si elle n’est plus utile. Préférer un événement si la donnée change rarement.",
+      "impact": {
+        "cpu": 2,
+        "io": 2,
+        "memory": 1,
+        "network": 2
+      },
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0047"
+        ],
+        "creedengo": [
+          "GCI536"
+        ],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Intervalle actif sans nettoyage ou hors visibilité",
+      "title_en": "Timer running after teardown or while hidden"
+    },
+    "GS703": {
+      "category": "idle",
+      "detection": "heuristic",
+      "fix": "Choisir un pool et une file bornés, fixer la capacité selon CPU ou dépendance aval, propager les erreurs et définir la stratégie de saturation.",
+      "impact": {
+        "cpu": 2,
+        "io": 0,
+        "memory": 3,
+        "network": 0
+      },
+      "languages": [
+        "csharp",
+        "java",
+        "python"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Création d’un thread par tâche",
+      "title_en": "One platform thread per task"
+    },
+    "GS704": {
+      "category": "idle",
+      "detection": "heuristic",
+      "fix": "Demander une mesure ponctuelle ou réutiliser une mesure assez récente. En suivi, limiter précision et durée et arrêter via `clearWatch` ou nettoyage d’événements.",
+      "impact": {
+        "cpu": 2,
+        "io": 3,
+        "memory": 0,
+        "network": 1
+      },
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": [
+          "6.6"
+        ]
+      },
+      "severity": "major",
+      "title": "Capteurs actifs en continu ou précision excessive",
+      "title_en": "Always-on or high-accuracy sensors"
+    },
+    "GS801": {
+      "category": "infra",
+      "detection": "heuristic",
+      "fix": "Compiler en multi-stage, copier seulement l’artefact et utiliser une base d’exécution compatible. Nettoyer les caches dans le `RUN` qui les crée et limiter le contexte de build.",
+      "impact": {
+        "cpu": 1,
+        "io": 3,
+        "memory": 2,
+        "network": 3
+      },
+      "languages": [
+        "dockerfile"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": [
+          "3.1"
+        ]
+      },
+      "severity": "major",
+      "title": "Image de conteneur inutilement lourde",
+      "title_en": "Unnecessarily large container image"
+    },
+    "GS802": {
+      "category": "infra",
+      "detection": "heuristic",
+      "fix": "Activer la configuration de production au build et au runtime. Garder les symboles et sourcemaps hors des assets publics si réservés à l’observabilité et vérifier la configuration effective déployée.",
+      "impact": {
+        "cpu": 2,
+        "io": 2,
+        "memory": 2,
+        "network": 2
+      },
+      "languages": [
+        "csharp",
+        "dockerfile",
+        "go",
+        "java",
+        "javascript",
+        "php",
+        "python",
+        "rust",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [
+          "RWEB_0077",
+          "RWEB_0087"
+        ],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Configuration de développement active en production",
+      "title_en": "Development configuration enabled in production"
+    },
+    "GS901": {
+      "category": "ai",
+      "detection": "llm",
+      "fix": "Dédupliquer et regrouper les entrées compatibles, choisir le modèle le plus petit atteignant le seuil qualité, limiter entrée et sortie, puis mesurer tokens, latence et taux de succès.",
+      "impact": {
+        "cpu": 3,
+        "io": 3,
+        "memory": 2,
+        "network": 3
+      },
+      "languages": [
+        "javascript",
+        "python",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Appels IA multipliés ou budget de génération excessif",
+      "title_en": "Repeated AI calls or excessive generation budget"
+    },
+    "GS902": {
+      "category": "ai",
+      "detection": "llm",
+      "fix": "Mettre en cache par périmètre, révision du modèle, prompt, paramètres, version des sources et entrée normalisée. Définir TTL, taille, invalidation et politique de données sensibles.",
+      "impact": {
+        "cpu": 3,
+        "io": 2,
+        "memory": 2,
+        "network": 3
+      },
+      "languages": [
+        "javascript",
+        "python",
+        "typescript"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "major",
+      "title": "Résultats IA stables recalculés",
+      "title_en": "Recomputing stable AI results"
+    }
+  },
+  "schema": 1
+}

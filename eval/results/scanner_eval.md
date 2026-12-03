@@ -1,177 +1,123 @@
 # Évaluation de greenscan
 
-La matrice règle-langage du scanner est vide. Le rappel est indisponible.
-
 ## Global
 
 | Groupe | VP | FP | FN | Précision | Rappel | F1 |
 |---|---:|---:|---:|---:|---:|---:|
-| Total | 0 | 0 | 0 | — | — | — |
+| Total | 155 | 0 | 15 | 100.0 % | 91.2 % | 95.4 % |
 
 ## Par règle
 
 | Groupe | VP | FP | FN | Précision | Rappel | F1 |
 |---|---:|---:|---:|---:|---:|---:|
+| GS101 | 10 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS102 | 8 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS103 | 7 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS104 | 1 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS105 | 5 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS106 | 3 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS107 | 2 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS108 | 3 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS109 | 2 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS110 | 4 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS111 | 1 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS113 | 4 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS114 | 3 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS115 | 3 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS201 | 2 | 0 | 1 | 100.0 % | 66.7 % | 80.0 % |
+| GS202 | 2 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS203 | 2 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS301 | 2 | 0 | 1 | 100.0 % | 66.7 % | 80.0 % |
+| GS302 | 2 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS303 | 2 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS304 | 3 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS401 | 5 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS402 | 1 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS403 | 2 | 0 | 2 | 100.0 % | 50.0 % | 66.7 % |
+| GS404 | 4 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS405 | 1 | 0 | 1 | 100.0 % | 50.0 % | 66.7 % |
+| GS407 | 1 | 0 | 1 | 100.0 % | 50.0 % | 66.7 % |
+| GS408 | 0 | 0 | 1 | — | 0.0 % | 0.0 % |
+| GS501 | 9 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS502 | 3 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS503 | 2 | 0 | 1 | 100.0 % | 66.7 % | 80.0 % |
+| GS504 | 5 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS505 | 2 | 0 | 1 | 100.0 % | 66.7 % | 80.0 % |
+| GS506 | 2 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS507 | 2 | 0 | 1 | 100.0 % | 66.7 % | 80.0 % |
+| GS508 | 2 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS509 | 2 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS510 | 2 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS511 | 5 | 0 | 2 | 100.0 % | 71.4 % | 83.3 % |
+| GS601 | 2 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS602 | 2 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS603 | 1 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS604 | 2 | 0 | 1 | 100.0 % | 66.7 % | 80.0 % |
+| GS605 | 1 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS606 | 1 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS607 | 2 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS609 | 3 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS610 | 3 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS611 | 1 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS612 | 3 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS701 | 2 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS702 | 2 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS704 | 3 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS801 | 2 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS802 | 2 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| GS901 | 2 | 0 | 1 | 100.0 % | 66.7 % | 80.0 % |
+| GS902 | 0 | 0 | 1 | — | 0.0 % | 0.0 % |
 
 ## Par langage
 
 | Groupe | VP | FP | FN | Précision | Rappel | F1 |
 |---|---:|---:|---:|---:|---:|---:|
+| asset | 1 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| csharp | 28 | 0 | 5 | 100.0 % | 84.8 % | 91.8 % |
+| css | 3 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| dockerfile | 4 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| go | 6 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| html | 10 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| java | 8 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| javascript | 39 | 0 | 5 | 100.0 % | 88.6 % | 94.0 % |
+| php | 15 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| python | 28 | 0 | 4 | 100.0 % | 87.5 % | 93.3 % |
+| sql | 10 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
+| typescript | 3 | 0 | 1 | 100.0 % | 75.0 % | 85.7 % |
 
 ## Pièges
 
 | Pièges évalués | Pièges déclenchés | Taux | Findings ciblés | Autres findings |
 |---:|---:|---:|---:|---:|
-| 45 | 0 | 0.0 % | 0 | 0 |
+| 45 | 0 | 0.0 % | 0 | 2 |
 
-Autres findings dans good et applications, respectivement 0 et 0.
+Autres findings dans good et applications, respectivement 6 et 24.
 
 ## Applications
 
 | Application | Défauts | Détectés / semés | Rappel sur paires implémentées |
 |---|---|---|---|
-| Total | Statiques | 0/20 (0.0 %) | 0/0 (—) |
-| Total | Tous | 0/42 (0.0 %) | 0/0 (—) |
-| explorateur | Statiques | 0/7 (0.0 %) | 0/0 (—) |
-| explorateur | Tous | 0/14 (0.0 %) | 0/0 (—) |
-| musee | Statiques | 0/8 (0.0 %) | 0/0 (—) |
-| musee | Tous | 0/14 (0.0 %) | 0/0 (—) |
-| surf | Statiques | 0/5 (0.0 %) | 0/0 (—) |
-| surf | Tous | 0/14 (0.0 %) | 0/0 (—) |
+| Total | Statiques | 18/20 (90.0 %) | 18/20 (90.0 %) |
+| Total | Tous | 24/42 (57.1 %) | 24/38 (63.2 %) |
+| explorateur | Statiques | 6/7 (85.7 %) | 6/7 (85.7 %) |
+| explorateur | Tous | 7/14 (50.0 %) | 7/12 (58.3 %) |
+| musee | Statiques | 7/8 (87.5 %) | 7/8 (87.5 %) |
+| musee | Tous | 8/14 (57.1 %) | 8/12 (66.7 %) |
+| surf | Statiques | 5/5 (100.0 %) | 5/5 (100.0 %) |
+| surf | Tous | 9/14 (64.3 %) | 9/14 (64.3 %) |
 
 ## Couverture LLM-only
 
 | Règle | Langage | Attentes |
 |---|---|---:|
-| GS101 | csharp | 2 |
-| GS101 | go | 1 |
-| GS101 | java | 1 |
-| GS101 | javascript | 3 |
-| GS101 | php | 1 |
-| GS101 | python | 2 |
-| GS102 | csharp | 1 |
-| GS102 | go | 1 |
-| GS102 | java | 1 |
-| GS102 | javascript | 1 |
-| GS102 | php | 1 |
-| GS102 | python | 2 |
-| GS102 | typescript | 1 |
-| GS103 | csharp | 2 |
-| GS103 | go | 1 |
-| GS103 | java | 1 |
-| GS103 | javascript | 2 |
-| GS103 | python | 1 |
-| GS104 | php | 1 |
-| GS105 | csharp | 1 |
-| GS105 | go | 1 |
-| GS105 | javascript | 1 |
-| GS105 | python | 2 |
-| GS106 | csharp | 1 |
-| GS106 | javascript | 1 |
-| GS106 | python | 1 |
-| GS107 | csharp | 2 |
-| GS108 | csharp | 2 |
-| GS108 | java | 1 |
-| GS109 | csharp | 1 |
-| GS109 | java | 1 |
-| GS110 | csharp | 1 |
-| GS110 | java | 1 |
-| GS110 | javascript | 1 |
-| GS110 | python | 1 |
-| GS111 | python | 1 |
-| GS113 | javascript | 3 |
-| GS113 | python | 1 |
-| GS114 | javascript | 1 |
-| GS114 | python | 1 |
-| GS114 | typescript | 1 |
-| GS115 | java | 1 |
-| GS115 | javascript | 1 |
-| GS115 | python | 1 |
-| GS201 | csharp | 1 |
-| GS201 | javascript | 1 |
-| GS201 | python | 1 |
-| GS202 | csharp | 1 |
-| GS202 | go | 1 |
-| GS203 | csharp | 1 |
-| GS203 | python | 1 |
 | GS205 | python | 1 |
-| GS301 | php | 1 |
-| GS301 | python | 2 |
-| GS302 | csharp | 1 |
-| GS302 | java | 1 |
-| GS303 | javascript | 2 |
-| GS304 | javascript | 1 |
-| GS304 | php | 1 |
-| GS304 | python | 1 |
-| GS401 | csharp | 2 |
-| GS401 | javascript | 1 |
-| GS401 | php | 1 |
-| GS401 | python | 1 |
-| GS402 | javascript | 1 |
-| GS403 | csharp | 1 |
-| GS403 | javascript | 1 |
-| GS403 | php | 1 |
-| GS403 | python | 1 |
-| GS404 | csharp | 2 |
-| GS404 | go | 1 |
-| GS404 | python | 1 |
-| GS405 | javascript | 2 |
 | GS406 | javascript | 1 |
 | GS406 | python | 1 |
-| GS407 | csharp | 1 |
-| GS407 | javascript | 1 |
-| GS408 | python | 1 |
-| GS501 | csharp | 2 |
-| GS501 | javascript | 2 |
-| GS501 | php | 2 |
-| GS501 | python | 2 |
-| GS501 | typescript | 1 |
-| GS502 | javascript | 1 |
-| GS502 | php | 1 |
-| GS502 | sql | 1 |
-| GS503 | javascript | 1 |
-| GS503 | php | 1 |
-| GS503 | python | 1 |
-| GS504 | csharp | 1 |
-| GS504 | javascript | 1 |
-| GS504 | php | 1 |
-| GS504 | python | 2 |
-| GS505 | csharp | 1 |
-| GS505 | php | 1 |
-| GS505 | sql | 1 |
-| GS506 | sql | 2 |
-| GS507 | php | 1 |
-| GS507 | python | 2 |
-| GS508 | sql | 2 |
-| GS509 | sql | 2 |
-| GS510 | sql | 2 |
-| GS511 | csharp | 6 |
-| GS511 | php | 1 |
-| GS601 | html | 2 |
 | GS601 | javascript | 1 |
-| GS602 | javascript | 2 |
-| GS603 | html | 1 |
-| GS604 | javascript | 2 |
-| GS604 | typescript | 1 |
-| GS605 | javascript | 1 |
-| GS606 | html | 1 |
-| GS607 | javascript | 2 |
-| GS609 | html | 3 |
-| GS610 | css | 3 |
-| GS611 | asset | 1 |
-| GS612 | html | 3 |
-| GS701 | python | 2 |
-| GS702 | javascript | 2 |
-| GS704 | javascript | 3 |
-| GS801 | dockerfile | 2 |
-| GS802 | dockerfile | 2 |
-| GS901 | javascript | 2 |
-| GS901 | python | 1 |
-| GS902 | javascript | 1 |
 
 ## Débit
 
 | Mesure | Fichiers/s | LOC/s |
 |---|---:|---:|
-| Scanner | 164.9 | 5751.6 |
-| Processus complet | 4.1 | 144.5 |
+| Scanner | 34.4 | 1198.0 |
+| Processus complet | 7.2 | 251.7 |
