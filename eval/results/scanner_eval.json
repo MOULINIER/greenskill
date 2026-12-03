@@ -1,0 +1,740 @@
+{
+  "overall": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": null,
+    "recall": null,
+    "f1": null
+  },
+  "by_rule": {},
+  "by_language": {},
+  "by_rule_language": [],
+  "implemented": {},
+  "llm_only_coverage": [
+    {
+      "rule": "GS101",
+      "language": "csharp",
+      "expected": 2
+    },
+    {
+      "rule": "GS101",
+      "language": "go",
+      "expected": 1
+    },
+    {
+      "rule": "GS101",
+      "language": "java",
+      "expected": 1
+    },
+    {
+      "rule": "GS101",
+      "language": "javascript",
+      "expected": 3
+    },
+    {
+      "rule": "GS101",
+      "language": "php",
+      "expected": 1
+    },
+    {
+      "rule": "GS101",
+      "language": "python",
+      "expected": 2
+    },
+    {
+      "rule": "GS102",
+      "language": "csharp",
+      "expected": 1
+    },
+    {
+      "rule": "GS102",
+      "language": "go",
+      "expected": 1
+    },
+    {
+      "rule": "GS102",
+      "language": "java",
+      "expected": 1
+    },
+    {
+      "rule": "GS102",
+      "language": "javascript",
+      "expected": 1
+    },
+    {
+      "rule": "GS102",
+      "language": "php",
+      "expected": 1
+    },
+    {
+      "rule": "GS102",
+      "language": "python",
+      "expected": 2
+    },
+    {
+      "rule": "GS102",
+      "language": "typescript",
+      "expected": 1
+    },
+    {
+      "rule": "GS103",
+      "language": "csharp",
+      "expected": 2
+    },
+    {
+      "rule": "GS103",
+      "language": "go",
+      "expected": 1
+    },
+    {
+      "rule": "GS103",
+      "language": "java",
+      "expected": 1
+    },
+    {
+      "rule": "GS103",
+      "language": "javascript",
+      "expected": 2
+    },
+    {
+      "rule": "GS103",
+      "language": "python",
+      "expected": 1
+    },
+    {
+      "rule": "GS104",
+      "language": "php",
+      "expected": 1
+    },
+    {
+      "rule": "GS105",
+      "language": "csharp",
+      "expected": 1
+    },
+    {
+      "rule": "GS105",
+      "language": "go",
+      "expected": 1
+    },
+    {
+      "rule": "GS105",
+      "language": "javascript",
+      "expected": 1
+    },
+    {
+      "rule": "GS105",
+      "language": "python",
+      "expected": 2
+    },
+    {
+      "rule": "GS106",
+      "language": "csharp",
+      "expected": 1
+    },
+    {
+      "rule": "GS106",
+      "language": "javascript",
+      "expected": 1
+    },
+    {
+      "rule": "GS106",
+      "language": "python",
+      "expected": 1
+    },
+    {
+      "rule": "GS107",
+      "language": "csharp",
+      "expected": 2
+    },
+    {
+      "rule": "GS108",
+      "language": "csharp",
+      "expected": 2
+    },
+    {
+      "rule": "GS108",
+      "language": "java",
+      "expected": 1
+    },
+    {
+      "rule": "GS109",
+      "language": "csharp",
+      "expected": 1
+    },
+    {
+      "rule": "GS109",
+      "language": "java",
+      "expected": 1
+    },
+    {
+      "rule": "GS110",
+      "language": "csharp",
+      "expected": 1
+    },
+    {
+      "rule": "GS110",
+      "language": "java",
+      "expected": 1
+    },
+    {
+      "rule": "GS110",
+      "language": "javascript",
+      "expected": 1
+    },
+    {
+      "rule": "GS110",
+      "language": "python",
+      "expected": 1
+    },
+    {
+      "rule": "GS111",
+      "language": "python",
+      "expected": 1
+    },
+    {
+      "rule": "GS113",
+      "language": "javascript",
+      "expected": 3
+    },
+    {
+      "rule": "GS113",
+      "language": "python",
+      "expected": 1
+    },
+    {
+      "rule": "GS114",
+      "language": "javascript",
+      "expected": 1
+    },
+    {
+      "rule": "GS114",
+      "language": "python",
+      "expected": 1
+    },
+    {
+      "rule": "GS114",
+      "language": "typescript",
+      "expected": 1
+    },
+    {
+      "rule": "GS115",
+      "language": "java",
+      "expected": 1
+    },
+    {
+      "rule": "GS115",
+      "language": "javascript",
+      "expected": 1
+    },
+    {
+      "rule": "GS115",
+      "language": "python",
+      "expected": 1
+    },
+    {
+      "rule": "GS201",
+      "language": "csharp",
+      "expected": 1
+    },
+    {
+      "rule": "GS201",
+      "language": "javascript",
+      "expected": 1
+    },
+    {
+      "rule": "GS201",
+      "language": "python",
+      "expected": 1
+    },
+    {
+      "rule": "GS202",
+      "language": "csharp",
+      "expected": 1
+    },
+    {
+      "rule": "GS202",
+      "language": "go",
+      "expected": 1
+    },
+    {
+      "rule": "GS203",
+      "language": "csharp",
+      "expected": 1
+    },
+    {
+      "rule": "GS203",
+      "language": "python",
+      "expected": 1
+    },
+    {
+      "rule": "GS205",
+      "language": "python",
+      "expected": 1
+    },
+    {
+      "rule": "GS301",
+      "language": "php",
+      "expected": 1
+    },
+    {
+      "rule": "GS301",
+      "language": "python",
+      "expected": 2
+    },
+    {
+      "rule": "GS302",
+      "language": "csharp",
+      "expected": 1
+    },
+    {
+      "rule": "GS302",
+      "language": "java",
+      "expected": 1
+    },
+    {
+      "rule": "GS303",
+      "language": "javascript",
+      "expected": 2
+    },
+    {
+      "rule": "GS304",
+      "language": "javascript",
+      "expected": 1
+    },
+    {
+      "rule": "GS304",
+      "language": "php",
+      "expected": 1
+    },
+    {
+      "rule": "GS304",
+      "language": "python",
+      "expected": 1
+    },
+    {
+      "rule": "GS401",
+      "language": "csharp",
+      "expected": 2
+    },
+    {
+      "rule": "GS401",
+      "language": "javascript",
+      "expected": 1
+    },
+    {
+      "rule": "GS401",
+      "language": "php",
+      "expected": 1
+    },
+    {
+      "rule": "GS401",
+      "language": "python",
+      "expected": 1
+    },
+    {
+      "rule": "GS402",
+      "language": "javascript",
+      "expected": 1
+    },
+    {
+      "rule": "GS403",
+      "language": "csharp",
+      "expected": 1
+    },
+    {
+      "rule": "GS403",
+      "language": "javascript",
+      "expected": 1
+    },
+    {
+      "rule": "GS403",
+      "language": "php",
+      "expected": 1
+    },
+    {
+      "rule": "GS403",
+      "language": "python",
+      "expected": 1
+    },
+    {
+      "rule": "GS404",
+      "language": "csharp",
+      "expected": 2
+    },
+    {
+      "rule": "GS404",
+      "language": "go",
+      "expected": 1
+    },
+    {
+      "rule": "GS404",
+      "language": "python",
+      "expected": 1
+    },
+    {
+      "rule": "GS405",
+      "language": "javascript",
+      "expected": 2
+    },
+    {
+      "rule": "GS406",
+      "language": "javascript",
+      "expected": 1
+    },
+    {
+      "rule": "GS406",
+      "language": "python",
+      "expected": 1
+    },
+    {
+      "rule": "GS407",
+      "language": "csharp",
+      "expected": 1
+    },
+    {
+      "rule": "GS407",
+      "language": "javascript",
+      "expected": 1
+    },
+    {
+      "rule": "GS408",
+      "language": "python",
+      "expected": 1
+    },
+    {
+      "rule": "GS501",
+      "language": "csharp",
+      "expected": 2
+    },
+    {
+      "rule": "GS501",
+      "language": "javascript",
+      "expected": 2
+    },
+    {
+      "rule": "GS501",
+      "language": "php",
+      "expected": 2
+    },
+    {
+      "rule": "GS501",
+      "language": "python",
+      "expected": 2
+    },
+    {
+      "rule": "GS501",
+      "language": "typescript",
+      "expected": 1
+    },
+    {
+      "rule": "GS502",
+      "language": "javascript",
+      "expected": 1
+    },
+    {
+      "rule": "GS502",
+      "language": "php",
+      "expected": 1
+    },
+    {
+      "rule": "GS502",
+      "language": "sql",
+      "expected": 1
+    },
+    {
+      "rule": "GS503",
+      "language": "javascript",
+      "expected": 1
+    },
+    {
+      "rule": "GS503",
+      "language": "php",
+      "expected": 1
+    },
+    {
+      "rule": "GS503",
+      "language": "python",
+      "expected": 1
+    },
+    {
+      "rule": "GS504",
+      "language": "csharp",
+      "expected": 1
+    },
+    {
+      "rule": "GS504",
+      "language": "javascript",
+      "expected": 1
+    },
+    {
+      "rule": "GS504",
+      "language": "php",
+      "expected": 1
+    },
+    {
+      "rule": "GS504",
+      "language": "python",
+      "expected": 2
+    },
+    {
+      "rule": "GS505",
+      "language": "csharp",
+      "expected": 1
+    },
+    {
+      "rule": "GS505",
+      "language": "php",
+      "expected": 1
+    },
+    {
+      "rule": "GS505",
+      "language": "sql",
+      "expected": 1
+    },
+    {
+      "rule": "GS506",
+      "language": "sql",
+      "expected": 2
+    },
+    {
+      "rule": "GS507",
+      "language": "php",
+      "expected": 1
+    },
+    {
+      "rule": "GS507",
+      "language": "python",
+      "expected": 2
+    },
+    {
+      "rule": "GS508",
+      "language": "sql",
+      "expected": 2
+    },
+    {
+      "rule": "GS509",
+      "language": "sql",
+      "expected": 2
+    },
+    {
+      "rule": "GS510",
+      "language": "sql",
+      "expected": 2
+    },
+    {
+      "rule": "GS511",
+      "language": "csharp",
+      "expected": 6
+    },
+    {
+      "rule": "GS511",
+      "language": "php",
+      "expected": 1
+    },
+    {
+      "rule": "GS601",
+      "language": "html",
+      "expected": 2
+    },
+    {
+      "rule": "GS601",
+      "language": "javascript",
+      "expected": 1
+    },
+    {
+      "rule": "GS602",
+      "language": "javascript",
+      "expected": 2
+    },
+    {
+      "rule": "GS603",
+      "language": "html",
+      "expected": 1
+    },
+    {
+      "rule": "GS604",
+      "language": "javascript",
+      "expected": 2
+    },
+    {
+      "rule": "GS604",
+      "language": "typescript",
+      "expected": 1
+    },
+    {
+      "rule": "GS605",
+      "language": "javascript",
+      "expected": 1
+    },
+    {
+      "rule": "GS606",
+      "language": "html",
+      "expected": 1
+    },
+    {
+      "rule": "GS607",
+      "language": "javascript",
+      "expected": 2
+    },
+    {
+      "rule": "GS609",
+      "language": "html",
+      "expected": 3
+    },
+    {
+      "rule": "GS610",
+      "language": "css",
+      "expected": 3
+    },
+    {
+      "rule": "GS611",
+      "language": "asset",
+      "expected": 1
+    },
+    {
+      "rule": "GS612",
+      "language": "html",
+      "expected": 3
+    },
+    {
+      "rule": "GS701",
+      "language": "python",
+      "expected": 2
+    },
+    {
+      "rule": "GS702",
+      "language": "javascript",
+      "expected": 2
+    },
+    {
+      "rule": "GS704",
+      "language": "javascript",
+      "expected": 3
+    },
+    {
+      "rule": "GS801",
+      "language": "dockerfile",
+      "expected": 2
+    },
+    {
+      "rule": "GS802",
+      "language": "dockerfile",
+      "expected": 2
+    },
+    {
+      "rule": "GS901",
+      "language": "javascript",
+      "expected": 2
+    },
+    {
+      "rule": "GS901",
+      "language": "python",
+      "expected": 1
+    },
+    {
+      "rule": "GS902",
+      "language": "javascript",
+      "expected": 1
+    }
+  ],
+  "unknown_coverage": [],
+  "traps": {
+    "total": 45,
+    "triggered": 0,
+    "targeted_findings": 0,
+    "other_findings": 0,
+    "false_positive_rate": 0.0
+  },
+  "other_findings": {},
+  "apps": {
+    "overall": {
+      "static": {
+        "total": 20,
+        "detected": 0,
+        "implemented": 0,
+        "detected_implemented": 0,
+        "coverage": 0.0,
+        "recall": null
+      },
+      "all": {
+        "total": 42,
+        "detected": 0,
+        "implemented": 0,
+        "detected_implemented": 0,
+        "coverage": 0.0,
+        "recall": null
+      }
+    },
+    "by_app": {
+      "explorateur": {
+        "static": {
+          "total": 7,
+          "detected": 0,
+          "coverage": 0.0,
+          "implemented": 0,
+          "detected_implemented": 0,
+          "recall": null
+        },
+        "all": {
+          "total": 14,
+          "detected": 0,
+          "coverage": 0.0,
+          "implemented": 0,
+          "detected_implemented": 0,
+          "recall": null
+        }
+      },
+      "musee": {
+        "static": {
+          "total": 8,
+          "detected": 0,
+          "coverage": 0.0,
+          "implemented": 0,
+          "detected_implemented": 0,
+          "recall": null
+        },
+        "all": {
+          "total": 14,
+          "detected": 0,
+          "coverage": 0.0,
+          "implemented": 0,
+          "detected_implemented": 0,
+          "recall": null
+        }
+      },
+      "surf": {
+        "static": {
+          "total": 5,
+          "detected": 0,
+          "coverage": 0.0,
+          "implemented": 0,
+          "detected_implemented": 0,
+          "recall": null
+        },
+        "all": {
+          "total": 14,
+          "detected": 0,
+          "coverage": 0.0,
+          "implemented": 0,
+          "detected_implemented": 0,
+          "recall": null
+        }
+      }
+    }
+  },
+  "timing": {
+    "scans": 165,
+    "elapsed_ms": 76281.21249866672,
+    "files": 316,
+    "loc": 11020,
+    "duration_ms": 1916,
+    "cases": 117,
+    "files_per_s": 164.9269311064718,
+    "loc_per_s": 5751.565762004176,
+    "files_per_s_wall": 4.1425665593021765,
+    "loc_per_s_wall": 144.46545406174047
+  },
+  "issues": [],
+  "problems": []
+}

@@ -1,0 +1,3 @@
+# Échantillon de greenscan. Renseigner verdict (tp, fp, debatable) et comment.
+seed = 20261203
+max_per_rule = 5
