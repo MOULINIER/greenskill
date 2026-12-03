@@ -6,3 +6,8 @@
   C# + EF Core comme vitrine sponsor (NuGet vérifié OK), Rust retiré des cas exécutables.
 - 2026-12-03 — Ajout du champ `myth` : un anti-pattern « classique » non mesurable sur un runtime moderne est
   conservé et documenté (chiffres honnêtes > dogme).
+- 2026-12-03 — WS-A: CLI frozen. `py .claude/skills/greenskill-analyser/scripts/greenscan.py [PATHS…] --format text|brief|json|sarif|md [-o FILE] [--top N] [--rules GS101,GS5*] [--exclude GLOB]… [--min-confidence low|medium|high] [--changed [REF]] [--baseline old.json] [--fail-on SEV] [--explain GSxxx] [--explain-score] [--list-rules [--format json]] [--hook] [--no-color]`. Exit 0 OK / 1 fail-on reached / 2 usage error. `brief` line format: `path:line RULE sev conf | message | fix` grouped under `## path` headers. `--changed src/` (existing path) is treated as a path with REF=HEAD. `--list-rules --format json` → `{"GS101": ["csharp","go",…]}`. JSON = contracts §2; with `--baseline` an extra top-level `"baseline": {"new": n, "fixed": m, "unchanged": k, "score_delta": x}`. Findings `context` = `{function, loop_line, loop_depth, in_handler}`. Assets (GS611) use language `asset`; `.env`/appsettings*.json/application*.properties/package.json use language `config`.
+- 2026-12-03 — État de l'art livré (docs/research/state-of-the-art.md). Concurrent direct green-claude (INR) :
+  regex grep/awk, ni correction, ni mesure, ni dataset, ni SARIF. Référence méthodo : DR. GREENS (arXiv 2026,
+  Python seul, 258 réparations mesurées). Décision : la KB mappe chaque règle sur les linters existants
+  (`refs.linters`) pour montrer l'interopérabilité plutôt que la réinvention.
