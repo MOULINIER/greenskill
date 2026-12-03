@@ -13,12 +13,43 @@ from pathlib import Path
 from typing import Any, Callable
 
 from . import TOOL, VERSION, meta
-from .lang import SourceFile, blank, discover, extract_blocks, blank_php_html, load_text, php_html_part
+from .lang import (DEFAULT_SKIP_DIRS, MAX_TEXT_BYTES, MINIFIED_NAME, SourceFile, blank, blank_php_html,
+                   detect_language, discover, extract_blocks, load_text, php_html_part)
 from .lexer import BRACE_LANGS, CodeIndex, build_brace_index, mask
 from .model import CONF_RANK, Finding, conf_rank
-from .registry import FileContext, detectors_for, project_detectors, run_call_rules
+from .registry import Detector, FileContext, detectors_for, project_detectors, run_call_rules
 
 _SUPPRESS = re.compile(r"greenskill\s*:\s*ignore\b\s*([A-Z0-9*,\s]*)", re.I)
+_SUPPRESS_SPLIT = re.compile(r"[,\s]+")
+_HTML_COMMENT = re.compile(r"<!--.*?-->", re.S)
+_RULES_LOADED = False
+
+#: Known source-code extensions used to detect languages outside ``lang.detect_language`` coverage.
+#: Kept in one place; any extension later added to ``lang.py`` automatically shifts from unsupported to supported.
+KNOWN_CODE_EXTS: frozenset[str] = frozenset({
+    # C / C++ / Objective-C
+    ".c", ".h", ".cc", ".cpp", ".cxx", ".c++", ".hh", ".hpp", ".hxx", ".h++", ".inl", ".ipp", ".tpp", ".ino",
+    ".m", ".mm",
+    # Systems / native / hardware
+    ".rs", ".zig", ".d", ".nim", ".cr", ".v", ".sv", ".vhd", ".vhdl", ".asm", ".s",
+    # JVM / mobile
+    ".kt", ".kts", ".scala", ".sc", ".swift", ".dart", ".groovy",
+    # Scripting / data / shell
+    ".rb", ".rake", ".lua", ".pl", ".pm", ".r", ".jl", ".sh", ".bash", ".zsh", ".ps1",
+    # Functional / BEAM / ML
+    ".hs", ".ml", ".mli", ".ex", ".exs", ".erl", ".hrl", ".clj", ".cljs", ".cljc", ".fs", ".fsx", ".elm",
+    # Shaders / GPU
+    ".glsl", ".hlsl", ".vert", ".frag", ".comp", ".geom", ".tesc", ".tese", ".wgsl", ".cu", ".cuh", ".cl", ".metal",
+    # Other compiled / smart contracts / legacy
+    ".vb", ".f90", ".f95", ".f03", ".sol", ".pas", ".ada", ".adb", ".ads",
+})
+
+
+def _ensure_rules() -> None:
+    global _RULES_LOADED
+    if not _RULES_LOADED:
+        from . import rules as _  # noqa: F401  (registers detectors)
+        _RULES_LOADED = True
 
 
 @dataclass
@@ -47,6 +78,7 @@ class ScanResult:
     loc: int = 0
     duration_ms: int = 0
     languages: dict[str, int] = field(default_factory=dict)
+    coverage: dict[str, Any] = field(default_factory=dict)
     score: dict[str, Any] = field(default_factory=dict)
     baseline: dict[str, Any] | None = None
 
@@ -55,6 +87,7 @@ class ScanResult:
             "tool": TOOL, "version": VERSION, "root": self.root,
             "stats": {"files": self.files, "loc": self.loc, "duration_ms": self.duration_ms,
                       "languages": self.languages},
+            "coverage": self.coverage,
             "score": self.score,
             "findings": [f.to_dict() for f in self.findings],
         }
@@ -75,6 +108,104 @@ def _count_loc(lines: list[str]) -> int:
     return sum(1 for ln in lines if ln.strip())
 
 
+def _match_exclude(rel: str, patterns: list[str]) -> bool:
+    if not patterns:
+        return False
+    parts = rel.split("/")
+    for pat in patterns:
+        pat = pat.replace("\\", "/").rstrip("/")
+        if fnmatch.fnmatch(rel, pat) or fnmatch.fnmatch(rel, pat + "/*") or fnmatch.fnmatch(rel, "*/" + pat):
+            return True
+        if any(fnmatch.fnmatch(part, pat) for part in parts):
+            return True
+    return False
+
+
+def _count_file_loc_bytes(fp: Path, size: int) -> int | None:
+    """Fast non-blank line count for an unsupported source file (returns ``None`` for binary/oversized)."""
+    if size > MAX_TEXT_BYTES:
+        return None
+    if size == 0:
+        return 0
+    try:
+        raw = fp.read_bytes()
+    except OSError:
+        return None
+    if b"\x00" in raw[:8192]:
+        return None
+    if raw.startswith(b"\xef\xbb\xbf"):
+        raw = raw[3:]
+    return sum(1 for ln in raw.splitlines() if ln.strip())
+
+
+def _count_unsupported_code(paths: list[str], root: Path, exclude: list[str],
+                            only_files: set[str] | None) -> tuple[int, dict[str, dict[str, int]]]:
+    """Count source LOC and files in ``paths`` whose extension is code not handled by ``detect_language``."""
+    abs_paths = [Path(p).resolve() for p in paths]
+    seen: set[str] = set()
+    ext_files: Counter[str] = Counter()
+    ext_loc: Counter[str] = Counter()
+
+    def check(fp: Path, name: str) -> None:
+        ext = os.path.splitext(name)[1].lower()
+        if ext not in KNOWN_CODE_EXTS:
+            return
+        key = os.path.normcase(str(fp))
+        if key in seen:
+            return
+        seen.add(key)
+        if only_files is not None and key not in only_files:
+            return
+        lang, _ = detect_language(fp)
+        if lang is not None:
+            return
+        if MINIFIED_NAME.search(name):
+            return
+        if exclude:
+            try:
+                rel = fp.relative_to(root).as_posix()
+            except ValueError:
+                rel = fp.as_posix()
+            if _match_exclude(rel, exclude):
+                return
+        try:
+            size = fp.stat().st_size
+        except OSError:
+            return
+        floc = _count_file_loc_bytes(fp, size)
+        if floc is None:
+            return
+        ext_files[ext] += 1
+        ext_loc[ext] += floc
+
+    for p in abs_paths:
+        if p.is_file():
+            check(p, p.name)
+            continue
+        for dirpath, dirnames, filenames in os.walk(p):
+            dirnames[:] = [d for d in dirnames
+                           if d not in DEFAULT_SKIP_DIRS and (not d.startswith(".") or d == ".github")]
+            if exclude:
+                base = Path(dirpath)
+                kept = []
+                for d in dirnames:
+                    try:
+                        drel = (base / d).relative_to(root).as_posix()
+                    except ValueError:
+                        drel = d
+                    if not _match_exclude(drel, exclude):
+                        kept.append(d)
+                dirnames[:] = kept
+            for fn in filenames:
+                ext = os.path.splitext(fn)[1].lower()
+                if ext in KNOWN_CODE_EXTS:
+                    check(Path(dirpath) / fn, fn)
+
+    sorted_exts = sorted(ext_files, key=lambda e: (-ext_loc[e], -ext_files[e], e))
+    by_ext = {e: {"files": ext_files[e], "loc": ext_loc[e]} for e in sorted_exts}
+    return sum(ext_loc.values()), by_ext
+
+
 def _make_ctx(sf: SourceFile, lang: str, segment: str, text: str, project: ProjectData,
               index: CodeIndex | None = None) -> FileContext:
     if index is None:
@@ -86,7 +217,7 @@ def _make_ctx(sf: SourceFile, lang: str, segment: str, text: str, project: Proje
         else:
             m_lang = lang if lang in ("sql", "css", "dockerfile") else "html"
             if m_lang == "html":
-                masked = re.sub(r"<!--.*?-->", lambda m: blank(m.group(0)), text, flags=re.S)
+                masked = _HTML_COMMENT.sub(lambda m: blank(m.group(0)), text)
                 index = CodeIndex(text, masked, [], [])
             else:
                 masked, lits = mask(text, m_lang)
@@ -96,8 +227,17 @@ def _make_ctx(sf: SourceFile, lang: str, segment: str, text: str, project: Proje
     return ctx
 
 
-def _run(ctx: FileContext, wanted: Callable[[str], bool] | None) -> list[Finding]:
-    for det in detectors_for(ctx.lang, ctx.segment, wanted):
+def _run(ctx: FileContext, wanted: Callable[[str], bool] | None,
+         det_cache: dict[tuple[str, str], list[Detector]] | None = None) -> list[Finding]:
+    if det_cache is not None:
+        key = (ctx.lang, ctx.segment)
+        dets = det_cache.get(key)
+        if dets is None:
+            dets = detectors_for(ctx.lang, ctx.segment, wanted)
+            det_cache[key] = dets
+    else:
+        dets = detectors_for(ctx.lang, ctx.segment, wanted)
+    for det in dets:
         try:
             det(ctx)
         except RecursionError:
@@ -115,44 +255,45 @@ def _run(ctx: FileContext, wanted: Callable[[str], bool] | None) -> list[Finding
     return ctx.findings
 
 
-def scan_file(sf: SourceFile, project: ProjectData, wanted: Callable[[str], bool] | None) -> list[Finding]:
+def scan_file(sf: SourceFile, project: ProjectData, wanted: Callable[[str], bool] | None,
+              det_cache: dict[tuple[str, str], list[Detector]] | None = None) -> list[Finding]:
     """Run all applicable detectors on one file (all its views)."""
-    from . import rules as _  # noqa: F401  (registers detectors)
+    _ensure_rules()
     findings: list[Finding] = []
     if sf.kind == "asset":
         ctx = FileContext(rel=sf.rel, lang="asset", segment="asset", text="", masked="",
                           index=CodeIndex("", "", [], []), kind="asset", size=sf.size, project=project)
         ctx.cache["path"] = sf.path
-        return _run(ctx, wanted)
+        return _run(ctx, wanted, det_cache)
     text = sf.text
     lang = sf.language
     if sf.kind == "config":
-        return _run(_make_ctx(sf, "config", "config", text, project), wanted)
+        return _run(_make_ctx(sf, "config", "config", text, project), wanted, det_cache)
     if sf.kind in ("component",) or lang == "html":
-        findings += _run(_make_ctx(sf, "html", "html", text, project), wanted)
+        findings += _run(_make_ctx(sf, "html", "html", text, project), wanted, det_cache)
         for blang, btext in extract_blocks(text, sf.path.name):
-            findings += _run(_make_ctx(sf, blang, "code", btext, project), wanted)
+            findings += _run(_make_ctx(sf, blang, "code", btext, project), wanted, det_cache)
         return findings
     if sf.kind == "template":
-        findings += _run(_make_ctx(sf, "html", "html", text, project), wanted)
+        findings += _run(_make_ctx(sf, "html", "html", text, project), wanted, det_cache)
         tctx = _make_ctx(sf, lang, "template", text, project,
                          index=CodeIndex(text, text, [], []))
-        findings += _run(tctx, wanted)
+        findings += _run(tctx, wanted, det_cache)
         for blang, btext in extract_blocks(text, sf.path.name):
             if blang != "css":
-                findings += _run(_make_ctx(sf, blang, "code", btext, project), wanted)
+                findings += _run(_make_ctx(sf, blang, "code", btext, project), wanted, det_cache)
         return findings
     if lang == "php" and "?>" in text:
         html = php_html_part(text)
         if html.strip():
-            findings += _run(_make_ctx(sf, "html", "html", html, project), wanted)
+            findings += _run(_make_ctx(sf, "html", "html", html, project), wanted, det_cache)
         ctx = _make_ctx(sf, "php", "code", blank_php_html(text), project)
         ctx.text = text  # snippets from the real source
-        findings += _run(ctx, wanted)
+        findings += _run(ctx, wanted, det_cache)
         return findings
     ctx = _make_ctx(sf, lang, "code", text, project)
     project.contexts[sf.rel] = ctx
-    return _run(ctx, wanted)
+    return _run(ctx, wanted, det_cache)
 
 
 def _suppressed(f: Finding, lines: list[str]) -> bool:
@@ -160,7 +301,7 @@ def _suppressed(f: Finding, lines: list[str]) -> bool:
         if 1 <= ln <= len(lines):
             m = _SUPPRESS.search(lines[ln - 1])
             if m:
-                ids = [x.strip().upper() for x in re.split(r"[,\s]+", m.group(1)) if x.strip()]
+                ids = [x.strip().upper() for x in _SUPPRESS_SPLIT.split(m.group(1)) if x.strip()]
                 if not ids or any(fnmatch.fnmatchcase(f.rule, i) for i in ids):
                     return True
     return False
@@ -207,32 +348,47 @@ def _finalize(findings: list[Finding], lines_by_file: dict[str, list[str]]) -> l
 def scan(paths: list[str], opts: ScanOptions | None = None) -> ScanResult:
     """Scan ``paths`` and return a :class:`ScanResult` (findings sorted by file/line)."""
     from .score import compute
+    _ensure_rules()
     opts = opts or ScanOptions()
     t0 = time.perf_counter()
     root, files = discover(paths, opts.exclude, opts.only_files)
     wanted = rule_filter(opts.rules)
+    det_cache: dict[tuple[str, str], list[Detector]] = {}
     project = ProjectData()
     findings: list[Finding] = []
     lines_by_file: dict[str, list[str]] = {}
     langs: Counter[str] = Counter()
     loc = 0
+    supported_code_loc = 0
     scanned = 0
     for sf in files:
         if sf.kind != "asset":
             if not load_text(sf):
                 continue
             lines_by_file[sf.rel] = sf.lines
-            loc += _count_loc(sf.lines)
+            floc = _count_loc(sf.lines)
+            loc += floc
+            if sf.kind != "config":
+                supported_code_loc += floc
         scanned += 1
         langs[sf.language] += 1
         project.files.append(sf.rel)
-        findings += scan_file(sf, project, wanted)
+        findings += scan_file(sf, project, wanted, det_cache)
     for pdet in project_detectors(wanted):
         try:
             findings += pdet(project) or []
         except Exception:
             if os.environ.get("GREENSCAN_DEBUG"):
                 raise
+    unsupported_code_loc, unsupported_by_ext = _count_unsupported_code(paths, root, opts.exclude, opts.only_files)
+    total_code_loc = supported_code_loc + unsupported_code_loc
+    raw_ratio = (supported_code_loc / total_code_loc) if total_code_loc > 0 else 1.0
+    coverage: dict[str, Any] = {
+        "supported_loc": supported_code_loc,
+        "unsupported_loc": unsupported_code_loc,
+        "ratio": round(raw_ratio, 4),
+        "unsupported_by_ext": unsupported_by_ext,
+    }
     findings = _finalize(findings, lines_by_file)
     if wanted is not None:
         findings = [f for f in findings if wanted(f.rule)]
@@ -240,8 +396,8 @@ def scan(paths: list[str], opts: ScanOptions | None = None) -> ScanResult:
     findings = [f for f in findings if conf_rank(f.confidence) >= minc]
     disp_root = paths[0] if len(paths) == 1 else str(root)
     res = ScanResult(root=disp_root.replace("\\", "/"), findings=findings, files=scanned, loc=loc,
-                     languages=dict(sorted(langs.items())))
-    res.score = compute(findings, loc)
+                     languages=dict(sorted(langs.items())), coverage=coverage)
+    res.score = compute(findings, loc, coverage_ratio=raw_ratio)
     res.duration_ms = int((time.perf_counter() - t0) * 1000)
     return res
 

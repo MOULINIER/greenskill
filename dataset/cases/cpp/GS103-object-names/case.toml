@@ -1,0 +1,16 @@
+rule = "GS103"
+language = "cpp"
+title = "Validation des noms d'objets"
+description = "Compter les noms d'objets respectant le format d'import du moteur."
+runnable = true
+bench_n = [1000, 19000, 40000]
+default_n = 19000
+timeout_s = 10
+build = "g++"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.cpp"
+line = 21
+rule = "GS103"

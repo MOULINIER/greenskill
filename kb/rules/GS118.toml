@@ -1,0 +1,30 @@
+id = "GS118"
+title = "Copie d'éléments non triviaux dans un range-for"
+title_en = "Copying nontrivial elements in a range-for"
+category = "cpu"
+severity = "major"
+detection = "heuristic"
+languages = ["cpp"]
+complexity = "Une copie par élément → une référence par élément"
+impact = { cpu = 2, memory = 2, io = 0, network = 0 }
+why = "Une variable par valeur construite à partir d'un élément de conteneur recopie celui-ci à chaque tour. Les chaînes et conteneurs possédant de la mémoire peuvent allouer pendant cette copie."
+fix = "Utiliser const auto& si le corps lit seulement les éléments et n'a pas besoin d'un instantané. Vérifier la durée de vie de l'emprunt et les opérations susceptibles d'invalider la référence."
+when_not_to_fix = "Garder la valeur pour un type trivial ou une copie locale destinée à être modifiée. Les chaînes courtes peuvent éviter l'allocation grâce à la SSO. L'élision des prvalues ne supprime pas en général la copie d'un élément lvalue. Mesurer en release."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = ["clang-tidy:performance-for-range-copy"], other = ["https://clang.llvm.org/extra/clang-tidy/checks/performance/for-range-copy.html"] }
+
+[[examples]]
+language = "cpp"
+bad = '''
+std::size_t total = 0;
+for (auto label : labels) {
+    total += label.size();
+}
+'''
+good = '''
+std::size_t total = 0;
+for (const auto& label : labels) {
+    total += label.size();
+}
+'''
+framework = "labels est un std::vector<std::string>"

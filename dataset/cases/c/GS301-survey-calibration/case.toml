@@ -1,0 +1,16 @@
+rule = "GS301"
+language = "c"
+title = "Calibrage des relevés"
+description = "Calculer un total corrigé avec un facteur lu dans un fichier de calibrage."
+runnable = true
+bench_n = [1000, 20000, 50000]
+default_n = 20000
+timeout_s = 10
+build = "gcc"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.c"
+line = 24
+rule = "GS301"

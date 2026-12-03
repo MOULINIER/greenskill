@@ -1,0 +1,16 @@
+rule = "GS104"
+language = "c"
+title = "Exporter une transcription"
+description = "Copier et contrôler chaque caractère d'une transcription dans un flux temporaire."
+runnable = true
+bench_n = [12000, 64000, 130000]
+default_n = 64000
+timeout_s = 10
+build = "gcc"
+myth = false
+note = "La sortie mesurée utilise un flux réel. Le parcours de longueur dépend des optimisations du compilateur. Mesure GCC 16.2.1, -O2, 5 exécutions par variante : noyau ×315.79 à N=64000, ×620.86 à N=130000."
+
+[[expected]]
+file = "bad.c"
+line = 8
+rule = "GS104"

@@ -1,4 +1,4 @@
-"""Lexer and block tree for brace languages (JS/TS, Java, C#, Go, Rust, PHP) + SQL/CSS masking.
+"""Lexer and block tree for brace languages (JS/TS, Java, C#, Go, C, C++, Rust, PHP) + SQL/CSS masking.
 
 Two products:
 
@@ -17,7 +17,8 @@ import bisect
 import re
 from dataclasses import dataclass, field
 
-BRACE_LANGS = frozenset({"javascript", "typescript", "java", "csharp", "go", "rust", "php"})
+C_FAMILY = ("c", "cpp")
+BRACE_LANGS = frozenset({"javascript", "typescript", "java", "csharp", "go", "rust", "php", *C_FAMILY})
 _BLANK = re.compile(r"[^\n]")
 
 
@@ -44,6 +45,10 @@ _REGEX_PREV_WORDS = {"return", "typeof", "case", "do", "else", "in", "of", "new"
 _JS_REGEX_BODY = re.compile(r"(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n\[])+/[a-zA-Z]*")
 _RUST_CHAR = re.compile(r"'(?:\\(?:x[0-9a-fA-F]{2}|u\{[0-9a-fA-F]{1,6}\}|.)|[^\\'\n])'")
 _C_CHAR = re.compile(r"'(?:\\.|[^\\'\n]){1,8}'")
+_CPP_RAW = r'\b(?:u8|u|U|L)?R"([^()\\\s]{0,16})\('
+_CPP_NUMBER = r"\b\d(?:[\w.]|(?<=[eEpP])[+-]|'(?=\w))*"
+_C_START = r'^[ \t]*#|//|/\*|["\x27]'
+_COMMENT_EDGE = re.compile(r"/\*|\*/")
 _HEREDOC = re.compile(r"<<<[ \t]*(['\"]?)([A-Za-z_]\w*)\1[ \t]*\n")
 
 _START_RE = {
@@ -51,7 +56,9 @@ _START_RE = {
     "java": re.compile(r"//|/\*|\"|'"),
     "csharp": re.compile(r"//|/\*|\"|'"),
     "go": re.compile(r"//|/\*|[\"'`]"),
-    "rust": re.compile(r"//|/\*|\"|'|\b[rb]r?#*\""),
+    "rust": re.compile(r"""//|/\*|\b(?:br|r)\#*"|\bb["']|["']"""),
+    "c": re.compile(_C_START, re.M),
+    "cpp": re.compile(_CPP_RAW + "|" + _CPP_NUMBER + "|" + _C_START, re.M),
     "php": re.compile(r"//|/\*|#(?!\[)|[\"']|<<<"),
     "sql": re.compile(r"--|/\*|'"),
     "css": re.compile(r"/\*|[\"']"),
@@ -70,14 +77,31 @@ class _Masker:
         self.start_re = _START_RE.get(lang, _START_RE["javascript"])
 
     # -- helpers ---------------------------------------------------------------------------------------
-    def _emit_lit(self, s: int, e: int, open_len: int, close_len: int, kind: str) -> None:
+    def _emit_lit(self, s: int, e: int, open_len: int, close_len: int, kind: str,
+                  quotes_only: bool = False) -> None:
         t = self.t
         e = min(e, len(t))
         cs, ce = s + open_len, max(s + open_len, e - close_len)
-        self.out.append(t[s:cs])
+        self.out.append(re.sub(r'[^"\n]', ' ', t[s:cs]) if quotes_only else t[s:cs])
         self.out.append(_blank(t[cs:ce]))
-        self.out.append(t[ce:e])
+        self.out.append(re.sub(r'[^"\n]', ' ', t[ce:e]) if quotes_only else t[ce:e])
         self.lits.append(Literal(s, e, t[cs:ce], kind))
+
+    def _logical_line_end(self, start: int, end: int) -> int:
+        line_end = self.t.find("\n", start, end)
+        while line_end >= 0 and (self.t[line_end - 1:line_end] == "\\" or
+                                 self.t[line_end - 2:line_end] == "\\\r"):
+            start = line_end + 1
+            line_end = self.t.find("\n", start, end)
+        return end if line_end < 0 else line_end
+
+    def _rust_comment_end(self, start: int, end: int) -> int:
+        depth = 1
+        for token in _COMMENT_EDGE.finditer(self.t, start + 2, end):
+            depth += 1 if token.group() == "/*" else -1
+            if not depth:
+                return token.end()
+        return end
 
     def _quoted_end(self, i: int, q: str, escapes: bool = True, multiline: bool = False,
                     doubled: bool = False) -> int:
@@ -132,6 +156,20 @@ class _Masker:
             s = m.start()
             out.append(t[pos:s])
             tok = m.group(0)
+            if lang in C_FAMILY and (tok.endswith("#") or tok == "//"):
+                pos = self._logical_line_end(s, n)
+                out.append(_blank(t[s:pos]))
+                continue
+            if lang == "cpp" and m.group(1) is not None:
+                close = ")" + m.group(1) + '"'
+                e = t.find(close, m.end(), n)
+                pos = n if e < 0 else e + len(close)
+                self._emit_lit(s, pos, len(tok), 0 if e < 0 else len(close), "raw", quotes_only=True)
+                continue
+            if lang == "cpp" and tok[0].isdigit():
+                out.append(tok)
+                pos = m.end()
+                continue
             if stop_brace and tok in "{}":
                 if tok == "{":
                     depth += 1
@@ -149,8 +187,11 @@ class _Masker:
                 pos = e
                 continue
             if tok == "/*":
-                e = t.find("*/", s + 2)
-                e = n if e < 0 else e + 2
+                if lang == "rust":
+                    e = self._rust_comment_end(s, n)
+                else:
+                    e = t.find("*/", s + 2)
+                    e = n if e < 0 else e + 2
                 out.append(_blank(t[s:e]))
                 pos = e
                 continue
@@ -191,8 +232,8 @@ class _Masker:
                 self._emit_lit(s, e, hm.end() - s, (em.end() - em.start()) if em else 0, "heredoc")
                 pos = e
                 continue
-            if tok == "'":
-                if lang in ("java", "csharp", "go"):
+            if tok in ("'", "b'"):
+                if lang in ("java", "csharp", "go", *C_FAMILY):
                     cm = _C_CHAR.match(t, s)
                     if cm:
                         self._emit_lit(s, cm.end(), 1, 1, "char")
@@ -202,13 +243,13 @@ class _Masker:
                         pos = s + 1
                     continue
                 if lang == "rust":
-                    cm = _RUST_CHAR.match(t, s)
+                    cm = _RUST_CHAR.match(t, m.end() - 1)
                     if cm:
-                        self._emit_lit(s, cm.end(), 1, 1, "char")
+                        self._emit_lit(s, cm.end(), len(tok), 1, "char")
                         pos = cm.end()
                     else:  # lifetime / label
-                        out.append("'")
-                        pos = s + 1
+                        out.append(tok)
+                        pos = m.end()
                     continue
                 if lang == "sql":
                     e = self._quoted_end(s, "'", escapes=False, multiline=True, doubled=True)
@@ -218,13 +259,12 @@ class _Masker:
                 pos = e
                 continue
             # double-quoted family (and rust raw strings)
-            if lang == "rust" and tok != '"':
+            if lang == "rust" and tok.startswith(("r", "br")):
                 hashes = tok.count("#")
                 close = '"' + "#" * hashes
-                e = t.find(close, s + len(tok))
-                e = n if e < 0 else e + len(close)
-                self._emit_lit(s, e, len(tok), len(close), "raw")
-                pos = e
+                e = t.find(close, m.end(), n)
+                pos = n if e < 0 else e + len(close)
+                self._emit_lit(s, pos, len(tok), 0 if e < 0 else len(close), "raw")
                 continue
             if lang in ("java", "csharp") and t.startswith('"""', s):
                 q = 3
@@ -246,8 +286,8 @@ class _Masker:
                     self._emit_lit(s, e, 1, 1, "str")
                     pos = e
                     continue
-            e = self._quoted_end(s, '"', multiline=lang in ("php", "rust"))
-            self._emit_lit(s, e, 1, 1, "str")
+            e = self._quoted_end(m.end() - 1, '"', multiline=lang in ("php", "rust"))
+            self._emit_lit(s, e, len(tok), int(e > m.end() and t[e - 1:e] == '"'), "str")
             pos = e
         return n
 
@@ -357,7 +397,7 @@ class Region:
 
     @property
     def is_function(self) -> bool:
-        return self.kind in ("func", "lambda")
+        return self.kind in ("func", "lambda") or bool(self.extra.get("callback"))
 
     def contains(self, off: int) -> bool:
         if not (self.start <= off <= self.end):
@@ -468,7 +508,7 @@ class CodeIndex:
         *named* function (loops do not leak into functions merely declared inside them)."""
         out: list[Region] = []
         for r in self.chain(off):
-            if r.kind == "func" or r.kind == "class":
+            if r.kind in ("func", "class") or r.extra.get("deferred"):
                 break
             if r.is_loop and (include_small or not r.small):
                 out.append(r)
@@ -533,6 +573,7 @@ _METHOD_NAME = re.compile(r"([\w$]+)\s*(?:<[^()]*>)?\s*\((?:[^()]|\([^()]*\))*\)
                           r"(?:throws\s+[\w.,\s]+)?(?:where\s+.*)?$")
 _GO_FUNC = re.compile(r"^func\b\s*(?:\([^)]*\)\s*)?([\w]*)")
 _RUST_FN = re.compile(r"\bfn\s+(\w+)")
+_RUST_CLOSURE = re.compile(r"(?:^|[=,(])\s*(?:async\s+)?(?:move\s+)?\|([^|]*)\|\s*(?:->\s*.+)?$")
 _NOT_FUNC_NAMES = frozenset({"if", "for", "while", "switch", "catch", "using", "lock", "fixed", "foreach", "return",
                              "synchronized", "new", "nameof", "typeof", "sizeof", "when", "else", "do", "try",
                              "function", "match", "loop", "await", "yield", "throw", "in", "of", "elseif"})
@@ -639,6 +680,18 @@ def _loop_vars(head: str, lang: str) -> tuple[tuple[str, ...], str, bool, bool]:
     if re.match(r"^(?:'?\w+\s*:\s*)?loop$", h) or re.match(r"^for$", h) or \
             re.search(r"\bwhile\s*\(?\s*(?:true|1|True)\s*\)?\s*$", h) or re.search(r"\bfor\s*\(\s*;\s*;\s*\)", h):
         infinite = True
+    if lang == "cpp":
+        # A single colon separates the range declaration from the expression. Scope operators do not.
+        rm = re.match(r"^for\s*\(([^;]+?)(?<!:):(?!:)\s*(.+)\)$", h)
+        if rm:
+            decl, iterable = rm.groups()
+            binding = re.search(r"\[([^\[\]]+)\]\s*$", decl)
+            vars_ = tuple(re.findall(r"\b[A-Za-z_]\w*", binding.group(1))) if binding else _native_params(decl)
+            return vars_, iterable, False, bool(re.fullmatch(r"\{(?:[^,{}]+,){0,5}[^,{}]+\}", iterable))
+    if lang == "rust" and (wm := re.match(r"^(?:'\w+\s*:\s*)?while\s+let\s+(.+?)\s*=\s*(.+)", h)):
+        binding = re.search(r"\(([^()]*)\)$", wm.group(1))
+        names = _lambda_params("|" + (binding.group(1) if binding else wm.group(1)) + "|")
+        return names, wm.group(2), False, False
     m = (re.search(r"for\s*\(\s*(?:const|let|var|final|auto)?\s*([\w$\[\]{},\s]+?)\s+(?:of|in)\s+(.+)\)\s*$", h)
          or re.search(r"foreach\s*\(\s*(?:var|[\w<>\[\],.?\s]+?)\s+(\(?[\w,\s]+\)?)\s+in\s+(.+)\)\s*$", h)
          or re.search(r"for\s*\(\s*(?:final\s+)?[\w<>\[\],.?\s]+?\s+(\w+)\s*:\s*(.+)\)\s*$", h)
@@ -654,7 +707,8 @@ def _loop_vars(head: str, lang: str) -> tuple[tuple[str, ...], str, bool, bool]:
             iterable = pm.group(1).strip()
             vars_ = tuple(v for v in (pm.group(2), pm.group(3)) if v)
         else:
-            cm = re.search(r"for\s*\(?\s*(?:let|var|int|long|size_t|auto|var\s+)?\s*\$?(\w+)\s*:?=\s*[^;]*;\s*([^;]*);", h)
+            cm = (re.search(r"for\s*\(\s*[\w:\s*&]*?\b(\w+)\s*=[^;]*;([^;]*);", h) if lang in C_FAMILY else
+                  re.search(r"for\s*\(?\s*(?:let|var|int|long|size_t|auto|var\s+)?\s*\$?(\w+)\s*:?=\s*[^;]*;\s*([^;]*);", h))
             if cm:
                 vars_ = (cm.group(1),)
                 cond = cm.group(2)
@@ -701,6 +755,131 @@ def _lambda_params(head: str) -> tuple[str, ...]:
     return tuple(names)
 
 
+_CPP_ITER_CALL = re.compile(r"\bstd\s*::\s*(?:ranges\s*::\s*)?"
+                            r"(for_each(?:_n)?|transform|find_if(?:_not)?|(?:all|any|none)_of|"
+                            r"count_if|remove_if|copy_if|sort|stable_sort)\s*\($")
+_CPP_LAMBDA = re.compile(r"(?:^|[=,(?:])\s*\[\]\s*(?:<[^;{}]*?>\s*)?(?:\(\))?\s*"
+                         r"(?:(?:mutable|constexpr|consteval|static|noexcept)(?:\(\))?\s*)*"
+                         r"(?:->\s*[^;{}]+)?$")
+_NATIVE_DECL = re.compile(r"((?:~?[A-Za-z_]\w*)|operator\s*(?:\(\)|\[\]|[^\s\w]+|[\w:]+))\s*$")
+_NATIVE_SUFFIX = re.compile(r"\s*(?:(?:const|volatile|override|final|noexcept|try)\b\s*(?:\(\)\s*)?|&&?\s*)*"
+                            r"(?:->\s*[^;{}=]+)?")
+_CTOR_INIT = re.compile(r"(?:\s*[\w:<>]+\s*(?:\(\)|\{\})\s*,)*\s*[\w:<>]+\s*(\(\)|\{\})?\s*$")
+
+
+def _native_params(params: str) -> tuple[str, ...]:
+    names = (re.search(r"\b([A-Za-z_]\w*)\s*$", part.split("=")[0]) for part in params.split(","))
+    return tuple(m.group(1) for m in names if m and m.group(1) not in ("void", "auto"))
+
+
+def _native_header(src: str, brace: int, closes: dict[int, int],
+                   initializers: set[int]) -> tuple[int, str, dict[int, int]]:
+    """Flatten balanced groups in a declaration while keeping the original offsets."""
+    cursor = brace - 1
+    floor = max(0, brace - 2000)
+    parts = []
+    groups = {}
+    while cursor >= floor:
+        char = src[cursor]
+        if char in ")]" or (char == "}" and cursor in initializers):
+            opener = closes.get(cursor)
+            if opener is not None and opener >= floor:
+                groups[opener] = cursor
+                # Attributes are inert in both declarations and statements.
+                placeholder = " " if src.startswith("[[", opener) else src[opener]
+                parts.append(placeholder + " " * (cursor - opener - 1) + (char if placeholder != " " else " "))
+                cursor = opener - 1
+                continue
+        if char in ";{}([":
+            break
+        parts.append(char)
+        cursor -= 1
+    return cursor + 1, "".join(reversed(parts)), groups
+
+
+def _native_region(src: str, oi: int, ci: int, enclosing: int, closes: dict[int, int],
+                   initializers: set[int], lang: str) -> Region:
+    hs, flat, groups = _native_header(src, oi, closes, initializers)
+    # Work with compact groups but keep their original starts for extracting parameters.
+    compact = re.sub(r"([(\[{])\s+([)\]}])", r"\1\2", flat)
+    head = _collapse(src[hs:oi])
+    start = hs + len(flat) - len(flat.lstrip())
+    region = Region(oi, ci, "block", head=head, head_start=start)
+    core = compact.strip()
+    lp = re.search(r"(?:^|\belse\s+|\)\s*|(?<!:):\s*)(for|while)\s*\(\)\s*$|"
+                   r"(?:^|\belse\s+|\)\s*|(?<!:):\s*)(do)\s*$", core)
+    if lp:
+        region.kind = "loop"
+        if lp.group(2):
+            region.head_start = src.rfind("do", hs, oi)
+            region.head = "do"
+            region.infinite = bool(re.match(r"\s*while\s*\(\s*(?:true|1)\s*\)", src[ci + 1:ci + 100]))
+        else:
+            po = max(p for p in groups if src[p] == "(")
+            region.head_start = src.rfind(lp.group(1), hs, po)
+            region.head = _collapse(src[region.head_start:oi])
+            region.loop_vars, region.iterable, region.infinite, region.small = _loop_vars(region.head, lang)
+        return region
+
+    lm = _CPP_LAMBDA.search(core) if lang == "cpp" else None
+    if lm:
+        # If earlier arguments use subscripts, take the capture immediately preceding the lambda parameters.
+        capture = next(p for p in sorted(groups, reverse=True) if flat[p - hs] == "[")
+        after = re.match(r"\s*(?:<[^{};]*?>\s*)?\(", src[groups.get(capture, capture) + 1:oi])
+        if after:
+            po = groups[capture] + after.end()
+            if po in groups:
+                region.loop_vars = _native_params(src[po + 1:groups[po]])
+        algorithm = (_CPP_ITER_CALL.search(src[max(0, enclosing - 120):enclosing + 1])
+                     if enclosing >= 0 and src[enclosing] == "(" else None)
+        if algorithm and core[lm.start()] in "[,":
+            region.kind = "iter"
+            region.name = algorithm.group(1)
+            region.extra["callback"] = True
+            first = re.match(r"\s*([\w.]+?)(?:\.\s*c?begin\s*\(\s*\))?\s*,", src[enclosing + 1:capture])
+            if first:
+                region.iterable = first.group(1)
+        else:
+            region.kind = "lambda"
+            region.extra["deferred"] = True
+        return region
+    if _CONTROL_HEAD.match(core) or re.match(r'^(?:return\b|extern\s*"\s*"\s*$)', core):
+        return region
+    for po, pc in sorted(groups.items()):
+        if src[po] != "(":
+            continue
+        before = re.sub(r"\(\s*\)|\[\s*\]", lambda m: m[0][0] + m[0][-1], flat[:po - hs]).strip()
+        nm = _NATIVE_DECL.search(before)
+        if not nm:
+            continue
+        name = nm.group(1)
+        prefix = re.sub(r"\b(?:decltype|alignas|_Alignas|explicit)\s*\(\)", "", before[:nm.start()])
+        if (name in _NOT_FUNC_NAMES or "[" in prefix or "(" in prefix
+                or re.search(r"(?<![=!<>])=(?!=)", prefix)):
+            continue
+        # A function body cannot be the target of an ordinary call or a braced temporary.
+        if enclosing >= 0 and src[enclosing] in "([":
+            continue
+        tail = re.sub(r"([({])\s+([)}])", r"\1\2", flat[pc + 1 - hs:]).strip()
+        qualifier = _NATIVE_SUFFIX.match(tail)
+        rest = tail[qualifier.end():].lstrip()
+        if lang == "cpp" and rest.startswith(":") and not rest.startswith("::"):
+            init = _CTOR_INIT.fullmatch(rest[1:])
+            if not init:
+                continue
+            if init.group(1) is None:
+                initializers.add(ci)
+                return region
+        elif rest and not (lang == "cpp" and re.fullmatch(r"requires\s+[^=;{}]+", rest)):
+            continue
+        region.kind = "func"
+        region.name = _collapse(name)
+        return region
+    if re.match(r"^(?:template\s*<.*>\s*)?(?:inline\s+)?(?:class|struct|union|enum|namespace)\b", core):
+        region.kind = "class"
+    return region
+
+
 def build_brace_index(text: str, lang: str, masked: str | None = None,
                       literals: list[Literal] | None = None) -> CodeIndex:
     """Mask ``text`` and build its :class:`CodeIndex` (brace languages)."""
@@ -708,8 +887,9 @@ def build_brace_index(text: str, lang: str, masked: str | None = None,
         masked, literals = mask(text, lang)
     n = len(masked)
     # bracket matching
-    pairs_brace: list[tuple[int, int, str]] = []   # (open, close, enclosing-bracket char)
+    pairs_brace: list[tuple[int, int, int]] = []   # (open, close, enclosing bracket offset or -1)
     paren_match: dict[int, int] = {}
+    native_closes: dict[int, int] = {}
     stack: list[tuple[str, int]] = []
     for m in re.finditer(r"[{}()\[\]]", masked):
         c = m.group(0)
@@ -726,15 +906,22 @@ def build_brace_index(text: str, lang: str, masked: str | None = None,
             continue
         opener, oi = stack[k]
         del stack[k:]
+        if lang in C_FAMILY:
+            native_closes[i] = oi
         if c == "}":
-            enclosing = stack[-1][0] if stack else ""
+            enclosing = stack[-1][1] if stack else -1
             pairs_brace.append((oi, i, enclosing))
         elif c == ")":
             paren_match[oi] = i
     regions: list[Region] = []
 
     # brace blocks
-    for oi, ci, enclosing in pairs_brace:
+    initializers: set[int] = set()
+    for oi, ci, parent_open in pairs_brace:
+        if lang in C_FAMILY:
+            regions.append(_native_region(masked, oi, ci, parent_open, native_closes, initializers, lang))
+            continue
+        enclosing = masked[parent_open] if parent_open >= 0 else ""
         hs = _header_start(masked, oi, stop_comma=enclosing in ("(", "["), floor=0,
                            newline_stop=lang in ("go", "javascript", "typescript"))
         raw_head = masked[hs:oi]
@@ -754,6 +941,12 @@ def build_brace_index(text: str, lang: str, masked: str | None = None,
                     r.infinite = True
         elif _CONTROL_HEAD.match(core):
             r.kind = "block"
+        elif lang == "rust" and (closure := _RUST_CLOSURE.search(core)):
+            r.kind = "lambda"
+            r.loop_vars = _lambda_params("|" + closure.group(1) + "|")
+        elif lang == "rust" and _RUST_FN.search(core):
+            r.kind = "func"
+            name = _RUST_FN.search(core).group(1)
         elif _LAMBDA_HEAD.search(core) and (enclosing in ("(", "[") or not _ASSIGN_NAME.search(core)):
             r.kind = "lambda"
             r.loop_vars = _lambda_params(core)
@@ -777,9 +970,6 @@ def build_brace_index(text: str, lang: str, masked: str | None = None,
             r.kind = "func" if name else "lambda"
             if not name:
                 r.loop_vars = _lambda_params(core)
-        elif lang == "rust" and _RUST_FN.search(core):
-            r.kind = "func"
-            name = _RUST_FN.search(core).group(1)
         elif lang == "php" and re.search(r"\bfunction\b", core):
             fm = re.search(r"\bfunction\s*&?\s*(\w*)", core)
             name = fm.group(1) if fm else ""
@@ -856,7 +1046,7 @@ def build_brace_index(text: str, lang: str, masked: str | None = None,
             regions.append(r)
 
     # braceless loops: for(...) stmt;   while(...) stmt;
-    if lang in ("javascript", "typescript", "java", "csharp", "php"):
+    if lang in ("javascript", "typescript", "java", "csharp", "php", *C_FAMILY):
         brace_opens = {oi for oi, _, _ in pairs_brace}
         for m in re.finditer(r"\b(for|foreach|while)\s*\(", masked):
             po = m.end() - 1
@@ -868,6 +1058,8 @@ def build_brace_index(text: str, lang: str, masked: str | None = None,
                 k += 1
             if k >= n or masked[k] in "{;" or k in brace_opens:
                 continue
+            if lang in C_FAMILY and masked.startswith("[[", k):
+                continue  # attributed braced loops are indexed with their brace above
             if masked[k] == ":" and lang == "php":
                 endm = re.compile(r"\bend" + m.group(1) + r"\b").search(masked, k)
                 end = endm.start() if endm else n - 1
@@ -898,6 +1090,15 @@ def build_brace_index(text: str, lang: str, masked: str | None = None,
             r = Region(k, end, "loop", head=head, head_start=ls)
             r.loop_vars, r.iterable, r.infinite, r.small = _loop_vars(head, lang)
             regions.append(r)
+    if lang in C_FAMILY:
+        # An unbraced do body that is a single expression or declaration.
+        for m in re.finditer(r"\bdo\s+([^;{}]+;)\s*while\s*\(", masked):
+            po = m.end() - 1
+            pc = paren_match.get(po)
+            if pc is not None and re.match(r"\s*;", masked[pc + 1:pc + 20]):
+                infinite = masked[po + 1:pc].strip() in ("1", "true")
+                regions.append(Region(m.start(1), m.end(1) - 1, "loop", head="do",
+                                      head_start=m.start(), infinite=infinite))
 
     return CodeIndex(text, masked, literals, regions)
 

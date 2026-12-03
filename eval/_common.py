@@ -14,24 +14,12 @@ ROOT = Path(__file__).resolve().parents[1]
 EVAL = ROOT / "eval"
 SCANNER = ROOT / ".claude/skills/greenskill-analyser/scripts/greenscan.py"
 
-LANGUAGES = {
-    ".py": "python", ".pyw": "python", ".js": "javascript", ".mjs": "javascript",
-    ".cjs": "javascript", ".jsx": "javascript", ".vue": "html",
-    ".svelte": "html", ".astro": "html", ".ts": "typescript",
-    ".mts": "typescript", ".cts": "typescript", ".tsx": "typescript", ".java": "java",
-    ".cs": "csharp", ".cshtml": "csharp", ".razor": "csharp", ".go": "go",
-    ".rs": "rust", ".php": "php", ".sql": "sql", ".html": "html",
-    ".htm": "html", ".twig": "php", ".css": "css", ".scss": "css", ".sass": "css",
-    ".less": "css",
-}
+sys.path.insert(0, str(SCANNER.parent))
+from greenscan.lang import detect_language
 
 
-def language_for(file: str) -> str:
-    path = Path(file)
-    if (path.name.lower() in ("dockerfile", "containerfile")
-            or path.name.lower().startswith("dockerfile.") or path.suffix.lower() == ".dockerfile"):
-        return "dockerfile"
-    return LANGUAGES.get(path.suffix.lower(), "asset")
+def language_for(file: str, base: Path) -> str:
+    return detect_language(base / file)[0] or "asset"
 
 
 def command(args: list[str], cwd: Path, timeout: float = 180, *,

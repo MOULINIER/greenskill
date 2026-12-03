@@ -6,7 +6,8 @@ de `greenbench` ou d'un compteur ; sinon « non mesuré ». Remplacer les `<…>
 ```markdown
 ## Rapport GreenSkill - <portée analysée>
 
-**Score éco-conception** : <grade avant> (<valeur avant>) → <grade après> (<valeur après>)
+**Score éco-conception** : <grade avant> (<valeur avant>) → <grade après> (<valeur après>) (ou « score non représentatif (couverture <X> %) » si couverture < 50 %)
+· Couverture scanner : <X> % (<supported>/<total> LOC de code ; lister les langages non couverts le cas échéant)
 · <n> findings scanner, <m> constats revue IA · <k> corrigés · <j> écartés
 · Non-régression : <tests | scénario | snapshot greenbench | relecture> - <OK / détails>
 
@@ -36,5 +37,7 @@ avant/après ; énergie et CO₂ = estimations ±50 %, intensité carbone FR).
 Variantes :
 - **Audit seul** : pas de colonne « Gain mesuré » ; remplacer « Corrections appliquées » par
   « Problèmes détectés (par priorité) » avec une colonne « Correction proposée » et un effort (S/M/L).
+  Si déclenché sans argument, préciser en tête que le mode audit seul s'applique par défaut (aucun fichier
+  modifié) et proposer de passer en mode *corriger* en fin de rapport.
 - **Revue de diff/PR** : en tête « Delta de score : <avant> → <après> », puis seulement les **nouveaux**
   findings introduits par le diff (`--baseline`) ; signaler aussi ceux que le diff supprime.

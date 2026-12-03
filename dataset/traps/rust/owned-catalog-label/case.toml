@@ -1,0 +1,3 @@
+language = "rust"
+trap_for = ["GS120"]
+why_ok = "Chaque libellé est modifié, puis le vecteur en conserve la propriété."

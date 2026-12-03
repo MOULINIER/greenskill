@@ -1,0 +1,3 @@
+language = "c"
+trap_for = ["GS104"]
+why_ok = "Le corps insère un terminateur : la longueur peut changer à chaque tour."

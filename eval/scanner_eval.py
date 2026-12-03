@@ -37,7 +37,7 @@ def expectations(rows: list[dict[str, Any]], base: Path,
             raise ValueError(f"vérité terrain invalide : {row}")
         if not (base / file).is_file():
             raise ValueError(f"fichier attendu absent : {file}")
-        result.append(Expected(rule, language or language_for(file), file, line,
+        result.append(Expected(rule, language or language_for(file, base), file, line,
                                row.get("detection", "static")))
     return result
 
@@ -130,7 +130,7 @@ class Evaluation:
     def record_fp(self, area: str, base: Path, finding: dict[str, Any],
                   language: str | None = None) -> None:
         item = Expected(finding["rule"], language or finding.get("language")
-                        or language_for(finding["file"]), finding["file"], finding["line"])
+                        or language_for(finding["file"], base), finding["file"], finding["line"])
         self.record("FP", area, base, item, finding.get("snippet", ""))
 
     def case(self, base: Path) -> None:

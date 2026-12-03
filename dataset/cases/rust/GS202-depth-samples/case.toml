@@ -1,0 +1,16 @@
+rule = "GS202"
+language = "rust"
+title = "Convertir des relevés de profondeur"
+description = "Convertir en centimètres une série complète de relevés."
+runnable = true
+bench_n = [2048, 2000000, 3500000]
+default_n = 2000000
+timeout_s = 10
+build = "rustc"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.rs"
+line = 6
+rule = "GS202"

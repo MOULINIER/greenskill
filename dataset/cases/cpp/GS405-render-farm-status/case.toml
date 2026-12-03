@@ -1,0 +1,10 @@
+rule = "GS405"
+language = "cpp"
+title = "Suivre le rendu distant"
+description = "Consulter l'avancement d'une tâche avec cpr."
+runnable = false
+
+[[expected]]
+file = "bad.cpp"
+line = 6
+rule = "GS405"

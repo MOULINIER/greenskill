@@ -35,16 +35,63 @@ def _one_line(s: str) -> str:
     return " ".join(s.split())
 
 
+def _cov_pct(cov: dict) -> int:
+    ratio = float(cov.get("ratio", 1.0))
+    pct = round(ratio * 100)
+    if pct == 100 and cov.get("unsupported_loc", 0) > 0:
+        return 99
+    if pct == 0 and cov.get("supported_loc", 0) > 0:
+        return 1
+    if pct == 50 and ratio < 0.5:
+        return 49
+    return pct
+
+
+def _fmt_unsupported(by_ext: dict) -> str:
+    if not by_ext:
+        return ""
+    items = list(by_ext.items())
+    parts = [f"{ext} ({info['files']} f., {info['loc']} LOC)" for ext, info in items[:5]]
+    if len(items) > 5:
+        parts.append(f"+{len(items) - 5} autres")
+    return ", ".join(parts)
+
+
+def _coverage_line(cov: dict) -> str:
+    if not cov:
+        return ""
+    sup = int(cov.get("supported_loc", 0))
+    unsup = int(cov.get("unsupported_loc", 0))
+    tot = sup + unsup
+    if tot == 0:
+        return "couverture : n/a (0 LOC de code)"
+    pct = _cov_pct(cov)
+    if unsup > 0:
+        detail = _fmt_unsupported(cov.get("unsupported_by_ext") or {})
+        return f"couverture : {pct} % ({sup}/{tot} LOC) - non couverts : {detail}"
+    return f"couverture : 100 % ({sup}/{tot} LOC)"
+
+
 def _header(result: "ScanResult") -> str:
     sc = result.score
-    s = (f"greenscan {VERSION} - {result.files} fichiers, {result.loc} LOC, {result.duration_ms} ms - "
-         f"score {sc.get('grade', '?')} ({sc.get('value', 0)}/100, {sc.get('debt_points', 0)} pts de dette, "
-         f"{sc.get('per_kloc', 0)}/kLOC) - {len(result.findings)} finding(s)")
+    cov = result.coverage or {}
+    if sc.get("representative", True):
+        score_str = (f"score {sc.get('grade', '?')} ({sc.get('value', 0)}/100, {sc.get('debt_points', 0)} pts de dette, "
+                     f"{sc.get('per_kloc', 0)}/kLOC)")
+    else:
+        score_str = f"score non représentatif (couverture {_cov_pct(cov)} %)"
+    lines = [
+        f"greenscan {VERSION} - {result.files} fichiers, {result.loc} LOC, {result.duration_ms} ms - "
+        f"{score_str} - {len(result.findings)} finding(s)"
+    ]
+    cov_line = _coverage_line(cov)
+    if cov_line:
+        lines.append(cov_line)
     if result.baseline:
         b = result.baseline
-        s += (f"\nbaseline : {b['new']} nouveau(x), {b['fixed']} corrigé(s), {b['unchanged']} inchangé(s), "
-              f"delta score {b['score_delta']}")
-    return s
+        lines.append(f"baseline : {b['new']} nouveau(x), {b['fixed']} corrigé(s), {b['unchanged']} inchangé(s), "
+                     f"delta score {b['score_delta']}")
+    return "\n".join(lines)
 
 
 def brief(result: "ScanResult") -> str:
@@ -87,11 +134,29 @@ def text(result: "ScanResult", color: bool = False) -> str:
 
 def markdown(result: "ScanResult") -> str:
     sc = result.score
+    cov = result.coverage or {}
     fs = result.findings
+    if sc.get("representative", True):
+        score_md = (f"- **Score : {sc.get('grade')} ({sc.get('value')}/100)** - dette {sc.get('debt_points')} pts "
+                    f"({sc.get('per_kloc')} / kLOC)")
+    else:
+        score_md = (f"- **Score : non représentatif (couverture {_cov_pct(cov)} %)** - dette sur le sous-ensemble "
+                    f"analysé : {sc.get('debt_points')} pts ({sc.get('per_kloc')} / kLOC)")
     out = ["# Rapport GreenSkill (greenscan)", "",
            f"- Racine : `{result.root}` - {result.files} fichiers, {result.loc} lignes de code, {result.duration_ms} ms",
-           f"- **Score : {sc.get('grade')} ({sc.get('value')}/100)** - dette {sc.get('debt_points')} pts "
-           f"({sc.get('per_kloc')} / kLOC)", f"- Findings : {len(fs)}"]
+           score_md]
+    if cov:
+        sup = int(cov.get("supported_loc", 0))
+        unsup = int(cov.get("unsupported_loc", 0))
+        tot = sup + unsup
+        if tot == 0:
+            out.append("- Couverture : n/a (0 LOC de code)")
+        elif unsup > 0:
+            detail = _fmt_unsupported(cov.get("unsupported_by_ext") or {})
+            out.append(f"- Couverture : **{_cov_pct(cov)} %** ({sup}/{tot} LOC de code) - non couverts : {detail}")
+        else:
+            out.append(f"- Couverture : **100 %** ({sup}/{tot} LOC de code)")
+    out.append(f"- Findings : {len(fs)}")
     if result.baseline:
         b = result.baseline
         out.append(f"- Baseline : {b['new']} nouveaux, {b['fixed']} corrigés, delta score {b['score_delta']}")
@@ -163,7 +228,7 @@ def sarif(result: "ScanResult") -> dict:
                                 "informationUri": "https://github.com/greenskill/greenskill", "rules": rules}},
             "originalUriBaseIds": {"%SRCROOT%": {"uri": Path(result.root).resolve().as_uri() + "/"}},
             "results": results,
-            "properties": {"score": result.score},
+            "properties": {"score": result.score, "coverage": result.coverage},
         }],
     }
 

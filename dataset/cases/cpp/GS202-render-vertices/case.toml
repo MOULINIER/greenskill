@@ -1,0 +1,16 @@
+rule = "GS202"
+language = "cpp"
+title = "Tampon de sommets transformés"
+description = "Préparer un sommet de destination par sommet source."
+runnable = true
+bench_n = [10000, 1200000, 2200000]
+default_n = 1200000
+timeout_s = 10
+build = "g++"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.cpp"
+line = 24
+rule = "GS202"

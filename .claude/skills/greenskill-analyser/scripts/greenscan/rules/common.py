@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import Iterable
 
-from ..lexer import Region
+from ..lexer import C_FAMILY, Region
 from ..registry import FileContext
 
 BRACE = ("javascript", "typescript", "java", "csharp", "go", "rust", "php")
@@ -33,6 +33,9 @@ HTTP_CALL: dict[str, str] = {
            r"\bHttp::(?:get|post|put|delete)\s*\(",
 }
 HTTP_CALL["typescript"] = HTTP_CALL["javascript"]
+HTTP_CALL["c"] = r"\bcurl_easy_perform\s*\("
+HTTP_CALL["cpp"] = (HTTP_CALL["c"] + r"|\bcpr\s*::\s*(?:Get|Post|Put|Delete|Patch|Head|Options)\s*\("
+                    r"|(?<![\w.:>])(?P<client>\w+)\s*\.\s*(?:Get|Post|Put|Delete|Patch|Head|Options)\s*\(")
 
 LLM_HINT = re.compile(r"/v1/(?:chat/)?completions|/v1/messages|/v1/embeddings|/v1/responses|api\.openai\.com|"
                       r"api\.anthropic\.com|generativelanguage\.googleapis|/api/(?:generate|chat)\b|"
@@ -61,6 +64,9 @@ DB_CALL: dict[str, str] = {
            r"\b[A-Z]\w*::(?:find|findOrFail|where|firstWhere|first|create|count|whereIn)\s*\(|\bDB::\w+\s*\(",
 }
 DB_CALL["typescript"] = DB_CALL["javascript"]
+DB_CALL["c"] = DB_CALL["cpp"] = (
+    r"\b(sqlite3_(?:exec|step|prepare(?:16)?(?:_v[23])?)|PQexec(?:Params|Prepared)?|mysql_query)\s*\("
+)
 
 FILE_READ: dict[str, str] = {
     "python": r"(?<![\w.])open\s*\(|\.open\s*\(|\.read_text\s*\(|\.read_bytes\s*\(|\bjson\.load\s*\(\s*open",
@@ -72,6 +78,68 @@ FILE_READ: dict[str, str] = {
     "php": r"\b(?:file_get_contents|file|fopen|parse_ini_file|simplexml_load_file)\s*\(",
 }
 FILE_READ["typescript"] = FILE_READ["javascript"]
+FILE_READ["c"] = r"\bfopen\s*\("
+FILE_READ["cpp"] = (FILE_READ["c"] + r"|\bstd\s*::\s*(?:if|of)stream(?:\s+\w+)?\s*(?=[({])[({]")
+
+
+def native_declaration(ctx: FileContext, name: str, type_pattern: str, before: int) -> re.Match[str] | None:
+    """Find a typed local or parameter in a visible brace scope."""
+    fn = ctx.index.named_function(before)
+    if fn is None:
+        return None
+    pattern = (type_pattern + r"\s*[*&]*\s*\b" + re.escape(name) + r"\s*(?=[=;({),\[])")
+    visible = ctx.index.chain(before)
+    pattern = re.compile(pattern)
+    found = None
+    for m in pattern.finditer(ctx.masked, fn.head_start, before):
+        if all(r in visible for r in ctx.index.chain(m.start())):
+            found = m
+    return found
+
+
+def cpp_small_array(ctx: FileContext, name: str, before: int) -> bool:
+    """Recognize a fixed array of at most eight elements, including simple CTAD."""
+    name = re.escape(name)
+    pattern = (r"\bstd\s*::\s*array\s*(?:<[^;{}()]+?,\s*([1-8])\s*>\s*)?"
+               r"(?:const\s+)?\b" + name + r"\s*(?=[=;{),])"
+               r"|\b(?:bool|char|short|int|long|float|double|size_t)\s+(?:const\s+)?"
+               + name + r"\s*\[\s*([1-8])\s*\]")
+    visible = [*ctx.index.chain(before), ctx.index.root]
+    for decl in reversed(list(re.compile(pattern).finditer(ctx.masked, 0, before))):
+        if not all(scope in visible or (scope.head == "namespace" and scope.parent in visible)
+                   for scope in ctx.index.chain(decl.start())):
+            continue
+        if decl[1] or decl[2]:
+            return True
+        init = re.match(r"\{([^{}()\[\]<>]+)\}", ctx.masked[decl.end():before])
+        if not init:
+            continue
+        # Literal contents are masked, including embedded commas. Count only the outer separators.
+        original = ctx.text[decl.end() + 1:decl.end() + init.end() - 1].strip()
+        return bool(original) and 1 + init[1].count(",") - original.endswith(",") <= 8
+    return False
+
+NATIVE_SLEEP = re.compile(
+    r"\b(?P<api>usleep|Sleep)\s*\(\s*(?P<value>[\d']+)\s*\)|"
+    r"\bnanosleep\s*\(\s*&\s*\(\s*struct\s+timespec\s*\)\s*\{\s*(?P<sec>[\d']+)\s*,\s*(?P<nsec>[\d']+)\s*\}|"
+    r"\bstd\s*::\s*this_thread\s*::\s*sleep_for\s*\(\s*(?:std\s*::\s*chrono\s*::\s*"
+    r"(?P<unit>milliseconds|microseconds|nanoseconds|seconds)\s*[({]\s*(?P<count>[\d']+)\s*[)}]|"
+    r"(?P<literal>[\d']+)\s*(?P<suffix>ms|us|ns|s)\s*\))"
+)
+
+
+def native_sleep_ms(m: re.Match[str]) -> float:
+    def number(group: str) -> int:
+        return int(m.group(group).replace("'", ""))
+
+    if m.group("api"):
+        return number("value") / (1000 if m.group("api") == "usleep" else 1)
+    if m.group("sec"):
+        return 1000 * number("sec") + number("nsec") / 1_000_000
+    ratio = {"milliseconds": 1, "ms": 1, "microseconds": 0.001, "us": 0.001,
+             "nanoseconds": 0.000001, "ns": 0.000001, "seconds": 1000, "s": 1000}
+    return number("count" if m.group("unit") else "literal") * ratio[m.group("unit") or m.group("suffix")]
+
 
 _compiled: dict[tuple[str, str], re.Pattern[str]] = {}
 
@@ -105,12 +173,18 @@ def summaries(ctx: FileContext) -> dict[str, set[str]]:
             funcs.setdefault(r.name, []).append(r)
     tags: dict[str, set[str]] = {}
     http, db, fr = rx(HTTP_CALL, lang), rx(DB_CALL, lang), rx(FILE_READ, lang)
+    if lang == "rust":
+        from .rust_native import rust_http_calls
+        http_offsets = [off for off, _, _, _ in rust_http_calls(ctx)]
+        http = None
+    else:
+        http_offsets = []
     for name, regs in funcs.items():
         t: set[str] = set()
         for r in regs:
             body = ctx.index.body(r)
             raw = ctx.index.body(r, masked=False)
-            if http and http.search(body):
+            if http and http.search(body) or any(r.start < off < r.end for off in http_offsets):
                 t.add("http")
             if LLM_HINT.search(raw) or ("http" in t and re.search(r"\bprompts?\b|max_tokens|maxTokens", raw)):
                 t.add("llm")

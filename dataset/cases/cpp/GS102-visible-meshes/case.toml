@@ -1,0 +1,16 @@
+rule = "GS102"
+language = "cpp"
+title = "Visibilité des maillages"
+description = "Tester les identifiants visibles par rapport aux maillages chargés."
+runnable = true
+bench_n = [3000, 60000, 140000]
+default_n = 60000
+timeout_s = 10
+build = "g++"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.cpp"
+line = 28
+rule = "GS102"

@@ -1,0 +1,16 @@
+rule = "GS705"
+language = "cpp"
+title = "Pipeline CPU et rendu asynchrone"
+description = "Modéliser la préparation CPU et le travail d'une file de rendu avec deux emplacements."
+runnable = true
+bench_n = [24, 160, 320]
+default_n = 160
+timeout_s = 10
+build = "g++"
+myth = false
+note = "Simulation standard C++ à latence fixe, sans GPU ni bibliothèque Vulkan. Mesure GCC 16.2.1, -O2, 5 exécutions par variante : noyau ×1.97 à N=160, ×1.99 à N=320."
+
+[[expected]]
+file = "bad.cpp"
+line = 36
+rule = "GS705"

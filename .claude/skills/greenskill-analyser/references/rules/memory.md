@@ -18,6 +18,8 @@ memory · major · static · Mémoire O(fichier) → O(tampon + ligne)
 
 **Cas de référence**
 
+- [c/GS201-sample-records](../../../../../dataset/cases/c/GS201-sample-records)
+- [cpp/GS201-scene-records](../../../../../dataset/cases/cpp/GS201-scene-records)
 - [javascript/GS201-telemetry-file-stream](../../../../../dataset/cases/javascript/GS201-telemetry-file-stream)
 - [python/GS201-file-stream](../../../../../dataset/cases/python/GS201-file-stream)
 
@@ -166,8 +168,10 @@ memory · major · heuristic · O(log n) réallocations → 0 avec capacité exa
 
 **Cas de référence**
 
+- [cpp/GS202-render-vertices](../../../../../dataset/cases/cpp/GS202-render-vertices)
 - [csharp/GS202-receivable-list-capacity](../../../../../dataset/cases/csharp/GS202-receivable-list-capacity)
 - [go/GS202-swell-export-capacity](../../../../../dataset/cases/go/GS202-swell-export-capacity)
+- [rust/GS202-depth-samples](../../../../../dataset/cases/rust/GS202-depth-samples)
 
 **csharp**
 
@@ -602,4 +606,50 @@ Après
 ```typescript
 const store = (key: string, event: Sample) =>
   redis.set(key, JSON.stringify(event), { EX: 30 * 86400 });
+```
+
+## GS206
+
+**Tampon agrandi par pas constant dans une boucle**
+
+memory · major · heuristic · O(n) redimensionnements et jusqu'à O(n²) octets copiés → O(log n) redimensionnements et O(n) octets copiés
+
+**Pourquoi** - Demander régulièrement quelques éléments supplémentaires multiplie les appels à l'allocateur. Si le bloc ne peut pas grandir sur place, realloc doit le déplacer et recopier son contenu.
+
+**Correction** - Allouer la taille finale si elle est connue. Sinon maintenir taille et capacité séparément, agrandir géométriquement à saturation, vérifier les débordements et tester le pointeur temporaire avant de remplacer le tampon.
+
+**Quand conserver le code** - Une limite stricte de mémoire peut exclure la capacité excédentaire. Selon l'allocateur et la disposition du tas, une croissance sur place peut éviter les copies. Mesurer la mémoire et le temps en release.
+
+**Références** - Autres <https://www.gnu.org/software/libc/manual/html_node/Changing-Block-Size.html>
+
+**Cas de référence**
+
+- [c/GS206-sample-buffer](../../../../../dataset/cases/c/GS206-sample-buffer)
+
+**c · capacité initiale positive, entrées bornées pour exclure les débordements**
+
+Avant
+
+```c
+for (size_t n = 0; next(&entry); ++n) {
+    int *p = realloc(entries, (n + 1) * sizeof *entries);
+    if (!p) { free(entries); return 0; }
+    entries = p;
+    entries[n] = entry;
+}
+```
+
+Après
+
+```c
+for (size_t n = 0; next(&entry); ++n) {
+    if (n == capacity) {
+        size_t next_capacity = 2 * capacity;
+        int *p = realloc(entries, next_capacity * sizeof *entries);
+        if (!p) { free(entries); return 0; }
+        entries = p;
+        capacity = next_capacity;
+    }
+    entries[n] = entry;
+}
 ```

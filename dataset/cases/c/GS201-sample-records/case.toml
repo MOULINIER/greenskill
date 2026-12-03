@@ -1,0 +1,10 @@
+rule = "GS201"
+language = "c"
+title = "Lire les étiquettes des relevés"
+description = "Compter les étiquettes non vides dans un relevé de taille variable."
+runnable = false
+
+[[expected]]
+file = "bad.c"
+line = 12
+rule = "GS201"

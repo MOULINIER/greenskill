@@ -2,7 +2,7 @@
 
 <!-- Généré par tools/build_kb.py depuis kb/rules/. -->
 
-61 règles · 315 paires d’exemples · 33 dépendances comparées.
+70 règles · 329 paires d’exemples · 33 dépendances comparées.
 
 Les correspondances indiquent des recouvrements thématiques ou techniques. La liste des détections implémentées est fournie par `greenscan --list-rules`. [État de l’art et sources](research/state-of-the-art.md)
 
@@ -10,14 +10,16 @@ Les correspondances indiquent des recouvrements thématiques ou techniques. La l
 
 | Référentiel | Règles associées |
 |---|---:|
-| creedengo | 22/61 |
-| RGESN 2024 | 16/61 |
-| 115 BP (RWEB) | 31/61 |
-| Linters | 24/61 |
-| Autres | 2/61 |
+| creedengo | 22/70 |
+| RGESN 2024 | 16/70 |
+| 115 BP (RWEB) | 31/70 |
+| Linters | 27/70 |
+| Autres | 11/70 |
 
 | Langage | Paires |
 |---|---:|
+| c | 4 |
+| cpp | 6 |
 | csharp | 39 |
 | css | 4 |
 | dockerfile | 2 |
@@ -27,7 +29,7 @@ Les correspondances indiquent des recouvrements thématiques ou techniques. La l
 | javascript | 43 |
 | php | 30 |
 | python | 42 |
-| rust | 27 |
+| rust | 31 |
 | sql | 14 |
 | typescript | 42 |
 
@@ -154,6 +156,9 @@ Les correspondances indiquent des recouvrements thématiques ou techniques. La l
 | `Semgrep:upsell-count` | [GS503](#gs503) |
 | `SpotBugs:IIL_PATTERN_COMPILE_IN_LOOP` | [GS103](#gs103) |
 | `SpotBugs:SBSC_USE_STRINGBUFFER_CONCATENATION` | [GS101](#gs101) |
+| `clang-tidy:performance-avoid-endl` | [GS305](#gs305) |
+| `clang-tidy:performance-for-range-copy` | [GS118](#gs118) |
+| `clang-tidy:performance-unnecessary-value-param` | [GS117](#gs117) |
 | `golangci-lint:prealloc` | [GS202](#gs202) |
 | `lodash/import-scope` | [GS602](#gs602) |
 | `staticcheck:SA6000` | [GS103](#gs103) |
@@ -172,12 +177,13 @@ cpu · major · static · O(n²) → O(n)
 
 **Correction** - Accumuler les fragments pour joindre une fois ou utiliser un builder. Écrire directement dans un flux si le résultat peut être consommé progressivement.
 
-**Quand conserver le code** - Conserver le code sur une courte séquence. Les ropes de V8, certaines concaténations uniques CPython et l’ajout PHP `.=` sur une chaîne non partagée peuvent déjà éviter la copie systématique.
+**Quand conserver le code** - Conserver le code sur une courte séquence. Les ropes de V8, certaines concaténations uniques CPython et l’ajout PHP `.=` sur une chaîne non partagée peuvent déjà éviter la copie systématique. En Rust, l'ajout via += ou via + avec une String déplacée réutilise son tampon.
 
 **Références** - creedengo `GCI105` `GCI75` · Linters `PMD:UseStringBufferForStringAppends` `SpotBugs:SBSC_USE_STRINGBUFFER_CONCATENATION`
 
 **Cas de référence**
 
+- [cpp/GS101-scene-export](../dataset/cases/cpp/GS101-scene-export)
 - [csharp/GS101-rent-receipt-csv](../dataset/cases/csharp/GS101-rent-receipt-csv)
 - [go/GS101-gallery-html](../dataset/cases/go/GS101-gallery-html) - N=15000 2,59× · N=55000 2,07×
 - [java/GS101-session-csv](../dataset/cases/java/GS101-session-csv)
@@ -187,6 +193,7 @@ cpu · major · static · O(n²) → O(n)
 - [javascript/GS101-catalog-length-preflight](../dataset/cases/javascript/GS101-catalog-length-preflight)
 - [php/GS101-exhibit-list-html](../dataset/cases/php/GS101-exhibit-list-html)
 - [python/GS101-string-concat](../dataset/cases/python/GS101-string-concat)
+- [rust/GS101-catalog-labels](../dataset/cases/rust/GS101-catalog-labels)
 
 Ratio mesuré du temps médian du noyau avant/après, sur paires à checksum égal. [Résultats du harnais](../bench/results/latest.json)
 
@@ -333,6 +340,8 @@ cpu · major · static · O(n·m) → O(n+m) en moyenne
 
 **Cas de référence**
 
+- [c/GS102-archive-watermarks](../dataset/cases/c/GS102-archive-watermarks)
+- [cpp/GS102-visible-meshes](../dataset/cases/cpp/GS102-visible-meshes)
 - [csharp/GS102-licensed-surf-spots](../dataset/cases/csharp/GS102-licensed-surf-spots)
 - [go/GS102-enrolled-sensors](../dataset/cases/go/GS102-enrolled-sensors)
 - [java/GS102-licensed-surf-spots](../dataset/cases/java/GS102-licensed-surf-spots) - N=1000 2,06× · N=12000 83,4× · N=22000 224×
@@ -447,14 +456,18 @@ hits = [item for item in items if item in key_set]
 Avant
 
 ```rust
-let hits: Vec<_> = items.iter().filter(|x| keys.contains(*x)).collect();
+fn filter_items(items: &[u32], keys: &[u32]) -> Vec<u32> {
+    items.iter().filter(|x| keys.contains(*x)).copied().collect()
+}
 ```
 
 Après
 
 ```rust
-let key_set: std::collections::HashSet<_> = keys.iter().collect();
-let hits: Vec<_> = items.iter().filter(|x| key_set.contains(*x)).collect();
+fn filter_items(items: &[u32], keys: &[u32]) -> Vec<u32> {
+    let key_set: std::collections::HashSet<_> = keys.iter().copied().collect();
+    items.iter().filter(|x| key_set.contains(*x)).copied().collect()
+}
 ```
 
 **typescript**
@@ -491,6 +504,7 @@ cpu · major · static · n constructions → 1
 
 **Cas de référence**
 
+- [cpp/GS103-object-names](../dataset/cases/cpp/GS103-object-names)
 - [csharp/GS103-exhibit-code-regex](../dataset/cases/csharp/GS103-exhibit-code-regex)
 - [go/GS103-telemetry-frame-regexp](../dataset/cases/go/GS103-telemetry-frame-regexp)
 - [java/GS103-exhibit-code-regex](../dataset/cases/java/GS103-exhibit-code-regex)
@@ -633,17 +647,56 @@ function matching(codes: string[], expr: string) {
 
 cpu · major · heuristic · (n+1) évaluations → 1
 
-**Pourquoi** - Une condition de `for` est réévaluée avant chaque tour. Si elle relance un parcours, une requête DOM ou un `count()` ORM, l’opération entière peut être répétée n+1 fois.
+**Pourquoi** - Une condition de `for` est réévaluée avant chaque tour. Si elle relance un parcours, une requête DOM un `strlen` C ou un `count()` ORM, l’opération entière peut être répétée n+1 fois.
 
 **Correction** - Sortir uniquement le calcul pur qui dépend de données stables. Utiliser une propriété de taille constante quand elle existe et préférer l’itération directe lorsque l’indice est inutile.
 
-**Quand conserver le code** - `strlen` sur une chaîne et `count` sur un tableau PHP sont constants. Conserver une condition dynamique si le corps modifie le DOM ou la collection à observer.
+**Quand conserver le code** - `strlen` sur une chaîne et `count` sur un tableau PHP sont constants. Conserver une condition dynamique si la chaîne, le DOM ou la collection peut changer. En C et C++, le compilateur peut déjà sortir le calcul de la boucle en mode optimisé si la chaîne est prouvée invariante.
 
 **Références** - creedengo `GCI3` `GCI69`
 
 **Cas de référence**
 
+- [c/GS104-copy-transcript](../dataset/cases/c/GS104-copy-transcript)
 - [php/GS104-reading-count](../dataset/cases/php/GS104-reading-count)
+
+**c**
+
+Avant
+
+```c
+for (size_t i = 0; i < strlen(text); ++i) {
+    fputc(text[i], stream);
+}
+```
+
+Après
+
+```c
+const size_t length = strlen(text);
+for (size_t i = 0; i < length; ++i) {
+    fputc(text[i], stream);
+}
+```
+
+**cpp**
+
+Avant
+
+```cpp
+for (std::size_t i = 0; i < std::wcslen(text); ++i) {
+    write_character(text[i]);
+}
+```
+
+Après
+
+```cpp
+const auto length = std::wcslen(text);
+for (std::size_t i = 0; i < length; ++i) {
+    write_character(text[i]);
+}
+```
 
 **csharp**
 
@@ -1819,6 +1872,249 @@ function drain(events: Event[]) {
 }
 ```
 
+### GS117
+
+**Copie d'un conteneur en paramètre de lecture**
+
+cpu · major · heuristic · Copie d'une lvalue en O(n) → emprunt en O(1)
+
+**Pourquoi** - Un paramètre conteneur par valeur peut recopier tous ses éléments à l'appel. Le scanner cible des paramètres const dont le corps lit uniquement des propriétés scalaires.
+
+**Correction** - Passer le paramètre par référence constante si sa copie indépendante est inutile. Adapter les déclarations, les types de fonction et les appels concernés.
+
+**Quand conserver le code** - Conserver la valeur si la fonction prend possession de l'objet ou a besoin d'un instantané. Une prvalue peut être construite directement dans le paramètre en C++17. Une chaîne courte peut être copiée sans allocation grâce à la SSO. Vérifier les contraintes d'ABI et les interfaces virtuelles.
+
+**Références** - Linters `clang-tidy:performance-unnecessary-value-param` · Autres <https://clang.llvm.org/extra/clang-tidy/checks/performance/unnecessary-value-param.html> <https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#f16-for-in-parameters-pass-cheaply-copied-types-by-value-and-others-by-reference-to-const>
+
+**Cas de référence**
+
+- [cpp/GS117-mesh-size](../dataset/cases/cpp/GS117-mesh-size)
+
+**cpp**
+
+Avant
+
+```cpp
+bool has_entries(const std::vector<Entry> entries) {
+    return !entries.empty();
+}
+```
+
+Après
+
+```cpp
+bool has_entries(const std::vector<Entry>& entries) {
+    return !entries.empty();
+}
+```
+
+### GS118
+
+**Copie d'éléments non triviaux dans un range-for**
+
+cpu · major · heuristic · Une copie par élément → une référence par élément
+
+**Pourquoi** - Une variable par valeur construite à partir d'un élément de conteneur recopie celui-ci à chaque tour. Les chaînes et conteneurs possédant de la mémoire peuvent allouer pendant cette copie.
+
+**Correction** - Utiliser const auto& si le corps lit seulement les éléments et n'a pas besoin d'un instantané. Vérifier la durée de vie de l'emprunt et les opérations susceptibles d'invalider la référence.
+
+**Quand conserver le code** - Garder la valeur pour un type trivial ou une copie locale destinée à être modifiée. Les chaînes courtes peuvent éviter l'allocation grâce à la SSO. L'élision des prvalues ne supprime pas en général la copie d'un élément lvalue. Mesurer en release.
+
+**Références** - Linters `clang-tidy:performance-for-range-copy` · Autres <https://clang.llvm.org/extra/clang-tidy/checks/performance/for-range-copy.html>
+
+**Cas de référence**
+
+- [cpp/GS118-label-lengths](../dataset/cases/cpp/GS118-label-lengths)
+
+**cpp · labels est un std::vector<std::string>**
+
+Avant
+
+```cpp
+std::size_t total = 0;
+for (auto label : labels) {
+    total += label.size();
+}
+```
+
+Après
+
+```cpp
+std::size_t total = 0;
+for (const auto& label : labels) {
+    total += label.size();
+}
+```
+
+### GS120
+
+**Copie d'une valeur stable pour un simple emprunt en boucle**
+
+cpu · minor · static · O(n × taille de la valeur) → O(n) pour obtenir la vue
+
+**Pourquoi** - Cloner une String ou copier un vecteur alloue et recopie son contenu avant de l'emprunter. Dans une boucle, la même valeur peut être recopiée à chaque tour.
+
+**Correction** - Obtenir la vue avec as_str() ou as_slice() sur la valeur d'origine. Si la source est déjà une vue, la transmettre directement.
+
+**Quand conserver le code** - Conserver une valeur possédée si elle doit être modifiée, stockée ou transférée. Vérifier les usages qui observent l'adresse du tampon. Le build optimisé peut déjà éliminer une copie dont le contenu ne s'échappe pas.
+
+**Références** - Autres <https://doc.rust-lang.org/std/string/struct.String.html#method.as_str> <https://doc.rust-lang.org/std/vec/struct.Vec.html#method.as_slice>
+
+**Cas de référence**
+
+- [rust/GS120-catalog-template](../dataset/cases/rust/GS120-catalog-template)
+
+**rust**
+
+Avant
+
+```rust
+fn import_labels(template: &String, codes: &[u32]) {
+    for code in codes {
+        check_label(template.clone().as_str(), *code);
+    }
+}
+```
+
+Après
+
+```rust
+fn import_labels(template: &String, codes: &[u32]) {
+    for code in codes {
+        check_label(template.as_str(), *code);
+    }
+}
+```
+
+### GS121
+
+**Formatage dans une chaîne temporaire avant ajout en boucle**
+
+cpu · minor · static · Même volume formaté, jusqu'à O(n) allocations temporaires évitées
+
+**Pourquoi** - push_str(&format!(…)) construit une chaîne intermédiaire avant de recopier ses octets dans le tampon de sortie. Au fil des éléments, les allocations temporaires s'ajoutent à la croissance du tampon final.
+
+**Correction** - Importer std::fmt::Write et appeler write! sur la String de destination. Conserver la même chaîne de format et traiter le résultat de write!.
+
+**Quand conserver le code** - Garder le tampon intermédiaire si un formateur personnalisé peut échouer et que l'ajout doit rester atomique, ou si le formatage dépend du tampon de destination. Les formats entièrement constants peuvent déjà bénéficier du chemin optimisé de la bibliothèque standard. Mesurer en release.
+
+**Références** - Autres <https://doc.rust-lang.org/std/fmt/trait.Write.html> <https://doc.rust-lang.org/std/macro.write.html>
+
+**Cas de référence**
+
+- [rust/GS121-session-csv](../dataset/cases/rust/GS121-session-csv)
+
+**rust**
+
+Avant
+
+```rust
+fn append_sessions(csv: &mut String, ids: &[u64]) {
+    for id in ids {
+        csv.push_str(&format!("session,{id}\n"));
+    }
+}
+```
+
+Après
+
+```rust
+use std::fmt::Write as _;
+fn append_sessions(csv: &mut String, ids: &[u64]) {
+    for id in ids {
+        write!(csv, "session,{id}\n").unwrap();
+    }
+}
+```
+
+### GS122
+
+**Clone temporaire d'un Arc pour un simple emprunt en boucle**
+
+cpu · minor · static · O(n) incréments et décréments atomiques évités
+
+**Pourquoi** - Arc::clone incrémente le compteur de références fort et la destruction du clone le décrémente. L'accès par as_ref() seul ne prend aucune nouvelle part de propriété.
+
+**Correction** - Appeler as_ref() directement sur l'Arc d'origine tant que la valeur peut être empruntée.
+
+**Quand conserver le code** - Cloner l'Arc si le destinataire doit posséder sa propre référence, par exemple pour une tâche, ou si le programme observe le compteur de références. Le coût unitaire reste faible hors chemin chaud. Le compilateur peut réduire les opérations sur des valeurs qu'il parvient à prouver inobservables, sans garantie pour un compteur partagé.
+
+**Références** - Autres <https://doc.rust-lang.org/std/sync/struct.Arc.html#cloning-references>
+
+**Cas de référence**
+
+- [rust/GS122-calibration-lookup](../dataset/cases/rust/GS122-calibration-lookup)
+
+**rust**
+
+Avant
+
+```rust
+use std::sync::Arc;
+fn checksum(cfg: &Arc<Calibration>, inputs: &[u32]) -> u64 {
+    let mut total = 0;
+    for input in inputs {
+        total += read_sample(Arc::clone(&cfg).as_ref(), *input);
+    }
+    total
+}
+```
+
+Après
+
+```rust
+use std::sync::Arc;
+fn checksum(cfg: &Arc<Calibration>, inputs: &[u32]) -> u64 {
+    let mut total = 0;
+    for input in inputs {
+        total += read_sample(cfg.as_ref(), *input);
+    }
+    total
+}
+```
+
+### GS123
+
+**Verrouillage en boucle d'un mutex accessible exclusivement**
+
+cpu · minor · static · O(n) prises et libérations du verrou évitées
+
+**Pourquoi** - Un Mutex accessible par référence mutable peut fournir son contenu sans acquérir de verrou. lock() sollicite les primitives de synchronisation à chaque tour alors que l'emprunt garantit déjà l'exclusivité.
+
+**Correction** - Utiliser get_mut() en conservant la gestion de l'empoisonnement. Sortir l'emprunt de la boucle si la sémantique du cas vide le permet.
+
+**Quand conserver le code** - Conserver le verrouillage pour un mutex partagé ou si une opération attend un MutexGuard. get_mut() ne libère pas un verrou déjà abandonné. Mesurer en release, le coût d'un verrou non contendu dépend de la plateforme.
+
+**Références** - Autres <https://doc.rust-lang.org/std/sync/struct.Mutex.html#method.get_mut>
+
+**Cas de référence**
+
+- [rust/GS123-exclusive-tally](../dataset/cases/rust/GS123-exclusive-tally)
+
+**rust**
+
+Avant
+
+```rust
+use std::sync::Mutex;
+fn update(tally: &mut Mutex<u64>, samples: &[u64]) {
+    for sample in samples {
+        *tally.lock().unwrap() += *sample;
+    }
+}
+```
+
+Après
+
+```rust
+use std::sync::Mutex;
+fn update(tally: &mut Mutex<u64>, samples: &[u64]) {
+    for sample in samples {
+        *tally.get_mut().unwrap() += *sample;
+    }
+}
+```
+
 ## memory
 
 ### GS201
@@ -1837,6 +2133,8 @@ memory · major · static · Mémoire O(fichier) → O(tampon + ligne)
 
 **Cas de référence**
 
+- [c/GS201-sample-records](../dataset/cases/c/GS201-sample-records)
+- [cpp/GS201-scene-records](../dataset/cases/cpp/GS201-scene-records)
 - [javascript/GS201-telemetry-file-stream](../dataset/cases/javascript/GS201-telemetry-file-stream)
 - [python/GS201-file-stream](../dataset/cases/python/GS201-file-stream)
 
@@ -1985,8 +2283,10 @@ memory · major · heuristic · O(log n) réallocations → 0 avec capacité exa
 
 **Cas de référence**
 
+- [cpp/GS202-render-vertices](../dataset/cases/cpp/GS202-render-vertices)
 - [csharp/GS202-receivable-list-capacity](../dataset/cases/csharp/GS202-receivable-list-capacity)
 - [go/GS202-swell-export-capacity](../dataset/cases/go/GS202-swell-export-capacity)
+- [rust/GS202-depth-samples](../dataset/cases/rust/GS202-depth-samples)
 
 **csharp**
 
@@ -2423,6 +2723,52 @@ const store = (key: string, event: Sample) =>
   redis.set(key, JSON.stringify(event), { EX: 30 * 86400 });
 ```
 
+### GS206
+
+**Tampon agrandi par pas constant dans une boucle**
+
+memory · major · heuristic · O(n) redimensionnements et jusqu'à O(n²) octets copiés → O(log n) redimensionnements et O(n) octets copiés
+
+**Pourquoi** - Demander régulièrement quelques éléments supplémentaires multiplie les appels à l'allocateur. Si le bloc ne peut pas grandir sur place, realloc doit le déplacer et recopier son contenu.
+
+**Correction** - Allouer la taille finale si elle est connue. Sinon maintenir taille et capacité séparément, agrandir géométriquement à saturation, vérifier les débordements et tester le pointeur temporaire avant de remplacer le tampon.
+
+**Quand conserver le code** - Une limite stricte de mémoire peut exclure la capacité excédentaire. Selon l'allocateur et la disposition du tas, une croissance sur place peut éviter les copies. Mesurer la mémoire et le temps en release.
+
+**Références** - Autres <https://www.gnu.org/software/libc/manual/html_node/Changing-Block-Size.html>
+
+**Cas de référence**
+
+- [c/GS206-sample-buffer](../dataset/cases/c/GS206-sample-buffer)
+
+**c · capacité initiale positive, entrées bornées pour exclure les débordements**
+
+Avant
+
+```c
+for (size_t n = 0; next(&entry); ++n) {
+    int *p = realloc(entries, (n + 1) * sizeof *entries);
+    if (!p) { free(entries); return 0; }
+    entries = p;
+    entries[n] = entry;
+}
+```
+
+Après
+
+```c
+for (size_t n = 0; next(&entry); ++n) {
+    if (n == capacity) {
+        size_t next_capacity = 2 * capacity;
+        int *p = realloc(entries, next_capacity * sizeof *entries);
+        if (!p) { free(entries); return 0; }
+        entries = p;
+        capacity = next_capacity;
+    }
+    entries[n] = entry;
+}
+```
+
 ## io
 
 ### GS301
@@ -2439,6 +2785,8 @@ io · major · heuristic · n ouvertures et parsings → 1 par version
 
 **Cas de référence**
 
+- [c/GS301-survey-calibration](../dataset/cases/c/GS301-survey-calibration)
+- [cpp/GS301-camera-calibration](../dataset/cases/cpp/GS301-camera-calibration)
 - [php/GS301-probe-calibration-file](../dataset/cases/php/GS301-probe-calibration-file)
 - [python/GS301-reopen-config](../dataset/cases/python/GS301-reopen-config)
 
@@ -2865,21 +3213,25 @@ if log.isEnabledFor(logging.DEBUG):
     log.debug("Entrée %s: %s", row.id, render(row))
 ```
 
-**rust · Le macro log::debug! peut déjà court-circuiter selon le niveau configuré**
+**rust · Export de lot sans affichage interactif**
 
 Avant
 
 ```rust
-let detail = format_row(row);
-log::debug!("Entrée {}", detail);
+for row in rows {
+    println!("{row}");
+}
 ```
 
 Après
 
 ```rust
-if log::log_enabled!(log::Level::Debug) {
-    log::debug!("Entrée {}", format_row(row));
+use std::io::{self, BufWriter, Write};
+let mut output = BufWriter::new(io::stdout().lock());
+for row in rows {
+    writeln!(output, "{row}")?;
 }
+output.flush()?;
 ```
 
 **typescript · Pino, résumé**
@@ -2894,6 +3246,43 @@ Après
 
 ```typescript
 logger.debug({ count: rows.length }, 'Entrées traitées');
+```
+
+### GS305
+
+**Vidage explicite d'un flux après chaque ligne**
+
+io · minor · heuristic · Un flush par ligne → écritures groupées par le tampon
+
+**Pourquoi** - std::endl insère un saut de ligne et vide le tampon. Sur un flux normalement tamponné, l'utiliser par enregistrement peut transformer une écriture groupée en de nombreux petits appels.
+
+**Correction** - Insérer un caractère de fin de ligne et laisser le tampon agir. Vider le flux à la frontière requise, par exemple à la fin de l'export, et conserver la gestion des erreurs.
+
+**Quand conserver le code** - Conserver le flush pour un protocole interactif, une échéance de visibilité par ligne ou un diagnostic qui doit survivre à un arrêt brutal. Un flux déjà non tamponné ne bénéficiera pas du regroupement.
+
+**Références** - Linters `clang-tidy:performance-avoid-endl` · Autres <https://clang.llvm.org/extra/clang-tidy/checks/performance/avoid-endl.html>
+
+**Cas de référence**
+
+- [cpp/GS305-session-export](../dataset/cases/cpp/GS305-session-export)
+
+**cpp · out est un std::ofstream**
+
+Avant
+
+```cpp
+for (const auto& row : rows) {
+    out << row << std::endl;
+}
+```
+
+Après
+
+```cpp
+for (const auto& row : rows) {
+    out << row << '\n';
+}
+out.flush();
 ```
 
 ## network
@@ -2914,6 +3303,8 @@ network · major · heuristic · n requêtes → ⌈n / taille de lot⌉
 
 **Cas de référence**
 
+- [c/GS401-exhibit-endpoints](../dataset/cases/c/GS401-exhibit-endpoints)
+- [cpp/GS401-texture-metadata](../dataset/cases/cpp/GS401-texture-metadata)
 - [csharp/GS401-batch-surf-spots](../dataset/cases/csharp/GS401-batch-surf-spots)
 - [javascript/GS401-exhibit-batch](../dataset/cases/javascript/GS401-exhibit-batch)
 - [php/GS401-swell-forecast-batch](../dataset/cases/php/GS401-swell-forecast-batch)
@@ -3412,6 +3803,8 @@ network · major · heuristic · Requêtes périodiques ≈ clients × durée / 
 
 **Cas de référence**
 
+- [c/GS405-survey-status](../dataset/cases/c/GS405-survey-status)
+- [cpp/GS405-render-farm-status](../dataset/cases/cpp/GS405-render-farm-status)
 - [javascript/GS405-live-swell-feed](../dataset/cases/javascript/GS405-live-swell-feed)
 
 **csharp**
@@ -3895,18 +4288,28 @@ from itertools import batched
 for chunk in batched(samples, 32): send(chunk)
 ```
 
-**rust**
+**rust · Reqwest avec sérialisation JSON, le serveur accepte des lots**
 
 Avant
 
 ```rust
-for sample in &samples { send(std::slice::from_ref(sample)).await?; }
+async fn upload(client: &reqwest::Client, samples: &[u64]) -> reqwest::Result<()> {
+    for sample in samples {
+        client.post("https://example.test/measurements").json(&[sample]).send().await?;
+    }
+    Ok(())
+}
 ```
 
 Après
 
 ```rust
-for batch in samples.chunks(32) { send(batch).await?; }
+async fn upload(client: &reqwest::Client, samples: &[u64]) -> reqwest::Result<()> {
+    for batch in samples.chunks(32) {
+        client.post("https://example.test/measurements").json(batch).send().await?;
+    }
+    Ok(())
+}
 ```
 
 **typescript**
@@ -3945,6 +4348,8 @@ db · major · heuristic · 1+n requêtes → 1 ou 2 par page
 
 **Cas de référence**
 
+- [c/GS501-archive-sections](../dataset/cases/c/GS501-archive-sections)
+- [cpp/GS501-asset-index](../dataset/cases/cpp/GS501-asset-index)
 - [csharp/GS501-lease-receipt-join](../dataset/cases/csharp/GS501-lease-receipt-join)
 - [javascript/GS501-room-attendance](../dataset/cases/javascript/GS501-room-attendance)
 - [php/GS501-exhibit-room-query](../dataset/cases/php/GS501-exhibit-room-query)
@@ -5797,7 +6202,50 @@ idle · major · static · Un cœur potentiellement saturé pendant l’attente
 
 **Cas de référence**
 
+- [cpp/GS701-instrument-ready](../dataset/cases/cpp/GS701-instrument-ready)
 - [python/GS701-spin-polling](../dataset/cases/python/GS701-spin-polling)
+
+**c · Threads C11, start_worker lance le producteur qui écrit ready et, dans la variante corrigée, signale cv sous verrou**
+
+Avant
+
+```c
+void wait_ready(void) {
+    atomic_bool ready = false;
+    start_worker(&ready);
+    while (!atomic_load(&ready)) {}
+}
+```
+
+Après
+
+```c
+void wait_ready(void) {
+    atomic_bool ready = false;
+    start_worker_with_event(&ready, &lock, &cv);
+    mtx_lock(&lock);
+    while (!atomic_load(&ready)) cnd_wait(&cv, &lock);
+    mtx_unlock(&lock);
+}
+```
+
+**cpp · C++20, le producteur écrit true dans ready puis appelle ready.notify_one()**
+
+Avant
+
+```cpp
+void wait_ready(std::atomic<bool>& ready) {
+    while (!ready.load(std::memory_order_acquire)) {}
+}
+```
+
+Après
+
+```cpp
+void wait_ready(std::atomic<bool>& ready) {
+    ready.wait(false, std::memory_order_acquire);
+}
+```
 
 **csharp · ManualResetEventSlim, attente bloquante**
 
@@ -6082,6 +6530,70 @@ const watch: number = navigator.geolocation.watchPosition(update, onError, {
   enableHighAccuracy: false, maximumAge: 30_000
 });
 return () => navigator.geolocation.clearWatch(watch);
+```
+
+### GS705
+
+**Attente GPU synchrone dans le rendu répété**
+
+idle · major · heuristic · Attente globale ou immédiate à chaque tour → attente ciblée lors de la réutilisation
+
+**Pourquoi** - Attendre que le GPU termine tout son travail, ou attendre immédiatement une fence fraîchement soumise, peut empêcher le chevauchement entre préparation CPU et exécution GPU.
+
+**Correction** - Conserver plusieurs jeux de ressources en vol et attendre seulement la fence du jeu à réutiliser. Garder les dépendances, la synchronisation de présentation et la gestion des erreurs.
+
+**Quand conserver le code** - Une attente globale peut être nécessaire au démontage ou à la recréation de ressources hors du chemin normal. Vérifier les contraintes de latence et de mémoire et mesurer les chronologies CPU et GPU à cadence comparable.
+
+**Références** - Autres <https://docs.vulkan.org/samples/latest/samples/performance/wait_idle/README.html>
+
+**Cas de référence**
+
+- [cpp/GS705-frame-queue](../dataset/cases/cpp/GS705-frame-queue)
+
+**c · Vulkan, slots de ressources et fences déjà initialisés**
+
+Avant
+
+```c
+while (keep_running()) {
+    record_frame(slot);
+    submit_frame(slot);
+    vkQueueWaitIdle(queue);
+}
+```
+
+Après
+
+```c
+while (keep_running()) {
+    wait_and_reset_slot(slot);
+    record_frame(slot);
+    submit_frame(slot);
+    slot = (slot + 1) % frame_slots;
+}
+```
+
+**cpp · Vulkan, slots de ressources et fences déjà initialisés**
+
+Avant
+
+```cpp
+void drawFrame() {
+    record_frame(slot);
+    submit_frame(slot);
+    vkDeviceWaitIdle(device);
+}
+```
+
+Après
+
+```cpp
+void drawFrame() {
+    wait_and_reset_slot(slot);
+    record_frame(slot);
+    submit_frame(slot);
+    slot = (slot + 1) % frame_slots;
+}
 ```
 
 ## infra

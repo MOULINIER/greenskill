@@ -1,0 +1,31 @@
+id = "GS120"
+title = "Copie d'une valeur stable pour un simple emprunt en boucle"
+title_en = "Copying a loop-invariant value just to borrow it"
+category = "cpu"
+severity = "minor"
+detection = "static"
+languages = ["rust"]
+complexity = "O(n × taille de la valeur) → O(n) pour obtenir la vue"
+impact = { cpu = 2, memory = 2, io = 0, network = 0 }
+why = "Cloner une String ou copier un vecteur alloue et recopie son contenu avant de l'emprunter. Dans une boucle, la même valeur peut être recopiée à chaque tour."
+fix = "Obtenir la vue avec as_str() ou as_slice() sur la valeur d'origine. Si la source est déjà une vue, la transmettre directement."
+when_not_to_fix = "Conserver une valeur possédée si elle doit être modifiée, stockée ou transférée. Vérifier les usages qui observent l'adresse du tampon. Le build optimisé peut déjà éliminer une copie dont le contenu ne s'échappe pas."
+measured = "dataset/cases/rust/GS120-catalog-template"
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = [], other = ["https://doc.rust-lang.org/std/string/struct.String.html#method.as_str","https://doc.rust-lang.org/std/vec/struct.Vec.html#method.as_slice"] }
+
+[[examples]]
+language = "rust"
+bad = '''
+fn import_labels(template: &String, codes: &[u32]) {
+    for code in codes {
+        check_label(template.clone().as_str(), *code);
+    }
+}
+'''
+good = '''
+fn import_labels(template: &String, codes: &[u32]) {
+    for code in codes {
+        check_label(template.as_str(), *code);
+    }
+}
+'''

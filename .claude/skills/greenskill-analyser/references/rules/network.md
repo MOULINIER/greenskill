@@ -18,6 +18,8 @@ network · major · heuristic · n requêtes → ⌈n / taille de lot⌉
 
 **Cas de référence**
 
+- [c/GS401-exhibit-endpoints](../../../../../dataset/cases/c/GS401-exhibit-endpoints)
+- [cpp/GS401-texture-metadata](../../../../../dataset/cases/cpp/GS401-texture-metadata)
 - [csharp/GS401-batch-surf-spots](../../../../../dataset/cases/csharp/GS401-batch-surf-spots)
 - [javascript/GS401-exhibit-batch](../../../../../dataset/cases/javascript/GS401-exhibit-batch)
 - [php/GS401-swell-forecast-batch](../../../../../dataset/cases/php/GS401-swell-forecast-batch)
@@ -516,6 +518,8 @@ network · major · heuristic · Requêtes périodiques ≈ clients × durée / 
 
 **Cas de référence**
 
+- [c/GS405-survey-status](../../../../../dataset/cases/c/GS405-survey-status)
+- [cpp/GS405-render-farm-status](../../../../../dataset/cases/cpp/GS405-render-farm-status)
 - [javascript/GS405-live-swell-feed](../../../../../dataset/cases/javascript/GS405-live-swell-feed)
 
 **csharp**
@@ -999,18 +1003,28 @@ from itertools import batched
 for chunk in batched(samples, 32): send(chunk)
 ```
 
-**rust**
+**rust · Reqwest avec sérialisation JSON, le serveur accepte des lots**
 
 Avant
 
 ```rust
-for sample in &samples { send(std::slice::from_ref(sample)).await?; }
+async fn upload(client: &reqwest::Client, samples: &[u64]) -> reqwest::Result<()> {
+    for sample in samples {
+        client.post("https://example.test/measurements").json(&[sample]).send().await?;
+    }
+    Ok(())
+}
 ```
 
 Après
 
 ```rust
-for batch in samples.chunks(32) { send(batch).await?; }
+async fn upload(client: &reqwest::Client, samples: &[u64]) -> reqwest::Result<()> {
+    for batch in samples.chunks(32) {
+        client.post("https://example.test/measurements").json(batch).send().await?;
+    }
+    Ok(())
+}
 ```
 
 **typescript**

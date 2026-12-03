@@ -76,20 +76,37 @@ jobs:
                   return {}
           base, head = load("base.json"), load("head.json")
           bs, hs = base.get("score") or {}, head.get("score") or {}
-          def fmt(s):
-              return f"**{s.get('grade', '?')}** ({s.get('value', '?')})" if s else "n/a"
+          bc, hc = base.get("coverage") or {}, head.get("coverage") or {}
+          def fmt(s, c):
+              if not s:
+                  return "n/a"
+              if s.get("representative") is False:
+                  pct = round(float(c.get("ratio", 0)) * 100)
+                  if pct == 50 and float(c.get("ratio", 0)) < 0.5:
+                      pct = 49
+                  return f"non représentatif (couverture {pct} %)"
+              return f"**{s.get('grade', '?')}** ({s.get('value', '?')})"
           delta = ""
-          if isinstance(bs.get("value"), (int, float)) and isinstance(hs.get("value"), (int, float)):
+          if (bs.get("representative", True) and hs.get("representative", True)
+                  and isinstance(bs.get("value"), (int, float))
+                  and isinstance(hs.get("value"), (int, float))):
               d = hs["value"] - bs["value"]
               delta = f" - {'🟢' if d > 0 else '🔴' if d < 0 else '⚪'} {d:+.1f}"
           base_fp = {f.get("fingerprint") for f in base.get("findings", [])}
           head_fp = {f.get("fingerprint") for f in head.get("findings", [])}
           new_md = tmp / "new.md"
           new = new_md.read_text(encoding="utf-8").strip() if new_md.exists() else ""
+          cov_line = ""
+          if hc.get("unsupported_loc", 0) > 0:
+              pct = round(float(hc.get("ratio", 0)) * 100)
+              if pct == 100:
+                  pct = 99
+              cov_line = f"Couverture scanner : {pct} % ({hc.get('supported_loc', 0)}/{hc.get('supported_loc', 0) + hc.get('unsupported_loc', 0)} LOC de code)."
           body = [
               "<!-- greenskill-report -->",
               "## 🌱 GreenSkill - éco-conception",
-              f"Score : {fmt(bs)} → {fmt(hs)}{delta}",
+              f"Score : {fmt(bs, bc)} → {fmt(hs, hc)}{delta}",
+              *([cov_line] if cov_line else []),
               f"Findings : {len(head_fp - base_fp)} nouveau(x), {len(base_fp - head_fp)} corrigé(s).",
               "",
               "<details><summary>Nouveaux findings introduits par cette PR</summary>\n",

@@ -1,0 +1,37 @@
+id = "GS122"
+title = "Clone temporaire d'un Arc pour un simple emprunt en boucle"
+title_en = "Cloning an Arc just to borrow it within a loop"
+category = "cpu"
+severity = "minor"
+detection = "static"
+languages = ["rust"]
+complexity = "O(n) incréments et décréments atomiques évités"
+impact = { cpu = 2, memory = 0, io = 0, network = 0 }
+why = "Arc::clone incrémente le compteur de références fort et la destruction du clone le décrémente. L'accès par as_ref() seul ne prend aucune nouvelle part de propriété."
+fix = "Appeler as_ref() directement sur l'Arc d'origine tant que la valeur peut être empruntée."
+when_not_to_fix = "Cloner l'Arc si le destinataire doit posséder sa propre référence, par exemple pour une tâche, ou si le programme observe le compteur de références. Le coût unitaire reste faible hors chemin chaud. Le compilateur peut réduire les opérations sur des valeurs qu'il parvient à prouver inobservables, sans garantie pour un compteur partagé."
+measured = "dataset/cases/rust/GS122-calibration-lookup"
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = [], other = ["https://doc.rust-lang.org/std/sync/struct.Arc.html#cloning-references"] }
+
+[[examples]]
+language = "rust"
+bad = '''
+use std::sync::Arc;
+fn checksum(cfg: &Arc<Calibration>, inputs: &[u32]) -> u64 {
+    let mut total = 0;
+    for input in inputs {
+        total += read_sample(Arc::clone(&cfg).as_ref(), *input);
+    }
+    total
+}
+'''
+good = '''
+use std::sync::Arc;
+fn checksum(cfg: &Arc<Calibration>, inputs: &[u32]) -> u64 {
+    let mut total = 0;
+    for input in inputs {
+        total += read_sample(cfg.as_ref(), *input);
+    }
+    total
+}
+'''

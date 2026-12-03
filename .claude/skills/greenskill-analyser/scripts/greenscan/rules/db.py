@@ -8,7 +8,7 @@ import re
 from ..lexer import Region
 from ..pyctx import dotted
 from ..registry import FileContext, detector
-from .common import (ALL_CODE, DB_CALL, JS, SQL_INSERT, SQL_START, depends_on, local_calls, loop_names,
+from .common import (ALL_CODE, C_FAMILY, DB_CALL, JS, SQL_INSERT, SQL_START, depends_on, local_calls, loop_names,
                      receiver_before, rx, string_assigned_to)
 
 _TX = re.compile(r"(?i)beginTransaction|BeginTransaction|\bBEGIN\b|START TRANSACTION|\.transaction\s*\(|"
@@ -77,7 +77,32 @@ def _in_transaction(ctx: FileContext, loop: Region) -> bool:
     return bool(_TX.search(ctx.text[start:loop.head_start]) or _TX.search(ctx.index.body(loop, masked=False)[:0]))
 
 
-@detector(("GS501", "GS504", "GS511"), ALL_CODE)
+@detector("GS501", C_FAMILY)
+def db_in_loop_native(ctx: FileContext) -> None:
+    for m in rx(DB_CALL, ctx.lang).finditer(ctx.masked):
+        loops = ctx.loops(m.start())
+        if not loops:
+            continue
+        lp = loops[0]
+        if lp.infinite or _BATCHED.search(" ".join(lp.loop_vars) + " " + lp.iterable):
+            continue
+        if m.group(1) == "sqlite3_step":
+            # Iterating results with sqlite3_step is streaming. Resetting the same statement
+            # within the same loop points to separate executions.
+            statement = ctx.call_args(m.end() - 1).strip()
+            if not re.fullmatch(r"\w+", statement) or not any(
+                ctx.loops(reset.start())[:1] == [lp]
+                for reset in re.compile(r"\bsqlite3_reset\s*\(\s*" + re.escape(statement) + r"\s*\)")
+                .finditer(ctx.masked, lp.start, lp.end)
+            ):
+                continue
+        elif SQL_INSERT.search(_sql_for_call(ctx, m.start(), m.end() - 1)):
+            continue
+        ctx.report("GS501", m.start(), op=m.group(1) + "()")
+
+
+@detector(("GS501", "GS504", "GS511"), tuple(lang for lang in ALL_CODE if lang != "rust"))
+@detector(("GS501", "GS504"), ("rust",))
 def db_in_loop(ctx: FileContext) -> None:
     lang = ctx.lang
     src = ctx.masked

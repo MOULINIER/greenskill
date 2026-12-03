@@ -26,9 +26,14 @@ DATASET = ROOT / "dataset"
 EXT = {
     "python": ".py", "javascript": ".js", "typescript": ".ts", "java": ".java",
     "csharp": ".cs", "go": ".go", "rust": ".rs", "php": ".php", "sql": ".sql",
-    "html": ".html", "css": ".css", "dockerfile": "",
+    "html": ".html", "css": ".css", "dockerfile": "", "c": ".c", "cpp": ".cpp",
 }
-RUNNABLE = {"python", "javascript", "typescript", "java", "csharp", "go", "rust"}
+RUNNABLE = {"python", "javascript", "typescript", "java", "csharp", "go", "rust", "c", "cpp"}
+NATIVE_COMPILERS = {
+    "c": (("gcc", "clang"), "-std=c17"),
+    "cpp": (("g++", "clang++"), "-std=c++20"),
+    "rust": (("rustc",), "--edition=2021"),
+}
 CATEGORIES = {"cpu", "memory", "io", "network", "db", "frontend", "idle", "infra", "ai"}
 RULE_RE = re.compile(r"^GS\d{3}$")
 DIR_RE = re.compile(r"^(GS\d{3})-[a-z0-9][a-z0-9-]*$")
@@ -115,11 +120,26 @@ def run_program(path: Path, lang: str, n: int, timeout: float, rep: Report) -> t
             shutil.copy(path, dst)
             cmd = ["go", "run", str(dst), str(n)]
             timeout = max(timeout, 120)
-        elif lang == "rust":
+        elif lang in NATIVE_COMPILERS:
             exe = tmp / ("prog.exe" if os.name == "nt" else "prog")
-            b = subprocess.run(["rustc", "-O", "-o", str(exe), str(path)], capture_output=True, text=True)
+            compilers, standard = NATIVE_COMPILERS[lang]
+            compiler = next((found for name in compilers if (found := shutil.which(name))), None)
+            if compiler is None:
+                rep.warn(path, f"compiler not found ({' / '.join(compilers)}); skipped run")
+                return None
+            flags = [standard, "-O" if lang == "rust" else "-O2"]
+            compile_timeout = max(timeout, 30)
+            try:
+                b = subprocess.run([compiler, *flags, "-o", str(exe), str(path)], capture_output=True,
+                                   encoding="utf-8", errors="replace", timeout=compile_timeout)
+            except subprocess.TimeoutExpired:
+                rep.err(path, f"compiler timeout after {compile_timeout}s")
+                return None
+            except FileNotFoundError as exc:
+                rep.warn(path, f"compiler not found ({exc}); skipped run")
+                return None
             if b.returncode != 0:
-                rep.err(path, f"rustc failed: {b.stderr[-400:]}")
+                rep.err(path, f"{Path(compiler).name} failed: {b.stderr[-1200:]}")
                 return None
             cmd = [str(exe), str(n)]
         else:

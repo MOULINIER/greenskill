@@ -1,0 +1,33 @@
+id = "GS123"
+title = "Verrouillage en boucle d'un mutex accessible exclusivement"
+title_en = "Locking an exclusively accessible mutex in a loop"
+category = "cpu"
+severity = "minor"
+detection = "static"
+languages = ["rust"]
+complexity = "O(n) prises et libérations du verrou évitées"
+impact = { cpu = 2, memory = 0, io = 0, network = 0 }
+why = "Un Mutex accessible par référence mutable peut fournir son contenu sans acquérir de verrou. lock() sollicite les primitives de synchronisation à chaque tour alors que l'emprunt garantit déjà l'exclusivité."
+fix = "Utiliser get_mut() en conservant la gestion de l'empoisonnement. Sortir l'emprunt de la boucle si la sémantique du cas vide le permet."
+when_not_to_fix = "Conserver le verrouillage pour un mutex partagé ou si une opération attend un MutexGuard. get_mut() ne libère pas un verrou déjà abandonné. Mesurer en release, le coût d'un verrou non contendu dépend de la plateforme."
+measured = "dataset/cases/rust/GS123-exclusive-tally"
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = [], other = ["https://doc.rust-lang.org/std/sync/struct.Mutex.html#method.get_mut"] }
+
+[[examples]]
+language = "rust"
+bad = '''
+use std::sync::Mutex;
+fn update(tally: &mut Mutex<u64>, samples: &[u64]) {
+    for sample in samples {
+        *tally.lock().unwrap() += *sample;
+    }
+}
+'''
+good = '''
+use std::sync::Mutex;
+fn update(tally: &mut Mutex<u64>, samples: &[u64]) {
+    for sample in samples {
+        *tally.get_mut().unwrap() += *sample;
+    }
+}
+'''

@@ -1,0 +1,32 @@
+id = "GS121"
+title = "Formatage dans une chaîne temporaire avant ajout en boucle"
+title_en = "Formatting into a temporary string before appending in a loop"
+category = "cpu"
+severity = "minor"
+detection = "static"
+languages = ["rust"]
+complexity = "Même volume formaté, jusqu'à O(n) allocations temporaires évitées"
+impact = { cpu = 2, memory = 2, io = 0, network = 0 }
+why = "push_str(&format!(…)) construit une chaîne intermédiaire avant de recopier ses octets dans le tampon de sortie. Au fil des éléments, les allocations temporaires s'ajoutent à la croissance du tampon final."
+fix = "Importer std::fmt::Write et appeler write! sur la String de destination. Conserver la même chaîne de format et traiter le résultat de write!."
+when_not_to_fix = "Garder le tampon intermédiaire si un formateur personnalisé peut échouer et que l'ajout doit rester atomique, ou si le formatage dépend du tampon de destination. Les formats entièrement constants peuvent déjà bénéficier du chemin optimisé de la bibliothèque standard. Mesurer en release."
+measured = "dataset/cases/rust/GS121-session-csv"
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = [], other = ["https://doc.rust-lang.org/std/macro.write.html","https://doc.rust-lang.org/std/fmt/trait.Write.html"] }
+
+[[examples]]
+language = "rust"
+bad = '''
+fn append_sessions(csv: &mut String, ids: &[u64]) {
+    for id in ids {
+        csv.push_str(&format!("session,{id}\n"));
+    }
+}
+'''
+good = '''
+use std::fmt::Write as _;
+fn append_sessions(csv: &mut String, ids: &[u64]) {
+    for id in ids {
+        write!(csv, "session,{id}\n").unwrap();
+    }
+}
+'''

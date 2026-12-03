@@ -1,0 +1,16 @@
+rule = "GS701"
+language = "cpp"
+title = "Attendre la calibration d'un instrument"
+description = "Réception d'un événement atomique publié par le thread qui émule l'instrument."
+runnable = true
+bench_n = [20, 120, 220]
+default_n = 120
+timeout_s = 10
+build = "g++"
+myth = false
+note = "La latence de l'instrument est fixe. Comparer le temps CPU en plus du temps écoulé. Mesure GCC 16.2.1, -O2, 5 exécutions par variante : à N=220, 129.3 puis 132.2 ms écoulées, temps CPU du processus divisé par 9.72."
+
+[[expected]]
+file = "bad.cpp"
+line = 20
+rule = "GS701"

@@ -1,0 +1,29 @@
+id = "GS305"
+title = "Vidage explicite d'un flux après chaque ligne"
+title_en = "Explicitly flushing a stream on every line"
+category = "io"
+severity = "minor"
+detection = "heuristic"
+languages = ["cpp"]
+complexity = "Un flush par ligne → écritures groupées par le tampon"
+impact = { cpu = 1, memory = 0, io = 2, network = 0 }
+why = "std::endl insère un saut de ligne et vide le tampon. Sur un flux normalement tamponné, l'utiliser par enregistrement peut transformer une écriture groupée en de nombreux petits appels."
+fix = "Insérer un caractère de fin de ligne et laisser le tampon agir. Vider le flux à la frontière requise, par exemple à la fin de l'export, et conserver la gestion des erreurs."
+when_not_to_fix = "Conserver le flush pour un protocole interactif, une échéance de visibilité par ligne ou un diagnostic qui doit survivre à un arrêt brutal. Un flux déjà non tamponné ne bénéficiera pas du regroupement."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = ["clang-tidy:performance-avoid-endl"], other = ["https://clang.llvm.org/extra/clang-tidy/checks/performance/avoid-endl.html"] }
+
+[[examples]]
+language = "cpp"
+framework = "out est un std::ofstream"
+bad = '''
+for (const auto& row : rows) {
+    out << row << std::endl;
+}
+'''
+good = '''
+for (const auto& row : rows) {
+    out << row << '\n';
+}
+out.flush();
+'''

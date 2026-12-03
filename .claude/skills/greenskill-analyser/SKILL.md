@@ -14,8 +14,8 @@ hooks:
 
 # GreenSkill - réduire la consommation du code, preuves à l'appui
 
-Principe : **déterministe d'abord, LLM ensuite, mesure toujours**. Le scanner trouve les motifs en
-millisecondes ; tu ne lis que les zones signalées (la sobriété en tokens fait partie de l'éco-conception) ;
+Principe : **déterministe d'abord, LLM ensuite, mesure toujours**. Le scanner trouve les motifs de façon
+déterministe ; tu ne lis que les zones signalées (la sobriété en tokens fait partie de l'éco-conception) ;
 tu traites ce que le scanner ne voit pas ; tu corriges sans changer le comportement et tu mesures.
 
 Demande de l'utilisateur : $ARGUMENTS
@@ -31,24 +31,32 @@ les commandes (chaque appel Bash repart d'un shell neuf). Le shell est déjà à
   conversation. Une fonction : la localiser (`Grep "def nom|function nom|nom\s*\("`), scanner son
   fichier, ne lire que la fonction. Rien de précisé : tout le projet ; « mes changements », diff ou PR :
   `--changed [REF]`.
-- **Mode** : *corriger* (défaut pour « réduis / optimise / corrige ») · *audit seul* (« audit »,
-  « analyse », « sans modifier », `--audit`) : étapes 0-4 puis rapport, aucune modification ·
-  *revue de diff* (`--changed`) : seulement les nouveaux problèmes introduits.
-- Dossier de travail : `.greenskill/` (créé par `-o`). En mode *corriger*, écris-y un `.gitignore`
-  contenant `*` : baseline, snapshots, copies « avant » et pilotes de mesure ne sont jamais versionnés.
+- **Mode** :
+  - `$ARGUMENTS` vide (aucune demande explicite) ou « audit / analyse / sans modifier / `--audit` » →
+    *audit seul* (étapes 0-4 puis rapport, aucune modification ni écriture dans `.greenskill/` ; préciser
+    dans le rapport que le mode audit seul a été choisi par défaut et proposer d'appliquer les corrections
+    en fin de rapport) ;
+  - demande explicite (« réduis / optimise / corrige ») → *corriger* ;
+  - `--changed` (diff ou PR) → *revue de diff* (seulement les nouveaux problèmes introduits).
+- Dossier de travail : `.greenskill/` (créé par `--json-out` / `-o`). En mode *corriger* uniquement,
+  écris-y un `.gitignore` contenant `*` : baseline, snapshots, copies « avant » et pilotes de mesure ne
+  sont jamais versionnés.
 
-## 1. Scanner (déterministe, quelques ms)
+## 1. Scanner (déterministe)
 
 ```bash
-sh "${CLAUDE_SKILL_DIR}/scripts/run.sh" greenscan.py <PORTÉE> --format json -o .greenskill/baseline.json && sh "${CLAUDE_SKILL_DIR}/scripts/run.sh" greenscan.py <PORTÉE> --format brief --top 40
+# Mode corriger : baseline JSON + sortie brief en un seul passage
+sh "${CLAUDE_SKILL_DIR}/scripts/run.sh" greenscan.py <PORTÉE> --json-out .greenskill/baseline.json --format brief --top 40
 ```
-- Mode *audit seul* : n'écris rien sur disque, lance seulement la seconde commande (`--format brief`).
+- Mode *audit seul* : n'écris rien sur disque, lance sans `--json-out` (`greenscan.py <PORTÉE> --format brief --top 40`).
 - `<PORTÉE>` = chemins (défaut `.`), ou `--changed [REF]`. Ajoute `--exclude` pour les dossiers
   générés / vendored / tests de charge s'ils polluent.
 - Pas de `sh` (PowerShell) : `py -3 "${CLAUDE_SKILL_DIR}/scripts/greenscan.py" …` ; sinon `python3`, puis `python` (Python 3.10+).
 - Fiche d'une règle (pourquoi, correction, quand ne pas corriger) : `greenscan.py --explain GS501`
   - préfère-la à la lecture d'un fichier entier de règles.
-- Scanner en échec ou langage non couvert : le dire, et continuer avec l'étape 3 seule.
+- **Couverture** : si la ligne `couverture :` indique des langages non couverts (ou un score non
+  représentatif, < 50 %), dis-le explicitement dans le rapport et consacre l'étape 3 (revue IA) en priorité
+  aux fichiers de ces langages. Scanner en échec : le dire et continuer avec l'étape 3 seule.
 
 ## 2. Lire seulement ce qui est signalé
 
@@ -109,10 +117,12 @@ après et compte requêtes SQL / appels HTTP / octets (c'est rapide et c'est la 
 
 ## 7. Rapporter
 
-Score après : `greenscan.py <PORTÉE> --format json -o .greenskill/after.json` (champ `score` :
-grade A-G et valeur), puis rapport selon `references/report-template.md` : tableau (problème, règle,
+En mode *corriger*, calcule le score après : `greenscan.py <PORTÉE> --format json -o .greenskill/after.json`
+(champ `score` : grade A-G, valeur et `representative`). Rédige le rapport selon `references/report-template.md` :
+couverture du scanner (ne jamais afficher un grade nu si la couverture est < 50 %), tableau (problème, règle,
 fichier:ligne, correction, gain mesuré ou « non mesuré »), score avant → après, recommandations non
-appliquées, ce qui a été volontairement laissé et pourquoi. En français, concis.
+appliquées, ce qui a été volontairement laissé et pourquoi. En mode *audit seul* par défaut, précise
+qu'aucune modification n'a été effectuée et propose d'appliquer les corrections à la fin. En français, concis.
 
 ## Règles
 
