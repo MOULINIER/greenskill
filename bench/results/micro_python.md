@@ -1,0 +1,73 @@
+# GreenSkill · micro-cas
+
+Campagne 20261203T203803.648393Z. Médianes du noyau en ms. Énergie estimée à ±50 %.
+Mémoire peak_commit_mb en Mio. Le drapeau mythe provient du manifeste.
+
+| Cas | N | Bad (ms) | Good (ms) | Accélération | Ratio mémoire | Gain estimé (J) | Checksum | Mythe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| python/GS101-string-concat | 15000 | 5.581 | 4.44 | 1.257× | 1.012× | 2.871e-05 | OK | non |
+| python/GS101-string-concat | 65000 | 45.24 | 24.35 | 1.858× | 0.9871× | 0.207 | OK | non |
+| python/GS101-string-concat | 100000 | 129.3 | 34.01 | 3.801× | 1.009× | 0.9193 | OK | non |
+| python/GS102-list-membership | 4000 | 1.255 | 0.1667 | 7.527× | 1.031× | 1.393e-05 | OK | non |
+| python/GS102-list-membership | 360000 | 120.6 | 18.39 | 6.56× | 1.016× | 0.9859 | OK | non |
+| python/GS102-list-membership | 500000 | 179.4 | 27.78 | 6.46× | 0.988× | 1.443 | OK | non |
+| python/GS103-regex-catalogue | 30000 | 24.87 | 11.64 | 2.137× | 1.002× | 0.1179 | OK | non |
+| python/GS103-regex-catalogue | 105000 | 85.69 | 40.21 | 2.131× | 1.001× | 0.4446 | OK | non |
+| python/GS103-regex-catalogue | 170000 | 134.6 | 71.41 | 1.884× | 1.02× | 0.6108 | OK | non |
+| python/GS105-exhibit-room-join | 5000 | 3 | 0.4434 | 6.767× | 0.9731× | 0.04404 | OK | non |
+| python/GS105-exhibit-room-join | 250000 | 136.9 | 25.74 | 5.319× | 1.033× | 1.094 | OK | non |
+| python/GS105-exhibit-room-join | 350000 | 199 | 37.21 | 5.347× | 1.014× | 1.525 | OK | non |
+| python/GS106-sort-for-minimum | 30000 | 5.997 | 2.232 | 2.687× | 1.058× | 0.04409 | OK | non |
+| python/GS106-sort-for-minimum | 640000 | 162.3 | 51.46 | 3.155× | 1.164× | 1.181 | OK | non |
+| python/GS106-sort-for-minimum | 1000000 | 241.8 | 81.25 | 2.976× | 1.19× | 1.698 | OK | non |
+| python/GS110-decimal-context | 20000 | 16.63 | 5.434 | 3.06× | 1.013× | 0.1033 | OK | non |
+| python/GS110-decimal-context | 200000 | 206.3 | 76.49 | 2.697× | 0.9829× | 1.081 | OK | non |
+| python/GS110-decimal-context | 350000 | 300.8 | 137.3 | 2.191× | 1.002× | 1.624 | OK | non |
+| python/GS111-route-count | 30 | 6.602 | 0.0401 | 164.6× | 1.002× | 0.0588 | OK | non |
+| python/GS111-route-count | 240 | 63.26 | 0.0637 | 993.1× | 1.007× | 0.6027 | OK | non |
+| python/GS111-route-count | 450 | 111.9 | 0.0776 | 1442× | 1× | 1.058 | OK | non |
+| python/GS113-deepcopy | 800 | 3.773 | 0.0923 | 40.88× | 1.01× | 0.02947 | OK | non |
+| python/GS113-deepcopy | 14000 | 64.74 | 1.798 | 35.99× | 1.077× | 0.5903 | OK | non |
+| python/GS113-deepcopy | 24000 | 115 | 4.467 | 25.75× | 1.056× | 1.08 | OK | non |
+| python/GS114-list-copy | 1000 | 0.6989 | 0.0647 | 10.8× | 1.046× | 3.869e-05 | OK | non |
+| python/GS114-list-copy | 8500 | 47.67 | 0.5051 | 94.38× | 1.109× | 0.4266 | OK | non |
+| python/GS114-list-copy | 15000 | 157.2 | 1.004 | 156.6× | 1.115× | 1.472 | OK | non |
+| python/GS115-list-queue | 8000 | 4.708 | 0.791 | 5.952× | 0.9946× | 0.02944 | OK | non |
+| python/GS115-list-queue | 23000 | 34.66 | 2.476 | 14× | 0.9775× | 0.3091 | OK | non |
+| python/GS115-list-queue | 42000 | 111.2 | 4.267 | 26.07× | 0.9778× | 1.017 | OK | non |
+| python/GS201-file-stream | 20000 | 1.132 | 2.189 | 0.5173× | 1.223× | -0.01458 | OK | oui |
+| python/GS201-file-stream | 1100000 | 89.7 | 108.9 | 0.8238× | 11.52× | -0.1783 | OK | oui |
+| python/GS201-file-stream | 1700000 | 132.9 | 168 | 0.7911× | 18.12× | -0.1981 | OK | oui |
+| python/GS203-materialized-sum | 30000 | 2.012 | 2.279 | 0.883× | 1.121× | -0.01461 | OK | non |
+| python/GS203-materialized-sum | 700000 | 66.11 | 55.23 | 1.197× | 1.343× | 0.1029 | OK | non |
+| python/GS203-materialized-sum | 1300000 | 118.1 | 101.2 | 1.167× | 1.351× | 0.2086 | OK | non |
+| python/GS301-reopen-config | 120 | 16.33 | 0.1489 | 109.7× | 0.9817× | 0.1471 | OK | non |
+| python/GS301-reopen-config | 1100 | 144.3 | 0.2283 | 632.2× | 1.02× | 1.368 | OK | non |
+| python/GS301-reopen-config | 1450 | 197.5 | 0.2557 | 772.5× | 0.9733× | 1.868 | OK | non |
+| python/GS304-eager-logging | 25000 | 13.52 | 2.687 | 5.033× | 1.004× | 0.1032 | OK | non |
+| python/GS304-eager-logging | 320000 | 173.8 | 36.83 | 4.719× | 1.008× | 1.297 | OK | non |
+| python/GS304-eager-logging | 470000 | 263.2 | 55.12 | 4.776× | 0.999× | 1.952 | OK | non |
+| python/GS401-http-batch | 8 | 22.75 | 3.487 | 6.523× | 0.9923× | 0.01585 | OK | non |
+| python/GS401-http-batch | 24 | 64.27 | 3.514 | 18.29× | 0.988× | 0.1646 | OK | non |
+| python/GS401-http-batch | 48 | 128.9 | 3.521 | 36.61× | 0.9909× | 0.2122 | OK | non |
+| python/GS404-http-keepalive | 8 | 27.41 | 22.02 | 1.245× | 1.009× | 0.1034 | OK | non |
+| python/GS404-http-keepalive | 24 | 92.42 | 63.15 | 1.464× | 1.019× | 0.2212 | OK | non |
+| python/GS404-http-keepalive | 48 | 183.9 | 127.5 | 1.442× | 1.005× | 0.574 | OK | non |
+| python/GS501-sqlite-n-plus-one | 100 | 0.3317 | 0.1585 | 2.093× | 1.133× | 0.01468 | OK | non |
+| python/GS501-sqlite-n-plus-one | 14500 | 53.49 | 28.06 | 1.906× | 1.095× | 0.2508 | OK | non |
+| python/GS501-sqlite-n-plus-one | 22000 | 84.64 | 43.92 | 1.927× | 1.171× | 0.3698 | OK | non |
+| python/GS503-sqlite-aggregation | 30000 | 8.954 | 1.707 | 5.246× | 1.308× | 0.07368 | OK | non |
+| python/GS503-sqlite-aggregation | 480000 | 149.8 | 27.61 | 5.425× | 3.232× | 1.206 | OK | non |
+| python/GS503-sqlite-aggregation | 680000 | 226.5 | 40.83 | 5.548× | 3.512× | 1.791 | OK | non |
+| python/GS504-sqlite-batch-insert | 12 | 70.28 | 1.299 | 54.1× | 1.009× | 0.03221 | OK | non |
+| python/GS504-sqlite-batch-insert | 48 | 61.25 | 1.305 | 46.95× | 0.9975× | 0.1048 | OK | non |
+| python/GS504-sqlite-batch-insert | 96 | 124 | 1.424 | 87.1× | 0.9979× | 0.1658 | OK | non |
+| python/GS507-sqlite-connection | 60 | 28.52 | 5.248 | 5.435× | 0.9992× | 0.2206 | OK | non |
+| python/GS507-sqlite-connection | 380 | 235.1 | 36.97 | 6.361× | 1.026× | 1.943 | OK | non |
+| python/GS507-sqlite-connection | 600 | 335.7 | 57.62 | 5.826× | 1.003× | 2.604 | OK | non |
+| python/GS701-spin-polling | 15 | 30.65 | 15.79 | 1.941× | 0.996× | 0.2788 | OK | non |
+| python/GS701-spin-polling | 50 | 62.45 | 50.75 | 1.231× | 1.002× | 0.5717 | OK | non |
+| python/GS701-spin-polling | 100 | 108.9 | 100.8 | 1.081× | 1.006× | 1.026 | OK | non |
+| python/GS901-batched-captions | 8 | 24.49 | 4.104 | 5.968× | 0.9969× | 0.04488 | OK | non |
+| python/GS901-batched-captions | 24 | 71.74 | 3.878 | 18.5× | 1.002× | 0.1501 | OK | non |
+| python/GS901-batched-captions | 48 | 139.7 | 4.103 | 34.06× | 0.9857× | 0.3539 | OK | non |

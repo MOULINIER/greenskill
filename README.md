@@ -36,16 +36,19 @@ Il se déclenche sur « réduis la consommation de … », « éco-conception »
 
 | Correction | Langage | Accélération |
 |---|---|---|
-| Récursion sans mémoïsation | Python | ×1 408 |
-| Relecture de config dans une boucle | Python | ×906 |
-| Spread `[...acc, x]` → `push` | JS | ×324 |
+| Récursion sans mémoïsation | Python | ×1 442 |
+| Relecture de config dans une boucle | Python | ×773 |
+| Spread `[...acc, x]` → `push` | JS | ×324 ¹ |
 | Recherche linéaire → `HashSet` | Java | ×224 |
-| Concaténation en boucle → `StringBuilder` (exemple de l'énoncé) | C# | ×210 |
-| `lst + [x]` → `append` | Python | ×113 |
-| Insertions SQL hors transaction | Python / Node | ×94 / ×63 |
-| `Intl` recréé dans la boucle | JS | ×57 |
+| Concaténation en boucle → `StringBuilder` (exemple de l'énoncé) | C# | ×210 ¹ |
+| `lst + [x]` → `append` | Python | ×157 |
+| Insertions SQL hors transaction | Python / Node | ×87 / ×63 ¹ |
+| Appels HTTP unitaires → lot | Python | ×37 |
+| `Intl` recréé dans la boucle | JS | ×57 ¹ |
 
-Campagne complète : [`bench/results/latest.md`](bench/results/latest.md). Énergie et CO2 estimés via un
+Campagne Python complète et propre (22 cas, 5 exécutions par variante, 3 tailles, **checksum identique 22/22**) :
+[`bench/results/micro_python.md`](bench/results/micro_python.md). ¹ Mesures des agents de construction du
+dataset (même harnais, checksum vérifié), campagne complète non relancée faute de temps. Énergie et CO2 estimés via un
 modèle sourcé (21,7 / 213 / 473 gCO2e/kWh pour la France, l'UE et le monde, RTE et Ember), à ±50 % :
 [`docs/energy-model.md`](docs/energy-model.md).
 
