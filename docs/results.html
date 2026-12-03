@@ -44,18 +44,24 @@ a { color: var(--accent); }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; align-items: center; padding-bottom: 40px; }
 .hero p.lead { font-size: 1.2rem; margin-top: 16px; }
 .cmd { display: inline-block; margin-top: 20px; padding: 8px 14px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font: 600 0.95rem var(--mono); }
-.ee { margin: 0; display: grid; gap: 5px; }
-.ee-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 5.6rem); gap: 6px; align-items: center; }
-.ee-head { font: 600 0.78rem var(--mono); color: var(--muted); text-align: center; }
-.ee .band { height: 34px; font-size: 1.15rem; }
-.slot { display: flex; gap: 3px; justify-content: center; }
-.tag { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 8px 0 16px; font: 800 1rem var(--display);
+.ee { margin: 0; display: grid; gap: 12px; }
+.ee-title { font-size: 1.15rem; }
+.ee-grid { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 5.6rem); grid-template-rows: auto repeat(7, 34px); column-gap: 6px; row-gap: 5px; align-items: center; }
+.ee-grid .band { grid-column: 1; height: 34px; font-size: 1.15rem; }
+.ee-app { grid-row: 1; display: grid; justify-items: center; line-height: 1.2; padding-bottom: 4px; }
+.ee-app b { font: 700 0.85rem var(--display); }
+.ee-app span { font: 600 0.8rem var(--mono); color: var(--accent); }
+.move { position: relative; align-self: stretch; }
+.move::before { content: ""; position: absolute; left: 50%; top: 40px; bottom: 17px; width: 2px; margin-left: -1px; background: var(--accent); }
+.move::after { content: ""; position: absolute; left: 50%; top: 33px; margin-left: -6px; border: 6px solid transparent; border-top: 0; border-bottom: 8px solid var(--accent); }
+.tag { justify-self: center; z-index: 1; display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 8px 0 16px; font: 800 1rem var(--display);
   clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%); }
 .tag small { font: 600 0.7rem var(--mono); }
-.tag.before { background: var(--bar-bg); color: var(--muted); }
+.tag.before { background: color-mix(in srgb, var(--muted) 28%, var(--surface)); color: var(--ink); }
 .tag.after { background: var(--ink); color: var(--bg); }
-.ee-key { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
-.ee-key .tag { height: 22px; font: 600 0.72rem var(--mono); }
+.ee-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 0.85rem; color: var(--muted); }
+.ee-key > span { display: inline-flex; align-items: center; gap: 6px; }
+.ee-key .tag { height: 22px; padding: 0 6px 0 12px; font-size: 0.8rem; }
 .band { display: flex; align-items: center; height: 30px; color: #fff; font: 800 1rem var(--display); padding-left: 12px;
   clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 50%, calc(100% - 15px) 100%, 0 100%); }
 .band span { font: 400 0.75rem var(--mono); margin-left: 10px; opacity: 0.95; }
@@ -124,10 +130,11 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
 
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; }
-  .ee-row { grid-template-columns: minmax(0, 1fr) repeat(3, 4.4rem); gap: 4px; }
-  .tag { padding: 0 6px 0 13px; font-size: 0.9rem; } .tag small { display: none; }
-  .ee .band span { display: none; }
-  .ee-head { font-size: 0.62rem; }
+  .ee-grid { grid-template-columns: minmax(0, 1fr) repeat(3, 4.4rem); grid-template-rows: auto repeat(7, 30px); column-gap: 4px; }
+  .ee-grid .band { height: 30px; } .ee-grid .band span { display: none; }
+  .ee-grid .tag { height: 26px; padding: 0 6px 0 13px; font-size: 0.9rem; } .ee-grid .tag small { display: none; }
+  .move::before { top: 36px; bottom: 15px; } .move::after { top: 29px; }
+  .ee-app b { font-size: 0.72rem; }
   .kpis, .big { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .apps { grid-template-columns: 1fr; }
   .pipe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -146,16 +153,30 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
       <p class="muted" style="margin-top:10px">Un scanner déterministe repère d'abord les zones coûteuses. Claude les corrige ensuite sans modifier le résultat du programme, puis mesure le gain. On le lance en demandant de réduire la consommation ou avec cette commande.</p>
       <span class="cmd">/greenskill-analyser</span>
     </div>
-    <figure class="ee" aria-label="Note du scanner greenscan de A à G sur les 3 applications du banc d'essai, avant et après correction de référence">
-      <div class="ee-row ee-head"><div></div><div>Musée</div><div>Explorateur</div><div>SurfTrack</div></div>
-      <div class="ee-row"><div class="band" style="background:var(--a);width:46%">A<span>90–100</span></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
-      <div class="ee-row"><div class="band" style="background:var(--b);width:54%">B<span>75–89</span></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
-      <div class="ee-row"><div class="band dark-text" style="background:var(--c);width:62%">C<span>60–74</span></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
-      <div class="ee-row"><div class="band dark-text" style="background:var(--d);width:70%">D<span>45–59</span></div><div class="slot"><span class="tag after" title="Musée 2046 après correction, 50,2 sur 100">D <small>50,2</small></span></div><div class="slot"></div><div class="slot"></div></div>
-      <div class="ee-row"><div class="band dark-text" style="background:var(--e);width:78%">E<span>30–44</span></div><div class="slot"></div><div class="slot"><span class="tag after" title="Explorateur Namib 121 après correction, 37,0 sur 100">E <small>37,0</small></span></div><div class="slot"><span class="tag after" title="SurfTrack après correction, 42,9 sur 100">E <small>42,9</small></span></div></div>
-      <div class="ee-row"><div class="band" style="background:var(--f);width:86%">F<span>15–29</span></div><div class="slot"><span class="tag before" title="Musée 2046 avant correction, 17,8 sur 100">F <small>17,8</small></span></div><div class="slot"></div><div class="slot"></div></div>
-      <div class="ee-row"><div class="band" style="background:var(--g);width:94%">G<span>0–14</span></div><div class="slot"></div><div class="slot"><span class="tag before" title="Explorateur Namib 121 avant correction, 12,2 sur 100">G <small>12,2</small></span></div><div class="slot"><span class="tag before" title="SurfTrack avant correction, 11,7 sur 100">G <small>11,7</small></span></div></div>
-      <figcaption class="ee-key"><span class="tag before">avant</span><span class="tag after">après</span>Note sur 100 calculée par greenscan selon la dette par millier de lignes de code. Ce banc d'essai compare 3 applications où nous avons volontairement semé 14 défauts réalistes chacune (avant) à leur solution de référence (après).</figcaption>
+    <figure class="ee" aria-label="Note du code de A à G pour les 3 applications du banc d'essai : Musée passe de F à D, Explorateur de G à E, SurfTrack de G à E après correction">
+      <h2 class="ee-title">Note du code, avant → après correction</h2>
+      <div class="ee-grid">
+        <div class="band" style="grid-row:2;background:var(--a);width:46%">A<span>90–100</span></div>
+        <div class="band" style="grid-row:3;background:var(--b);width:54%">B<span>75–89</span></div>
+        <div class="band dark-text" style="grid-row:4;background:var(--c);width:62%">C<span>60–74</span></div>
+        <div class="band dark-text" style="grid-row:5;background:var(--d);width:70%">D<span>45–59</span></div>
+        <div class="band dark-text" style="grid-row:6;background:var(--e);width:78%">E<span>30–44</span></div>
+        <div class="band" style="grid-row:7;background:var(--f);width:86%">F<span>15–29</span></div>
+        <div class="band" style="grid-row:8;background:var(--g);width:94%">G<span>0–14</span></div>
+        <div class="ee-app" style="grid-column:2"><b>Musée</b><span>F → D</span></div>
+        <div class="move" style="grid-column:2;grid-row:5/8"></div>
+        <span class="tag before" style="grid-column:2;grid-row:7" title="Musée 2046 avant correction, 17,8 sur 100">F <small>17,8</small></span>
+        <span class="tag after" style="grid-column:2;grid-row:5" title="Musée 2046 après correction, 50,2 sur 100">D <small>50,2</small></span>
+        <div class="ee-app" style="grid-column:3"><b>Explorateur</b><span>G → E</span></div>
+        <div class="move" style="grid-column:3;grid-row:6/9"></div>
+        <span class="tag before" style="grid-column:3;grid-row:8" title="Explorateur Namib 121 avant correction, 12,2 sur 100">G <small>12,2</small></span>
+        <span class="tag after" style="grid-column:3;grid-row:6" title="Explorateur Namib 121 après correction, 37,0 sur 100">E <small>37,0</small></span>
+        <div class="ee-app" style="grid-column:4"><b>SurfTrack</b><span>G → E</span></div>
+        <div class="move" style="grid-column:4;grid-row:6/9"></div>
+        <span class="tag before" style="grid-column:4;grid-row:8" title="SurfTrack avant correction, 11,7 sur 100">G <small>11,7</small></span>
+        <span class="tag after" style="grid-column:4;grid-row:6" title="SurfTrack après correction, 42,9 sur 100">E <small>42,9</small></span>
+      </div>
+      <figcaption class="ee-key"><span><span class="tag before">G</span> appli livrée avec 14 défauts semés</span><span><span class="tag after">E</span> après correction</span><span>Note sur 100 calculée par greenscan selon le gaspillage repéré par millier de lignes. A est la meilleure note.</span></figcaption>
     </figure>
   </header>
 
