@@ -11,3 +11,6 @@
   regex grep/awk, ni correction, ni mesure, ni dataset, ni SARIF. Référence méthodo : DR. GREENS (arXiv 2026,
   Python seul, 258 réparations mesurées). Décision : la KB mappe chaque règle sur les linters existants
   (`refs.linters`) pour montrer l'interopérabilité plutôt que la réinvention.
+- 2026-12-03 21:15 — Limite d'usage atteinte : scanner figé à l'état de l'agent (P=100 %, R=91,2 %, 0/45 pièges),
+  A/B réduit à 1 répétition (3 applis × 3 conditions) pour tenir 22h30. Validation externe ajoutée sur les
+  fichiers pièges de skill-nr (INR) : 8/11 écarts « ressources », 0 FP.
