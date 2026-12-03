@@ -106,7 +106,11 @@ Ce que nous en retenons, sans enjoliver :
 
 Python 3.10+, **bibliothèque standard uniquement**, 12 langages (Python, JS, TS, Java, C#, Go, PHP, SQL, HTML,
 CSS, Dockerfile, assets), lexer qui ignore commentaires et chaînes, analyse de portée (boucles, types
-inférés) et niveaux de confiance.
+inférés) et niveaux de confiance. Il calcule la **couverture** réelle du code dans la portée analysée : si
+des langages non supportés représentent plus de 50 % des LOC de code, le score est marqué *non représentatif*
+au lieu d'afficher une note trompeuse, et la revue LLM guidée (`references/llm-checklist.md`, qui inclut une
+section dédiée **natif et temps réel** pour C, C++, Rust, moteurs de jeu et embarqué) prend le relais sur
+ces fichiers.
 
 ```sh
 # Via le lanceur multiplateforme (Linux, macOS, Git Bash Windows) :

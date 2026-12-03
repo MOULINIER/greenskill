@@ -112,7 +112,8 @@ Les IDs sont **stables** : on peut en ajouter (GS116, GS611…) mais jamais renu
   "tool": "greenscan", "version": "1.0.0",
   "root": "chemin/analysé",
   "stats": {"files": 12, "loc": 3400, "duration_ms": 180, "languages": {"python": 5}},
-  "score": {"grade": "C", "value": 61.5, "debt_points": 42, "per_kloc": 12.3},
+  "coverage": {"supported_loc": 3400, "unsupported_loc": 0, "ratio": 1.0, "unsupported_by_ext": {}},
+  "score": {"grade": "C", "value": 61.5, "debt_points": 42, "per_kloc": 12.3, "representative": true},
   "findings": [
     {
       "rule": "GS101", "title": "Concaténation de chaînes dans une boucle",

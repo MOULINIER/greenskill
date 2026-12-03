@@ -67,6 +67,35 @@ déterministe quand elle suffit.
 `Dockerfile` (image de base lourde, pas de multi-stage), `DEBUG=True`, `NODE_ENV` absent, sourcemaps
 servies, logs en niveau `debug` en production.
 
+## 7. Natif et temps réel (C, C++, Rust, moteurs de jeu, embarqué)
+
+**Chemin chaud d'abord.** Localiser la boucle de frame (`while (!glfwWindowShouldClose`, `SDL_PollEvent`,
+`tick(`, `update(`, `render(`, `draw(`, `step(`, `fixedUpdate`), les callbacks temps réel (audio, réseau,
+interruptions) et les passes de rendu/physique. Un coût négligeable à l'initialisation devient critique
+à 60-144 Hz ou sur batterie.
+
+| Thème | Chercher (`Grep`) | Question | Correction type |
+|---|---|---|---|
+| Allocations tas par frame (LLM-alloc) | `\bnew\s+`, `\bmalloc\s*\(`, `\bcalloc\s*\(`, `make_shared`, `make_unique`, `std::vector<`, `std::string\s+\w+`, `Vec::new`, `String::from`, `format!\(`, `Box::new` dans la boucle de frame | alloue-t-on et libère-t-on à chaque image / itération ? fragmentation ou pression allocateur ? | buffers membres réutilisés (`clear()` conserve la capacité), arène/pool par frame, `std::string_view` / `&str`, tableau pile (`std::array` / `SmallVec`) |
+| Copies inutiles (LLM-copy) | `std::(vector\|string\|map\|unordered_map\|shared_ptr)\s+[a-zA-Z_]` (paramètres sans `&`), `for\s*\(\s*(const\s+)?auto\s+[a-zA-Z_]`, `\.clone\(\)`, `\.to_vec\(\)`, `\.to_string\(\)`, `\.to_owned\(\)` en boucle | objet lourd copié à chaque appel ou itération ? compteur atomique `shared_ptr` incrémenté en boucle ? | `const T&`, `const auto&`, `std::span` / `std::string_view`, emprunts Rust `&[T]` / `&str` / `Cow`, `std::move` |
+| Conteneurs inadaptés (LLM-container) | `std::map<`, `std::set<`, `std::list<`, `push_back\|emplace_back` sans `reserve\(`, `\.erase\(` dans une boucle sur `vector`, `Vec::remove\(` en boucle | besoin réel d'ordre trié ? cache-misses sur nœuds chaînés ? réallocations répétées ou décalages O(n²) ? | `std::unordered_map` / table plate (`flat_hash_map`, `FxHashMap`), `std::vector` contigu au lieu de `std::list`, `reserve()` / `Vec::with_capacity()`, idiome erase-remove / `swap_remove` / `retain` |
+| E/S et logs à chaud (GS301/GS302/GS304) | `std::endl`, `std::cout`, `std::cerr`, `printf\(`, `fprintf\(`, `SPDLOG_`, `std::ifstream`, `fopen\(`, `println!`, `eprintln!`, `File::create` sans `BufWriter` | flush système à chaque ligne (`std::endl`) ? log ou lecture fichier exécuté à chaque frame ? verrou stdout pris par élément ? | `'\n'` au lieu de `std::endl`, désactiver/échantillonner les logs par frame, précharger hors boucle, `stdout().lock()` + `BufWriter` en Rust |
+| Synchronisation CPU/GPU et verrous (LLM-sync) | `vkQueueWaitIdle`, `vkDeviceWaitIdle`, `vkWaitForFences`, `glFinish`, `glFlush`, `glReadPixels`, `std::mutex`, `lock_guard`, `unique_lock`, `\.lock\(\)`, `Arc::clone` en boucle | le CPU attend-il la fin du GPU à chaque frame (stall pipeline) ? verrou acquis par élément ? churn atomique `Arc` ? | frames en vol (double/triple buffering, fence par frame-in-flight sans `WaitIdle`), staging asynchrone, verrouiller par lot ou données locales au thread, passer `&T` au lieu de cloner `Arc` |
+| Attente active et polling (GS701/LLM-idle) | `while\s*\(\s*!?\w+\s*\)\s*(\{\s*\}\|;)`, `sleep_for`, `usleep\(`, `Sleep\(`, `glfwPollEvents`, `SDL_PollEvent`, `VK_PRESENT_MODE_IMMEDIATE_KHR`, `glfwSwapInterval\s*\(\s*0` | spin CPU à 100 % ? boucle de rendu non bornée sans vsync ou active quand la fenêtre est minimisée ? | `std::condition_variable` / futex / événements bloquants (`glfwWaitEvents` fenêtre minimisée), activer vsync (`FIFO`/`MAILBOX`) ou plafonner les FPS |
+| Gaspillage GPU / rendu (LLM-gpu) | `vkCmdBindPipeline`, `vkCmdBindDescriptorSets`, `glUseProgram`, `glBindTexture`, `glBufferData`, `vkMapMemory`, `memcpy` dans la boucle de rendu | changements d'état redondants ? buffers statiques renvoyés au GPU chaque frame ? géométrie hors champ ou lointaine rendue sans culling/LOD ? overdraw important ? | trier les draw calls par pipeline/matériau, dirty flag sur les buffers (upload seulement si modifié), frustum culling, LOD, tri front-to-back / depth pre-pass |
+| Threads créés par tâche (GS703) | `std::thread\s*\(`, `pthread_create`, `std::async`, `thread::spawn` dans une boucle ou par requête/frame | coût de création/destruction noyau répété ? sursouscription CPU ? | thread pool persistant / job system (`rayon`, pool borné au nombre de cœurs) |
+| Drapeaux de build et profil (GS802/LLM-build) | `CMAKE_BUILD_TYPE`, `-O0`, `-O2`, `-O3`, `-flto`, `\[profile\.release\]`, `VK_LAYER_KHRONOS_validation` | mesure ou déploiement en build Debug ? optimisations/LTO absents ? couches de validation actives en release ? | compiler et mesurer en Release (`-O2`/`-O3` + LTO, `cargo build --release` avec `lto = "thin"`), désactiver les layers de validation et asserts coûteux hors Debug |
+
+**Comment mesurer en natif / temps réel** (ne jamais mesurer un binaire Debug) :
+- **CPU et compteurs matériels** : `perf stat <cmd>` (cycles, instructions, IPC, `cache-misses`, `branch-misses`),
+  `perf record -g <cmd> && perf report` (Linux), `cargo flamegraph` (Rust).
+- **Allocations et pic mémoire** : `heaptrack <cmd>`, `valgrind --tool=massif <cmd>` (courbe tas),
+  `/proc/self/status` (`VmHWM` pic RSS, `VmRSS`).
+- **Benchmarks CLI reproductibles** : `hyperfine` ou `greenbench.py cmd` sur des binaires Release à sortie
+  identique vérifiée.
+- **Temps réel / GPU / frame time** : **Tracy** (zones CPU/GPU frame par frame, comptage des allocations) et
+  **RenderDoc** (capture d'une frame : nombre de draw calls, binds redondants, uploads buffers, overdraw).
+
 ## Ce qu'on ne signale PAS
 
 - Code froid (initialisation, script ponctuel, test) sauf coût démesuré.

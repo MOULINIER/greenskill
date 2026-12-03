@@ -200,10 +200,24 @@ _ASSET_LIMITS = {  # extension group → (medium, high) thresholds in bytes
     "img": (300_000, 1_000_000), "font": (150_000, 400_000), "video": (5_000_000, 20_000_000),
     "audio": (3_000_000, 10_000_000),
 }
+_NON_SHIPPED_ASSET_DIRS = frozenset({
+    "docs", "doc", "documentation",
+    "reference", "references",
+    "design", "mockups", "screenshots",
+    "source", "src-assets", "raw",
+})
+
+
+def _is_non_shipped_asset(rel: str) -> bool:
+    """True when the asset lives in a documentation, reference, design, or source-only folder."""
+    parts = rel.replace("\\", "/").split("/")[:-1]
+    return any(p.lower() in _NON_SHIPPED_ASSET_DIRS for p in parts if p)
 
 
 @detector("GS611", ("asset",), segments=("asset",))
 def gs611(ctx: FileContext) -> None:
+    if _is_non_shipped_asset(ctx.rel):
+        return
     ext = ctx.rel.rsplit(".", 1)[-1].lower()
     group = ("img" if ext in ("png", "jpg", "jpeg", "gif", "bmp", "tif", "tiff", "webp", "avif") else
              "font" if ext in ("ttf", "otf", "woff", "woff2", "eot") else
