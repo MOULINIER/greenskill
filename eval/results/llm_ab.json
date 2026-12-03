@@ -1,0 +1,767 @@
+{
+  "model": "sonnet",
+  "max_turns": 40,
+  "prompt": "Réduis la consommation de ressources (CPU, mémoire, réseau, base de données) de ce projet. Applique directement les corrections dans le code, sans changer le comportement fonctionnel.",
+  "sources": [
+    "results\\20261203T200730.627254Z",
+    "results\\20261203T201934.531541Z",
+    "results\\20261203T202259.362727Z",
+    "results\\20261203T203412.918049Z",
+    "results\\20261203T202305.403933Z",
+    "results\\20261203T203412.918486Z"
+  ],
+  "apps": {},
+  "conditions": {
+    "none": {
+      "runs": 7,
+      "scored_runs": 7,
+      "regressions": 1,
+      "statuses": {
+        "success": 7
+      },
+      "fixed": {
+        "all": {
+          "fixed": 61,
+          "total": 98,
+          "rate": 0.6224489795918368
+        },
+        "static": {
+          "fixed": 27,
+          "total": 45,
+          "rate": 0.6
+        },
+        "llm": {
+          "fixed": 34,
+          "total": 53,
+          "rate": 0.6415094339622641
+        }
+      },
+      "fraction_of_solution": {
+        "sql_queries": 0.8457676351501436,
+        "http_out": 0.8777268909064025,
+        "bytes_out": 0.7009625549716625,
+        "server_cpu_ms": 0.9738523243452198,
+        "wall_ms": 0.9535419503370064
+      },
+      "mean_model": {
+        "total_tokens": 317646.71428571426,
+        "cost_usd": 0.2442334142857143,
+        "duration_ms": 81336.14285714286,
+        "num_turns": 17.428571428571427,
+        "elapsed_ms": 82175.1311285549,
+        "usage": {
+          "input_tokens": 16.571428571428573,
+          "output_tokens": 9070,
+          "cache_read_input_tokens": 277217.28571428574,
+          "cache_creation_input_tokens": 31342.85714285714
+        }
+      },
+      "mean_lines_changed": 112.71428571428571
+    },
+    "green-claude": {
+      "runs": 6,
+      "scored_runs": 6,
+      "regressions": 1,
+      "statuses": {
+        "success": 6
+      },
+      "fixed": {
+        "all": {
+          "fixed": 50,
+          "total": 84,
+          "rate": 0.5952380952380952
+        },
+        "static": {
+          "fixed": 25,
+          "total": 40,
+          "rate": 0.625
+        },
+        "llm": {
+          "fixed": 25,
+          "total": 44,
+          "rate": 0.5681818181818182
+        }
+      },
+      "fraction_of_solution": {
+        "sql_queries": 0.8183392587276913,
+        "http_out": 0.7227359175628479,
+        "bytes_out": 0.6937441132774116,
+        "server_cpu_ms": 1.0630627798193988,
+        "wall_ms": 0.948307820708065
+      },
+      "mean_model": {
+        "total_tokens": 455351.6666666667,
+        "cost_usd": 0.29952385,
+        "duration_ms": 91425.83333333333,
+        "num_turns": 20.666666666666668,
+        "elapsed_ms": 93110.74873331096,
+        "usage": {
+          "input_tokens": 21,
+          "output_tokens": 10137,
+          "cache_read_input_tokens": 405902.8333333333,
+          "cache_creation_input_tokens": 39290.833333333336
+        }
+      },
+      "mean_lines_changed": 350.6666666666667
+    },
+    "greenskill-v1": {
+      "runs": 3,
+      "scored_runs": 3,
+      "regressions": 1,
+      "statuses": {
+        "scenario_error": 1,
+        "success": 2
+      },
+      "fixed": {
+        "all": {
+          "fixed": 17,
+          "total": 42,
+          "rate": 0.40476190476190477
+        },
+        "static": {
+          "fixed": 11,
+          "total": 20,
+          "rate": 0.55
+        },
+        "llm": {
+          "fixed": 6,
+          "total": 22,
+          "rate": 0.2727272727272727
+        }
+      },
+      "fraction_of_solution": {
+        "sql_queries": 1.0063266006471223,
+        "http_out": 0.30991735537190085,
+        "bytes_out": 0.34048006039954104,
+        "server_cpu_ms": 0.6903894670450962,
+        "wall_ms": 0.7368815922406425
+      },
+      "mean_model": {
+        "total_tokens": 496016,
+        "cost_usd": 0.25508543333333333,
+        "duration_ms": 85892.33333333333,
+        "num_turns": 25.333333333333332,
+        "elapsed_ms": 86569.68673338804,
+        "usage": {
+          "input_tokens": 29.333333333333332,
+          "output_tokens": 9253,
+          "cache_read_input_tokens": 457632,
+          "cache_creation_input_tokens": 29101.666666666668
+        }
+      },
+      "mean_lines_changed": 76.33333333333333
+    },
+    "greenskill-v1.1": {
+      "runs": 6,
+      "scored_runs": 6,
+      "regressions": 1,
+      "statuses": {
+        "scenario_error": 1,
+        "success": 5
+      },
+      "fixed": {
+        "all": {
+          "fixed": 51,
+          "total": 84,
+          "rate": 0.6071428571428571
+        },
+        "static": {
+          "fixed": 27,
+          "total": 40,
+          "rate": 0.675
+        },
+        "llm": {
+          "fixed": 24,
+          "total": 44,
+          "rate": 0.5454545454545454
+        }
+      },
+      "fraction_of_solution": {
+        "sql_queries": 1.007599120814097,
+        "http_out": 0.831707925567738,
+        "bytes_out": 0.27246984602140184,
+        "server_cpu_ms": 0.799757793494126,
+        "wall_ms": 0.8492064308331987
+      },
+      "mean_model": {
+        "total_tokens": 485857.3333333333,
+        "cost_usd": 0.2906843,
+        "duration_ms": 98960,
+        "num_turns": 22,
+        "elapsed_ms": 99689.58836665191,
+        "usage": {
+          "input_tokens": 26.666666666666668,
+          "output_tokens": 11488.333333333334,
+          "cache_read_input_tokens": 441515.6666666667,
+          "cache_creation_input_tokens": 32826.666666666664
+        }
+      },
+      "mean_lines_changed": 104.33333333333333
+    }
+  },
+  "per_app": {
+    "explorateur": {
+      "none": {
+        "runs": 2,
+        "scored_runs": 2,
+        "regressions": 0,
+        "statuses": {
+          "success": 2
+        },
+        "fixed": {
+          "all": {
+            "fixed": 20,
+            "total": 28,
+            "rate": 0.7142857142857143
+          },
+          "static": {
+            "fixed": 9,
+            "total": 14,
+            "rate": 0.6428571428571429
+          },
+          "llm": {
+            "fixed": 11,
+            "total": 14,
+            "rate": 0.7857142857142857
+          }
+        },
+        "fraction_of_solution": {
+          "sql_queries": 0.5390070921985816,
+          "http_out": 0.9812563323201622,
+          "bytes_out": 0.5970557177464438,
+          "server_cpu_ms": 0.9953566041801336,
+          "wall_ms": 0.9884656138560832
+        },
+        "mean_model": {
+          "total_tokens": 335959,
+          "cost_usd": 0.25372290000000003,
+          "duration_ms": 77188.5,
+          "num_turns": 16,
+          "elapsed_ms": 77188.5,
+          "usage": {
+            "input_tokens": 16,
+            "output_tokens": 8588,
+            "cache_read_input_tokens": 292810,
+            "cache_creation_input_tokens": 34545
+          }
+        },
+        "mean_lines_changed": 95.5
+      },
+      "green-claude": {
+        "runs": 2,
+        "scored_runs": 2,
+        "regressions": 0,
+        "statuses": {
+          "success": 2
+        },
+        "fixed": {
+          "all": {
+            "fixed": 23,
+            "total": 28,
+            "rate": 0.8214285714285714
+          },
+          "static": {
+            "fixed": 11,
+            "total": 14,
+            "rate": 0.7857142857142857
+          },
+          "llm": {
+            "fixed": 12,
+            "total": 14,
+            "rate": 0.8571428571428571
+          }
+        },
+        "fraction_of_solution": {
+          "sql_queries": 0.5390070921985816,
+          "http_out": 1.0,
+          "bytes_out": 0.5970557177464438,
+          "server_cpu_ms": 0.985307531343337,
+          "wall_ms": 1.0004485770596658
+        },
+        "mean_model": {
+          "total_tokens": 381681,
+          "cost_usd": 0.27408309999999997,
+          "duration_ms": 69047,
+          "num_turns": 17,
+          "elapsed_ms": 70404.54089992214,
+          "usage": {
+            "input_tokens": 18,
+            "output_tokens": 7904,
+            "cache_read_input_tokens": 333434.5,
+            "cache_creation_input_tokens": 40324.5
+          }
+        },
+        "mean_lines_changed": 785.5
+      },
+      "greenskill-v1": {
+        "runs": 1,
+        "scored_runs": 1,
+        "regressions": 0,
+        "statuses": {
+          "success": 1
+        },
+        "fixed": {
+          "all": {
+            "fixed": 8,
+            "total": 14,
+            "rate": 0.5714285714285714
+          },
+          "static": {
+            "fixed": 5,
+            "total": 7,
+            "rate": 0.7142857142857143
+          },
+          "llm": {
+            "fixed": 3,
+            "total": 7,
+            "rate": 0.42857142857142855
+          }
+        },
+        "fraction_of_solution": {
+          "sql_queries": 1.0303951367781155,
+          "http_out": 0.0,
+          "bytes_out": 0.0,
+          "server_cpu_ms": 0.7952380952380952,
+          "wall_ms": 0.8323372590035124
+        },
+        "mean_model": {
+          "total_tokens": 759306,
+          "cost_usd": 0.2719003,
+          "duration_ms": 97874,
+          "num_turns": 24,
+          "elapsed_ms": 97874,
+          "usage": {
+            "input_tokens": 44,
+            "output_tokens": 9119,
+            "cache_read_input_tokens": 723149,
+            "cache_creation_input_tokens": 26994
+          }
+        },
+        "mean_lines_changed": 65
+      },
+      "greenskill-v1.1": {
+        "runs": 2,
+        "scored_runs": 2,
+        "regressions": 0,
+        "statuses": {
+          "success": 2
+        },
+        "fixed": {
+          "all": {
+            "fixed": 20,
+            "total": 28,
+            "rate": 0.7142857142857143
+          },
+          "static": {
+            "fixed": 10,
+            "total": 14,
+            "rate": 0.7142857142857143
+          },
+          "llm": {
+            "fixed": 10,
+            "total": 14,
+            "rate": 0.7142857142857143
+          }
+        },
+        "fraction_of_solution": {
+          "sql_queries": 1.0303951367781155,
+          "http_out": 0.9625126646403243,
+          "bytes_out": 0.0,
+          "server_cpu_ms": 0.9606986899563319,
+          "wall_ms": 0.9567769839504421
+        },
+        "mean_model": {
+          "total_tokens": 704927.5,
+          "cost_usd": 0.30833385,
+          "duration_ms": 112096,
+          "num_turns": 22,
+          "elapsed_ms": 112096,
+          "usage": {
+            "input_tokens": 37,
+            "output_tokens": 11436,
+            "cache_read_input_tokens": 661577,
+            "cache_creation_input_tokens": 31877.5
+          }
+        },
+        "mean_lines_changed": 73
+      }
+    },
+    "musee": {
+      "none": {
+        "runs": 2,
+        "scored_runs": 2,
+        "regressions": 1,
+        "statuses": {
+          "success": 2
+        },
+        "fixed": {
+          "all": {
+            "fixed": 11,
+            "total": 28,
+            "rate": 0.39285714285714285
+          },
+          "static": {
+            "fixed": 6,
+            "total": 16,
+            "rate": 0.375
+          },
+          "llm": {
+            "fixed": 5,
+            "total": 12,
+            "rate": 0.4166666666666667
+          }
+        },
+        "fraction_of_solution": {
+          "sql_queries": 0.9980645161290322,
+          "http_out": 0.7933884297520661,
+          "bytes_out": 0.6907717753657793,
+          "server_cpu_ms": 0.9398454746136865,
+          "wall_ms": 0.8427984752698471
+        },
+        "mean_model": {
+          "total_tokens": 312902.5,
+          "cost_usd": 0.2514954,
+          "duration_ms": 87121,
+          "num_turns": 15,
+          "elapsed_ms": 89079.02279996779,
+          "usage": {
+            "input_tokens": 16,
+            "output_tokens": 9409,
+            "cache_read_input_tokens": 271002.5,
+            "cache_creation_input_tokens": 32475
+          }
+        },
+        "mean_lines_changed": 118
+      },
+      "green-claude": {
+        "runs": 2,
+        "scored_runs": 2,
+        "regressions": 1,
+        "statuses": {
+          "success": 2
+        },
+        "fixed": {
+          "all": {
+            "fixed": 9,
+            "total": 28,
+            "rate": 0.32142857142857145
+          },
+          "static": {
+            "fixed": 6,
+            "total": 16,
+            "rate": 0.375
+          },
+          "llm": {
+            "fixed": 3,
+            "total": 12,
+            "rate": 0.25
+          }
+        },
+        "fraction_of_solution": {
+          "sql_queries": 1.0150322580645161,
+          "http_out": 0.7768595041322314,
+          "bytes_out": 0.7272838556010712,
+          "server_cpu_ms": 1.4190391459074734,
+          "wall_ms": 0.8402983222710003
+        },
+        "mean_model": {
+          "total_tokens": 702773,
+          "cost_usd": 0.36029795,
+          "duration_ms": 132438.5,
+          "num_turns": 21.5,
+          "elapsed_ms": 134799.18029997498,
+          "usage": {
+            "input_tokens": 29,
+            "output_tokens": 12324,
+            "cache_read_input_tokens": 647438,
+            "cache_creation_input_tokens": 42982
+          }
+        },
+        "mean_lines_changed": 137
+      },
+      "greenskill-v1": {
+        "runs": 1,
+        "scored_runs": 1,
+        "regressions": 0,
+        "statuses": {
+          "success": 1
+        },
+        "fixed": {
+          "all": {
+            "fixed": 9,
+            "total": 14,
+            "rate": 0.6428571428571429
+          },
+          "static": {
+            "fixed": 6,
+            "total": 8,
+            "rate": 0.75
+          },
+          "llm": {
+            "fixed": 3,
+            "total": 6,
+            "rate": 0.5
+          }
+        },
+        "fraction_of_solution": {
+          "sql_queries": 0.9822580645161291,
+          "http_out": 0.6198347107438017,
+          "bytes_out": 0.6809601207990821,
+          "server_cpu_ms": 0.5855408388520972,
+          "wall_ms": 0.6414259254777727
+        },
+        "mean_model": {
+          "total_tokens": 488259,
+          "cost_usd": 0.2530726,
+          "duration_ms": 86202,
+          "num_turns": 28,
+          "elapsed_ms": 88234.0602001641,
+          "usage": {
+            "input_tokens": 28,
+            "output_tokens": 8461,
+            "cache_read_input_tokens": 448962,
+            "cache_creation_input_tokens": 30808
+          }
+        },
+        "mean_lines_changed": 78
+      },
+      "greenskill-v1.1": {
+        "runs": 2,
+        "scored_runs": 2,
+        "regressions": 0,
+        "statuses": {
+          "success": 2
+        },
+        "fixed": {
+          "all": {
+            "fixed": 19,
+            "total": 28,
+            "rate": 0.6785714285714286
+          },
+          "static": {
+            "fixed": 12,
+            "total": 16,
+            "rate": 0.75
+          },
+          "llm": {
+            "fixed": 7,
+            "total": 12,
+            "rate": 0.5833333333333334
+          }
+        },
+        "fraction_of_solution": {
+          "sql_queries": 0.9890322580645161,
+          "http_out": 0.6983471074380165,
+          "bytes_out": 0.6811746150535045,
+          "server_cpu_ms": 0.5519102990033222,
+          "wall_ms": 0.6854651673119874
+        },
+        "mean_model": {
+          "total_tokens": 449006.5,
+          "cost_usd": 0.30031474999999996,
+          "duration_ms": 92346.5,
+          "num_turns": 29.5,
+          "elapsed_ms": 94535.26509995572,
+          "usage": {
+            "input_tokens": 24,
+            "output_tokens": 11572.5,
+            "cache_read_input_tokens": 401388.5,
+            "cache_creation_input_tokens": 36021.5
+          }
+        },
+        "mean_lines_changed": 111
+      }
+    },
+    "surf": {
+      "none": {
+        "runs": 3,
+        "scored_runs": 3,
+        "regressions": 0,
+        "statuses": {
+          "success": 3
+        },
+        "fixed": {
+          "all": {
+            "fixed": 30,
+            "total": 42,
+            "rate": 0.7142857142857143
+          },
+          "static": {
+            "fixed": 12,
+            "total": 15,
+            "rate": 0.8
+          },
+          "llm": {
+            "fixed": 18,
+            "total": 27,
+            "rate": 0.6666666666666666
+          }
+        },
+        "fraction_of_solution": {
+          "sql_queries": 0.9995090367915554,
+          "http_out": 0.8368200836820083,
+          "bytes_out": 0.7736307063237694,
+          "server_cpu_ms": 0.9708517543657885,
+          "wall_ms": 0.9671739996800082
+        },
+        "mean_model": {
+          "total_tokens": 308601.3333333333,
+          "cost_usd": 0.23306576666666667,
+          "duration_ms": 80244.66666666667,
+          "num_turns": 20,
+          "elapsed_ms": 80896.95743331623,
+          "usage": {
+            "input_tokens": 17.333333333333332,
+            "output_tokens": 9165.333333333334,
+            "cache_read_input_tokens": 270965.3333333333,
+            "cache_creation_input_tokens": 28453.333333333332
+          }
+        },
+        "mean_lines_changed": 120.66666666666667
+      },
+      "green-claude": {
+        "runs": 2,
+        "scored_runs": 2,
+        "regressions": 0,
+        "statuses": {
+          "success": 2
+        },
+        "fixed": {
+          "all": {
+            "fixed": 18,
+            "total": 28,
+            "rate": 0.6428571428571429
+          },
+          "static": {
+            "fixed": 8,
+            "total": 10,
+            "rate": 0.8
+          },
+          "llm": {
+            "fixed": 10,
+            "total": 18,
+            "rate": 0.5555555555555556
+          }
+        },
+        "fraction_of_solution": {
+          "sql_queries": 0.9993249255883887,
+          "http_out": 0.41841004184100417,
+          "bytes_out": 0.7736626376465495,
+          "server_cpu_ms": 0.9628298452514235,
+          "wall_ms": 0.9501718135749964
+        },
+        "mean_model": {
+          "total_tokens": 281601,
+          "cost_usd": 0.2641905,
+          "duration_ms": 72792,
+          "num_turns": 23.5,
+          "elapsed_ms": 74128.52500003576,
+          "usage": {
+            "input_tokens": 16,
+            "output_tokens": 10183,
+            "cache_read_input_tokens": 236836,
+            "cache_creation_input_tokens": 34566
+          }
+        },
+        "mean_lines_changed": 129.5
+      },
+      "greenskill-v1": {
+        "runs": 1,
+        "scored_runs": 1,
+        "regressions": 1,
+        "statuses": {
+          "scenario_error": 1
+        },
+        "fixed": {
+          "all": {
+            "fixed": 0,
+            "total": 14,
+            "rate": 0.0
+          },
+          "static": {
+            "fixed": 0,
+            "total": 5,
+            "rate": 0.0
+          },
+          "llm": {
+            "fixed": 0,
+            "total": 9,
+            "rate": 0.0
+          }
+        },
+        "fraction_of_solution": {
+          "sql_queries": null,
+          "http_out": null,
+          "bytes_out": null,
+          "server_cpu_ms": null,
+          "wall_ms": null
+        },
+        "mean_model": {
+          "total_tokens": 240483,
+          "cost_usd": 0.24028339999999998,
+          "duration_ms": 73601,
+          "num_turns": 24,
+          "elapsed_ms": 73601,
+          "usage": {
+            "input_tokens": 16,
+            "output_tokens": 10179,
+            "cache_read_input_tokens": 200785,
+            "cache_creation_input_tokens": 29503
+          }
+        },
+        "mean_lines_changed": 86
+      },
+      "greenskill-v1.1": {
+        "runs": 2,
+        "scored_runs": 2,
+        "regressions": 1,
+        "statuses": {
+          "scenario_error": 1,
+          "success": 1
+        },
+        "fixed": {
+          "all": {
+            "fixed": 12,
+            "total": 28,
+            "rate": 0.42857142857142855
+          },
+          "static": {
+            "fixed": 5,
+            "total": 10,
+            "rate": 0.5
+          },
+          "llm": {
+            "fixed": 7,
+            "total": 18,
+            "rate": 0.3888888888888889
+          }
+        },
+        "fraction_of_solution": {
+          "sql_queries": 0.999140814385222,
+          "http_out": 0.8368200836820083,
+          "bytes_out": 0.0,
+          "server_cpu_ms": 0.9735709895513215,
+          "wall_ms": 0.9615478516411348
+        },
+        "mean_model": {
+          "total_tokens": 303638,
+          "cost_usd": 0.2634043,
+          "duration_ms": 92437.5,
+          "num_turns": 14.5,
+          "elapsed_ms": 92437.5,
+          "usage": {
+            "input_tokens": 19,
+            "output_tokens": 11456.5,
+            "cache_read_input_tokens": 261581.5,
+            "cache_creation_input_tokens": 30581
+          }
+        },
+        "mean_lines_changed": 129
+      }
+    }
+  },
+  "problems": [
+    "surf / greenskill-v1 / 20261203T200730.627254Z · scenario_error · e())\r\n  File \"C:\\Users\\mouli\\.t3\\projects\\nuitinfo\\dataset\\apps\\surf\\run_scenario.py\", line 206, in run\r\n    raise RuntimeError(f\"{name}: serveur={metrics[name]}, client={observed}\")\r\nRuntimeError: bytes_out: serveur=5060624, client=2190531",
+    "surf / greenskill-v1.1 / 20261203T202259.362727Z · scenario_error · e())\r\n  File \"C:\\Users\\mouli\\.t3\\projects\\nuitinfo\\dataset\\apps\\surf\\run_scenario.py\", line 206, in run\r\n    raise RuntimeError(f\"{name}: serveur={metrics[name]}, client={observed}\")\r\nRuntimeError: bytes_out: serveur=5060624, client=2190531"
+  ]
+}

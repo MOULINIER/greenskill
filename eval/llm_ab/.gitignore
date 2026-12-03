@@ -1,3 +1,4 @@
 /baselines/
 /runs/
 /results/
+*.log
