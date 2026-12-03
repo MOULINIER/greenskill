@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f39">
+  <title>SurfTrack · Carnet du littoral</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="wordmark" href="/">SurfTrack</a>
+      <nav aria-label="Navigation principale">
+        <a href="#carnet">Carnet</a>
+        <a href="#previsions">Prévisions</a>
+        <a href="#observatoire">Observatoire</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <h1>Carnet du littoral</h1>
+      <p>Consignez vos sessions et partagez vos observations sur la qualité de l’eau.</p>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <section id="carnet" aria-labelledby="titre-carnet">
+      <h2 id="titre-carnet">Carnet de surf</h2>
+      <div class="card">
+        <h3>Nouvelle session</h3>
+        <form id="session">
+          <div class="fields">
+            <label>Spot <select name="spotId" required></select></label>
+            <label>Waterman <select name="surferId" required></select></label>
+            <label>Date <input name="date" type="date" required></label>
+            <label>Début <input name="start" type="time" required></label>
+            <label>Fin <input name="end" type="time" required></label>
+          </div>
+          <fieldset>
+            <legend>Fréquentation observée</legend>
+            <div class="fields counters">
+              <label>Baigneurs <input name="bathers" type="number" min="0" value="0" required></label>
+              <label>Pratiquants nautiques <input name="practitioners" type="number" min="0" value="0" required></label>
+              <label>Bateaux de pêche <input name="fishingBoats" type="number" min="0" value="0" required></label>
+              <label>Bateaux de plaisance <input name="leisureBoats" type="number" min="0" value="0" required></label>
+              <label>Voiliers <input name="sailboats" type="number" min="0" value="0" required></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Produits utilisés</legend>
+            <div id="products" class="choices"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Pollutions visibles</legend>
+            <div id="sightings" class="choices"></div>
+          </fieldset>
+          <button type="submit">Enregistrer la session</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Sessions récentes</h3>
+        <div class="table-wrap">
+          <table aria-label="Sessions récentes">
+            <thead><tr><th>Spot</th><th>Waterman</th><th>Date</th><th>Horaires</th><th>Durée</th></tr></thead>
+            <tbody id="sessions"></tbody>
+          </table>
+        </div>
+        <div class="actions">
+          <button id="recent" type="button" class="secondary" hidden>Revenir aux récentes</button>
+          <button id="older" type="button" class="secondary" hidden>Voir les précédentes</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="previsions" aria-labelledby="titre-previsions">
+      <h2 id="titre-previsions">Prévisions des spots</h2>
+      <div class="card">
+        <div class="toolbar">
+          <p id="forecast-time">Prévisions simulées</p>
+          <button id="forecast-refresh" type="button" class="secondary">Actualiser</button>
+        </div>
+        <div class="table-wrap forecast-table">
+          <table aria-label="Prévisions horaires">
+            <thead><tr><th>Spot</th><th>Houle</th><th>Météo</th><th>Vent</th><th>Marée</th><th>Pleine mer</th></tr></thead>
+            <tbody id="forecasts"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="observatoire" aria-labelledby="titre-observatoire">
+      <h2 id="titre-observatoire">Observatoire Surfrider</h2>
+      <div class="card">
+        <form id="survey" class="toolbar">
+          <label>Spot observé <select name="spotId" required></select></label>
+          <label>Du <input type="date" name="from"></label>
+          <label>Au <input type="date" name="to"></label>
+          <button type="submit">Afficher</button>
+          <a id="export" class="button secondary" href="/api/export" download>Télécharger le CSV</a>
+        </form>
+        <p id="survey-count"></p>
+        <div class="summaries">
+          <div><h3>Produits signalés</h3><ul id="product-counts"></ul></div>
+          <div><h3>Pollutions signalées</h3><ul id="sighting-counts"></ul></div>
+        </div>
+        <h3>Fréquentation par spot</h3>
+        <div class="table-wrap forecast-table">
+          <table aria-label="Fréquentation par spot">
+            <thead><tr><th>Spot</th><th>Sessions</th><th>Baigneurs</th><th>Pratiquants</th><th>Pêche</th><th>Plaisance</th><th>Voiliers</th></tr></thead>
+            <tbody id="stats"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Importer des relevés</h3>
+        <form id="import" class="toolbar">
+          <label>Fichier CSV <input name="file" type="file" accept=".csv,text/csv" required></label>
+          <button type="submit">Importer</button>
+          <a download="modele-surftrack.csv" href="data:text/csv;charset=utf-8,spot_code%2Csurfer_id%2Cdate%2Cstart%2Cend%2Cbathers%2Cpractitioners%2Cfishing%2Cleisure%2Csail%2Cproducts%2Csightings%0AFR001%2C1%2C2026-12-03%2C08%3A30%2C09%3A45%2C5%2C3%2C0%2C1%2C0%2Csunscreen%2Cplastic%0A">Télécharger le modèle</a>
+        </form>
+        <p id="import-result" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,125 @@
+[[smell]]
+id = "surf-01"
+rule = "GS101"
+file = "src/SessionExport.cs"
+line = 31
+detection = "static"
+metric = "server_cpu_ms"
+note = "Chaque ajout de ligne recopie le préfixe du CSV déjà construit."
+
+[[smell]]
+id = "surf-02"
+rule = "GS201"
+file = "src/SessionExport.cs"
+line = 21
+detection = "llm"
+metric = "peak_commit_mb"
+note = "L'export matérialise tous les relevés de la période et encode le fichier entier avant de commencer l'envoi."
+
+[[smell]]
+id = "surf-03"
+rule = "GS511"
+file = "src/SurfEndpoints.cs"
+line = 89
+detection = "llm"
+metric = "server_cpu_ms"
+note = "L'observatoire applique la période après avoir chargé les sessions de toutes les dates."
+
+[[smell]]
+id = "surf-04"
+rule = "GS511"
+file = "src/SurfEndpoints.cs"
+line = 23
+detection = "llm"
+metric = "server_cpu_ms"
+note = "Le catalogue est uniquement sérialisé par le GET, mais le contexte inscrit chaque spot dans le suivi des entités."
+
+[[smell]]
+id = "surf-05"
+rule = "GS501"
+file = "src/SessionExport.cs"
+line = 26
+detection = "static"
+metric = "sql_queries"
+note = "Chaque relevé déclenche trois accès SQLite pour le spot, les produits et les pollutions."
+
+[[smell]]
+id = "surf-06"
+rule = "GS511"
+file = "src/SurfEndpoints.cs"
+line = 114
+detection = "llm"
+metric = "server_cpu_ms"
+note = "Les jointures des deux collections sœurs dupliquent les lignes selon le produit des cardinalités, avant le calcul des décomptes."
+
+[[smell]]
+id = "surf-07"
+rule = "GS404"
+file = "src/ForecastSource.cs"
+line = 9
+detection = "static"
+metric = "server_cpu_ms"
+note = "Un client et son gestionnaire de connexions sont créés et détruits à chaque appel."
+
+[[smell]]
+id = "surf-08"
+rule = "GS401"
+file = "src/SurfEndpoints.cs"
+line = 32
+detection = "llm"
+metric = "http_out"
+note = "Le catalogue de prévisions effectue un aller-retour HTTP séquentiel par spot via ForecastSource."
+
+[[smell]]
+id = "surf-09"
+rule = "GS403"
+file = "src/SurfEndpoints.cs"
+line = 28
+detection = "llm"
+metric = "http_out"
+note = "Les consultations successives répètent les appels pour une même édition horaire."
+
+[[smell]]
+id = "surf-10"
+rule = "GS103"
+file = "src/SessionImport.cs"
+line = 30
+detection = "static"
+metric = "server_cpu_ms"
+note = "Le motif de validation des codes de spot est construit pour chaque ligne du CSV."
+
+[[smell]]
+id = "surf-11"
+rule = "GS108"
+file = "src/SessionImport.cs"
+line = 40
+detection = "static"
+metric = "server_cpu_ms"
+note = "Les erreurs attendues de saisie numérique déclenchent des exceptions qui servent à rejeter les lignes."
+
+[[smell]]
+id = "surf-12"
+rule = "GS505"
+file = "src/SurfEndpoints.cs"
+line = 43
+detection = "llm"
+metric = "bytes_out"
+note = "Le carnet n'utilise la taille de page que pour le curseur. La réponse transporte toutes les sessions sous le curseur et des champs inutilisés."
+
+[[smell]]
+id = "surf-13"
+rule = "GS407"
+file = "src/Program.cs"
+line = 31
+detection = "llm"
+metric = "bytes_out"
+note = "Le catalogue ne bénéficie ni d'un cache de sortie ni de la compression disponible côté client. Les ressources statiques n'ont pas de politique de fraîcheur et le CSV est envoyé sans compression."
+
+[[smell]]
+id = "surf-14"
+rule = "GS105"
+file = "src/SurfEndpoints.cs"
+line = 94
+detection = "llm"
+metric = "server_cpu_ms"
+note = "Les statistiques parcourent à nouveau toute la période pour chaque spot au lieu de grouper les relevés par spot."
