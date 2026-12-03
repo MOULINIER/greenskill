@@ -418,26 +418,25 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
   <section>
     <div>
       <h2>Installer et utiliser</h2>
-      <p class="sub">Python 3.10 ou plus, aucune dépendance.</p>
+      <p class="sub">Il faut Python 3.10 ou plus. Dans ce dépôt, le skill est déjà actif.</p>
     </div>
-    <div class="cols">
-      <div style="display:grid;gap:12px;align-content:start">
-        <h3>Le skill</h3>
-        <ul class="plain">
-          <li>Claude Code : ouvrez ce dépôt, le skill est déjà actif. Ailleurs : <code>/plugin install greenskill</code>.</li>
-          <li>claude.ai : téléversez le zip produit par <code>python3 tools/package_skill.py</code> dans Paramètres, Capacités, Skills.</li>
-          <li>Puis demandez « réduis la consommation de… » ou tapez <code>/greenskill-analyser</code>.</li>
-        </ul>
-      </div>
-      <div style="display:grid;gap:12px;align-content:start">
-        <h3>Le scanner seul</h3>
+    <div class="costs">
+      <article class="cost">
+        <h3>Dans Claude Code</h3>
+<pre>/plugin marketplace add MOULINIER/greenskill
+/plugin install greenskill@greenskill</pre>
+      </article>
+      <article class="cost">
+        <h3>Sur claude.ai</h3>
+        <p>Téléchargez <a href="https://github.com/MOULINIER/greenskill/raw/master/dist/greenskill-analyser.zip">greenskill-analyser.zip</a> et ajoutez-le dans Paramètres, Capacités, Skills.</p>
+      </article>
+    </div>
+    <p>Ensuite, demandez à Claude « Réduis la consommation de ce projet » ou tapez <code>/greenskill-analyser</code>.</p>
+    <details>
+      <summary><span><span class="show">Afficher</span><span class="hide">Masquer</span> le scanner seul, le contenu du projet et les commandes pour tout reproduire</span></summary>
 <pre>greenscan.py src/                  # note A à G
 greenscan.py --format sarif -o gs.sarif .
 greenscan.py --changed main        # revue de PR</pre>
-      </div>
-    </div>
-    <details>
-      <summary><span><span class="show">Afficher</span><span class="hide">Masquer</span> le contenu du projet et les commandes pour tout reproduire</span></summary>
     <div class="tablewrap">
       <table class="map">
         <thead><tr><th>Dossier</th><th>Contenu</th></tr></thead>

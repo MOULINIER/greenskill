@@ -153,9 +153,10 @@ Il est aussi possible d'appeler directement `python3 .claude/skills/greenskill-a
 ## Installation
 
 - **Claude Code (ce dépôt)** : le skill est déjà dans `.claude/skills/`, il suffit d'ouvrir le projet.
-- **Claude Code (autre projet)** : `/plugin marketplace add <chemin-ou-url-du-dépôt>` puis `/plugin install greenskill`.
-- **claude.ai** : `python3 tools/package_skill.py` (`py -3` sous Windows) produit `dist/greenskill-analyser.zip`
-  (261 Ko) à téléverser dans *Paramètres → Capacités → Skills*.
+- **Claude Code (autre projet)** : `/plugin marketplace add MOULINIER/greenskill` puis `/plugin install greenskill@greenskill`.
+- **claude.ai** : téléverser [`dist/greenskill-analyser.zip`](dist/greenskill-analyser.zip) (263 Ko) dans
+  *Paramètres → Capacités → Skills*. Pour le reconstruire : `python3 tools/package_skill.py` (`py -3` sous Windows).
+- Python 3.10 ou plus est nécessaire pour le scanner.
 
 ## Reproduire
 
