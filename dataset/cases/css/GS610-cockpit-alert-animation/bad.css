@@ -1,0 +1,9 @@
+.cockpit-alert {
+  position: relative;
+  animation: alert-arrival 1s ease-in-out infinite;
+}
+
+@keyframes alert-arrival {
+  from { top: -8px; left: -12px; width: 85%; opacity: .6; }
+  to { top: 0; left: 0; width: 100%; opacity: 1; }
+}

@@ -1,0 +1,3 @@
+language = "javascript"
+trap_for = ["GS103"]
+why_ok = "The expression is a module-scoped literal reused for each sensor reading."

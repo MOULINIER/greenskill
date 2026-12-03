@@ -1,0 +1,3 @@
+language = "css"
+trap_for = ["GS610"]
+why_ok = "The one-shot advisory transition animates transform and opacity and respects the reduced-motion preference."

@@ -1,0 +1,3 @@
+language = "go"
+trap_for = ["GS102"]
+why_ok = "The map is already keyed by spot code. The loop performs a hash lookup for each forecast."

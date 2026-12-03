@@ -1,0 +1,22 @@
+rule = "GS610"
+language = "css"
+title = "Cockpit warning banner"
+description = "Animate a new alert when it enters the cockpit display and respect reduced motion."
+runnable = false
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.css"
+line = 3
+rule = "GS610"
+
+[[expected]]
+file = "bad.css"
+line = 7
+rule = "GS610"
+
+[[expected]]
+file = "bad.css"
+line = 8
+rule = "GS610"

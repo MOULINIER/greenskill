@@ -1,0 +1,17 @@
+rule = "GS601"
+language = "html"
+title = "Museum field photographs"
+description = "Reserve image dimensions and defer below-the-fold media in the permanent collection."
+runnable = false
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.html"
+line = 15
+rule = "GS601"
+
+[[expected]]
+file = "bad.html"
+line = 19
+rule = "GS601"

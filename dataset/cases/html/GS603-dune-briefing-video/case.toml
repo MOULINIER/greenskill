@@ -1,0 +1,12 @@
+rule = "GS603"
+language = "html"
+title = "Expedition briefing video"
+description = "Offer the recorded dune recovery briefing on demand."
+runnable = false
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.html"
+line = 12
+rule = "GS603"

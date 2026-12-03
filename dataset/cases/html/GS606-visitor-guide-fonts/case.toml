@@ -1,0 +1,12 @@
+rule = "GS606"
+language = "html"
+title = "Visitor guide fonts"
+description = "Use a small font budget for the museum opening-hours page."
+runnable = false
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.html"
+line = 7
+rule = "GS606"

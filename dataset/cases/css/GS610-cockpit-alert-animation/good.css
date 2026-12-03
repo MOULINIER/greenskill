@@ -1,0 +1,12 @@
+.cockpit-alert {
+  animation: alert-arrival 250ms ease-out;
+}
+
+@keyframes alert-arrival {
+  from { transform: translate(-12px, -8px); opacity: .6; }
+  to { transform: translate(0, 0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cockpit-alert { animation: none; }
+}

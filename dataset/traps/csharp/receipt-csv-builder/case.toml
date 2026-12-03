@@ -1,0 +1,3 @@
+language = "csharp"
+trap_for = ["GS101"]
+why_ok = "The outer loop appends to one mutable builder; the receipt rows are produced once."

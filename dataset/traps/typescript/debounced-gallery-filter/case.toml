@@ -1,0 +1,3 @@
+language = "typescript"
+trap_for = ["GS607"]
+why_ok = "The input listener coalesces changes before applying the filter and clears pending work on disposal."

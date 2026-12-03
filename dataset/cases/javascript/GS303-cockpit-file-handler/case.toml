@@ -1,0 +1,16 @@
+rule = "GS303"
+language = "javascript"
+title = "Concurrent cockpit archive requests"
+description = "Serve an immutable telemetry snapshot while several clients request it simultaneously."
+runnable = true
+bench_n = [16,40,64]
+default_n = 40
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.js"
+line = 21
+rule = "GS303"

@@ -1,0 +1,16 @@
+rule = "GS304"
+language = "javascript"
+title = "Telemetry debug messages"
+description = "Accumulate battery readings while the cockpit debug sink is disabled."
+runnable = true
+bench_n = [200000,500000,800000]
+default_n = 500000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.js"
+line = 10
+rule = "GS304"

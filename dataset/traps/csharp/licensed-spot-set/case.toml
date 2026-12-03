@@ -1,0 +1,3 @@
+language = "csharp"
+trap_for = ["GS102"]
+why_ok = "Contains is a HashSet lookup, even inside the surf session loop."

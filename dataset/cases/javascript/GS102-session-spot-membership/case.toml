@@ -1,0 +1,16 @@
+rule = "GS102"
+language = "javascript"
+title = "Monitored surf spots"
+description = "Total session duration at coastal sites included in a monitoring program."
+runnable = true
+bench_n = [3000,6500,11000]
+default_n = 6500
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.js"
+line = 8
+rule = "GS102"

@@ -1,0 +1,16 @@
+rule = "GS504"
+language = "javascript"
+title = "Telemetry journal persistence"
+description = "Commit incoming sensor readings to a durable expedition journal."
+runnable = true
+bench_n = [48,128,220]
+default_n = 128
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.js"
+line = 21
+rule = "GS504"

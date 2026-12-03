@@ -1,0 +1,3 @@
+language = "csharp"
+trap_for = ["GS108"]
+why_ok = "TryParse handles malformed input without exceptions on the ordinary rejection path."

@@ -1,0 +1,16 @@
+rule = "GS101"
+language = "javascript"
+title = "Exhibit catalog"
+description = "Assemble the exhibit catalog and inspect character positions for its preview index."
+runnable = true
+bench_n = [40000,160000,320000]
+default_n = 160000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.js"
+line = 7
+rule = "GS101"

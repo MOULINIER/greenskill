@@ -1,0 +1,17 @@
+rule = "GS602"
+language = "javascript"
+title = "Surf schedule dependencies"
+description = "Format a UTC session date and produce the unique list of monitored coastal spots."
+runnable = false
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.js"
+line = 1
+rule = "GS602"
+
+[[expected]]
+file = "bad.js"
+line = 2
+rule = "GS602"

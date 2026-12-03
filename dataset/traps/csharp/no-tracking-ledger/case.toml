@@ -1,0 +1,3 @@
+language = "csharp"
+trap_for = ["GS511"]
+why_ok = "The query disables entity tracking, and filtering occurs on the query before materialization."

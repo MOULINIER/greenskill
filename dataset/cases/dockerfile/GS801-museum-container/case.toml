@@ -1,0 +1,17 @@
+rule = "GS801"
+language = "dockerfile"
+title = "Museum service image"
+description = "Build the museum assets and ship only the runtime dependencies in the production image."
+runnable = false
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.Dockerfile"
+line = 1
+rule = "GS801"
+
+[[expected]]
+file = "bad.Dockerfile"
+line = 4
+rule = "GS801"

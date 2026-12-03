@@ -1,0 +1,3 @@
+language = "csharp"
+trap_for = ["GS107", "GS203"]
+why_ok = "Any consumes only the prefix through the first match and no collection is allocated for the query."

@@ -1,0 +1,12 @@
+.advisory {
+  animation: advisory-entry 200ms ease-out;
+}
+
+@keyframes advisory-entry {
+  from { transform: translateY(-4px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .advisory { animation: none; }
+}

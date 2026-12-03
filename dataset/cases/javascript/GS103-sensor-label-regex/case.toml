@@ -1,0 +1,16 @@
+rule = "GS103"
+language = "javascript"
+title = "Sensor label matching"
+description = "Select readings with tags that match the field route prefix."
+runnable = true
+bench_n = [200000,550000,750000]
+default_n = 550000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.js"
+line = 11
+rule = "GS103"

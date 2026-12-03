@@ -1,0 +1,16 @@
+rule = "GS110"
+language = "javascript"
+title = "Localized swell labels"
+description = "Format swell heights for display on a French coastal forecast."
+runnable = true
+bench_n = [2000,4500,6500]
+default_n = 4500
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.js"
+line = 9
+rule = "GS110"

@@ -1,0 +1,16 @@
+rule = "GS201"
+language = "javascript"
+title = "Telemetry file aggregation"
+description = "Compute the battery voltage total from a day of exported sensor samples."
+runnable = true
+bench_n = [200000,600000,1000000]
+default_n = 600000
+timeout_s = 10
+build = "none"
+myth = true
+note = "Streaming avoids retaining the full file and line array, but readline's async iteration was slower on Node 26 for this local CSV fixture. This is a memory-oriented rewrite."
+
+[[expected]]
+file = "bad.js"
+line = 31
+rule = "GS201"

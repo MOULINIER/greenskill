@@ -1,0 +1,16 @@
+rule = "GS101"
+language = "javascript"
+title = "Exhibit catalog"
+description = "Assemble the full exhibit catalog before sending it to the visitor export."
+runnable = true
+bench_n = [40000,160000,320000]
+default_n = 160000
+timeout_s = 10
+build = "none"
+myth = false
+note = "When all fragments already exist, join can be faster even for a length-only consumer. The generated-row preflight case shows a workload where ropes win."
+
+[[expected]]
+file = "bad.js"
+line = 7
+rule = "GS101"

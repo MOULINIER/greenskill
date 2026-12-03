@@ -1,0 +1,17 @@
+rule = "GS802"
+language = "dockerfile"
+title = "Cockpit production build"
+description = "Compile the cockpit UI for production without emitting browser sourcemaps."
+runnable = false
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.Dockerfile"
+line = 6
+rule = "GS802"
+
+[[expected]]
+file = "bad.Dockerfile"
+line = 7
+rule = "GS802"

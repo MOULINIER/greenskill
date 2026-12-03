@@ -1,0 +1,3 @@
+language = "java"
+trap_for = ["GS202"]
+why_ok = "The export allocates the list using the known count of source sessions."

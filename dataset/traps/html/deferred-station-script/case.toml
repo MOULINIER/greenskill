@@ -1,0 +1,3 @@
+language = "html"
+trap_for = ["GS612"]
+why_ok = "The first-party script is deferred until the station page has been parsed."

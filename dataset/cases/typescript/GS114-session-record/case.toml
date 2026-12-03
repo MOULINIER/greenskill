@@ -1,0 +1,16 @@
+rule = "GS114"
+language = "typescript"
+title = "Session duration index"
+description = "Key each coastal survey session by its archive identifier."
+runnable = true
+bench_n = [300,600,1000]
+default_n = 600
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.ts"
+line = 10
+rule = "GS114"

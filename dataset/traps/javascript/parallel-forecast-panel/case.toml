@@ -1,0 +1,3 @@
+language = "javascript"
+trap_for = ["GS402"]
+why_ok = "The panel starts all three independent operations before awaiting their joint result."

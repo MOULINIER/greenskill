@@ -1,0 +1,17 @@
+rule = "GS704"
+language = "javascript"
+title = "Nearest surf spot"
+description = "Suggest the closest coastal spot when the surfer requests a location lookup."
+runnable = false
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.js"
+line = 2
+rule = "GS704"
+
+[[expected]]
+file = "bad.js"
+line = 5
+rule = "GS704"

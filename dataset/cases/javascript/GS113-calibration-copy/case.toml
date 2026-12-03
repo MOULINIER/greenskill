@@ -1,0 +1,16 @@
+rule = "GS113"
+language = "javascript"
+title = "Mutable calibration samples"
+description = "Copy each telemetry reading before applying a calibration offset to its sample."
+runnable = true
+bench_n = [12000,36000,70000]
+default_n = 36000
+timeout_s = 10
+build = "none"
+myth = false
+note = "Only sample changes. Station metadata remains shared and is read-only in this calculation."
+
+[[expected]]
+file = "bad.js"
+line = 11
+rule = "GS113"

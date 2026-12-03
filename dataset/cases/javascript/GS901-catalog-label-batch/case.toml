@@ -1,0 +1,16 @@
+rule = "GS901"
+language = "javascript"
+title = "Batched catalog labeling"
+description = "Use a deterministic local stand-in for an AI labeling endpoint on repeated exhibit descriptions."
+runnable = true
+bench_n = [12,24,36]
+default_n = 24
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.js"
+line = 48
+rule = "GS901"

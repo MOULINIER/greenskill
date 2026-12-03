@@ -1,0 +1,16 @@
+rule = "GS401"
+language = "javascript"
+title = "Batch exhibit visitor counts"
+description = "Build the attendance rollup from the museum's visitor-count service."
+runnable = true
+bench_n = [12,24,36]
+default_n = 24
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.js"
+line = 29
+rule = "GS401"

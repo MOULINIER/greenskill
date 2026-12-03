@@ -1,0 +1,16 @@
+rule = "GS403"
+language = "javascript"
+title = "Shared alert profile"
+description = "Apply a shared advisory profile to a set of incoming cockpit status requests."
+runnable = true
+bench_n = [12,24,36]
+default_n = 24
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.js"
+line = 28
+rule = "GS403"

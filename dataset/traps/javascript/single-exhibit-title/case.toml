@@ -1,0 +1,3 @@
+language = "javascript"
+trap_for = ["GS101"]
+why_ok = "A single composition joins a title with its year when a visitor opens an exhibit."

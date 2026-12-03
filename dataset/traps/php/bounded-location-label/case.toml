@@ -1,0 +1,3 @@
+language = "php"
+trap_for = ["GS101"]
+why_ok = "The loop appends at most three short region codes, so string assembly is bounded."

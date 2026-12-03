@@ -1,0 +1,3 @@
+language = "php"
+trap_for = ["GS501"]
+why_ok = "One SQL statement runs before the loop. Each iteration advances the existing result cursor."

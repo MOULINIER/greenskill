@@ -1,0 +1,3 @@
+language = "javascript"
+trap_for = ["GS401","GS403"]
+why_ok = "The bulletin is fetched once, then reused for every spot in the panel."

@@ -1,0 +1,16 @@
+rule = "GS105"
+language = "javascript"
+title = "Visitors by floor"
+description = "Weight exhibit visitor counts by the floor of their assigned rooms."
+runnable = true
+bench_n = [2500,5500,10000]
+default_n = 5500
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.js"
+line = 12
+rule = "GS105"

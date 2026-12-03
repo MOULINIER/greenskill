@@ -1,0 +1,3 @@
+language = "go"
+trap_for = ["GS101"]
+why_ok = "One strings.Builder owns the output buffer and appends every title to it."

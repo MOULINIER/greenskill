@@ -1,0 +1,12 @@
+rule = "GS605"
+language = "javascript"
+title = "Room exhibit loading"
+description = "Fetch the selected room's exhibits when the route selects a different room."
+runnable = false
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.js"
+line = 7
+rule = "GS605"

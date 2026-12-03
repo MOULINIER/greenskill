@@ -1,0 +1,16 @@
+rule = "GS604"
+language = "typescript"
+title = "Gallery tile layout model"
+description = "Exercise a deterministic layout adapter with browser-like invalidation after tile writes."
+runnable = true
+bench_n = [1200,3200,6500]
+default_n = 3200
+timeout_s = 10
+build = "none"
+myth = false
+note = "This runnable fixture models layout invalidation in pure TypeScript. The browser counterpart is javascript/GS604-gallery-dom-layout."
+
+[[expected]]
+file = "bad.ts"
+line = 39
+rule = "GS604"

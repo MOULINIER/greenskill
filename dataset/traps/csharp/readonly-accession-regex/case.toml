@@ -1,0 +1,3 @@
+language = "csharp"
+trap_for = ["GS103"]
+why_ok = "The regex instance is shared across all accession checks and the pattern never changes."

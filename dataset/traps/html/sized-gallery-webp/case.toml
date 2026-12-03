@@ -1,0 +1,3 @@
+language = "html"
+trap_for = ["GS601"]
+why_ok = "The image uses WebP with dimensions, lazy loading, and alternate text."

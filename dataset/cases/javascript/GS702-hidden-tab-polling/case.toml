@@ -1,0 +1,12 @@
+rule = "GS702"
+language = "javascript"
+title = "Cockpit status timer"
+description = "Refresh the status panel while visible and clear its polling timer when it closes."
+runnable = false
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.js"
+line = 8
+rule = "GS702"

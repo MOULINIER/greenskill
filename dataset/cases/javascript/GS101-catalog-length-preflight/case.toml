@@ -1,0 +1,16 @@
+rule = "GS101"
+language = "javascript"
+title = "Catalog export length preflight"
+description = "Calculate the size of an ASCII exhibit manifest before the room browser requests it."
+runnable = true
+bench_n = [35000,95000,200000]
+default_n = 95000
+timeout_s = 10
+build = "none"
+myth = true
+note = "Node 26/V8 concatenates these generated rows without immediately flattening the result. Inspecting its length avoids the copy performed by join, which was slower at all three tested sizes."
+
+[[expected]]
+file = "bad.js"
+line = 11
+rule = "GS101"

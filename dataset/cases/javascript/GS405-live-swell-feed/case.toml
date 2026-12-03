@@ -1,0 +1,12 @@
+rule = "GS405"
+language = "javascript"
+title = "Live swell dashboard"
+description = "Stream forecast changes after an initial snapshot on the swell dashboard."
+runnable = false
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.js"
+line = 7
+rule = "GS405"

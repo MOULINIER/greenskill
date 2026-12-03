@@ -1,0 +1,16 @@
+rule = "GS114"
+language = "javascript"
+title = "Session duration list"
+description = "Build the list for a water-time summary."
+runnable = true
+bench_n = [4000,8500,11500]
+default_n = 8500
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.js"
+line = 6
+rule = "GS114"

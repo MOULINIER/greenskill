@@ -1,0 +1,3 @@
+language = "dockerfile"
+trap_for = ["GS801","GS802"]
+why_ok = "Build dependencies stay in a separate stage, while the production runtime installs only the locked production dependencies."

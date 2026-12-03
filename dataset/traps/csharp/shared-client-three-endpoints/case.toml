@@ -1,0 +1,3 @@
+language = "csharp"
+trap_for = ["GS401", "GS404"]
+why_ok = "The client pool is shared; three distinct service endpoints have no common batch route and the call count is bounded."

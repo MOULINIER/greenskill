@@ -1,0 +1,16 @@
+rule = "GS115"
+language = "javascript"
+title = "Gallery route traversal"
+description = "Traverse the gallery directory in breadth-first order from the atrium."
+runnable = true
+bench_n = [20000,42000,61000]
+default_n = 42000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.js"
+line = 9
+rule = "GS115"

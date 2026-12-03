@@ -1,0 +1,3 @@
+language = "javascript"
+trap_for = ["GS605"]
+why_ok = "The mount-only request has an empty dependency array and cancellation on unmount."

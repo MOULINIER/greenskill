@@ -1,0 +1,3 @@
+language = "java"
+trap_for = ["GS115"]
+why_ok = "ArrayDeque.removeFirst drains the queue without shifting the remaining samples."

@@ -1,0 +1,3 @@
+language = "csharp"
+trap_for = ["GS101"]
+why_ok = "The three-part exhibit label is assembled once outside any loop."

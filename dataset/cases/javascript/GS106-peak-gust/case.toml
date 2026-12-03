@@ -1,0 +1,16 @@
+rule = "GS106"
+language = "javascript"
+title = "Peak gust selection"
+description = "Find the highest gust from an explorer's chronological telemetry."
+runnable = true
+bench_n = [50000,150000,300000]
+default_n = 150000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.js"
+line = 10
+rule = "GS106"

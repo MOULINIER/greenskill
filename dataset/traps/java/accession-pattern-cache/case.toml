@@ -1,0 +1,3 @@
+language = "java"
+trap_for = ["GS103"]
+why_ok = "Pattern compilation happens once during class initialization. Each input gets its own matcher."

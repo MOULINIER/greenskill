@@ -1,0 +1,16 @@
+rule = "GS113"
+language = "javascript"
+title = "Independent calibration snapshots"
+description = "Copy each telemetry reading before applying a calibration offset to its sample."
+runnable = true
+bench_n = [12000,36000,70000]
+default_n = 36000
+timeout_s = 10
+build = "none"
+myth = true
+note = "Node 26 structuredClone was slower than the JSON round trip for independent snapshots of these plain JSON-compatible records. The targeted copy case only isolates the sample that gets mutated."
+
+[[expected]]
+file = "bad.js"
+line = 11
+rule = "GS113"

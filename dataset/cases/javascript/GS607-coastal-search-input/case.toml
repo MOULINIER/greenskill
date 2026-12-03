@@ -1,0 +1,12 @@
+rule = "GS607"
+language = "javascript"
+title = "Coastal spot search"
+description = "Search after the user pauses typing and cancel superseded coastal queries."
+runnable = false
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.js"
+line = 6
+rule = "GS607"

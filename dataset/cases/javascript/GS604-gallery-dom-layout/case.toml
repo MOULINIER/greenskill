@@ -1,0 +1,17 @@
+rule = "GS604"
+language = "javascript"
+title = "Gallery card layout"
+description = "Render exhibit cards and record their rendered widths for the scroll minimap."
+runnable = false
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.js"
+line = 5
+rule = "GS604"
+
+[[expected]]
+file = "bad.js"
+line = 9
+rule = "GS604"

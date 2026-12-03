@@ -1,0 +1,16 @@
+rule = "GS501"
+language = "typescript"
+title = "Room attendance rollup"
+description = "Build a museum attendance total with zero counts for rooms without entries."
+runnable = true
+bench_n = [8000,24000,42000]
+default_n = 24000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.ts"
+line = 26
+rule = "GS501"

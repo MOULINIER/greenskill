@@ -1,0 +1,3 @@
+language = "go"
+trap_for = ["GS103"]
+why_ok = "The expression is compiled once at package initialization and reused for all codes."
