@@ -271,7 +271,7 @@ def index_document(rules: list[dict]) -> str:
         category = rule["category"]
         labels = ",".join(LANGUAGES[key] for key in sorted(rule["languages"]))
         title = rule["title"].replace("|", r"\|")
-        lines.append(f"| [{rule_id}](rules/{category}.md#{rule_id.lower()}) | {title} | "
+        lines.append(f"| [{rule_id}](rules/{rule_id}.md) | {title} | "
                      f"{category} | {rule['severity']} | {rule['detection']} | {labels} |")
     lines += ["", "py Python · js JavaScript · ts TypeScript · cs C# · rs Rust · docker Dockerfile"]
     return markdown(lines)
