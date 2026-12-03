@@ -56,6 +56,10 @@ Un ID = un **concept** d'anti-pattern, décliné par langage. Catégories :
 | GS113 | Copie profonde par sérialisation (`JSON.parse(JSON.stringify())`, `deepcopy` en boucle) | js/ts, py |
 | GS114 | Accumulation par recopie (spread/concat dans boucle ou reduce, `lst = lst + [x]`) → O(n²) | js/ts, py |
 | GS115 | Retrait/insertion en tête de liste en boucle (`shift()`, `pop(0)`, `insert(0,`) → deque | js/ts, py, java |
+| GS120 | Copie d'une chaîne ou d'un vecteur invariant pour un emprunt en boucle | rust |
+| GS121 | Chaîne temporaire formatée pour un ajout dans une chaîne en boucle | rust |
+| GS122 | Clone temporaire d'un `Arc` pour accéder à sa référence en boucle | rust |
+| GS123 | Verrouillage répété d'un mutex accessible exclusivement | rust |
 | GS201 | Lecture complète en mémoire d'un fichier/flux potentiellement gros puis découpage → streaming | tous |
 | GS202 | Collection/builder sans capacité initiale alors que la taille est connue | java, cs, go, rust |
 | GS203 | Matérialisation inutile (liste au lieu de générateur/itérateur, `.ToList()` avant foreach) | py, cs, java, js |

@@ -386,6 +386,94 @@
       "title": "Retrait ou insertion répétée en tête de liste",
       "title_en": "Repeated insertion or removal at the front"
     },
+    "GS120": {
+      "category": "cpu",
+      "detection": "static",
+      "fix": "Obtenir la vue avec as_str() ou as_slice() sur la valeur d'origine. Si la source est déjà une vue, la transmettre directement.",
+      "impact": {
+        "cpu": 2,
+        "io": 0,
+        "memory": 2,
+        "network": 0
+      },
+      "languages": [
+        "rust"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "minor",
+      "title": "Copie d'une valeur stable pour un simple emprunt en boucle",
+      "title_en": "Copying a loop-invariant value just to borrow it"
+    },
+    "GS121": {
+      "category": "cpu",
+      "detection": "static",
+      "fix": "Importer std::fmt::Write et appeler write! sur la String de destination. Conserver la même chaîne de format et traiter le résultat de write!.",
+      "impact": {
+        "cpu": 2,
+        "io": 0,
+        "memory": 2,
+        "network": 0
+      },
+      "languages": [
+        "rust"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "minor",
+      "title": "Formatage dans une chaîne temporaire avant ajout en boucle",
+      "title_en": "Formatting into a temporary string before appending in a loop"
+    },
+    "GS122": {
+      "category": "cpu",
+      "detection": "static",
+      "fix": "Appeler as_ref() directement sur l'Arc d'origine tant que la valeur peut être empruntée.",
+      "impact": {
+        "cpu": 2,
+        "io": 0,
+        "memory": 0,
+        "network": 0
+      },
+      "languages": [
+        "rust"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "minor",
+      "title": "Clone temporaire d'un Arc pour un simple emprunt en boucle",
+      "title_en": "Cloning an Arc just to borrow it within a loop"
+    },
+    "GS123": {
+      "category": "cpu",
+      "detection": "static",
+      "fix": "Utiliser get_mut() en conservant la gestion de l'empoisonnement. Sortir l'emprunt de la boucle si la sémantique du cas vide le permet.",
+      "impact": {
+        "cpu": 2,
+        "io": 0,
+        "memory": 0,
+        "network": 0
+      },
+      "languages": [
+        "rust"
+      ],
+      "refs": {
+        "bp115": [],
+        "creedengo": [],
+        "rgesn": []
+      },
+      "severity": "minor",
+      "title": "Verrouillage en boucle d'un mutex accessible exclusivement",
+      "title_en": "Locking an exclusively accessible mutex in a loop"
+    },
     "GS201": {
       "category": "memory",
       "detection": "static",

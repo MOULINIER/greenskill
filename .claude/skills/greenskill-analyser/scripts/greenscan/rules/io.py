@@ -209,7 +209,6 @@ _LOG_CALL = {
     "csharp": r"\bConsole\.(Write(?:Line)?)\s*\(|\b(?:_?logger|_log|Log)\.(Log(?:Debug|Information|Trace|Warning)?)\s*\(|"
               r"\bDebug\.(WriteLine)\s*\(",
     "go": r"\bfmt\.(Print(?:ln|f)?)\s*\(|\blog\.(Print(?:ln|f)?)\s*\(|\b(?:logger|log|slog)\.(Debug|Info)\s*\(",
-    "rust": r"\b(println|eprintln|print|debug|info|trace)!\s*\(",
     "php": r"\b(error_log|syslog)\s*\(|\b(?:\$logger|\$this->logger|Log::)\s*(?:->)?(debug|info)\s*\(",
 }
 _LOG_CALL["typescript"] = _LOG_CALL["javascript"]
@@ -219,7 +218,6 @@ _EAGER = {
     "java": r"^\s*\"[^\"]*\"\s*\+|String\.format\s*\(",
     "csharp": r"^\s*\$@?\"|^\s*\"[^\"]*\"\s*\+|string\.Format\s*\(",
     "go": r"fmt\.Sprintf\s*\(",
-    "rust": r"format!\s*\(",
     "php": r"^\s*sprintf\s*\(|^\s*[\"'][^\"']*[\"']\s*\.|^\s*\"[^\"]*\{?\$",
 }
 _EAGER["typescript"] = _EAGER["javascript"]
@@ -278,7 +276,7 @@ def _python_cli_prints(ctx: FileContext) -> set[int]:
     return prints
 
 
-@detector("GS304", ALL_CODE)
+@detector("GS304", tuple(lang for lang in ALL_CODE if lang != "rust"))
 def gs304(ctx: FileContext) -> None:
     lang = ctx.lang
     pat = re.compile(_LOG_CALL[lang])

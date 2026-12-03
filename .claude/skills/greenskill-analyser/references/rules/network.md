@@ -1003,18 +1003,28 @@ from itertools import batched
 for chunk in batched(samples, 32): send(chunk)
 ```
 
-**rust**
+**rust · Reqwest avec sérialisation JSON, le serveur accepte des lots**
 
 Avant
 
 ```rust
-for sample in &samples { send(std::slice::from_ref(sample)).await?; }
+async fn upload(client: &reqwest::Client, samples: &[u64]) -> reqwest::Result<()> {
+    for sample in samples {
+        client.post("https://example.test/measurements").json(&[sample]).send().await?;
+    }
+    Ok(())
+}
 ```
 
 Après
 
 ```rust
-for batch in samples.chunks(32) { send(batch).await?; }
+async fn upload(client: &reqwest::Client, samples: &[u64]) -> reqwest::Result<()> {
+    for batch in samples.chunks(32) {
+        client.post("https://example.test/measurements").json(batch).send().await?;
+    }
+    Ok(())
+}
 ```
 
 **typescript**

@@ -16,6 +16,10 @@
 | [GS113](rules/GS113.md) | Copie profonde répétée d’objets | cpu | major | heuristic | js,py,ts |
 | [GS114](rules/GS114.md) | Accumulation par recopie de collection | cpu | major | static | js,py,ts |
 | [GS115](rules/GS115.md) | Retrait ou insertion répétée en tête de liste | cpu | major | static | java,js,py,ts |
+| [GS120](rules/GS120.md) | Copie d'une valeur stable pour un simple emprunt en boucle | cpu | minor | static | rs |
+| [GS121](rules/GS121.md) | Formatage dans une chaîne temporaire avant ajout en boucle | cpu | minor | static | rs |
+| [GS122](rules/GS122.md) | Clone temporaire d'un Arc pour un simple emprunt en boucle | cpu | minor | static | rs |
+| [GS123](rules/GS123.md) | Verrouillage en boucle d'un mutex accessible exclusivement | cpu | minor | static | rs |
 | [GS201](rules/GS201.md) | Lecture complète d’un flux volumineux | memory | major | static | cs,go,java,js,php,py,rs,ts |
 | [GS202](rules/GS202.md) | Capacité connue mais collection sous-dimensionnée | memory | major | heuristic | cs,go,java,rs |
 | [GS203](rules/GS203.md) | Matérialisation d’un intermédiaire inutile | memory | major | static | cs,java,js,py,ts |

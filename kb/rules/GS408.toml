@@ -90,9 +90,20 @@ for batch := range slices.Chunk(samples, 32) {
 
 [[examples]]
 language = "rust"
-bad = '''
-for sample in &samples { send(std::slice::from_ref(sample)).await?; }
-'''
-good = '''
-for batch in samples.chunks(32) { send(batch).await?; }
-'''
+framework = "Reqwest avec sérialisation JSON, le serveur accepte des lots"
+bad = """
+async fn upload(client: &reqwest::Client, samples: &[u64]) -> reqwest::Result<()> {
+    for sample in samples {
+        client.post("https://example.test/measurements").json(&[sample]).send().await?;
+    }
+    Ok(())
+}
+"""
+good = """
+async fn upload(client: &reqwest::Client, samples: &[u64]) -> reqwest::Result<()> {
+    for batch in samples.chunks(32) {
+        client.post("https://example.test/measurements").json(batch).send().await?;
+    }
+    Ok(())
+}
+"""

@@ -1,11 +1,11 @@
 {
   "overall": {
-    "tp": 172,
+    "tp": 176,
     "fp": 0,
     "fn": 15,
     "precision": 1.0,
-    "recall": 0.9197860962566845,
-    "f1": 0.958217270194986
+    "recall": 0.9214659685863874,
+    "f1": 0.9591280653950953
   },
   "by_rule": {
     "GS101": {
@@ -114,6 +114,38 @@
     },
     "GS115": {
       "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "GS120": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "GS121": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "GS122": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "GS123": {
+      "tp": 1,
       "fp": 0,
       "fn": 0,
       "precision": 1.0,
@@ -563,7 +595,7 @@
       "f1": 0.9333333333333333
     },
     "rust": {
-      "tp": 2,
+      "tp": 6,
       "fp": 0,
       "fn": 0,
       "precision": 1.0,
@@ -1071,6 +1103,46 @@
     {
       "rule": "GS115",
       "language": "python",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "rule": "GS120",
+      "language": "rust",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "rule": "GS121",
+      "language": "rust",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "rule": "GS122",
+      "language": "rust",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "rule": "GS123",
+      "language": "rust",
       "tp": 1,
       "fp": 0,
       "fn": 0,
@@ -2085,6 +2157,18 @@
       "rust",
       "typescript"
     ],
+    "GS120": [
+      "rust"
+    ],
+    "GS121": [
+      "rust"
+    ],
+    "GS122": [
+      "rust"
+    ],
+    "GS123": [
+      "rust"
+    ],
     "GS201": [
       "c",
       "cpp",
@@ -2339,7 +2423,6 @@
       "javascript",
       "php",
       "python",
-      "rust",
       "typescript"
     ],
     "GS601": [
@@ -2395,13 +2478,7 @@
       "typescript"
     ],
     "GS702": [
-      "csharp",
-      "go",
-      "java",
       "javascript",
-      "php",
-      "python",
-      "rust",
       "typescript"
     ],
     "GS703": [
@@ -2461,7 +2538,7 @@
   ],
   "unknown_coverage": [],
   "traps": {
-    "total": 48,
+    "total": 52,
     "triggered": 0,
     "targeted_findings": 0,
     "other_findings": 2,
@@ -2569,10 +2646,10 @@
     }
   },
   "stats": {
-    "scans": 185,
-    "cases": 134,
-    "files": 353,
-    "loc": 11906
+    "scans": 193,
+    "cases": 138,
+    "files": 365,
+    "loc": 12161
   },
   "issues": [
     {

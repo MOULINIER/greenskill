@@ -101,7 +101,8 @@ def db_in_loop_native(ctx: FileContext) -> None:
         ctx.report("GS501", m.start(), op=m.group(1) + "()")
 
 
-@detector(("GS501", "GS504", "GS511"), ALL_CODE)
+@detector(("GS501", "GS504", "GS511"), tuple(lang for lang in ALL_CODE if lang != "rust"))
+@detector(("GS501", "GS504"), ("rust",))
 def db_in_loop(ctx: FileContext) -> None:
     lang = ctx.lang
     src = ctx.masked

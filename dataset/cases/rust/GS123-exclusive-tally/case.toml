@@ -1,0 +1,16 @@
+rule = "GS123"
+language = "rust"
+title = "Cumul de télémétrie au démarrage"
+description = "Charger la première partition dans un compteur avant de le partager avec les producteurs actifs."
+runnable = true
+bench_n = [200000, 1000000, 4000000]
+default_n = 1000000
+timeout_s = 10
+build = "rustc"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.rs"
+line = 6
+rule = "GS123"
