@@ -75,6 +75,14 @@ Priorité = **impact × confiance × chaleur** :
 Écarte avec une justification d'une ligne : chemin froid, N petit et borné, gain inférieur au bruit,
 lisibilité dégradée, note « mythe » de la fiche. Les changements d'architecture (push, cache distribué,
 pagination d'une API publique) sont **proposés**, pas appliqués, sauf accord explicite.
+
+**Ne sois pas timide sur les gros gains.** Regrouper des appels (N requêtes HTTP/SQL → 1 lot, une
+transaction), agréger en une passe, mettre en cache en mémoire du processus ou espacer un polling **ne sont
+pas** des changements d'architecture : applique-les dès que le résultat observable final (réponses, données
+persistées, accusés de réception, checksum) reste identique, vérifié par l'oracle. Un service interne ou
+simulé du projet n'est pas une « API publique ». « Proposer sans appliquer » est réservé à ce qu'aucun oracle
+ne peut vérifier ou à un changement visible par l'utilisateur. Traite **tous** les défauts réseau/BDD des
+chemins chauds avant les micro-optimisations : ce sont eux qui pèsent ×10 à ×100.
 Mode *audit seul* → passe directement à l'étape 7.
 
 ## 5. Corriger avec preuve
@@ -96,6 +104,8 @@ Si un message `greenscan` arrive après une modification (hook « garde vert »)
 Charge `references/measure.md`. Mesure les 1 à 3 corrections les plus importantes avec
 `greenbench.py py|cmd` (avant/après, sorties comparées) ; pour réseau/BDD, compte les requêtes.
 Exprime le gain en **ratio à N donné** + énergie/CO₂ **estimés (±50 %)**. Sans mesure : « non mesuré ».
+Minimum non négociable : si le projet a un scénario, un script de charge ou des tests, relance-le avant et
+après et compte requêtes SQL / appels HTTP / octets (c'est rapide et c'est la preuve).
 
 ## 7. Rapporter
 
