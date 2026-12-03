@@ -123,6 +123,10 @@ td .mini i { display: block; height: 100%; background: var(--accent); }
 .step p { font-size: 0.85rem; color: var(--muted); }
 .step.det { border-color: var(--accent); }
 
+pre { margin: 0; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; font: 0.82rem/1.6 var(--mono); }
+table.map th, table.map td { text-align: left; }
+table.map td { vertical-align: top; font-variant-numeric: normal; }
+table.map td:first-child { white-space: nowrap; }
 .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 ul.plain { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; }
 ul.plain li { max-width: 65ch; }
@@ -137,6 +141,9 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
   .ee-app b { font-size: 0.72rem; }
   .kpis, .big { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .apps { grid-template-columns: 1fr; }
+  table.map { min-width: 0; } table.map thead { display: none; }
+  table.map tr, table.map td { display: block; }
+  table.map td:first-child { white-space: normal; overflow-wrap: anywhere; border-bottom: 0; padding-bottom: 2px; font-weight: 600; }
   .pipe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cols { grid-template-columns: 1fr; }
   .sp, .axis { grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) 4rem; }
@@ -202,6 +209,7 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
       <div class="kpi"><div class="v">8<small> / 11</small></div><h3>Validation externe</h3><p>Sur les fichiers pièges externes de l'Institut du Numérique Responsable (skill-nr), le scanner repère 8 des 11 défauts « ressources ». Il termine en 111 ms sans aucune fausse alerte.</p></div>
       <div class="kpi"><div class="v">54 %<small> / 72 %</small></div><h3>Code réel jamais vu</h3><p>Sur 60 alertes vérifiées dans 12 vrais projets d'anciennes Nuits de l'Info, 20 sont de vrais défauts à corriger, 23 un motif réel à faible impact et 17 des fausses alertes. Cela fait 54 % de vraies alertes en compte strict (20 sur 37 cas tranchés). Dans 72 % des cas (43 sur 60), le motif signalé est bien présent.</p></div>
     </div>
+    <p class="muted" style="font-size:0.9rem">Après cette mesure, greenscan 1.1.0 a corrigé plusieurs fausses alertes et monte à 62,5 % sur les mêmes 60 alertes. Ces alertes ont guidé les corrections, donc ce chiffre n'est plus une mesure à l'aveugle. Le chiffre honnête reste 54 %.</p>
   </section>
 
   <section>
@@ -218,6 +226,8 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
           <div class="pair"><div class="bar"><i class="before" style="width:100%"></i></div><div class="bar"><i class="after" style="width:5.1%"></i></div></div></div>
         <div class="metric"><div class="row"><span>Appels au guide IA</span><b>250 → 8</b></div>
           <div class="pair"><div class="bar"><i class="before" style="width:100%"></i></div><div class="bar"><i class="after" style="width:3.2%"></i></div></div></div>
+        <div class="metric"><div class="row"><span>Temps serveur du parcours</span><b>13,5 s → 3,2 s</b></div>
+          <div class="pair"><div class="bar"><i class="before" style="width:100%"></i></div><div class="bar"><i class="after" style="width:23.7%"></i></div></div></div>
       </article>
       <article class="app">
         <div><h3>Explorateur Namib 121</h3><div class="stack">Python, http.server, SQLite</div></div>
@@ -265,6 +275,7 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
       <ul class="plain">
         <li>La version v1 proposait les regroupements d'appels au lieu de les appliquer. La version v1.1 corrige cette consigne sans mentionner les applications de test, mais nous l'avons écrite après le premier tour.</li>
         <li>Les régressions de GreenSkill sur SurfTrack viennent de l'ajout d'une compression HTTP, rejetée par le vérificateur automatique (oracle) qui contrôle les octets de sortie. Nous n'avons pas modifié ce vérificateur.</li>
+        <li>Le contrôle automatique « garde vert » ne se déclenchait pas quand le skill était installé dans le projet. Il était donc inactif pendant ces essais. C'est corrigé depuis, sans changement des consignes du skill.</li>
       </ul>
     </div>
   </section>
@@ -328,6 +339,69 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
       <div class="step det"><h3>Mesurer</h3><p>L'outil greenbench compare la consommation avant et après. L'énergie et le CO₂ sont estimés avec une marge de ±50 %.</p></div>
     </div>
     <p class="muted" style="font-size:0.9rem">Un contrôle automatique (« garde vert ») relance le scanner sur chaque fichier modifié par Claude.</p>
+  </section>
+
+  <section>
+    <div>
+      <h2>Ce que contient le projet</h2>
+      <p class="muted" style="margin-top:8px">Le livrable est le skill. Le reste sert à le construire, à le vérifier et à prouver ses gains.</p>
+    </div>
+    <div class="tablewrap">
+      <table class="map">
+        <thead><tr><th>Dossier</th><th>Contenu</th></tr></thead>
+        <tbody>
+          <tr><td><code>.claude/skills/greenskill-analyser/</code></td><td>Le skill. SKILL.md décrit le protocole en 7 étapes. Le dossier contient aussi 61 fiches de règles chargées à la demande, la check-list de revue, le protocole de correction prouvée, le scanner greenscan et l'outil de mesure greenbench.</td></tr>
+          <tr><td><code>docs/research/</code></td><td>L'état de l'art. On y trouve green-claude et skill-nr (INR), CNaught, DR. GREENS, creedengo, le RGESN, les 115 bonnes pratiques, les linters, les outils de mesure et les jeux de données académiques.</td></tr>
+          <tr><td><code>kb/</code></td><td>La base de connaissances. Elle contient 61 règles et 315 paires d'exemples, reliées à creedengo, au RGESN 2024, aux 115 bonnes pratiques et aux linters existants.</td></tr>
+          <tr><td><code>dataset/</code></td><td>117 paires de code lent et corrigé, dont 80 exécutables avec test de sortie identique. S'y ajoutent 45 pièges et 3 applications complètes avec 42 défauts semés, leur liste exacte et leur solution.</td></tr>
+          <tr><td><code>bench/</code></td><td>Le banc de mesure pour Python, Node, Java, .NET et Go. Il mesure le CPU et le pic mémoire, et estime l'énergie et le CO₂.</td></tr>
+          <tr><td><code>eval/</code></td><td>Les évaluations : précision et rappel du scanner, corpus réel tenu à l'écart, comparaison A/B, coût en tokens contre gain.</td></tr>
+          <tr><td><code>hooks/</code>, <code>.claude-plugin/</code>, <code>.github/</code></td><td>Le contrôle « garde vert » après chaque modification, le paquet plugin Claude Code et l'intégration continue avec rapport SARIF.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="font-size:0.9rem">Le code des 12 projets réels et celui de green-claude ne sont pas inclus. Seules leurs références (adresse et commit) le sont.</p>
+  </section>
+
+  <section>
+    <div>
+      <h2>Installer et utiliser</h2>
+      <p class="muted" style="margin-top:8px">Le scanner demande Python 3.10 ou plus récent, sans aucune dépendance. Les scripts d'évaluation demandent Python 3.11.</p>
+    </div>
+    <div class="cols">
+      <div style="display:grid;gap:12px;align-content:start">
+        <h3>Installer le skill</h3>
+        <ul class="plain">
+          <li>Dans ce dépôt avec Claude Code, le skill est déjà actif. Il suffit d'ouvrir le projet.</li>
+          <li>Dans un autre projet, lancez <code>/plugin marketplace add &lt;dépôt&gt;</code> puis <code>/plugin install greenskill</code>.</li>
+          <li>Sur claude.ai, <code>python3 tools/package_skill.py</code> produit un zip de 263 Ko. Téléversez-le dans Paramètres, Capacités, Skills.</li>
+          <li>Ensuite, demandez « réduis la consommation de… » ou tapez <code>/greenskill-analyser</code>.</li>
+        </ul>
+      </div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <h3>Utiliser le scanner seul</h3>
+<pre>greenscan.py src/                      # rapport et note A à G
+greenscan.py --format brief src/       # une ligne par alerte
+greenscan.py --format sarif -o gs.sarif .
+greenscan.py --changed main            # revue de PR
+greenscan.py --explain GS101           # fiche d'une règle</pre>
+        <p class="muted" style="font-size:0.9rem">Le script est dans <code>.claude/skills/greenskill-analyser/scripts/</code>.</p>
+      </div>
+    </div>
+    <h3>Reproduire les chiffres de cette page</h3>
+<pre>python3 tools/validate_dataset.py               # 165 éléments, 0 erreur
+python3 -m unittest discover -s tests/scanner   # tests du scanner
+python3 eval/scanner_eval.py                    # précision et rappel
+python3 bench/run.py --runs 5                   # accélérations mesurées
+python3 bench/apps.py                           # banc d'essai des 3 applications
+python3 eval/llm_ab/run_ab.py --reps 1          # comparaison A/B (consomme des tokens)</pre>
+  </section>
+
+  <section>
+    <div>
+      <h2>Ce qui nous distingue de green-claude</h2>
+    </div>
+    <p>green-claude, le skill de l'INR, repère les problèmes avec des expressions régulières. Il ne corrige pas et ne mesure pas. GreenSkill ajoute un scanner contextuel dont la précision et le rappel sont publiés et testés contre des pièges. Chaque correction est vérifiée par un test de sortie identique, puis mesurée. Le projet fournit aussi un jeu de données mesuré en 12 langages, qui n'existait pas pour le web et le back-end.</p>
   </section>
 
   <section class="cols" style="border-top:1px solid var(--line)">
