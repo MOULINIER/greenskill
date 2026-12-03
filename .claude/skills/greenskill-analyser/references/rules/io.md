@@ -444,21 +444,25 @@ if log.isEnabledFor(logging.DEBUG):
     log.debug("Entrée %s: %s", row.id, render(row))
 ```
 
-**rust · Le macro log::debug! peut déjà court-circuiter selon le niveau configuré**
+**rust · Export de lot sans affichage interactif**
 
 Avant
 
 ```rust
-let detail = format_row(row);
-log::debug!("Entrée {}", detail);
+for row in rows {
+    println!("{row}");
+}
 ```
 
 Après
 
 ```rust
-if log::log_enabled!(log::Level::Debug) {
-    log::debug!("Entrée {}", format_row(row));
+use std::io::{self, BufWriter, Write};
+let mut output = BufWriter::new(io::stdout().lock());
+for row in rows {
+    writeln!(output, "{row}")?;
 }
+output.flush()?;
 ```
 
 **typescript · Pino, résumé**

@@ -23,6 +23,8 @@ _CACHE_FILE = re.compile(r"(?i)\bcache|apcu_|memo|lru_cache|redis|\bttl\b|expire
 def _awaited(ctx: FileContext, off: int, end: int) -> bool:
     before = ctx.masked[max(0, off - 40):off]
     after = ctx.masked[end:end + 12]
+    if ctx.lang == "rust":
+        after = ctx.masked[end:end + 80].lstrip()
     return bool(re.search(r"\bawait\s+(?:[\w$.]+\s*\.\s*)?$|\bawait\s*\(?\s*$", before) or after.startswith(".await"))
 
 
@@ -70,12 +72,14 @@ def _remote_in_loop(ctx: FileContext, off: int, end: int, args: str, label: str,
     if re.search(r"(?i)chunk|batch|page|slice|window", iter_names):
         return  # already batched
     gathered = _gathered(ctx, off)
-    if not depends_on(args, names):
+    rust_write = ctx.lang == "rust" and bool(re.search(r"(?:\.|::)(?:post|put|patch|delete)\(\)$", label))
+    if not depends_on(args, names) and not rust_write:
         if _conditional_refresh(ctx, off, lp):
             return
         ctx.report("GS403", off, conf="high", op=f"{label} identique à chaque itération")
         return
-    if _POSTISH.search(ctx.text[off:end + 200][:300]) and _TELEMETRY.search(iter_names):
+    sends_data = rust_write if ctx.lang == "rust" else _POSTISH.search(ctx.text[off:end + 200][:300])
+    if sends_data and _TELEMETRY.search(iter_names):
         ctx.report("GS408", off, conf="high", op=f"{label} par échantillon")
         return
     if gathered:
@@ -99,15 +103,22 @@ def remote_calls(ctx: FileContext) -> None:
     src = ctx.masked
     http = rx(HTTP_CALL, lang)
     seen: set[int] = set()
-    if http:
+    if lang == "rust":
+        from .rust_native import rust_http_calls
+        for off, end, args, label in rust_http_calls(ctx):
+            seen.add(ctx.line_of(off))
+            _remote_in_loop(ctx, off, end, args, label, bool(LLM_HINT.search(ctx.text[off:off + 200])))
+    elif http:
         for m in http.finditer(src):
             off = m.start()
             paren = src.find("(", m.start(), m.end() + 1)
             args = args_with_holes(ctx, paren) if paren >= 0 else ""
+            end = paren + len(args) + 2
+            label = m.group(0).split("(")[0].strip() + "()"
             raw = ctx.text[off:off + 300]
             is_llm = bool(LLM_HINT.search(raw[:200]))
             seen.add(ctx.line_of(off))
-            _remote_in_loop(ctx, off, paren + len(args) + 2, args, m.group(0).split("(")[0].strip() + "()", is_llm)
+            _remote_in_loop(ctx, off, end, args, label, is_llm)
             if not ctx.in_loop(off):
                 _uncached_fetch(ctx, off, ctx.call_args(paren) if paren >= 0 else "")
     tags = summaries(ctx)
@@ -119,7 +130,8 @@ def remote_calls(ctx: FileContext) -> None:
         if fn is not None and fn.name == name:
             continue
         args = args_with_holes(ctx, m.end() - 1)
-        _remote_in_loop(ctx, off, m.end() + len(args) + 1, args, f"{name}()", "llm" in tags.get(name, set()))
+        end = m.end() + (len(ctx.call_args(m.end() - 1)) if lang == "rust" else len(args)) + 1
+        _remote_in_loop(ctx, off, end, args, f"{name}()", "llm" in tags.get(name, set()))
     _telemetry_callbacks(ctx)
 
 
@@ -204,6 +216,9 @@ def gs404(ctx: FileContext) -> None:
     idx = ctx.index
     for m in re.finditer(_CLIENT_NEW[lang], ctx.masked):
         off = m.start()
+        if lang == "rust" and not m.group().startswith("reqwest::"):
+            if not re.search(r"\buse\s+(?:::)?reqwest::(?:blocking::)?Client\s*;", ctx.masked):
+                continue
         if ctx.in_loop(off):
             ctx.report("GS404", off, conf="high", op="client créé à chaque itération")
             continue
@@ -314,15 +329,20 @@ def _sleep_ms(lang: str, m: re.Match[str]) -> float | None:
     return None
 
 
-@detector(("GS405", "GS702"), ALL_CODE)
+@detector(("GS405", "GS702"), JS)
+@detector("GS405", tuple(lang for lang in ALL_CODE if lang not in JS))
 def polling(ctx: FileContext) -> None:
     lang = ctx.lang
     idx = ctx.index
     tags = summaries(ctx)
     http = rx(HTTP_CALL, lang)
 
-    def fetches(text: str) -> bool:
-        if http and http.search(text):
+    def fetches(text: str, region: Region | None = None) -> bool:
+        if lang == "rust" and region is not None:
+            from .rust_native import rust_http_calls
+            if any(region.start < off < region.end for off, _, _, _ in rust_http_calls(ctx)):
+                return True
+        elif http and http.search(text):
             return True
         return any("http" in tags.get(n, set()) for n in re.findall(r"(?<![\w$.])([\w$]+)\s*\(", text))
 
@@ -361,7 +381,7 @@ def polling(ctx: FileContext) -> None:
         if not r.infinite and not re.match(r"^while\b", r.head):
             continue
         body = idx.body(r)
-        if not fetches(body):
+        if not fetches(body, r):
             continue
         ms = None
         if sl:

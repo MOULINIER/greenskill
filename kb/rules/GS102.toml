@@ -99,9 +99,13 @@ for _, id := range ids {
 [[examples]]
 language = "rust"
 bad = '''
-let hits: Vec<_> = items.iter().filter(|x| keys.contains(*x)).collect();
+fn filter_items(items: &[u32], keys: &[u32]) -> Vec<u32> {
+    items.iter().filter(|x| keys.contains(*x)).copied().collect()
+}
 '''
 good = '''
-let key_set: std::collections::HashSet<_> = keys.iter().collect();
-let hits: Vec<_> = items.iter().filter(|x| key_set.contains(*x)).collect();
+fn filter_items(items: &[u32], keys: &[u32]) -> Vec<u32> {
+    let key_set: std::collections::HashSet<_> = keys.iter().copied().collect();
+    items.iter().filter(|x| key_set.contains(*x)).copied().collect()
+}
 '''

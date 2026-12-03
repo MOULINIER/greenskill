@@ -128,12 +128,18 @@ def summaries(ctx: FileContext) -> dict[str, set[str]]:
             funcs.setdefault(r.name, []).append(r)
     tags: dict[str, set[str]] = {}
     http, db, fr = rx(HTTP_CALL, lang), rx(DB_CALL, lang), rx(FILE_READ, lang)
+    if lang == "rust":
+        from .rust_native import rust_http_calls
+        http_offsets = [off for off, _, _, _ in rust_http_calls(ctx)]
+        http = None
+    else:
+        http_offsets = []
     for name, regs in funcs.items():
         t: set[str] = set()
         for r in regs:
             body = ctx.index.body(r)
             raw = ctx.index.body(r, masked=False)
-            if http and http.search(body):
+            if http and http.search(body) or any(r.start < off < r.end for off in http_offsets):
                 t.add("http")
             if LLM_HINT.search(raw) or ("http" in t and re.search(r"\bprompts?\b|max_tokens|maxTokens", raw)):
                 t.add("llm")

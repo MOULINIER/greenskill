@@ -37,7 +37,7 @@ def gs201_native(ctx: FileContext) -> None:
                 ctx.report("GS201", m.end() + read.start(), op="ftell + fread + strtok")
 
 
-@detector("GS201", JS + ("java", "csharp", "go", "rust", "php"))
+@detector("GS201", JS + ("java", "csharp", "go", "php"))
 def gs201_brace(ctx: FileContext) -> None:
     src = ctx.masked
     lang = ctx.lang
@@ -78,14 +78,6 @@ def gs201_brace(ctx: FileContext) -> None:
             if re.search(r"\b(?:strings|bytes)\.(?:Split|Fields|SplitN)\s*\(\s*(?:string\s*\(\s*)?" + re.escape(v) + r"\b",
                          rest):
                 ctx.report("GS201", m.start(), conf="high", op="os.ReadFile + strings.Split")
-        return
-    if lang == "rust":
-        for m in re.finditer(r"\b(?:fs|std::fs)::read_to_string\s*\(", src):
-            args = ctx.call_args(m.end() - 1)
-            after = src[m.end() + len(args):m.end() + len(args) + 40]
-            fn = ctx.index.function(m.start())
-            if re.search(r"\.\s*lines\s*\(", after) or (fn and re.search(r"\.\s*lines\s*\(\s*\)", ctx.index.body(fn))):
-                ctx.report("GS201", m.start(), conf="medium", op="read_to_string + lines()")
         return
     if lang == "php":
         for m in re.finditer(r"\bexplode\s*\(\s*[\"'][^\"']*[\"']\s*,\s*file_get_contents\s*\(|"

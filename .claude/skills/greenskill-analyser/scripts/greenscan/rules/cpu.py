@@ -36,7 +36,7 @@ def _small_literal(ctx: FileContext, name: str, before: int) -> bool:
 # ---------------------------------------------------------------------------------------------------------
 # GS101 - string concatenation in a loop
 # ---------------------------------------------------------------------------------------------------------
-@detector("GS101", BRACE)
+@detector("GS101", tuple(lang for lang in BRACE if lang != "rust"))
 def gs101_brace(ctx: FileContext) -> None:
     src = ctx.masked
     lang = ctx.lang
@@ -48,16 +48,6 @@ def gs101_brace(ctx: FileContext) -> None:
         for m in re.finditer(r"\$(\w+)\s*=\s*\$\1\b\s*\.(?!=)", src):
             loops = ctx.loops(m.start())
             if loops and _decl_offset(ctx, m.group(1), m.start()) < loops[0].start:
-                ctx.report("GS101", m.start(), conf="high")
-        return
-    if lang == "rust":
-        for m in re.finditer(r"\b(\w+)\s*=\s*(?:format!\s*\(\s*(\")|(\w+)(?:\.clone\(\))?\s*\+\s*&)",
-                             src):
-            target = m.group(1)
-            lit = ctx.literal_at(m.start(2)) if m.group(2) else None
-            captures = lit is not None and re.search(r"(?<!\{)\{" + re.escape(target) + r"(?=[:}])", lit.value)
-            explicit = lit is not None and re.match(r"\s*,\s*" + re.escape(target) + r"\b", src[lit.end:])
-            if (m.group(3) == target or captures or explicit) and ctx.in_loop(m.start()):
                 ctx.report("GS101", m.start(), conf="high")
         return
     for m in re.finditer(r"(?<![\w$.])((?:this\.|self\.)?[A-Za-z_$][\w$]*)\s*(\+=|=\s*\1\s*\+)\s*([^;\n]*)", src):
@@ -165,7 +155,7 @@ def gs102_native(ctx: FileContext) -> None:
                 ctx.report("GS102", m.start(), conf="medium" if m.group(1) else "high", op=op)
 
 
-@detector("GS102", BRACE)
+@detector("GS102", tuple(lang for lang in BRACE if lang != "rust"))
 def gs102_brace(ctx: FileContext) -> None:
     src = ctx.masked
     lang = ctx.lang
@@ -192,8 +182,7 @@ def gs102_brace(ctx: FileContext) -> None:
                 ctx.report("GS102", m.start(), conf="high", op="slices." + m.group(1))
         return
     methods = {"javascript": r"includes|indexOf|lastIndexOf", "typescript": r"includes|indexOf|lastIndexOf",
-               "java": r"contains|indexOf|lastIndexOf", "csharp": r"Contains|IndexOf|LastIndexOf",
-               "rust": r"contains"}[lang]
+               "java": r"contains|indexOf|lastIndexOf", "csharp": r"Contains|IndexOf|LastIndexOf"}[lang]
     for m in re.finditer(r"\.\s*(" + methods + r")\s*\(", src):
         off = m.start()
         loops = ctx.loops(off)

@@ -89,13 +89,17 @@ if slog.Default().Enabled(ctx, slog.LevelDebug) {
 
 [[examples]]
 language = "rust"
-framework = "Le macro log::debug! peut déjà court-circuiter selon le niveau configuré"
-bad = '''
-let detail = format_row(row);
-log::debug!("Entrée {}", detail);
-'''
-good = '''
-if log::log_enabled!(log::Level::Debug) {
-    log::debug!("Entrée {}", format_row(row));
+framework = "Export de lot sans affichage interactif"
+bad = """
+for row in rows {
+    println!("{row}");
 }
-'''
+"""
+good = """
+use std::io::{self, BufWriter, Write};
+let mut output = BufWriter::new(io::stdout().lock());
+for row in rows {
+    writeln!(output, "{row}")?;
+}
+output.flush()?;
+"""

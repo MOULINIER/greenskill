@@ -12,7 +12,7 @@ cpu · major · static · O(n²) → O(n)
 
 **Correction** - Accumuler les fragments pour joindre une fois ou utiliser un builder. Écrire directement dans un flux si le résultat peut être consommé progressivement.
 
-**Quand conserver le code** - Conserver le code sur une courte séquence. Les ropes de V8, certaines concaténations uniques CPython et l’ajout PHP `.=` sur une chaîne non partagée peuvent déjà éviter la copie systématique.
+**Quand conserver le code** - Conserver le code sur une courte séquence. Les ropes de V8, certaines concaténations uniques CPython et l’ajout PHP `.=` sur une chaîne non partagée peuvent déjà éviter la copie systématique. En Rust, l'ajout via += ou via + avec une String déplacée réutilise son tampon.
 
 **Références** - creedengo `GCI105` `GCI75` · Linters `PMD:UseStringBufferForStringAppends` `SpotBugs:SBSC_USE_STRINGBUFFER_CONCATENATION`
 
@@ -291,14 +291,18 @@ hits = [item for item in items if item in key_set]
 Avant
 
 ```rust
-let hits: Vec<_> = items.iter().filter(|x| keys.contains(*x)).collect();
+fn filter_items(items: &[u32], keys: &[u32]) -> Vec<u32> {
+    items.iter().filter(|x| keys.contains(*x)).copied().collect()
+}
 ```
 
 Après
 
 ```rust
-let key_set: std::collections::HashSet<_> = keys.iter().collect();
-let hits: Vec<_> = items.iter().filter(|x| key_set.contains(*x)).collect();
+fn filter_items(items: &[u32], keys: &[u32]) -> Vec<u32> {
+    let key_set: std::collections::HashSet<_> = keys.iter().copied().collect();
+    items.iter().filter(|x| key_set.contains(*x)).copied().collect()
+}
 ```
 
 **typescript**
@@ -1661,5 +1665,174 @@ Après
 function drain(events: Event[]) {
   for (const event of events) handle(event);
   events.length = 0;
+}
+```
+
+## GS120
+
+**Copie d'une valeur stable pour un simple emprunt en boucle**
+
+cpu · minor · static · O(n × taille de la valeur) → O(n) pour obtenir la vue
+
+**Pourquoi** - Cloner une String ou copier un vecteur alloue et recopie son contenu avant de l'emprunter. Dans une boucle, la même valeur peut être recopiée à chaque tour.
+
+**Correction** - Obtenir la vue avec as_str() ou as_slice() sur la valeur d'origine. Si la source est déjà une vue, la transmettre directement.
+
+**Quand conserver le code** - Conserver une valeur possédée si elle doit être modifiée, stockée ou transférée. Vérifier les usages qui observent l'adresse du tampon. Le build optimisé peut déjà éliminer une copie dont le contenu ne s'échappe pas.
+
+**Références** - Autres <https://doc.rust-lang.org/std/string/struct.String.html#method.as_str> <https://doc.rust-lang.org/std/vec/struct.Vec.html#method.as_slice>
+
+**Cas de référence**
+
+- [rust/GS120-catalog-template](../../../../../dataset/cases/rust/GS120-catalog-template)
+
+**rust**
+
+Avant
+
+```rust
+fn import_labels(template: &String, codes: &[u32]) {
+    for code in codes {
+        check_label(template.clone().as_str(), *code);
+    }
+}
+```
+
+Après
+
+```rust
+fn import_labels(template: &String, codes: &[u32]) {
+    for code in codes {
+        check_label(template.as_str(), *code);
+    }
+}
+```
+
+## GS121
+
+**Formatage dans une chaîne temporaire avant ajout en boucle**
+
+cpu · minor · static · Même volume formaté, jusqu'à O(n) allocations temporaires évitées
+
+**Pourquoi** - push_str(&format!(…)) construit une chaîne intermédiaire avant de recopier ses octets dans le tampon de sortie. Au fil des éléments, les allocations temporaires s'ajoutent à la croissance du tampon final.
+
+**Correction** - Importer std::fmt::Write et appeler write! sur la String de destination. Conserver la même chaîne de format et traiter le résultat de write!.
+
+**Quand conserver le code** - Garder le tampon intermédiaire si un formateur personnalisé peut échouer et que l'ajout doit rester atomique, ou si le formatage dépend du tampon de destination. Les formats entièrement constants peuvent déjà bénéficier du chemin optimisé de la bibliothèque standard. Mesurer en release.
+
+**Références** - Autres <https://doc.rust-lang.org/std/fmt/trait.Write.html> <https://doc.rust-lang.org/std/macro.write.html>
+
+**Cas de référence**
+
+- [rust/GS121-session-csv](../../../../../dataset/cases/rust/GS121-session-csv)
+
+**rust**
+
+Avant
+
+```rust
+fn append_sessions(csv: &mut String, ids: &[u64]) {
+    for id in ids {
+        csv.push_str(&format!("session,{id}\n"));
+    }
+}
+```
+
+Après
+
+```rust
+use std::fmt::Write as _;
+fn append_sessions(csv: &mut String, ids: &[u64]) {
+    for id in ids {
+        write!(csv, "session,{id}\n").unwrap();
+    }
+}
+```
+
+## GS122
+
+**Clone temporaire d'un Arc pour un simple emprunt en boucle**
+
+cpu · minor · static · O(n) incréments et décréments atomiques évités
+
+**Pourquoi** - Arc::clone incrémente le compteur de références fort et la destruction du clone le décrémente. L'accès par as_ref() seul ne prend aucune nouvelle part de propriété.
+
+**Correction** - Appeler as_ref() directement sur l'Arc d'origine tant que la valeur peut être empruntée.
+
+**Quand conserver le code** - Cloner l'Arc si le destinataire doit posséder sa propre référence, par exemple pour une tâche, ou si le programme observe le compteur de références. Le coût unitaire reste faible hors chemin chaud. Le compilateur peut réduire les opérations sur des valeurs qu'il parvient à prouver inobservables, sans garantie pour un compteur partagé.
+
+**Références** - Autres <https://doc.rust-lang.org/std/sync/struct.Arc.html#cloning-references>
+
+**Cas de référence**
+
+- [rust/GS122-calibration-lookup](../../../../../dataset/cases/rust/GS122-calibration-lookup)
+
+**rust**
+
+Avant
+
+```rust
+use std::sync::Arc;
+fn checksum(cfg: &Arc<Calibration>, inputs: &[u32]) -> u64 {
+    let mut total = 0;
+    for input in inputs {
+        total += read_sample(Arc::clone(&cfg).as_ref(), *input);
+    }
+    total
+}
+```
+
+Après
+
+```rust
+use std::sync::Arc;
+fn checksum(cfg: &Arc<Calibration>, inputs: &[u32]) -> u64 {
+    let mut total = 0;
+    for input in inputs {
+        total += read_sample(cfg.as_ref(), *input);
+    }
+    total
+}
+```
+
+## GS123
+
+**Verrouillage en boucle d'un mutex accessible exclusivement**
+
+cpu · minor · static · O(n) prises et libérations du verrou évitées
+
+**Pourquoi** - Un Mutex accessible par référence mutable peut fournir son contenu sans acquérir de verrou. lock() sollicite les primitives de synchronisation à chaque tour alors que l'emprunt garantit déjà l'exclusivité.
+
+**Correction** - Utiliser get_mut() en conservant la gestion de l'empoisonnement. Sortir l'emprunt de la boucle si la sémantique du cas vide le permet.
+
+**Quand conserver le code** - Conserver le verrouillage pour un mutex partagé ou si une opération attend un MutexGuard. get_mut() ne libère pas un verrou déjà abandonné. Mesurer en release, le coût d'un verrou non contendu dépend de la plateforme.
+
+**Références** - Autres <https://doc.rust-lang.org/std/sync/struct.Mutex.html#method.get_mut>
+
+**Cas de référence**
+
+- [rust/GS123-exclusive-tally](../../../../../dataset/cases/rust/GS123-exclusive-tally)
+
+**rust**
+
+Avant
+
+```rust
+use std::sync::Mutex;
+fn update(tally: &mut Mutex<u64>, samples: &[u64]) {
+    for sample in samples {
+        *tally.lock().unwrap() += *sample;
+    }
+}
+```
+
+Après
+
+```rust
+use std::sync::Mutex;
+fn update(tally: &mut Mutex<u64>, samples: &[u64]) {
+    for sample in samples {
+        *tally.get_mut().unwrap() += *sample;
+    }
 }
 ```
