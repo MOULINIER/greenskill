@@ -271,6 +271,32 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
 
   <section>
     <div>
+      <h2>Ce que coûte un passage du skill, et quand il se rembourse</h2>
+      <p class="muted" style="margin-top:8px">Nous avons lancé GreenSkill sur un vrai projet open source de la Nuit de l'Info 2026, musee-2046 (React), jamais utilisé pour écrire le skill. Nous le comparons à l'appli Musée du banc d'essai. L'énergie d'un appel au modèle n'est pas publiée pour Claude : nous donnons une fourchette tirée des chiffres publiés par Google et Epoch AI.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Projet</th><th>Tokens</th><th>Coût</th><th>Gain obtenu</th><th>Énergie du passage</th><th>Remboursé après</th></tr></thead>
+        <tbody>
+          <tr><td>musee-2046 (open source)</td><td>178 k</td><td>0,11 $</td><td>3 recherches en boucle corrigées, gain faible annoncé par le skill</td><td>0,25 à 35 Wh</td><td><span class="pill ko">jamais</span></td></tr>
+          <tr class="ours"><td>Musée (banc d'essai)</td><td>449 k</td><td>0,30 $</td><td>1,7 Mo et 600 requêtes SQL en moins par visite</td><td>1,2 à 130 Wh</td><td><span class="pill ok">10 à 5 000 visites</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cols">
+      <ul class="plain">
+        <li>Sur musee-2046, le skill a fait 8 appels en 44 s. Il a écarté le reste avec une raison : une fausse alerte, des animations ponctuelles, des images déjà en WebP qu'il faudrait dégrader. Ce passage ne se rembourse pas, et le rapport le dit.</li>
+        <li>Sur un chemin chaud réseau ou base de données, quelques milliers de visites suffisent. Le scanner, qui ne consomme aucun token, indique avant d'appeler Claude s'il y a quelque chose à gagner.</li>
+      </ul>
+      <ul class="plain">
+        <li>Fourchettes publiées : 0,24 à 4,3 Wh par appel au modèle, 0,0001 à 0,002 Wh par token généré, 0,017 à 0,06 kWh par Go transféré. Le CPU serveur et la base de données économisés ne sont pas comptés.</li>
+        <li>Un seul essai sur un projet open source réel. La campagne sur plusieurs projets est outillée mais pas encore lancée.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div>
       <h2>Corriger un seul motif accélère le code jusqu'à 1 442 fois</h2>
       <p class="muted" style="margin-top:8px">Notre jeu de test réunit 117 paires de code lent puis corrigé dans 12 langages, dont 80 programmes exécutables produisant la même sortie. Ce graphique montre le facteur d'accélération de 8 corrections, à la plus grande taille mesurée, sur une échelle logarithmique où chaque graduation multiplie le gain par 10.</p>
     </div>

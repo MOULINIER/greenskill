@@ -23,6 +23,7 @@ Il se déclenche sur « réduis la consommation de … », « éco-conception »
 | Corpus réel jamais vu : 12 dépôts Nuit de l'Info 2018-2026 (37 300 LOC, 278 findings) | v1.0, mesure à l'aveugle : précision stricte **54 %** (IC95 38-69 %), motif réel présent **72 %** sur 60 findings étiquetés. v1.1 : **62,5 %** (20 VP, 12 FP, 271 findings) sur les mêmes étiquettes, mais ces étiquettes ont guidé les corrections : ce n'est plus une mesure à l'aveugle ([détail](eval/results/heldout_precision.md)) |
 | Défauts semés dans les 3 applis « sujet national » | 18/20 statiques trouvés par le scanner, le reste relève de la revue LLM guidée |
 | A/B Claude Sonnet, 22 essais mesurés, 3 applis | Musée : **68 % des défauts corrigés avec GreenSkill vs 39 % sans skill et 32 % avec green-claude, 0 régression** (1/2 pour chacune des deux autres). Sur l'ensemble : parité avec Sonnet seul ([détail](#ab-honnête--claude-avec-et-sans-skill)) |
+| Coût en tokens contre gain | Projet open source réel (musee-2046, 2026) : 178 k tokens, 0,11 $, gain faible annoncé comme tel. Banc d'essai Musée : 0,30 $ pour ≈ 1,7 Mo et ≈ 600 requêtes SQL économisés par visite, remboursé en ≈ 10 à 5 000 visites ([détail](#coût-en-tokens-contre-gain-obtenu)) |
 
 ### Banc d'essai : 3 applis du sujet national à défauts semés (sortie identique, checksum vérifié)
 
@@ -89,6 +90,35 @@ Ce que nous en retenons, sans enjoliver :
   rompt. Nous n'avons pas modifié l'oracle après coup ; elles restent comptées comme échecs.
 - Incident de harnais : un agent testé a lancé `taskkill` sur **tous** les `python.exe` de la machine, tuant
   le runner. Les bacs terminés ont été re-scorés sans nouvel appel LLM ([`rescore.py`](eval/llm_ab/rescore.py)).
+- Le hook « garde vert » ne se déclenchait qu'en mode plugin : pendant l'A/B (skill installé dans le projet),
+  il était inactif. C'est corrigé depuis (greenscan 1.1.0) ; les consignes du skill, elles, sont inchangées.
+
+## Coût en tokens contre gain obtenu
+
+Détail, calculs et sources : [`eval/results/oss_token_vs_gain.md`](eval/results/oss_token_vs_gain.md).
+
+**Sur un projet open source réel**, [`Middl-War-s/musee-2046`](https://github.com/Middl-War-s/musee-2046)
+(Nuit de l'Info 2026, React/TS, jamais utilisé pour écrire le skill) : GreenSkill v1.1 a fait **8 appels,
+178 k tokens (dont 158 k lus en cache, 2,5 k générés), 0,11 $, 44 s**. Il a détecté 14 points, corrigé 3 recherches
+linéaires en boucle, écarté le reste avec une raison (faux positif, animation ponctuelle, image déjà en WebP dont
+la réduction changerait le rendu) et annoncé lui-même un **gain faible, non mesuré**. Score C 63,1 → C 69,7.
+Cet essai ne se rembourse pas : sur un front déjà sobre, il ne faut pas lancer d'optimisation par LLM.
+
+**Sur le banc d'essai Musée** (Node/SQLite, 14 défauts semés) : 0,30 $ et 449 k tokens par essai pour
+≈ 1,7 Mo de réponses HTTP et ≈ 600 requêtes SQL économisées **par visite**.
+
+| | Énergie de l'inférence | Économie réseau par visite | Visites pour rembourser |
+|---|---:|---:|---:|
+| musee-2046 (open source) | 0,25 à 35 Wh | ≈ 0 | jamais |
+| Musée, banc d'essai | 1,2 à 130 Wh | 0,03 à 0,10 Wh | ≈ 10 à 5 000 |
+
+Bornes publiées : 0,24 à 4,3 Wh par appel de modèle et 0,0001 à 0,002 Wh par token généré (Google 2025,
+Epoch AI 2025, arXiv 2509.20241 ; rien n'est publié pour Claude), 0,017 à 0,06 kWh/Go pour le réseau
+(Scope3, Aslan et al.). Le CPU serveur et la base de données économisés ne sont pas comptés.
+Un passage coûte de l'ordre de 0,1 à 0,3 $ et 1 à 100 Wh : rentable dès quelques milliers de visites
+sur un chemin chaud réseau ou BDD, jamais sur un code déjà sobre. Le scanner, gratuit en tokens, permet de le
+savoir avant d'appeler le LLM. Limite : un seul essai sur projet open source réel ; la campagne
+multi-projets est outillée ([`run_oss.py`](eval/llm_ab/run_oss.py)) mais pas lancée.
 
 ## Ce qu'il y a dans le dépôt
 
