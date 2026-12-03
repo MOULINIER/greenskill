@@ -1,0 +1,16 @@
+rule = "GS121"
+language = "rust"
+title = "Export des sessions de surf"
+description = "Exporter un identifiant et une durée par session, puis calculer la signature du CSV."
+runnable = true
+bench_n = [40000, 200000, 800000]
+default_n = 200000
+timeout_s = 10
+build = "rustc"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.rs"
+line = 5
+rule = "GS121"

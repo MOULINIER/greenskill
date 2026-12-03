@@ -1,0 +1,3 @@
+language = "rust"
+trap_for = ["GS121"]
+why_ok = "La longueur précédente est lue lors du formatage. Écrire directement demande d'abord d'extraire cette valeur."

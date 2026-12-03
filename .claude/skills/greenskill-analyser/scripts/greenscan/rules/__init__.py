@@ -7,3 +7,5 @@ for _mod in ("cpu", "memory", "io", "network", "db", "sql", "frontend", "idle", 
     except ModuleNotFoundError as _exc:  # modules are added progressively
         if _exc.name != f"{__name__}.{_mod}":
             raise
+
+from . import rust_native

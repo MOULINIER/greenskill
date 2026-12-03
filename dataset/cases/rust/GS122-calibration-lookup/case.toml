@@ -1,0 +1,16 @@
+rule = "GS122"
+language = "rust"
+title = "Étalonnage de mesures"
+description = "Appliquer les coefficients d'un étalonnage partagé pour calculer la somme des mesures."
+runnable = true
+bench_n = [200000, 1000000, 4000000]
+default_n = 1000000
+timeout_s = 10
+build = "rustc"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.rs"
+line = 11
+rule = "GS122"
