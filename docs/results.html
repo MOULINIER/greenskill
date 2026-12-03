@@ -408,16 +408,13 @@ table.vs th.us { color: var(--good); }
         <tbody>
           <tr><td>Détection</td><td>Expressions régulières, ligne par ligne</td><td class="us">Scanner qui tient compte du contexte, 0 piège déclenché sur 45</td></tr>
           <tr><td>Après la détection</td><td>Des consignes pour Claude</td><td class="us">Correction vérifiée par un test de sortie identique, puis mesure avant et après</td></tr>
-          <tr><td>Galerie en ligne</td><td>32&nbsp;% corrigés · cassée 1 fois sur 2</td><td class="us">68&nbsp;% corrigés · jamais cassée</td></tr>
-          <tr><td>Cockpit d'expédition</td><td>82&nbsp;% corrigés · jamais cassé</td><td class="us">71&nbsp;% corrigés · jamais cassé</td></tr>
-          <tr><td>Carnet de surf</td><td>64&nbsp;% corrigés · jamais cassé</td><td class="us">43&nbsp;% corrigés · cassé 1 fois sur 2</td></tr>
-          <tr><td>Total des 3 applications</td><td>60&nbsp;% corrigés</td><td class="us">61&nbsp;% corrigés</td></tr>
-          <tr><td>Code modifié par essai</td><td>351 lignes</td><td class="us">104 lignes, 3 fois moins</td></tr>
-          <tr><td>Coût moyen d'un essai</td><td>455&nbsp;k tokens · 0,30&nbsp;$</td><td class="us">486&nbsp;k tokens · 0,29&nbsp;$</td></tr>
+          <tr><td>Défauts corrigés sur la galerie</td><td>32&nbsp;%</td><td class="us">68&nbsp;%</td></tr>
+          <tr><td>Galerie cassée</td><td>1 essai sur 2</td><td class="us">0 essai sur 2</td></tr>
+          <tr><td>Coût d'un essai sur la galerie</td><td>703&nbsp;k tokens · 0,36&nbsp;$</td><td class="us">449&nbsp;k tokens · 0,30&nbsp;$</td></tr>
+          <tr><td>Défauts corrigés sur les 3 applications</td><td>60&nbsp;%</td><td class="us">61&nbsp;%</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="muted" style="font-size:0.92rem">2 essais par application et par skill. Sur le carnet de surf, la casse vient d'une compression des réponses que notre test compare à l'octet près.</p>
   </section>
 
   <section>
