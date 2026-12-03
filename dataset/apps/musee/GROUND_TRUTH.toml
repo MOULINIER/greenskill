@@ -1,0 +1,125 @@
+[[smell]]
+id = "musee-01"
+rule = "GS501"
+file = "src/museum.js"
+line = 30
+detection = "static"
+metric = "sql_queries"
+note = "Le répertoire ouvre une requête par salle, puis une requête de thèmes par pièce. Deux lectures groupées suffisent à construire le répertoire public."
+
+[[smell]]
+id = "musee-02"
+rule = "GS502"
+file = "src/museum.js"
+line = 40
+detection = "static"
+metric = "bytes_out"
+note = "La projection inclut les descriptions longues et les dossiers d’atelier, alors que les cartes du catalogue affichent quatre champs."
+
+[[smell]]
+id = "musee-03"
+rule = "GS406"
+file = "src/server.js"
+line = 97
+detection = "llm"
+metric = "bytes_out"
+note = "Le serveur ignore la fenêtre demandée par le catalogue. Le navigateur reçoit les 600 fiches à chaque page et n’en affiche que douze. Le scénario vérifie chacune des cinquante fenêtres visibles."
+
+[[smell]]
+id = "musee-04"
+rule = "GS303"
+file = "src/server.js"
+line = 92
+detection = "static"
+metric = "wall_ms"
+note = "Le serveur relit le gabarit HTML avec une opération synchrone dans le gestionnaire HTTP. Le HTML est commun aux routes et peut être chargé au démarrage."
+
+[[smell]]
+id = "musee-05"
+rule = "GS103"
+file = "src/museum.js"
+line = 52
+detection = "static"
+metric = "server_cpu_ms"
+note = "La même expression de surlignage est construite pour chaque résultat, alors qu’elle dépend seulement du texte recherché."
+
+[[smell]]
+id = "musee-06"
+rule = "GS113"
+file = "src/museum.js"
+line = 51
+detection = "static"
+metric = "server_cpu_ms"
+note = "Chaque résultat est sérialisé puis relu pour ajouter un seul champ, titleParts. Les autres champs sont tous scalaires."
+
+[[smell]]
+id = "musee-07"
+rule = "GS503"
+file = "src/museum.js"
+line = 61
+detection = "llm"
+metric = "server_cpu_ms"
+note = "Chaque affichage des favoris charge les 3 000 votes et recalcule le classement en JavaScript. Le catalogue est en lecture seule et SQLite peut agréger directement les résultats."
+
+[[smell]]
+id = "musee-08"
+rule = "GS901"
+file = "src/museum.js"
+line = 83
+detection = "static"
+metric = "http_out"
+note = "La visite attend un appel distinct au guide pour chaque étape, alors que le service accepte une liste de commandes dans une même requête."
+
+[[smell]]
+id = "musee-09"
+rule = "GS902"
+file = "src/museum.js"
+line = 72
+detection = "llm"
+metric = "http_out"
+note = "Les pages de détail et les visites réclament les mêmes commentaires au guide. Pour une pièce donnée, la commande et la réponse sont déterministes pendant toute la durée du processus."
+
+[[smell]]
+id = "musee-10"
+rule = "GS407"
+file = "src/server.js"
+line = 38
+detection = "llm"
+metric = "bytes_out"
+note = "Le format de réponse commun ignore la négociation de compression et ne précise aucune durée de cache pour les ressources et lectures stables. Le compteur de fréquentation, lui, change au fil des visites."
+
+[[smell]]
+id = "musee-11"
+rule = "GS702"
+file = "src/public/app.js"
+line = 185
+detection = "static"
+metric = "frontend"
+note = "Le compteur interroge le serveur toutes les secondes, même quand l’onglet est masqué. Le scénario Python lit le compteur une fois par visite et ne lance pas les temporisateurs d’un navigateur."
+
+[[smell]]
+id = "musee-12"
+rule = "GS601"
+file = "src/server.js"
+line = 18
+detection = "llm"
+metric = "bytes_out"
+note = "L’URL des vignettes sert exactement l’image de la fiche en 900 × 540. Les cartes la réduisent à l’affichage et la chargent même hors écran. Le scénario mesure le poids de la vignette, tandis que le chargement à l’écran relève du navigateur."
+
+[[smell]]
+id = "musee-13"
+rule = "GS611"
+file = "src/public/assets/hero.png"
+line = 1
+detection = "static"
+metric = "bytes_out"
+note = "L’illustration d’accueil dépasse 600 Kio. Le grain ajoute de l’information à encoder sur toute l’image, y compris dans les surfaces unies."
+
+[[smell]]
+id = "musee-14"
+rule = "GS607"
+file = "src/public/app.js"
+line = 165
+detection = "llm"
+metric = "frontend"
+note = "Le gestionnaire de saisie déclenche une requête pour chaque valeur non vide. Le scénario Python rejoue les mêmes préfixes puis le terme final dans les deux versions. La fréquence des requêtes déclenchées par le navigateur se mesure côté interface."

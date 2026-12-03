@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Visitez le musée des réussites de l’Humanité et explorez quarante ans d’inventions et de découvertes.">
+  <title>Musée des réussites de l’Humanité · 2006–2046</title>
+  <link rel="stylesheet" href="/site.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="/" aria-label="Le Musée, accueil"><span aria-hidden="true">M</span> Le Musée</a>
+      <nav aria-label="Navigation principale">
+        <a href="/salles">Salles</a>
+        <a href="/objets">Catalogue</a>
+        <a href="/collections">Collections</a>
+        <a href="/expositions">Expositions</a>
+        <a href="/visites">Visites guidées</a>
+      </nav>
+      <a class="search-link" href="/recherche">Rechercher</a>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    <template id="accueil">
+      <section class="wrap hero" aria-labelledby="titre-musee">
+        <div class="hero-copy">
+          <p class="eyebrow">Exposition permanente · 2006–2046</p>
+          <h1 id="titre-musee">Musée des réussites de l’Humanité</h1>
+          <p>Quarante ans d’inventions, de découvertes et d’idées partagées. Entrez librement et choisissez votre parcours.</p>
+          <a class="button" href="/salles">Explorer les salles</a>
+        </div>
+        <figure class="hero-figure">
+          <img src="/media/hero" width="960" height="720" alt="Illustration d’une sphère orange traversée par des orbites bleues">
+          <figcaption>Atlas des possibles · Illustration du musée</figcaption>
+        </figure>
+      </section>
+      <div class="wrap home-programme" id="programme">Chargement du programme…</div>
+      <section class="wrap home-salon" aria-labelledby="titre-salles">
+        <div class="section-heading"><h2 id="titre-salles">Douze salles à explorer</h2><a href="/salles">Toutes les salles</a></div>
+        <div id="aperçu-salles"></div>
+      </section>
+      <section class="wrap home-salon" aria-labelledby="titre-populaires">
+        <div class="section-heading"><h2 id="titre-populaires">Les favoris du public</h2><a href="/objets">Tout le catalogue</a></div>
+        <div id="populaires"></div>
+      </section>
+    </template>
+    <noscript><div class="wrap page"><h1>Musée des réussites de l’Humanité</h1><p>Activez JavaScript pour parcourir les salles, le catalogue, les collections et les visites guidées.</p></div></noscript>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div><strong>Musée des réussites de l’Humanité</strong><p>Musée libre d’accès · Récits et objets de démonstration</p></div>
+      <p id="frequentation"></p>
+    </div>
+  </footer>
+</body>
+</html>
