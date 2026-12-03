@@ -7,6 +7,8 @@ corrige **et mesure** le code qui surconsomme CPU, mémoire, E/S, réseau ou bas
 Il se déclenche sur « réduis la consommation de … », « éco-conception », « audit énergétique »… ou via
 `/greenskill-analyser`.
 
+> Page de résultats (visuelle) : [`docs/results.html`](docs/results.html).
+>
 > Principe : **déterministe d'abord, LLM ensuite, mesure toujours.** Un scanner sans dépendance trouve les
 > motifs en millisecondes ; le LLM ne lit que les zones signalées (moins de tokens, c'est aussi de la sobriété)
 > et traite ce que le scanner ne voit pas ; chaque correction est vérifiée (sortie identique) et mesurée.
