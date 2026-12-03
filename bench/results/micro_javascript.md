@@ -1,0 +1,70 @@
+# GreenSkill · micro-cas
+
+Campagne 20261203T204733.198082Z. Médianes du noyau en ms. Énergie estimée à ±50 %.
+Mémoire peak_commit_mb en Mio. Le drapeau mythe provient du manifeste.
+
+| Cas | N | Bad (ms) | Good (ms) | Accélération | Ratio mémoire | Gain estimé (J) | Checksum | Mythe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| javascript/GS101-catalog-concat | 40000 | 1.623 | 0.8221 | 1.974× | 1.273× | 0.01524 | OK | non |
+| javascript/GS101-catalog-concat | 160000 | 5.952 | 3.561 | 1.672× | 1.41× | 0.06266 | OK | non |
+| javascript/GS101-catalog-concat | 320000 | 9.516 | 7.452 | 1.277× | 1.271× | 0.03542 | OK | non |
+| javascript/GS101-catalog-indexing | 40000 | 1.763 | 0.9542 | 1.847× | 1.342× | 0.0154 | OK | non |
+| javascript/GS101-catalog-indexing | 160000 | 8.169 | 4.178 | 1.955× | 1.523× | 0.07821 | OK | non |
+| javascript/GS101-catalog-indexing | 320000 | 14.16 | 6.79 | 2.086× | 1.36× | 0.1382 | OK | non |
+| javascript/GS101-catalog-length-preflight | 35000 | 2.453 | 3.347 | 0.7329× | 0.8129× | -0.02958 | OK | oui |
+| javascript/GS101-catalog-length-preflight | 95000 | 5.739 | 10.43 | 0.55× | 0.7212× | -0.03568 | OK | oui |
+| javascript/GS101-catalog-length-preflight | 200000 | 11.03 | 19.43 | 0.5677× | 0.6924× | -0.1332 | OK | oui |
+| javascript/GS102-session-spot-membership | 3000 | 6.806 | 0.2168 | 31.39× | 0.9978× | 0.04452 | OK | non |
+| javascript/GS102-session-spot-membership | 6500 | 39.67 | 0.5888 | 67.38× | 0.8926× | 0.4133 | OK | non |
+| javascript/GS102-session-spot-membership | 11000 | 84.08 | 0.8656 | 97.14× | 0.9005× | 0.7841 | OK | non |
+| javascript/GS103-sensor-label-regex | 200000 | 90.19 | 9.475 | 9.519× | 0.994× | 0.6955 | OK | non |
+| javascript/GS103-sensor-label-regex | 550000 | 191.9 | 20.89 | 9.187× | 1× | 1.627 | OK | non |
+| javascript/GS103-sensor-label-regex | 750000 | 272.1 | 27.27 | 9.98× | 0.998× | 2.348 | OK | non |
+| javascript/GS105-room-exhibit-join | 2500 | 2.593 | 0.3421 | 7.581× | 0.9201× | 0.02923 | OK | non |
+| javascript/GS105-room-exhibit-join | 5500 | 11.02 | 0.6474 | 17.02× | 0.9627× | 0.1035 | OK | non |
+| javascript/GS105-room-exhibit-join | 10000 | 36.05 | 1.171 | 30.8× | 0.799× | 0.385 | OK | non |
+| javascript/GS106-peak-gust | 50000 | 16.14 | 0.689 | 23.43× | 1.658× | 0.2087 | OK | non |
+| javascript/GS106-peak-gust | 150000 | 55.83 | 1.899 | 29.4× | 2.839× | 0.607 | OK | non |
+| javascript/GS106-peak-gust | 300000 | 118.9 | 3.939 | 30.19× | 3.787× | 1.349 | OK | non |
+| javascript/GS110-swell-number-format | 2000 | 63.89 | 1.57 | 40.7× | 1.637× | 0.5822 | OK | non |
+| javascript/GS110-swell-number-format | 4500 | 141.9 | 3.279 | 43.28× | 2.834× | 1.344 | OK | non |
+| javascript/GS110-swell-number-format | 6500 | 215.6 | 4.329 | 49.8× | 3.568× | 2.011 | OK | non |
+| javascript/GS113-calibration-copy | 12000 | 17.02 | 0.5385 | 31.6× | 1.004× | 0.1774 | OK | non |
+| javascript/GS113-calibration-copy | 36000 | 45.86 | 1.253 | 36.59× | 0.9863× | 0.4185 | OK | non |
+| javascript/GS113-calibration-copy | 70000 | 82.46 | 2.632 | 31.32× | 0.9955× | 0.7974 | OK | non |
+| javascript/GS113-calibration-snapshot | 12000 | 14.29 | 33.98 | 0.4207× | 0.9944× | -0.2514 | OK | oui |
+| javascript/GS113-calibration-snapshot | 36000 | 42.12 | 102.9 | 0.4092× | 0.9876× | -0.5532 | OK | oui |
+| javascript/GS113-calibration-snapshot | 70000 | 86.99 | 206.8 | 0.4205× | 1× | -1.174 | OK | oui |
+| javascript/GS114-session-duration-list | 4000 | 13.26 | 0.1262 | 105.1× | 1.957× | 0.1351 | OK | non |
+| javascript/GS114-session-duration-list | 8500 | 76.77 | 0.2641 | 290.7× | 3.769× | 0.7035 | OK | non |
+| javascript/GS114-session-duration-list | 11500 | 150 | 0.3168 | 473.4× | 6.867× | 1.526 | OK | non |
+| javascript/GS115-gallery-breadth-first | 20000 | 1.267 | 0.2027 | 6.252× | 0.9602× | 6.353e-05 | OK | non |
+| javascript/GS115-gallery-breadth-first | 42000 | 44.43 | 0.6577 | 67.56× | 0.8959× | 0.4168 | OK | non |
+| javascript/GS115-gallery-breadth-first | 61000 | 112.7 | 0.8274 | 136.2× | 0.9349× | 1.077 | OK | non |
+| javascript/GS201-telemetry-file-stream | 200000 | 22.5 | 39.66 | 0.5674× | 2.024× | -0.1671 | OK | oui |
+| javascript/GS201-telemetry-file-stream | 600000 | 101.1 | 115.6 | 0.8749× | 3.652× | 0.03746 | OK | oui |
+| javascript/GS201-telemetry-file-stream | 1000000 | 183 | 215.1 | 0.8508× | 4.659× | 0.2098 | OK | oui |
+| javascript/GS303-cockpit-file-handler | 16 | 62.2 | 60.34 | 1.031× | 0.9212× | 0.0412 | OK | non |
+| javascript/GS303-cockpit-file-handler | 40 | 155.1 | 142.8 | 1.086× | 1.037× | 0.3912 | OK | non |
+| javascript/GS303-cockpit-file-handler | 64 | 242.8 | 221.2 | 1.098× | 0.9801× | 0.3145 | OK | non |
+| javascript/GS304-telemetry-debug-format | 200000 | 23.15 | 0.4353 | 53.17× | 1.143× | 0.227 | OK | non |
+| javascript/GS304-telemetry-debug-format | 500000 | 53.62 | 6.755 | 7.937× | 0.9906× | 0.5022 | OK | non |
+| javascript/GS304-telemetry-debug-format | 800000 | 96.23 | 11.35 | 8.476× | 0.9991× | 0.7903 | OK | non |
+| javascript/GS401-exhibit-batch | 12 | 187.4 | 15.59 | 12.02× | 1.003× | 0.2024 | OK | non |
+| javascript/GS401-exhibit-batch | 24 | 374 | 15.49 | 24.15× | 1.049× | 0.04218 | OK | non |
+| javascript/GS401-exhibit-batch | 36 | 561.3 | 15.43 | 36.38× | 1.165× | 0.3908 | OK | non |
+| javascript/GS402-swell-concurrency | 12 | 186.3 | 31 | 6.009× | 0.9622× | 0.09552 | OK | non |
+| javascript/GS402-swell-concurrency | 28 | 435.6 | 61.95 | 7.032× | 0.9977× | 0.3881 | OK | non |
+| javascript/GS402-swell-concurrency | 40 | 624.1 | 77.99 | 8.003× | 0.9991× | 0.3959 | OK | non |
+| javascript/GS403-alert-profile-ttl | 12 | 187.9 | 15.32 | 12.27× | 0.9975× | 0.1285 | OK | non |
+| javascript/GS403-alert-profile-ttl | 24 | 374.1 | 15.33 | 24.4× | 1.059× | 0.5995 | OK | non |
+| javascript/GS403-alert-profile-ttl | 36 | 561.2 | 15.57 | 36.05× | 1.167× | 0.7275 | OK | non |
+| javascript/GS501-room-attendance | 8000 | 13.31 | 10.23 | 1.302× | 1.723× | 0.06136 | OK | non |
+| javascript/GS501-room-attendance | 24000 | 41.2 | 29.62 | 1.391× | 3.052× | 0.2075 | OK | non |
+| javascript/GS501-room-attendance | 42000 | 62.4 | 47.5 | 1.314× | 3.625× | 0.288 | OK | non |
+| javascript/GS504-telemetry-transaction | 48 | 62.59 | 2.637 | 23.74× | 0.9994× | 0.02049 | OK | non |
+| javascript/GS504-telemetry-transaction | 128 | 166.6 | 2.766 | 60.21× | 1.003× | 0.1901 | OK | non |
+| javascript/GS504-telemetry-transaction | 220 | 336.2 | 3.286 | 102.3× | 0.9994× | 0.3663 | OK | non |
+| javascript/GS901-catalog-label-batch | 12 | 187 | 15.57 | 12.01× | 1.019× | 0.2774 | OK | non |
+| javascript/GS901-catalog-label-batch | 24 | 374 | 15.51 | 24.11× | 1.119× | 0.296 | OK | non |
+| javascript/GS901-catalog-label-batch | 36 | 562.1 | 15.71 | 35.78× | 1.248× | 0.8681 | OK | non |

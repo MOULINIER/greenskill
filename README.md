@@ -38,17 +38,18 @@ Il se déclenche sur « réduis la consommation de … », « éco-conception »
 |---|---|---|
 | Récursion sans mémoïsation | Python | ×1 442 |
 | Relecture de config dans une boucle | Python | ×773 |
-| Spread `[...acc, x]` → `push` | JS | ×324 ¹ |
-| Recherche linéaire → `HashSet` | Java | ×224 |
-| Concaténation en boucle → `StringBuilder` (exemple de l'énoncé) | C# | ×210 ¹ |
+| Spread `[...acc, x]` → `push` | JS | ×473 |
+| Recherche linéaire → `HashSet` | Java | ×203 |
+| Concaténation en boucle → `StringBuilder` (exemple de l'énoncé) | C# | ×225 |
 | `lst + [x]` → `append` | Python | ×157 |
-| Insertions SQL hors transaction | Python / Node | ×87 / ×63 ¹ |
+| Insertions SQL hors transaction | Python / Node | ×87 / ×102 |
 | Appels HTTP unitaires → lot | Python | ×37 |
-| `Intl` recréé dans la boucle | JS | ×57 ¹ |
+| `Intl` recréé dans la boucle | JS | ×50 |
 
-Campagne Python complète et propre (22 cas, 5 exécutions par variante, 3 tailles, **checksum identique 22/22**) :
-[`bench/results/micro_python.md`](bench/results/micro_python.md). ¹ Mesures des agents de construction du
-dataset (même harnais, checksum vérifié), campagne complète non relancée faute de temps. Énergie et CO2 estimés via un
+Valeurs à la plus grande taille mesurée. Campagne complète et propre, 5 exécutions par variante, 3 tailles par cas,
+**sortie identique sur toutes les mesures** : [Python](bench/results/micro_python.md),
+[JavaScript](bench/results/micro_javascript.md), [TypeScript](bench/results/micro_typescript.md),
+[Java](bench/results/micro_java.md), [Go](bench/results/micro_go.md), [C#](bench/results/micro_csharp.md). Énergie et CO2 estimés via un
 modèle sourcé (21,7 / 213 / 473 gCO2e/kWh pour la France, l'UE et le monde, RTE et Ember), à ±50 % :
 [`docs/energy-model.md`](docs/energy-model.md).
 

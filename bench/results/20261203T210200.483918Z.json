@@ -1,0 +1,3800 @@
+[
+  {
+    "case": "go/GS101-gallery-html",
+    "rule": "GS101",
+    "language": "go",
+    "myth": false,
+    "note": "",
+    "runs": 5,
+    "energy_model": {
+      "watts_per_core": 0.9375,
+      "power_source": "AMD default TDP (15 W)",
+      "logical_cores": 16,
+      "memory_w_per_gb": 0.392,
+      "network_kwh_per_gb": 0.059,
+      "carbon_g_per_kwh": {
+        "fr": 21.7,
+        "eu": 213.0,
+        "world": 473.0
+      },
+      "carbon_year": 2024,
+      "relative_uncertainty": 0.5
+    },
+    "startup": {
+      "cpu_ms": 15.625,
+      "cpu_ms_iqr": 15.625,
+      "wall_ms": 25.927800219506025,
+      "wall_ms_iqr": 3.288599895313382,
+      "peak_commit_mb": 11.58203125,
+      "peak_commit_mb_iqr": 0.2421875,
+      "runtime": "go version go1.27.0 windows/amd64",
+      "runs": 5,
+      "samples": {
+        "cpu_ms": [
+          15.625,
+          0.0,
+          15.625,
+          0.0,
+          15.625
+        ],
+        "wall_ms": [
+          148.21390016004443,
+          22.116699954494834,
+          22.893200162798166,
+          26.18180005811155,
+          25.927800219506025
+        ],
+        "peak_commit_mb": [
+          11.57421875,
+          11.57421875,
+          11.82421875,
+          11.81640625,
+          11.58203125
+        ]
+      }
+    },
+    "env": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "AMD Ryzen 7 5825U with Radeon Graphics",
+      "memory_metric": "peak_commit_mb",
+      "runtime": "go version go1.27.0 windows/amd64"
+    },
+    "n": 15000,
+    "bad": {
+      "kernel_ns_iqr": 2294200.0,
+      "wall_ms": 416.2845001555979,
+      "wall_ms_iqr": 22.957999957725406,
+      "cpu_ms": 500.0,
+      "cpu_ms_iqr": 31.25,
+      "cpu_ms_adjusted": 484.375,
+      "cpu_ms_adjusted_iqr": 31.25,
+      "peak_commit_mb": 23.96484375,
+      "peak_commit_mb_iqr": 2.75390625,
+      "energy_j": 0.45852369501148815,
+      "energy_j_iqr": 0.030056697884090988,
+      "kernel_ns_med": 37321300,
+      "samples": [
+        {
+          "checksum": "5ed1afef90666a90",
+          "kernel_ns": 35891700,
+          "wall_ms": 571.8440001364797,
+          "cpu_ms": 421.875,
+          "cpu_ms_adjusted": 406.25,
+          "peak_commit_mb": 22.578125,
+          "energy_j": 0.38616640352812487
+        },
+        {
+          "checksum": "5ed1afef90666a90",
+          "kernel_ns": 34527900,
+          "wall_ms": 386.9491000659764,
+          "cpu_ms": 578.125,
+          "cpu_ms_adjusted": 562.5,
+          "peak_commit_mb": 23.96484375,
+          "energy_j": 0.5311554123553768
+        },
+        {
+          "checksum": "5ed1afef90666a90",
+          "kernel_ns": 37321300,
+          "wall_ms": 415.8216998912394,
+          "cpu_ms": 468.75,
+          "cpu_ms_adjusted": 453.125,
+          "peak_commit_mb": 22.28515625,
+          "energy_j": 0.4286136685606849
+        },
+        {
+          "checksum": "5ed1afef90666a90",
+          "kernel_ns": 38185900,
+          "wall_ms": 416.2845001555979,
+          "cpu_ms": 500.0,
+          "cpu_ms_adjusted": 484.375,
+          "peak_commit_mb": 25.84375,
+          "energy_j": 0.45852369501148815
+        },
+        {
+          "checksum": "5ed1afef90666a90",
+          "kernel_ns": 43104300,
+          "wall_ms": 438.7796998489648,
+          "cpu_ms": 500.0,
+          "cpu_ms_adjusted": 484.375,
+          "peak_commit_mb": 25.33203125,
+          "energy_j": 0.4586703664447759
+        }
+      ]
+    },
+    "good": {
+      "kernel_ns_iqr": 1090600.0,
+      "wall_ms": 249.29110007360578,
+      "wall_ms_iqr": 4.309300100430846,
+      "cpu_ms": 250.0,
+      "cpu_ms_iqr": 15.625,
+      "cpu_ms_adjusted": 234.375,
+      "cpu_ms_adjusted_iqr": 15.625,
+      "peak_commit_mb": 19.08203125,
+      "peak_commit_mb_iqr": 4.640625,
+      "energy_j": 0.2216810797751585,
+      "energy_j_iqr": 0.015441997810530156,
+      "kernel_ns_med": 21597900,
+      "samples": [
+        {
+          "checksum": "5ed1afef90666a90",
+          "kernel_ns": 20603100,
+          "wall_ms": 344.9584001209587,
+          "cpu_ms": 218.75,
+          "cpu_ms_adjusted": 203.125,
+          "peak_commit_mb": 19.08203125,
+          "energy_j": 0.19313537296123623
+        },
+        {
+          "checksum": "5ed1afef90666a90",
+          "kernel_ns": 20074300,
+          "wall_ms": 230.4125998634845,
+          "cpu_ms": 250.0,
+          "cpu_ms_adjusted": 234.375,
+          "peak_commit_mb": 28.265625,
+          "energy_j": 0.22240357745588443
+        },
+        {
+          "checksum": "5ed1afef90666a90",
+          "kernel_ns": 22504400,
+          "wall_ms": 249.86719992011786,
+          "cpu_ms": 265.625,
+          "cpu_ms_adjusted": 250.0,
+          "peak_commit_mb": 23.71484375,
+          "energy_j": 0.23681065346046073
+        },
+        {
+          "checksum": "5ed1afef90666a90",
+          "kernel_ns": 21693700,
+          "wall_ms": 245.557899819687,
+          "cpu_ms": 234.375,
+          "cpu_ms_adjusted": 218.75,
+          "peak_commit_mb": 18.66015625,
+          "energy_j": 0.20696157964535428
+        },
+        {
+          "checksum": "5ed1afef90666a90",
+          "kernel_ns": 21597900,
+          "wall_ms": 249.29110007360578,
+          "cpu_ms": 250.0,
+          "cpu_ms_adjusted": 234.375,
+          "peak_commit_mb": 19.07421875,
+          "energy_j": 0.2216810797751585
+        }
+      ]
+    },
+    "speedup": 1.7280059635427518,
+    "cpu_ratio": 2.0,
+    "cpu_adjusted_ratio": 2.066666666666667,
+    "memory_ratio": 1.255885363357216,
+    "checksum_equal": true,
+    "energy_j": {
+      "bad": 0.45852369501148815,
+      "good": 0.2216810797751585
+    },
+    "energy_saved_j": 0.23684261523632966,
+    "gco2e": {
+      "fr": 1.4276346529523204e-06,
+      "eu": 1.4013188068149505e-05,
+      "world": 3.111848805743998e-05
+    },
+    "gco2e_per_variant": {
+      "bad": {
+        "fr": 2.7638789393748035e-06,
+        "eu": 2.712931862151305e-05,
+        "world": 6.0244918816787195e-05
+      },
+      "good": {
+        "fr": 1.3362442864224832e-06,
+        "eu": 1.3116130553363546e-05,
+        "world": 2.9126430759347217e-05
+      }
+    }
+  },
+  {
+    "case": "go/GS101-gallery-html",
+    "rule": "GS101",
+    "language": "go",
+    "myth": false,
+    "note": "",
+    "runs": 5,
+    "energy_model": {
+      "watts_per_core": 0.9375,
+      "power_source": "AMD default TDP (15 W)",
+      "logical_cores": 16,
+      "memory_w_per_gb": 0.392,
+      "network_kwh_per_gb": 0.059,
+      "carbon_g_per_kwh": {
+        "fr": 21.7,
+        "eu": 213.0,
+        "world": 473.0
+      },
+      "carbon_year": 2024,
+      "relative_uncertainty": 0.5
+    },
+    "startup": {
+      "cpu_ms": 15.625,
+      "cpu_ms_iqr": 15.625,
+      "wall_ms": 25.927800219506025,
+      "wall_ms_iqr": 3.288599895313382,
+      "peak_commit_mb": 11.58203125,
+      "peak_commit_mb_iqr": 0.2421875,
+      "runtime": "go version go1.27.0 windows/amd64",
+      "runs": 5,
+      "samples": {
+        "cpu_ms": [
+          15.625,
+          0.0,
+          15.625,
+          0.0,
+          15.625
+        ],
+        "wall_ms": [
+          148.21390016004443,
+          22.116699954494834,
+          22.893200162798166,
+          26.18180005811155,
+          25.927800219506025
+        ],
+        "peak_commit_mb": [
+          11.57421875,
+          11.57421875,
+          11.82421875,
+          11.81640625,
+          11.58203125
+        ]
+      }
+    },
+    "env": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "AMD Ryzen 7 5825U with Radeon Graphics",
+      "memory_metric": "peak_commit_mb",
+      "runtime": "go version go1.27.0 windows/amd64"
+    },
+    "n": 45000,
+    "bad": {
+      "kernel_ns_iqr": 13615600.0,
+      "wall_ms": 1229.9794000573456,
+      "wall_ms_iqr": 130.50729990936816,
+      "cpu_ms": 1546.875,
+      "cpu_ms_iqr": 265.625,
+      "cpu_ms_adjusted": 1531.25,
+      "cpu_ms_adjusted_iqr": 265.625,
+      "peak_commit_mb": 30.41796875,
+      "peak_commit_mb_iqr": 1.984375,
+      "energy_j": 1.4503230340334332,
+      "energy_j_iqr": 0.25774775359594915,
+      "kernel_ns_med": 116614500,
+      "samples": [
+        {
+          "checksum": "683a89f623d9330d",
+          "kernel_ns": 115281400,
+          "wall_ms": 1210.1326999254525,
+          "cpu_ms": 1343.75,
+          "cpu_ms_adjusted": 1328.125,
+          "peak_commit_mb": 30.41796875,
+          "energy_j": 1.26024754487929
+        },
+        {
+          "checksum": "683a89f623d9330d",
+          "kernel_ns": 136611200,
+          "wall_ms": 1392.6913999021053,
+          "cpu_ms": 1703.125,
+          "cpu_ms_adjusted": 1687.5,
+          "peak_commit_mb": 38.8125,
+          "energy_j": 1.6042496351858966
+        },
+        {
+          "checksum": "683a89f623d9330d",
+          "kernel_ns": 116614500,
+          "wall_ms": 1229.9794000573456,
+          "cpu_ms": 1546.875,
+          "cpu_ms_adjusted": 1531.25,
+          "peak_commit_mb": 29.2265625,
+          "energy_j": 1.4503230340334332
+        },
+        {
+          "checksum": "683a89f623d9330d",
+          "kernel_ns": 114280600,
+          "wall_ms": 1216.7671001516283,
+          "cpu_ms": 1437.5,
+          "cpu_ms_adjusted": 1421.875,
+          "peak_commit_mb": 26.98046875,
+          "energy_j": 1.3465018815899474
+        },
+        {
+          "checksum": "683a89f623d9330d",
+          "kernel_ns": 128897000,
+          "wall_ms": 1347.2744000609964,
+          "cpu_ms": 1734.375,
+          "cpu_ms_adjusted": 1718.75,
+          "peak_commit_mb": 31.2109375,
+          "energy_j": 1.6286123078472547
+        }
+      ]
+    },
+    "good": {
+      "kernel_ns_iqr": 9881200.0,
+      "wall_ms": 770.2475001569837,
+      "wall_ms_iqr": 97.5646001752466,
+      "cpu_ms": 781.25,
+      "cpu_ms_iqr": 15.625,
+      "cpu_ms_adjusted": 765.625,
+      "cpu_ms_adjusted_iqr": 15.625,
+      "peak_commit_mb": 22.6484375,
+      "peak_commit_mb_iqr": 2.22265625,
+      "energy_j": 0.726302342470162,
+      "energy_j_iqr": 0.01529891469117195,
+      "kernel_ns_med": 67787300,
+      "samples": [
+        {
+          "checksum": "683a89f623d9330d",
+          "kernel_ns": 73296100,
+          "wall_ms": 813.5763998143375,
+          "cpu_ms": 921.875,
+          "cpu_ms_adjusted": 906.25,
+          "peak_commit_mb": 24.734375,
+          "energy_j": 0.8578808938401797
+        },
+        {
+          "checksum": "683a89f623d9330d",
+          "kernel_ns": 74670700,
+          "wall_ms": 793.2897000573575,
+          "cpu_ms": 781.25,
+          "cpu_ms_adjusted": 765.625,
+          "peak_commit_mb": 26.15625,
+          "energy_j": 0.726302342470162
+        },
+        {
+          "checksum": "683a89f623d9330d",
+          "kernel_ns": 63414900,
+          "wall_ms": 695.725099882111,
+          "cpu_ms": 781.25,
+          "cpu_ms_adjusted": 765.625,
+          "peak_commit_mb": 22.6484375,
+          "energy_j": 0.7242502585477616
+        },
+        {
+          "checksum": "683a89f623d9330d",
+          "kernel_ns": 67787300,
+          "wall_ms": 770.2475001569837,
+          "cpu_ms": 796.875,
+          "cpu_ms_adjusted": 781.25,
+          "peak_commit_mb": 22.51171875,
+          "energy_j": 0.7395491732389335
+        },
+        {
+          "checksum": "683a89f623d9330d",
+          "kernel_ns": 59463000,
+          "wall_ms": 650.5085998214781,
+          "cpu_ms": 656.25,
+          "cpu_ms_adjusted": 640.625,
+          "peak_commit_mb": 22.40234375,
+          "energy_j": 0.606576015527492
+        }
+      ]
+    },
+    "speedup": 1.7203001152133217,
+    "cpu_ratio": 1.98,
+    "cpu_adjusted_ratio": 2.0,
+    "memory_ratio": 1.34304932735426,
+    "checksum_equal": true,
+    "energy_j": {
+      "bad": 1.4503230340334332,
+      "good": 0.726302342470162
+    },
+    "energy_saved_j": 0.7240206915632712,
+    "gco2e": {
+      "fr": 4.364235835256384e-06,
+      "eu": 4.2837890917493543e-05,
+      "world": 9.512827419706313e-05
+    },
+    "gco2e_per_variant": {
+      "bad": {
+        "fr": 8.742224955145972e-06,
+        "eu": 8.58107795136448e-05,
+        "world": 0.00019055633197161498
+      },
+      "good": {
+        "fr": 4.377989119889587e-06,
+        "eu": 4.297288859615125e-05,
+        "world": 9.542805777455183e-05
+      }
+    }
+  },
+  {
+    "case": "go/GS101-gallery-html",
+    "rule": "GS101",
+    "language": "go",
+    "myth": false,
+    "note": "",
+    "runs": 5,
+    "energy_model": {
+      "watts_per_core": 0.9375,
+      "power_source": "AMD default TDP (15 W)",
+      "logical_cores": 16,
+      "memory_w_per_gb": 0.392,
+      "network_kwh_per_gb": 0.059,
+      "carbon_g_per_kwh": {
+        "fr": 21.7,
+        "eu": 213.0,
+        "world": 473.0
+      },
+      "carbon_year": 2024,
+      "relative_uncertainty": 0.5
+    },
+    "startup": {
+      "cpu_ms": 15.625,
+      "cpu_ms_iqr": 15.625,
+      "wall_ms": 25.927800219506025,
+      "wall_ms_iqr": 3.288599895313382,
+      "peak_commit_mb": 11.58203125,
+      "peak_commit_mb_iqr": 0.2421875,
+      "runtime": "go version go1.27.0 windows/amd64",
+      "runs": 5,
+      "samples": {
+        "cpu_ms": [
+          15.625,
+          0.0,
+          15.625,
+          0.0,
+          15.625
+        ],
+        "wall_ms": [
+          148.21390016004443,
+          22.116699954494834,
+          22.893200162798166,
+          26.18180005811155,
+          25.927800219506025
+        ],
+        "peak_commit_mb": [
+          11.57421875,
+          11.57421875,
+          11.82421875,
+          11.81640625,
+          11.58203125
+        ]
+      }
+    },
+    "env": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "AMD Ryzen 7 5825U with Radeon Graphics",
+      "memory_metric": "peak_commit_mb",
+      "runtime": "go version go1.27.0 windows/amd64"
+    },
+    "n": 55000,
+    "bad": {
+      "kernel_ns_iqr": 3339600.0,
+      "wall_ms": 1397.8724000044167,
+      "wall_ms_iqr": 39.787399815395474,
+      "cpu_ms": 1671.875,
+      "cpu_ms_iqr": 109.375,
+      "cpu_ms_adjusted": 1656.25,
+      "cpu_ms_adjusted_iqr": 109.375,
+      "peak_commit_mb": 32.26953125,
+      "peak_commit_mb_iqr": 1.1953125,
+      "energy_j": 1.5723859872562527,
+      "energy_j_iqr": 0.10185398366586451,
+      "kernel_ns_med": 133983800,
+      "samples": [
+        {
+          "checksum": "eb1fea79e6e24d75",
+          "kernel_ns": 136347600,
+          "wall_ms": 1427.6063998695463,
+          "cpu_ms": 1921.875,
+          "cpu_ms_adjusted": 1906.25,
+          "peak_commit_mb": 32.26953125,
+          "energy_j": 1.806045326097751
+        },
+        {
+          "checksum": "eb1fea79e6e24d75",
+          "kernel_ns": 130482500,
+          "wall_ms": 1334.2506000772119,
+          "cpu_ms": 1578.125,
+          "cpu_ms_adjusted": 1562.5,
+          "peak_commit_mb": 32.9296875,
+          "energy_j": 1.4829034693236118
+        },
+        {
+          "checksum": "eb1fea79e6e24d75",
+          "kernel_ns": 140938700,
+          "wall_ms": 1456.4011001493782,
+          "cpu_ms": 1687.5,
+          "cpu_ms_adjusted": 1671.875,
+          "peak_commit_mb": 29.0234375,
+          "energy_j": 1.5847574529894763
+        },
+        {
+          "checksum": "eb1fea79e6e24d75",
+          "kernel_ns": 133008000,
+          "wall_ms": 1387.8190000541508,
+          "cpu_ms": 1671.875,
+          "cpu_ms_adjusted": 1656.25,
+          "peak_commit_mb": 34.44921875,
+          "energy_j": 1.5723859872562527
+        },
+        {
+          "checksum": "eb1fea79e6e24d75",
+          "kernel_ns": 133983800,
+          "wall_ms": 1397.8724000044167,
+          "cpu_ms": 1531.25,
+          "cpu_ms_adjusted": 1515.625,
+          "peak_commit_mb": 31.734375,
+          "energy_j": 1.4391325008724243
+        }
+      ]
+    },
+    "good": {
+      "kernel_ns_iqr": 6564700.0,
+      "wall_ms": 788.6199001222849,
+      "wall_ms_iqr": 28.22810015641153,
+      "cpu_ms": 828.125,
+      "cpu_ms_iqr": 78.125,
+      "cpu_ms_adjusted": 812.5,
+      "cpu_ms_adjusted_iqr": 78.125,
+      "peak_commit_mb": 20.3515625,
+      "peak_commit_mb_iqr": 2.7578125,
+      "energy_j": 0.7703000133958255,
+      "energy_j_iqr": 0.07258666455249196,
+      "kernel_ns_med": 74157300,
+      "samples": [
+        {
+          "checksum": "eb1fea79e6e24d75",
+          "kernel_ns": 80479800,
+          "wall_ms": 839.2394999973476,
+          "cpu_ms": 937.5,
+          "cpu_ms_adjusted": 921.875,
+          "peak_commit_mb": 18.6875,
+          "energy_j": 0.870704299368177
+        },
+        {
+          "checksum": "eb1fea79e6e24d75",
+          "kernel_ns": 72606600,
+          "wall_ms": 761.6108001675457,
+          "cpu_ms": 812.5,
+          "cpu_ms_adjusted": 796.875,
+          "peak_commit_mb": 20.3515625,
+          "energy_j": 0.753441447862655
+        },
+        {
+          "checksum": "eb1fea79e6e24d75",
+          "kernel_ns": 73915100,
+          "wall_ms": 788.6199001222849,
+          "cpu_ms": 828.125,
+          "cpu_ms_adjusted": 812.5,
+          "peak_commit_mb": 26.47265625,
+          "energy_j": 0.7703000133958255
+        },
+        {
+          "checksum": "eb1fea79e6e24d75",
+          "kernel_ns": 80587300,
+          "wall_ms": 807.8618999570608,
+          "cpu_ms": 890.625,
+          "cpu_ms_adjusted": 875.0,
+          "peak_commit_mb": 19.671875,
+          "energy_j": 0.8268448412318128
+        },
+        {
+          "checksum": "eb1fea79e6e24d75",
+          "kernel_ns": 74157300,
+          "wall_ms": 779.6337998006493,
+          "cpu_ms": 812.5,
+          "cpu_ms_adjusted": 796.875,
+          "peak_commit_mb": 22.4296875,
+          "energy_j": 0.7542581766793208
+        }
+      ]
+    },
+    "speedup": 1.8067513245493025,
+    "cpu_ratio": 2.018867924528302,
+    "cpu_adjusted_ratio": 2.0384615384615383,
+    "memory_ratio": 1.5856046065259117,
+    "checksum_equal": true,
+    "energy_j": {
+      "bad": 1.5723859872562527,
+      "good": 0.7703000133958255
+    },
+    "energy_saved_j": 0.8020859738604271,
+    "gco2e": {
+      "fr": 4.83479600910313e-06,
+      "eu": 4.7456753453408606e-05,
+      "world": 0.00010538518489888389
+    },
+    "gco2e_per_variant": {
+      "bad": {
+        "fr": 9.477993312072412e-06,
+        "eu": 9.303283757932828e-05,
+        "world": 0.00020659404777005765
+      },
+      "good": {
+        "fr": 4.6431973029692814e-06,
+        "eu": 4.5576084125919676e-05,
+        "world": 0.00010120886287117375
+      }
+    }
+  },
+  {
+    "case": "go/GS102-enrolled-sensors",
+    "rule": "GS102",
+    "language": "go",
+    "myth": false,
+    "note": "",
+    "runs": 5,
+    "energy_model": {
+      "watts_per_core": 0.9375,
+      "power_source": "AMD default TDP (15 W)",
+      "logical_cores": 16,
+      "memory_w_per_gb": 0.392,
+      "network_kwh_per_gb": 0.059,
+      "carbon_g_per_kwh": {
+        "fr": 21.7,
+        "eu": 213.0,
+        "world": 473.0
+      },
+      "carbon_year": 2024,
+      "relative_uncertainty": 0.5
+    },
+    "startup": {
+      "cpu_ms": 15.625,
+      "cpu_ms_iqr": 15.625,
+      "wall_ms": 25.927800219506025,
+      "wall_ms_iqr": 3.288599895313382,
+      "peak_commit_mb": 11.58203125,
+      "peak_commit_mb_iqr": 0.2421875,
+      "runtime": "go version go1.27.0 windows/amd64",
+      "runs": 5,
+      "samples": {
+        "cpu_ms": [
+          15.625,
+          0.0,
+          15.625,
+          0.0,
+          15.625
+        ],
+        "wall_ms": [
+          148.21390016004443,
+          22.116699954494834,
+          22.893200162798166,
+          26.18180005811155,
+          25.927800219506025
+        ],
+        "peak_commit_mb": [
+          11.57421875,
+          11.57421875,
+          11.82421875,
+          11.81640625,
+          11.58203125
+        ]
+      }
+    },
+    "env": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "AMD Ryzen 7 5825U with Radeon Graphics",
+      "memory_metric": "peak_commit_mb",
+      "runtime": "go version go1.27.0 windows/amd64"
+    },
+    "n": 300000,
+    "bad": {
+      "kernel_ns_iqr": 387500.0,
+      "wall_ms": 129.42850007675588,
+      "wall_ms_iqr": 21.268799901008606,
+      "cpu_ms": 140.625,
+      "cpu_ms_iqr": 15.625,
+      "cpu_ms_adjusted": 125.0,
+      "cpu_ms_adjusted_iqr": 15.625,
+      "peak_commit_mb": 20.5625,
+      "peak_commit_mb_iqr": 0.5078125,
+      "energy_j": 0.11828143574611512,
+      "energy_j_iqr": 0.015808288469075074,
+      "kernel_ns_med": 9619900,
+      "samples": [
+        {
+          "checksum": "8953c4f4",
+          "kernel_ns": 9541500,
+          "wall_ms": 270.6663999706507,
+          "cpu_ms": 140.625,
+          "cpu_ms_adjusted": 125.0,
+          "peak_commit_mb": 20.1015625,
+          "energy_j": 0.11942390339802356
+        },
+        {
+          "checksum": "8953c4f4",
+          "kernel_ns": 9619900,
+          "wall_ms": 127.0821001380682,
+          "cpu_ms": 125.0,
+          "cpu_ms_adjusted": 109.375,
+          "peak_commit_mb": 20.609375,
+          "energy_j": 0.10361561492894848
+        },
+        {
+          "checksum": "8953c4f4",
+          "kernel_ns": 9573900,
+          "wall_ms": 126.09610008075833,
+          "cpu_ms": 109.375,
+          "cpu_ms_adjusted": 93.75,
+          "peak_commit_mb": 20.82421875,
+          "energy_j": 0.08896996022876812
+        },
+        {
+          "checksum": "8953c4f4",
+          "kernel_ns": 9961400,
+          "wall_ms": 129.42850007675588,
+          "cpu_ms": 140.625,
+          "cpu_ms_adjusted": 125.0,
+          "peak_commit_mb": 20.5625,
+          "energy_j": 0.11828143574611512
+        },
+        {
+          "checksum": "8953c4f4",
+          "kernel_ns": 10868600,
+          "wall_ms": 148.3509000390768,
+          "cpu_ms": 171.875,
+          "cpu_ms_adjusted": 156.25,
+          "peak_commit_mb": 20.0234375,
+          "energy_j": 0.14770537257765148
+        }
+      ]
+    },
+    "good": {
+      "kernel_ns_iqr": 93000.0,
+      "wall_ms": 69.46490006521344,
+      "wall_ms_iqr": 4.833499900996685,
+      "cpu_ms": 62.5,
+      "cpu_ms_iqr": 0.0,
+      "cpu_ms_adjusted": 46.875,
+      "cpu_ms_adjusted_iqr": 0.0,
+      "peak_commit_mb": 20.203125,
+      "peak_commit_mb_iqr": 0.2578125,
+      "energy_j": 0.04450993338627727,
+      "energy_j_iqr": 2.6809994895425626e-05,
+      "kernel_ns_med": 3674300,
+      "samples": [
+        {
+          "checksum": "8953c4f4",
+          "kernel_ns": 3566300,
+          "wall_ms": 193.84079985320568,
+          "cpu_ms": 46.875,
+          "cpu_ms_adjusted": 31.25,
+          "peak_commit_mb": 20.203125,
+          "energy_j": 0.030906592718227294
+        },
+        {
+          "checksum": "8953c4f4",
+          "kernel_ns": 3674300,
+          "wall_ms": 68.32139985635877,
+          "cpu_ms": 62.5,
+          "cpu_ms_adjusted": 46.875,
+          "peak_commit_mb": 20.10546875,
+          "energy_j": 0.04450993338627727
+        },
+        {
+          "checksum": "8953c4f4",
+          "kernel_ns": 3753400,
+          "wall_ms": 69.46490006521344,
+          "cpu_ms": 62.5,
+          "cpu_ms_adjusted": 46.875,
+          "peak_commit_mb": 20.6015625,
+          "energy_j": 0.04453354844030704
+        },
+        {
+          "checksum": "8953c4f4",
+          "kernel_ns": 4192900,
+          "wall_ms": 73.15489975735545,
+          "cpu_ms": 62.5,
+          "cpu_ms_adjusted": 46.875,
+          "peak_commit_mb": 19.79296875,
+          "energy_j": 0.0445404815498525
+        },
+        {
+          "checksum": "8953c4f4",
+          "kernel_ns": 3660400,
+          "wall_ms": 67.0747000258416,
+          "cpu_ms": 62.5,
+          "cpu_ms_adjusted": 46.875,
+          "peak_commit_mb": 20.36328125,
+          "energy_j": 0.044506738445411614
+        }
+      ]
+    },
+    "speedup": 2.618158560814305,
+    "cpu_ratio": 2.25,
+    "cpu_adjusted_ratio": 2.6666666666666665,
+    "memory_ratio": 1.0177880897138438,
+    "checksum_equal": true,
+    "energy_j": {
+      "bad": 0.11828143574611512,
+      "good": 0.04450993338627727
+    },
+    "energy_saved_j": 0.07377150235983784,
+    "gco2e": {
+      "fr": 4.446782225579114e-07,
+      "eu": 4.364813889623739e-06,
+      "world": 9.692755726723139e-06
+    },
+    "gco2e_per_variant": {
+      "bad": {
+        "fr": 7.129742099140827e-07,
+        "eu": 6.9983182816451445e-06,
+        "world": 1.554086641886457e-05
+      },
+      "good": {
+        "fr": 2.682959873561713e-07,
+        "eu": 2.633504392021405e-06,
+        "world": 5.84811069214143e-06
+      }
+    }
+  },
+  {
+    "case": "go/GS102-enrolled-sensors",
+    "rule": "GS102",
+    "language": "go",
+    "myth": false,
+    "note": "",
+    "runs": 5,
+    "energy_model": {
+      "watts_per_core": 0.9375,
+      "power_source": "AMD default TDP (15 W)",
+      "logical_cores": 16,
+      "memory_w_per_gb": 0.392,
+      "network_kwh_per_gb": 0.059,
+      "carbon_g_per_kwh": {
+        "fr": 21.7,
+        "eu": 213.0,
+        "world": 473.0
+      },
+      "carbon_year": 2024,
+      "relative_uncertainty": 0.5
+    },
+    "startup": {
+      "cpu_ms": 15.625,
+      "cpu_ms_iqr": 15.625,
+      "wall_ms": 25.927800219506025,
+      "wall_ms_iqr": 3.288599895313382,
+      "peak_commit_mb": 11.58203125,
+      "peak_commit_mb_iqr": 0.2421875,
+      "runtime": "go version go1.27.0 windows/amd64",
+      "runs": 5,
+      "samples": {
+        "cpu_ms": [
+          15.625,
+          0.0,
+          15.625,
+          0.0,
+          15.625
+        ],
+        "wall_ms": [
+          148.21390016004443,
+          22.116699954494834,
+          22.893200162798166,
+          26.18180005811155,
+          25.927800219506025
+        ],
+        "peak_commit_mb": [
+          11.57421875,
+          11.57421875,
+          11.82421875,
+          11.81640625,
+          11.58203125
+        ]
+      }
+    },
+    "env": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "AMD Ryzen 7 5825U with Radeon Graphics",
+      "memory_metric": "peak_commit_mb",
+      "runtime": "go version go1.27.0 windows/amd64"
+    },
+    "n": 4500000,
+    "bad": {
+      "kernel_ns_iqr": 1087300.0,
+      "wall_ms": 1511.798899853602,
+      "wall_ms_iqr": 42.34870010986924,
+      "cpu_ms": 1625.0,
+      "cpu_ms_iqr": 78.125,
+      "cpu_ms_adjusted": 1609.375,
+      "cpu_ms_adjusted_iqr": 78.125,
+      "peak_commit_mb": 118.71484375,
+      "peak_commit_mb_iqr": 0.2421875,
+      "energy_j": 1.581280717829093,
+      "energy_j_iqr": 0.0773416201007886,
+      "kernel_ns_med": 140609400,
+      "samples": [
+        {
+          "checksum": "81e5250dc",
+          "kernel_ns": 140770300,
+          "wall_ms": 1511.798899853602,
+          "cpu_ms": 1625.0,
+          "cpu_ms_adjusted": 1609.375,
+          "peak_commit_mb": 116.65625,
+          "energy_j": 1.581280717829093
+        },
+        {
+          "checksum": "81e5250dc",
+          "kernel_ns": 140609400,
+          "wall_ms": 1507.4463998898864,
+          "cpu_ms": 1671.875,
+          "cpu_ms_adjusted": 1656.25,
+          "peak_commit_mb": 119.19140625,
+          "energy_j": 1.6265881676817273
+        },
+        {
+          "checksum": "81e5250dc",
+          "kernel_ns": 137842200,
+          "wall_ms": 1549.7950999997556,
+          "cpu_ms": 1546.875,
+          "cpu_ms_adjusted": 1531.25,
+          "peak_commit_mb": 118.71484375,
+          "energy_j": 1.5111718578170312
+        },
+        {
+          "checksum": "81e5250dc",
+          "kernel_ns": 139683000,
+          "wall_ms": 1480.9438998345286,
+          "cpu_ms": 1468.75,
+          "cpu_ms_adjusted": 1453.125,
+          "peak_commit_mb": 118.515625,
+          "energy_j": 1.4344486842847384
+        },
+        {
+          "checksum": "81e5250dc",
+          "kernel_ns": 149015900,
+          "wall_ms": 1633.2142997998744,
+          "cpu_ms": 1625.0,
+          "cpu_ms_adjusted": 1609.375,
+          "peak_commit_mb": 118.7578125,
+          "energy_j": 1.5885134779178198
+        }
+      ]
+    },
+    "good": {
+      "kernel_ns_iqr": 6328000.0,
+      "wall_ms": 658.5866000968963,
+      "wall_ms_iqr": 60.594200156629086,
+      "cpu_ms": 703.125,
+      "cpu_ms_iqr": 187.5,
+      "cpu_ms_adjusted": 687.5,
+      "cpu_ms_adjusted_iqr": 187.5,
+      "peak_commit_mb": 118.4765625,
+      "peak_commit_mb_iqr": 0.37109375,
+      "energy_j": 0.6784545353409597,
+      "energy_j_iqr": 0.17678181416424277,
+      "kernel_ns_med": 55412500,
+      "samples": [
+        {
+          "checksum": "81e5250dc",
+          "kernel_ns": 53427900,
+          "wall_ms": 623.7769001163542,
+          "cpu_ms": 609.375,
+          "cpu_ms_adjusted": 593.75,
+          "peak_commit_mb": 118.58984375,
+          "energy_j": 0.5870468682090845
+        },
+        {
+          "checksum": "81e5250dc",
+          "kernel_ns": 61323500,
+          "wall_ms": 696.5936000924557,
+          "cpu_ms": 703.125,
+          "cpu_ms_adjusted": 687.5,
+          "peak_commit_mb": 118.4765625,
+          "energy_j": 0.6784545353409597
+        },
+        {
+          "checksum": "81e5250dc",
+          "kernel_ns": 53931900,
+          "wall_ms": 635.9993999358267,
+          "cpu_ms": 625.0,
+          "cpu_ms_adjusted": 609.375,
+          "peak_commit_mb": 118.58984375,
+          "energy_j": 0.6022910961304108
+        },
+        {
+          "checksum": "81e5250dc",
+          "kernel_ns": 55412500,
+          "wall_ms": 658.5866000968963,
+          "cpu_ms": 812.5,
+          "cpu_ms_adjusted": 796.875,
+          "peak_commit_mb": 118.21875,
+          "energy_j": 0.7790729102946535
+        },
+        {
+          "checksum": "81e5250dc",
+          "kernel_ns": 60259900,
+          "wall_ms": 727.2669998928905,
+          "cpu_ms": 906.25,
+          "cpu_ms_adjusted": 890.625,
+          "peak_commit_mb": 117.53515625,
+          "energy_j": 0.8700965598890745
+        }
+      ]
+    },
+    "speedup": 2.5375032709226257,
+    "cpu_ratio": 2.311111111111111,
+    "cpu_adjusted_ratio": 2.340909090909091,
+    "memory_ratio": 1.0020112100230794,
+    "checksum_equal": true,
+    "energy_j": {
+      "bad": 1.581280717829093,
+      "good": 0.6784545353409597
+    },
+    "energy_saved_j": 0.9028261824881334,
+    "gco2e": {
+      "fr": 5.442035599997915e-06,
+      "eu": 5.341721579721456e-05,
+      "world": 0.00011862132897691308
+    },
+    "gco2e_per_variant": {
+      "bad": {
+        "fr": 9.531608771358699e-06,
+        "eu": 9.355910913822134e-05,
+        "world": 0.00020776271653698917
+      },
+      "good": {
+        "fr": 4.089573171360784e-06,
+        "eu": 4.014189334100678e-05,
+        "world": 8.914138756007609e-05
+      }
+    }
+  },
+  {
+    "case": "go/GS102-enrolled-sensors",
+    "rule": "GS102",
+    "language": "go",
+    "myth": false,
+    "note": "",
+    "runs": 5,
+    "energy_model": {
+      "watts_per_core": 0.9375,
+      "power_source": "AMD default TDP (15 W)",
+      "logical_cores": 16,
+      "memory_w_per_gb": 0.392,
+      "network_kwh_per_gb": 0.059,
+      "carbon_g_per_kwh": {
+        "fr": 21.7,
+        "eu": 213.0,
+        "world": 473.0
+      },
+      "carbon_year": 2024,
+      "relative_uncertainty": 0.5
+    },
+    "startup": {
+      "cpu_ms": 15.625,
+      "cpu_ms_iqr": 15.625,
+      "wall_ms": 25.927800219506025,
+      "wall_ms_iqr": 3.288599895313382,
+      "peak_commit_mb": 11.58203125,
+      "peak_commit_mb_iqr": 0.2421875,
+      "runtime": "go version go1.27.0 windows/amd64",
+      "runs": 5,
+      "samples": {
+        "cpu_ms": [
+          15.625,
+          0.0,
+          15.625,
+          0.0,
+          15.625
+        ],
+        "wall_ms": [
+          148.21390016004443,
+          22.116699954494834,
+          22.893200162798166,
+          26.18180005811155,
+          25.927800219506025
+        ],
+        "peak_commit_mb": [
+          11.57421875,
+          11.57421875,
+          11.82421875,
+          11.81640625,
+          11.58203125
+        ]
+      }
+    },
+    "env": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "AMD Ryzen 7 5825U with Radeon Graphics",
+      "memory_metric": "peak_commit_mb",
+      "runtime": "go version go1.27.0 windows/amd64"
+    },
+    "n": 5500000,
+    "bad": {
+      "kernel_ns_iqr": 16998400.0,
+      "wall_ms": 1900.4969000816345,
+      "wall_ms_iqr": 127.88660009391606,
+      "cpu_ms": 2015.625,
+      "cpu_ms_iqr": 156.25,
+      "cpu_ms_adjusted": 2000.0,
+      "cpu_ms_adjusted_iqr": 156.25,
+      "peak_commit_mb": 141.3984375,
+      "peak_commit_mb_iqr": 0.12109375,
+      "energy_j": 1.982857311507031,
+      "energy_j_iqr": 0.15107687338621356,
+      "kernel_ns_med": 172616200,
+      "samples": [
+        {
+          "checksum": "9eb5b0ce4",
+          "kernel_ns": 184506500,
+          "wall_ms": 1983.019599923864,
+          "cpu_ms": 2046.875,
+          "cpu_ms_adjusted": 2031.25,
+          "peak_commit_mb": 141.1484375,
+          "energy_j": 2.019347521108858
+        },
+        {
+          "checksum": "9eb5b0ce4",
+          "kernel_ns": 209851100,
+          "wall_ms": 2202.4130998179317,
+          "cpu_ms": 2328.125,
+          "cpu_ms_adjusted": 2312.5,
+          "peak_commit_mb": 141.32421875,
+          "energy_j": 2.2959072796364284
+        },
+        {
+          "checksum": "9eb5b0ce4",
+          "kernel_ns": 167508100,
+          "wall_ms": 1855.132999829948,
+          "cpu_ms": 2015.625,
+          "cpu_ms_adjusted": 2000.0,
+          "peak_commit_mb": 141.4453125,
+          "energy_j": 1.982857311507031
+        },
+        {
+          "checksum": "9eb5b0ce4",
+          "kernel_ns": 172616200,
+          "wall_ms": 1900.4969000816345,
+          "cpu_ms": 1890.625,
+          "cpu_ms_adjusted": 1875.0,
+          "peak_commit_mb": 141.3984375,
+          "energy_j": 1.8682706477226445
+        },
+        {
+          "checksum": "9eb5b0ce4",
+          "kernel_ns": 165926500,
+          "wall_ms": 1780.490499921143,
+          "cpu_ms": 1796.875,
+          "cpu_ms_adjusted": 1781.25,
+          "peak_commit_mb": 141.44921875,
+          "energy_j": 1.7734423352475177
+        }
+      ]
+    },
+    "good": {
+      "kernel_ns_iqr": 6052500.0,
+      "wall_ms": 787.7275997307152,
+      "wall_ms_iqr": 31.966799637302756,
+      "cpu_ms": 953.125,
+      "cpu_ms_iqr": 140.625,
+      "cpu_ms_adjusted": 937.5,
+      "cpu_ms_adjusted_iqr": 140.625,
+      "peak_commit_mb": 141.5703125,
+      "peak_commit_mb_iqr": 0.46875,
+      "energy_j": 0.9228236515283521,
+      "energy_j_iqr": 0.13138275642385977,
+      "kernel_ns_med": 68350600,
+      "samples": [
+        {
+          "checksum": "9eb5b0ce4",
+          "kernel_ns": 77630200,
+          "wall_ms": 927.1482999902219,
+          "cpu_ms": 1078.125,
+          "cpu_ms_adjusted": 1062.5,
+          "peak_commit_mb": 141.5703125,
+          "energy_j": 1.0500457287245253
+        },
+        {
+          "checksum": "9eb5b0ce4",
+          "kernel_ns": 72700400,
+          "wall_ms": 802.0746998954564,
+          "cpu_ms": 875.0,
+          "cpu_ms_adjusted": 859.375,
+          "peak_commit_mb": 141.40234375,
+          "energy_j": 0.8522824669876354
+        },
+        {
+          "checksum": "9eb5b0ce4",
+          "kernel_ns": 68350600,
+          "wall_ms": 787.7275997307152,
+          "cpu_ms": 1015.625,
+          "cpu_ms_adjusted": 1000.0,
+          "peak_commit_mb": 142.578125,
+          "energy_j": 0.9836652234114952
+        },
+        {
+          "checksum": "9eb5b0ce4",
+          "kernel_ns": 64214200,
+          "wall_ms": 756.418599979952,
+          "cpu_ms": 953.125,
+          "cpu_ms_adjusted": 937.5,
+          "peak_commit_mb": 141.25,
+          "energy_j": 0.9228236515283521
+        },
+        {
+          "checksum": "9eb5b0ce4",
+          "kernel_ns": 66647900,
+          "wall_ms": 770.1079002581537,
+          "cpu_ms": 781.25,
+          "cpu_ms_adjusted": 765.625,
+          "peak_commit_mb": 141.87109375,
+          "energy_j": 0.762682240126169
+        }
+      ]
+    },
+    "speedup": 2.5254525929545606,
+    "cpu_ratio": 2.1147540983606556,
+    "cpu_adjusted_ratio": 2.1333333333333333,
+    "memory_ratio": 0.9987859389658408,
+    "checksum_equal": true,
+    "energy_j": {
+      "bad": 1.982857311507031,
+      "good": 0.9228236515283521
+    },
+    "energy_saved_j": 1.0600336599786788,
+    "gco2e": {
+      "fr": 6.389647339315925e-06,
+      "eu": 6.271865821540517e-05,
+      "world": 0.00013927664476942088
+    },
+    "gco2e_per_variant": {
+      "bad": {
+        "fr": 1.1952223238806269e-05,
+        "eu": 0.00011731905759749933,
+        "world": 0.00026052541898411824
+      },
+      "good": {
+        "fr": 5.562575899490344e-06,
+        "eu": 5.460039938209416e-05,
+        "world": 0.00012124877421469736
+      }
+    }
+  },
+  {
+    "case": "go/GS103-telemetry-frame-regexp",
+    "rule": "GS103",
+    "language": "go",
+    "myth": false,
+    "note": "",
+    "runs": 5,
+    "energy_model": {
+      "watts_per_core": 0.9375,
+      "power_source": "AMD default TDP (15 W)",
+      "logical_cores": 16,
+      "memory_w_per_gb": 0.392,
+      "network_kwh_per_gb": 0.059,
+      "carbon_g_per_kwh": {
+        "fr": 21.7,
+        "eu": 213.0,
+        "world": 473.0
+      },
+      "carbon_year": 2024,
+      "relative_uncertainty": 0.5
+    },
+    "startup": {
+      "cpu_ms": 15.625,
+      "cpu_ms_iqr": 15.625,
+      "wall_ms": 25.927800219506025,
+      "wall_ms_iqr": 3.288599895313382,
+      "peak_commit_mb": 11.58203125,
+      "peak_commit_mb_iqr": 0.2421875,
+      "runtime": "go version go1.27.0 windows/amd64",
+      "runs": 5,
+      "samples": {
+        "cpu_ms": [
+          15.625,
+          0.0,
+          15.625,
+          0.0,
+          15.625
+        ],
+        "wall_ms": [
+          148.21390016004443,
+          22.116699954494834,
+          22.893200162798166,
+          26.18180005811155,
+          25.927800219506025
+        ],
+        "peak_commit_mb": [
+          11.57421875,
+          11.57421875,
+          11.82421875,
+          11.81640625,
+          11.58203125
+        ]
+      }
+    },
+    "env": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "AMD Ryzen 7 5825U with Radeon Graphics",
+      "memory_metric": "peak_commit_mb",
+      "runtime": "go version go1.27.0 windows/amd64"
+    },
+    "n": 3000,
+    "bad": {
+      "kernel_ns_iqr": 2404400.0,
+      "wall_ms": 219.97039997950196,
+      "wall_ms_iqr": 14.149100054055452,
+      "cpu_ms": 234.375,
+      "cpu_ms_iqr": 15.625,
+      "cpu_ms_adjusted": 218.75,
+      "cpu_ms_adjusted_iqr": 15.625,
+      "peak_commit_mb": 19.1875,
+      "peak_commit_mb_iqr": 0.8046875,
+      "energy_j": 0.2067768413952331,
+      "energy_j_iqr": 0.014844280568541285,
+      "kernel_ns_med": 18775800,
+      "samples": [
+        {
+          "checksum": "afc44",
+          "kernel_ns": 17693600,
+          "wall_ms": 351.5356001444161,
+          "cpu_ms": 187.5,
+          "cpu_ms_adjusted": 171.875,
+          "peak_commit_mb": 19.921875,
+          "energy_j": 0.16401144022452852
+        },
+        {
+          "checksum": "afc44",
+          "kernel_ns": 20232900,
+          "wall_ms": 218.40909984894097,
+          "cpu_ms": 234.375,
+          "cpu_ms_adjusted": 218.75,
+          "peak_commit_mb": 18.921875,
+          "energy_j": 0.2067768413952331
+        },
+        {
+          "checksum": "afc44",
+          "kernel_ns": 17828500,
+          "wall_ms": 201.31879998371005,
+          "cpu_ms": 218.75,
+          "cpu_ms_adjusted": 203.125,
+          "peak_commit_mb": 19.1875,
+          "energy_j": 0.19201746157342114
+        },
+        {
+          "checksum": "afc44",
+          "kernel_ns": 20534000,
+          "wall_ms": 232.55819990299642,
+          "cpu_ms": 328.125,
+          "cpu_ms_adjusted": 312.5,
+          "peak_commit_mb": 18.921875,
+          "energy_j": 0.29477751358766346
+        },
+        {
+          "checksum": "afc44",
+          "kernel_ns": 18775800,
+          "wall_ms": 219.97039997950196,
+          "cpu_ms": 234.375,
+          "cpu_ms_adjusted": 218.75,
+          "peak_commit_mb": 19.7265625,
+          "energy_j": 0.20686174214196243
+        }
+      ]
+    },
+    "good": {
+      "kernel_ns_iqr": 442800.0,
+      "wall_ms": 148.78279995173216,
+      "wall_ms_iqr": 6.571999751031399,
+      "cpu_ms": 140.625,
+      "cpu_ms_iqr": 15.625,
+      "cpu_ms_adjusted": 125.0,
+      "cpu_ms_adjusted_iqr": 15.625,
+      "peak_commit_mb": 12.82421875,
+      "peak_commit_mb_iqr": 0.00390625,
+      "energy_j": 0.11797177726413284,
+      "energy_j_iqr": 0.014640442244668636,
+      "kernel_ns_med": 11980600,
+      "samples": [
+        {
+          "checksum": "afc44",
+          "kernel_ns": 11131200,
+          "wall_ms": 254.13959985598922,
+          "cpu_ms": 125.0,
+          "cpu_ms_adjusted": 109.375,
+          "peak_commit_mb": 13.1875,
+          "energy_j": 0.1039166550794104
+        },
+        {
+          "checksum": "afc44",
+          "kernel_ns": 11605000,
+          "wall_ms": 144.92840017192066,
+          "cpu_ms": 140.625,
+          "cpu_ms_adjusted": 125.0,
+          "peak_commit_mb": 12.8203125,
+          "energy_j": 0.11795122690399552
+        },
+        {
+          "checksum": "afc44",
+          "kernel_ns": 12047800,
+          "wall_ms": 143.36750004440546,
+          "cpu_ms": 156.25,
+          "cpu_ms_adjusted": 140.625,
+          "peak_commit_mb": 12.82421875,
+          "energy_j": 0.13259166914866416
+        },
+        {
+          "checksum": "afc44",
+          "kernel_ns": 11980600,
+          "wall_ms": 151.50039992295206,
+          "cpu_ms": 156.25,
+          "cpu_ms_adjusted": 140.625,
+          "peak_commit_mb": 12.8203125,
+          "energy_j": 0.13263429676740368
+        },
+        {
+          "checksum": "afc44",
+          "kernel_ns": 12065300,
+          "wall_ms": 148.78279995173216,
+          "cpu_ms": 140.625,
+          "cpu_ms_adjusted": 125.0,
+          "peak_commit_mb": 12.82421875,
+          "energy_j": 0.11797177726413284
+        }
+      ]
+    },
+    "speedup": 1.5671836135085053,
+    "cpu_ratio": 1.6666666666666667,
+    "cpu_adjusted_ratio": 1.75,
+    "memory_ratio": 1.4961925068534876,
+    "checksum_equal": true,
+    "energy_j": {
+      "bad": 0.2067768413952331,
+      "good": 0.11797177726413284
+    },
+    "energy_saved_j": 0.08880506413110027,
+    "gco2e": {
+      "fr": 5.352971921235766e-07,
+      "eu": 5.254299627756766e-06,
+      "world": 1.1667998703891786e-05
+    },
+    "gco2e_per_variant": {
+      "bad": {
+        "fr": 1.2464048495212661e-06,
+        "eu": 1.2234296449217959e-05,
+        "world": 2.7168179438873683e-05
+      },
+      "good": {
+        "fr": 7.111076573976896e-07,
+        "eu": 6.979996821461193e-06,
+        "world": 1.55001807349819e-05
+      }
+    }
+  },
+  {
+    "case": "go/GS103-telemetry-frame-regexp",
+    "rule": "GS103",
+    "language": "go",
+    "myth": false,
+    "note": "",
+    "runs": 5,
+    "energy_model": {
+      "watts_per_core": 0.9375,
+      "power_source": "AMD default TDP (15 W)",
+      "logical_cores": 16,
+      "memory_w_per_gb": 0.392,
+      "network_kwh_per_gb": 0.059,
+      "carbon_g_per_kwh": {
+        "fr": 21.7,
+        "eu": 213.0,
+        "world": 473.0
+      },
+      "carbon_year": 2024,
+      "relative_uncertainty": 0.5
+    },
+    "startup": {
+      "cpu_ms": 15.625,
+      "cpu_ms_iqr": 15.625,
+      "wall_ms": 25.927800219506025,
+      "wall_ms_iqr": 3.288599895313382,
+      "peak_commit_mb": 11.58203125,
+      "peak_commit_mb_iqr": 0.2421875,
+      "runtime": "go version go1.27.0 windows/amd64",
+      "runs": 5,
+      "samples": {
+        "cpu_ms": [
+          15.625,
+          0.0,
+          15.625,
+          0.0,
+          15.625
+        ],
+        "wall_ms": [
+          148.21390016004443,
+          22.116699954494834,
+          22.893200162798166,
+          26.18180005811155,
+          25.927800219506025
+        ],
+        "peak_commit_mb": [
+          11.57421875,
+          11.57421875,
+          11.82421875,
+          11.81640625,
+          11.58203125
+        ]
+      }
+    },
+    "env": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "AMD Ryzen 7 5825U with Radeon Graphics",
+      "memory_metric": "peak_commit_mb",
+      "runtime": "go version go1.27.0 windows/amd64"
+    },
+    "n": 12000,
+    "bad": {
+      "kernel_ns_iqr": 6678500.0,
+      "wall_ms": 801.0446999687701,
+      "wall_ms_iqr": 122.74259980767965,
+      "cpu_ms": 859.375,
+      "cpu_ms_iqr": 93.75,
+      "cpu_ms_adjusted": 843.75,
+      "cpu_ms_adjusted_iqr": 93.75,
+      "peak_commit_mb": 23.94921875,
+      "peak_commit_mb_iqr": 0.640625,
+      "energy_j": 0.8021495887901815,
+      "energy_j_iqr": 0.08873955291867086,
+      "kernel_ns_med": 71184600,
+      "samples": [
+        {
+          "checksum": "2bf110",
+          "kernel_ns": 75164800,
+          "wall_ms": 1131.0257001314312,
+          "cpu_ms": 859.375,
+          "cpu_ms_adjusted": 843.75,
+          "peak_commit_mb": 23.94921875,
+          "energy_j": 0.8021495887901815
+        },
+        {
+          "checksum": "2bf110",
+          "kernel_ns": 75083700,
+          "wall_ms": 801.0446999687701,
+          "cpu_ms": 890.625,
+          "cpu_ms_adjusted": 875.0,
+          "peak_commit_mb": 24.11328125,
+          "energy_j": 0.8282521076818417
+        },
+        {
+          "checksum": "2bf110",
+          "kernel_ns": 68405200,
+          "wall_ms": 734.9193000700325,
+          "cpu_ms": 796.875,
+          "cpu_ms_adjusted": 781.25,
+          "peak_commit_mb": 23.47265625,
+          "energy_j": 0.7395125547631708
+        },
+        {
+          "checksum": "2bf110",
+          "kernel_ns": 67591400,
+          "wall_ms": 727.1554998587817,
+          "cpu_ms": 734.375,
+          "cpu_ms_adjusted": 718.75,
+          "peak_commit_mb": 27.26171875,
+          "energy_j": 0.6819764155499143
+        },
+        {
+          "checksum": "2bf110",
+          "kernel_ns": 71184600,
+          "wall_ms": 857.6618998777121,
+          "cpu_ms": 984.375,
+          "cpu_ms_adjusted": 968.75,
+          "peak_commit_mb": 23.3515625,
+          "energy_j": 0.916435365383131
+        }
+      ]
+    },
+    "good": {
+      "kernel_ns_iqr": 5668300.0,
+      "wall_ms": 488.2396999746561,
+      "wall_ms_iqr": 33.033099956810474,
+      "cpu_ms": 484.375,
+      "cpu_ms_iqr": 15.625,
+      "cpu_ms_adjusted": 468.75,
+      "cpu_ms_adjusted_iqr": 15.625,
+      "peak_commit_mb": 17.32421875,
+      "peak_commit_mb_iqr": 0.05078125,
+      "energy_j": 0.4429789214999222,
+      "energy_j_iqr": 0.014890646185284184,
+      "kernel_ns_med": 46331900,
+      "samples": [
+        {
+          "checksum": "2bf110",
+          "kernel_ns": 50527900,
+          "wall_ms": 520.7925997674465,
+          "cpu_ms": 500.0,
+          "cpu_ms_adjusted": 484.375,
+          "peak_commit_mb": 17.33984375,
+          "energy_j": 0.4578134599088976
+        },
+        {
+          "checksum": "2bf110",
+          "kernel_ns": 44859600,
+          "wall_ms": 488.2396999746561,
+          "cpu_ms": 484.375,
+          "cpu_ms_adjusted": 468.75,
+          "peak_commit_mb": 17.2890625,
+          "energy_j": 0.4429228137236134
+        },
+        {
+          "checksum": "2bf110",
+          "kernel_ns": 46331900,
+          "wall_ms": 487.75949981063604,
+          "cpu_ms": 484.375,
+          "cpu_ms_adjusted": 468.75,
+          "peak_commit_mb": 17.5859375,
+          "energy_j": 0.4429789214999222
+        },
+        {
+          "checksum": "2bf110",
+          "kernel_ns": 54916300,
+          "wall_ms": 587.6099998131394,
+          "cpu_ms": 578.125,
+          "cpu_ms_adjusted": 562.5,
+          "peak_commit_mb": 17.015625,
+          "energy_j": 0.5314535724861222
+        },
+        {
+          "checksum": "2bf110",
+          "kernel_ns": 44655700,
+          "wall_ms": 482.4121999554336,
+          "cpu_ms": 484.375,
+          "cpu_ms_adjusted": 468.75,
+          "peak_commit_mb": 17.32421875,
+          "energy_j": 0.4428883716242213
+        }
+      ]
+    },
+    "speedup": 1.5364058024816596,
+    "cpu_ratio": 1.7741935483870968,
+    "cpu_adjusted_ratio": 1.8,
+    "memory_ratio": 1.382412626832018,
+    "checksum_equal": true,
+    "energy_j": {
+      "bad": 0.8021495887901815,
+      "good": 0.4429789214999222
+    },
+    "energy_saved_j": 0.3591706672902593,
+    "gco2e": {
+      "fr": 2.1650009667218406e-06,
+      "eu": 2.125093114800701e-05,
+      "world": 4.7191034896747956e-05
+    },
+    "gco2e_per_variant": {
+      "bad": {
+        "fr": 4.835179465763038e-06,
+        "eu": 4.7460517336752406e-05,
+        "world": 0.00010539354319382107
+      },
+      "good": {
+        "fr": 2.6701784990411975e-06,
+        "eu": 2.6209586188745398e-05,
+        "world": 5.820250829707311e-05
+      }
+    }
+  },
+  {
+    "case": "go/GS103-telemetry-frame-regexp",
+    "rule": "GS103",
+    "language": "go",
+    "myth": false,
+    "note": "",
+    "runs": 5,
+    "energy_model": {
+      "watts_per_core": 0.9375,
+      "power_source": "AMD default TDP (15 W)",
+      "logical_cores": 16,
+      "memory_w_per_gb": 0.392,
+      "network_kwh_per_gb": 0.059,
+      "carbon_g_per_kwh": {
+        "fr": 21.7,
+        "eu": 213.0,
+        "world": 473.0
+      },
+      "carbon_year": 2024,
+      "relative_uncertainty": 0.5
+    },
+    "startup": {
+      "cpu_ms": 15.625,
+      "cpu_ms_iqr": 15.625,
+      "wall_ms": 25.927800219506025,
+      "wall_ms_iqr": 3.288599895313382,
+      "peak_commit_mb": 11.58203125,
+      "peak_commit_mb_iqr": 0.2421875,
+      "runtime": "go version go1.27.0 windows/amd64",
+      "runs": 5,
+      "samples": {
+        "cpu_ms": [
+          15.625,
+          0.0,
+          15.625,
+          0.0,
+          15.625
+        ],
+        "wall_ms": [
+          148.21390016004443,
+          22.116699954494834,
+          22.893200162798166,
+          26.18180005811155,
+          25.927800219506025
+        ],
+        "peak_commit_mb": [
+          11.57421875,
+          11.57421875,
+          11.82421875,
+          11.81640625,
+          11.58203125
+        ]
+      }
+    },
+    "env": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "AMD Ryzen 7 5825U with Radeon Graphics",
+      "memory_metric": "peak_commit_mb",
+      "runtime": "go version go1.27.0 windows/amd64"
+    },
+    "n": 16000,
+    "bad": {
+      "kernel_ns_iqr": 2170400.0,
+      "wall_ms": 1003.8282002788037,
+      "wall_ms_iqr": 39.07199972309172,
+      "cpu_ms": 1093.75,
+      "cpu_ms_iqr": 62.5,
+      "cpu_ms_adjusted": 1078.125,
+      "cpu_ms_adjusted_iqr": 62.5,
+      "peak_commit_mb": 27.3046875,
+      "peak_commit_mb_iqr": 1.0078125,
+      "energy_j": 1.0210691425451166,
+      "energy_j_iqr": 0.05860764238743987,
+      "kernel_ns_med": 95063800,
+      "samples": [
+        {
+          "checksum": "3a97c4",
+          "kernel_ns": 99366000,
+          "wall_ms": 1042.6682999823242,
+          "cpu_ms": 1203.125,
+          "cpu_ms_adjusted": 1187.5,
+          "peak_commit_mb": 25.66015625,
+          "energy_j": 1.1242786860905027
+        },
+        {
+          "checksum": "3a97c4",
+          "kernel_ns": 92359200,
+          "wall_ms": 953.2692001666874,
+          "cpu_ms": 1093.75,
+          "cpu_ms_adjusted": 1078.125,
+          "peak_commit_mb": 26.35546875,
+          "energy_j": 1.0210691425451166
+        },
+        {
+          "checksum": "3a97c4",
+          "kernel_ns": 95218100,
+          "wall_ms": 1024.377099936828,
+          "cpu_ms": 1109.375,
+          "cpu_ms_adjusted": 1093.75,
+          "peak_commit_mb": 27.36328125,
+          "energy_j": 1.036912257425339
+        },
+        {
+          "checksum": "3a97c4",
+          "kernel_ns": 93047700,
+          "wall_ms": 985.3051002137363,
+          "cpu_ms": 1046.875,
+          "cpu_ms_adjusted": 1031.25,
+          "peak_commit_mb": 28.4140625,
+          "energy_j": 0.9783046150378992
+        },
+        {
+          "checksum": "3a97c4",
+          "kernel_ns": 95063800,
+          "wall_ms": 1003.8282002788037,
+          "cpu_ms": 1046.875,
+          "cpu_ms_adjusted": 1031.25,
+          "peak_commit_mb": 27.3046875,
+          "energy_j": 0.9780632079792817
+        }
+      ]
+    },
+    "good": {
+      "kernel_ns_iqr": 1600900.0,
+      "wall_ms": 639.593499712646,
+      "wall_ms_iqr": 33.073999686166644,
+      "cpu_ms": 625.0,
+      "cpu_ms_iqr": 31.25,
+      "cpu_ms_adjusted": 609.375,
+      "cpu_ms_adjusted_iqr": 31.25,
+      "peak_commit_mb": 18.375,
+      "peak_commit_mb_iqr": 0.23046875,
+      "energy_j": 0.5761907033942935,
+      "energy_j_iqr": 0.029493771835433003,
+      "kernel_ns_med": 60436400,
+      "samples": [
+        {
+          "checksum": "3a97c4",
+          "kernel_ns": 58894900,
+          "wall_ms": 638.721400173381,
+          "cpu_ms": 609.375,
+          "cpu_ms_adjusted": 593.75,
+          "peak_commit_mb": 18.4140625,
+          "energy_j": 0.5614750748615238
+        },
+        {
+          "checksum": "3a97c4",
+          "kernel_ns": 63254000,
+          "wall_ms": 672.4739999044687,
+          "cpu_ms": 656.25,
+          "cpu_ms_adjusted": 640.625,
+          "peak_commit_mb": 18.18359375,
+          "energy_j": 0.605612154075245
+        },
+        {
+          "checksum": "3a97c4",
+          "kernel_ns": 59671600,
+          "wall_ms": 639.400000218302,
+          "cpu_ms": 625.0,
+          "cpu_ms_adjusted": 609.375,
+          "peak_commit_mb": 18.375,
+          "energy_j": 0.576118382239812
+        },
+        {
+          "checksum": "3a97c4",
+          "kernel_ns": 60436400,
+          "wall_ms": 676.8020000308752,
+          "cpu_ms": 671.875,
+          "cpu_ms_adjusted": 656.25,
+          "peak_commit_mb": 18.125,
+          "energy_j": 0.620276639562959
+        },
+        {
+          "checksum": "3a97c4",
+          "kernel_ns": 61272500,
+          "wall_ms": 639.593499712646,
+          "cpu_ms": 625.0,
+          "cpu_ms_adjusted": 609.375,
+          "peak_commit_mb": 18.64453125,
+          "energy_j": 0.5761907033942935
+        }
+      ]
+    },
+    "speedup": 1.5729560331191137,
+    "cpu_ratio": 1.75,
+    "cpu_adjusted_ratio": 1.7692307692307692,
+    "memory_ratio": 1.4859693877551021,
+    "checksum_equal": true,
+    "energy_j": {
+      "bad": 1.0210691425451166,
+      "good": 0.5761907033942935
+    },
+    "energy_saved_j": 0.44487843915082315,
+    "gco2e": {
+      "fr": 2.681628369325795e-06,
+      "eu": 2.63219743164237e-05,
+      "world": 5.8452083810649815e-05
+    },
+    "gco2e_per_variant": {
+      "bad": {
+        "fr": 6.154777887008064e-06,
+        "eu": 6.0413257600586064e-05,
+        "world": 0.00013415714011773337
+      },
+      "good": {
+        "fr": 3.473149517682269e-06,
+        "eu": 3.4091283284162366e-05,
+        "world": 7.570505630708356e-05
+      }
+    }
+  },
+  {
+    "case": "go/GS105-exhibit-room-join",
+    "rule": "GS105",
+    "language": "go",
+    "myth": false,
+    "note": "Room codes are unique. Exhibits with missing room records contribute zero in both variants.",
+    "runs": 5,
+    "energy_model": {
+      "watts_per_core": 0.9375,
+      "power_source": "AMD default TDP (15 W)",
+      "logical_cores": 16,
+      "memory_w_per_gb": 0.392,
+      "network_kwh_per_gb": 0.059,
+      "carbon_g_per_kwh": {
+        "fr": 21.7,
+        "eu": 213.0,
+        "world": 473.0
+      },
+      "carbon_year": 2024,
+      "relative_uncertainty": 0.5
+    },
+    "startup": {
+      "cpu_ms": 15.625,
+      "cpu_ms_iqr": 15.625,
+      "wall_ms": 25.927800219506025,
+      "wall_ms_iqr": 3.288599895313382,
+      "peak_commit_mb": 11.58203125,
+      "peak_commit_mb_iqr": 0.2421875,
+      "runtime": "go version go1.27.0 windows/amd64",
+      "runs": 5,
+      "samples": {
+        "cpu_ms": [
+          15.625,
+          0.0,
+          15.625,
+          0.0,
+          15.625
+        ],
+        "wall_ms": [
+          148.21390016004443,
+          22.116699954494834,
+          22.893200162798166,
+          26.18180005811155,
+          25.927800219506025
+        ],
+        "peak_commit_mb": [
+          11.57421875,
+          11.57421875,
+          11.82421875,
+          11.81640625,
+          11.58203125
+        ]
+      }
+    },
+    "env": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "AMD Ryzen 7 5825U with Radeon Graphics",
+      "memory_metric": "peak_commit_mb",
+      "runtime": "go version go1.27.0 windows/amd64"
+    },
+    "n": 500000,
+    "bad": {
+      "kernel_ns_iqr": 1364800.0,
+      "wall_ms": 212.96710008755326,
+      "wall_ms_iqr": 15.167099889367819,
+      "cpu_ms": 203.125,
+      "cpu_ms_iqr": 31.25,
+      "cpu_ms_adjusted": 187.5,
+      "cpu_ms_adjusted_iqr": 31.25,
+      "peak_commit_mb": 20.78125,
+      "peak_commit_mb_iqr": 0.7734375,
+      "energy_j": 0.17763341477655456,
+      "energy_j_iqr": 0.02939615859655534,
+      "kernel_ns_med": 17066800,
+      "samples": [
+        {
+          "checksum": "2444a7bc1",
+          "kernel_ns": 18405800,
+          "wall_ms": 447.036299854517,
+          "cpu_ms": 218.75,
+          "cpu_ms_adjusted": 203.125,
+          "peak_commit_mb": 20.44921875,
+          "energy_j": 0.19418724375126892
+        },
+        {
+          "checksum": "2444a7bc1",
+          "kernel_ns": 18455200,
+          "wall_ms": 216.8312999419868,
+          "cpu_ms": 203.125,
+          "cpu_ms_adjusted": 187.5,
+          "peak_commit_mb": 20.78125,
+          "energy_j": 0.17763341477655456
+        },
+        {
+          "checksum": "2444a7bc1",
+          "kernel_ns": 17041000,
+          "wall_ms": 201.66420005261898,
+          "cpu_ms": 171.875,
+          "cpu_ms_adjusted": 156.25,
+          "peak_commit_mb": 21.22265625,
+          "energy_j": 0.14824357221170234
+        },
+        {
+          "checksum": "2444a7bc1",
+          "kernel_ns": 17066800,
+          "wall_ms": 212.96710008755326,
+          "cpu_ms": 203.125,
+          "cpu_ms_adjusted": 187.5,
+          "peak_commit_mb": 21.23046875,
+          "energy_j": 0.17763973080825768
+        },
+        {
+          "checksum": "2444a7bc1",
+          "kernel_ns": 15538600,
+          "wall_ms": 199.25069995224476,
+          "cpu_ms": 171.875,
+          "cpu_ms_adjusted": 156.25,
+          "peak_commit_mb": 20.4140625,
+          "energy_j": 0.14815629416509826
+        }
+      ]
+    },
+    "good": {
+      "kernel_ns_iqr": 356000.0,
+      "wall_ms": 89.08149995841086,
+      "wall_ms_iqr": 2.2934998851269484,
+      "cpu_ms": 78.125,
+      "cpu_ms_iqr": 0.0,
+      "cpu_ms_adjusted": 62.5,
+      "cpu_ms_adjusted_iqr": 0.0,
+      "peak_commit_mb": 20.96484375,
+      "peak_commit_mb_iqr": 0.24609375,
+      "energy_j": 0.05934729745172234,
+      "energy_j_iqr": 2.8395465459019054e-05,
+      "kernel_ns_med": 5509300,
+      "samples": [
+        {
+          "checksum": "2444a7bc1",
+          "kernel_ns": 5304500,
+          "wall_ms": 234.053400112316,
+          "cpu_ms": 78.125,
+          "cpu_ms_adjusted": 62.5,
+          "peak_commit_mb": 20.70703125,
+          "energy_j": 0.06058588503695336
+        },
+        {
+          "checksum": "2444a7bc1",
+          "kernel_ns": 5923700,
+          "wall_ms": 89.73809983581305,
+          "cpu_ms": 62.5,
+          "cpu_ms_adjusted": 46.875,
+          "peak_commit_mb": 20.76953125,
+          "energy_j": 0.04471141970119272
+        },
+        {
+          "checksum": "2444a7bc1",
+          "kernel_ns": 5660700,
+          "wall_ms": 89.08149995841086,
+          "cpu_ms": 78.125,
+          "cpu_ms_adjusted": 62.5,
+          "peak_commit_mb": 21.015625,
+          "energy_j": 0.05936326273534378
+        },
+        {
+          "checksum": "2444a7bc1",
+          "kernel_ns": 5509300,
+          "wall_ms": 87.4445999506861,
+          "cpu_ms": 78.125,
+          "cpu_ms_adjusted": 62.5,
+          "peak_commit_mb": 20.96484375,
+          "energy_j": 0.05934729745172234
+        },
+        {
+          "checksum": "2444a7bc1",
+          "kernel_ns": 5304700,
+          "wall_ms": 84.95740010403097,
+          "cpu_ms": 78.125,
+          "cpu_ms_adjusted": 62.5,
+          "peak_commit_mb": 21.22265625,
+          "energy_j": 0.05933486726988476
+        }
+      ]
+    },
+    "speedup": 3.0978164195088307,
+    "cpu_ratio": 2.6,
+    "cpu_adjusted_ratio": 3.0,
+    "memory_ratio": 0.9912427799515559,
+    "checksum_equal": true,
+    "energy_j": {
+      "bad": 0.17763341477655456,
+      "good": 0.05934729745172234
+    },
+    "energy_saved_j": 0.11828611732483221,
+    "gco2e": {
+      "fr": 7.130024294302385e-07,
+      "eu": 6.998595275052573e-06,
+      "world": 1.5541481526290456e-05
+    },
+    "gco2e_per_variant": {
+      "bad": {
+        "fr": 1.0707347501808983e-06,
+        "eu": 1.0509977040946145e-05,
+        "world": 2.3339056997030642e-05
+      },
+      "good": {
+        "fr": 3.5773232075065967e-07,
+        "eu": 3.511381765893572e-06,
+        "world": 7.797575470740186e-06
+      }
+    }
+  },
+  {
+    "case": "go/GS105-exhibit-room-join",
+    "rule": "GS105",
+    "language": "go",
+    "myth": false,
+    "note": "Room codes are unique. Exhibits with missing room records contribute zero in both variants.",
+    "runs": 5,
+    "energy_model": {
+      "watts_per_core": 0.9375,
+      "power_source": "AMD default TDP (15 W)",
+      "logical_cores": 16,
+      "memory_w_per_gb": 0.392,
+      "network_kwh_per_gb": 0.059,
+      "carbon_g_per_kwh": {
+        "fr": 21.7,
+        "eu": 213.0,
+        "world": 473.0
+      },
+      "carbon_year": 2024,
+      "relative_uncertainty": 0.5
+    },
+    "startup": {
+      "cpu_ms": 15.625,
+      "cpu_ms_iqr": 15.625,
+      "wall_ms": 25.927800219506025,
+      "wall_ms_iqr": 3.288599895313382,
+      "peak_commit_mb": 11.58203125,
+      "peak_commit_mb_iqr": 0.2421875,
+      "runtime": "go version go1.27.0 windows/amd64",
+      "runs": 5,
+      "samples": {
+        "cpu_ms": [
+          15.625,
+          0.0,
+          15.625,
+          0.0,
+          15.625
+        ],
+        "wall_ms": [
+          148.21390016004443,
+          22.116699954494834,
+          22.893200162798166,
+          26.18180005811155,
+          25.927800219506025
+        ],
+        "peak_commit_mb": [
+          11.57421875,
+          11.57421875,
+          11.82421875,
+          11.81640625,
+          11.58203125
+        ]
+      }
+    },
+    "env": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "AMD Ryzen 7 5825U with Radeon Graphics",
+      "memory_metric": "peak_commit_mb",
+      "runtime": "go version go1.27.0 windows/amd64"
+    },
+    "n": 4800000,
+    "bad": {
+      "kernel_ns_iqr": 12217800.0,
+      "wall_ms": 1501.9058000762016,
+      "wall_ms_iqr": 128.1955004669726,
+      "cpu_ms": 1500.0,
+      "cpu_ms_iqr": 140.625,
+      "cpu_ms_adjusted": 1484.375,
+      "cpu_ms_adjusted_iqr": 140.625,
+      "peak_commit_mb": 86.6484375,
+      "peak_commit_mb_iqr": 0.2734375,
+      "energy_j": 1.4449073846689164,
+      "energy_j_iqr": 0.13573740580585425,
+      "kernel_ns_med": 142521000,
+      "samples": [
+        {
+          "checksum": "15c42384c4",
+          "kernel_ns": 162480700,
+          "wall_ms": 1675.0741000287235,
+          "cpu_ms": 1625.0,
+          "cpu_ms_adjusted": 1609.375,
+          "peak_commit_mb": 86.40625,
+          "energy_j": 1.5682819655115863
+        },
+        {
+          "checksum": "15c42384c4",
+          "kernel_ns": 154517700,
+          "wall_ms": 1620.0967002660036,
+          "cpu_ms": 1609.375,
+          "cpu_ms_adjusted": 1593.75,
+          "peak_commit_mb": 86.21484375,
+          "energy_j": 1.551553456127371
+        },
+        {
+          "checksum": "15c42384c4",
+          "kernel_ns": 142521000,
+          "wall_ms": 1491.901199799031,
+          "cpu_ms": 1500.0,
+          "cpu_ms_adjusted": 1484.375,
+          "peak_commit_mb": 86.92578125,
+          "energy_j": 1.4449073846689164
+        },
+        {
+          "checksum": "15c42384c4",
+          "kernel_ns": 142299900,
+          "wall_ms": 1468.7433999497443,
+          "cpu_ms": 1453.125,
+          "cpu_ms_adjusted": 1437.5,
+          "peak_commit_mb": 86.6484375,
+          "energy_j": 1.3999672044357585
+        },
+        {
+          "checksum": "15c42384c4",
+          "kernel_ns": 140420200,
+          "wall_ms": 1501.9058000762016,
+          "cpu_ms": 1468.75,
+          "cpu_ms_adjusted": 1453.125,
+          "peak_commit_mb": 86.6796875,
+          "energy_j": 1.4158160503215167
+        }
+      ]
+    },
+    "good": {
+      "kernel_ns_iqr": 1421600.0,
+      "wall_ms": 524.1071002092212,
+      "wall_ms_iqr": 25.789099745452404,
+      "cpu_ms": 531.25,
+      "cpu_ms_iqr": 31.25,
+      "cpu_ms_adjusted": 515.625,
+      "cpu_ms_adjusted_iqr": 31.25,
+      "peak_commit_mb": 86.76171875,
+      "peak_commit_mb_iqr": 0.234375,
+      "energy_j": 0.5029743595692995,
+      "energy_j_iqr": 0.0291444682976158,
+      "kernel_ns_med": 48286600,
+      "samples": [
+        {
+          "checksum": "15c42384c4",
+          "kernel_ns": 53000700,
+          "wall_ms": 580.7384001091123,
+          "cpu_ms": 562.5,
+          "cpu_ms_adjusted": 546.875,
+          "peak_commit_mb": 86.93359375,
+          "energy_j": 0.5334470352950731
+        },
+        {
+          "checksum": "15c42384c4",
+          "kernel_ns": 48286600,
+          "wall_ms": 523.525400320068,
+          "cpu_ms": 515.625,
+          "cpu_ms_adjusted": 500.0,
+          "peak_commit_mb": 86.76171875,
+          "energy_j": 0.48742032529007223
+        },
+        {
+          "checksum": "15c42384c4",
+          "kernel_ns": 47182300,
+          "wall_ms": 517.3883000388741,
+          "cpu_ms": 546.875,
+          "cpu_ms_adjusted": 531.25,
+          "peak_commit_mb": 87.07421875,
+          "energy_j": 0.516564793587688
+        },
+        {
+          "checksum": "15c42384c4",
+          "kernel_ns": 49170300,
+          "wall_ms": 549.3145000655204,
+          "cpu_ms": 531.25,
+          "cpu_ms_adjusted": 515.625,
+          "peak_commit_mb": 86.69921875,
+          "energy_j": 0.5029743595692995
+        },
+        {
+          "checksum": "15c42384c4",
+          "kernel_ns": 47748700,
+          "wall_ms": 524.1071002092212,
+          "cpu_ms": 500.0,
+          "cpu_ms_adjusted": 484.375,
+          "peak_commit_mb": 86.6640625,
+          "energy_j": 0.47277159469597224
+        }
+      ]
+    },
+    "speedup": 2.9515642020767667,
+    "cpu_ratio": 2.823529411764706,
+    "cpu_adjusted_ratio": 2.878787878787879,
+    "memory_ratio": 0.9986943406420242,
+    "checksum_equal": true,
+    "energy_j": {
+      "bad": 1.4449073846689164,
+      "good": 0.5029743595692995
+    },
+    "energy_saved_j": 0.941933025099617,
+    "gco2e": {
+      "fr": 5.6777629568504685e-06,
+      "eu": 5.5731037318394006e-05,
+      "world": 0.00012375953357558856
+    },
+    "gco2e_per_variant": {
+      "bad": {
+        "fr": 8.709580624254303e-06,
+        "eu": 8.549035359291089e-05,
+        "world": 0.00018984477581899931
+      },
+      "good": {
+        "fr": 3.031817667403833e-06,
+        "eu": 2.9759316274516885e-05,
+        "world": 6.608524224341073e-05
+      }
+    }
+  },
+  {
+    "case": "go/GS105-exhibit-room-join",
+    "rule": "GS105",
+    "language": "go",
+    "myth": false,
+    "note": "Room codes are unique. Exhibits with missing room records contribute zero in both variants.",
+    "runs": 5,
+    "energy_model": {
+      "watts_per_core": 0.9375,
+      "power_source": "AMD default TDP (15 W)",
+      "logical_cores": 16,
+      "memory_w_per_gb": 0.392,
+      "network_kwh_per_gb": 0.059,
+      "carbon_g_per_kwh": {
+        "fr": 21.7,
+        "eu": 213.0,
+        "world": 473.0
+      },
+      "carbon_year": 2024,
+      "relative_uncertainty": 0.5
+    },
+    "startup": {
+      "cpu_ms": 15.625,
+      "cpu_ms_iqr": 15.625,
+      "wall_ms": 25.927800219506025,
+      "wall_ms_iqr": 3.288599895313382,
+      "peak_commit_mb": 11.58203125,
+      "peak_commit_mb_iqr": 0.2421875,
+      "runtime": "go version go1.27.0 windows/amd64",
+      "runs": 5,
+      "samples": {
+        "cpu_ms": [
+          15.625,
+          0.0,
+          15.625,
+          0.0,
+          15.625
+        ],
+        "wall_ms": [
+          148.21390016004443,
+          22.116699954494834,
+          22.893200162798166,
+          26.18180005811155,
+          25.927800219506025
+        ],
+        "peak_commit_mb": [
+          11.57421875,
+          11.57421875,
+          11.82421875,
+          11.81640625,
+          11.58203125
+        ]
+      }
+    },
+    "env": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "AMD Ryzen 7 5825U with Radeon Graphics",
+      "memory_metric": "peak_commit_mb",
+      "runtime": "go version go1.27.0 windows/amd64"
+    },
+    "n": 5400000,
+    "bad": {
+      "kernel_ns_iqr": 8744700.0,
+      "wall_ms": 1763.9846000820398,
+      "wall_ms_iqr": 34.413200337439775,
+      "cpu_ms": 1750.0,
+      "cpu_ms_iqr": 62.5,
+      "cpu_ms_adjusted": 1734.375,
+      "cpu_ms_adjusted_iqr": 62.5,
+      "peak_commit_mb": 95.8203125,
+      "peak_commit_mb_iqr": 0.02734375,
+      "energy_j": 1.6954502974677943,
+      "energy_j_iqr": 0.059855935396924576,
+      "kernel_ns_med": 171153200,
+      "samples": [
+        {
+          "checksum": "187c9bfb1a",
+          "kernel_ns": 171153200,
+          "wall_ms": 1763.9846000820398,
+          "cpu_ms": 1750.0,
+          "cpu_ms_adjusted": 1734.375,
+          "peak_commit_mb": 95.81640625,
+          "energy_j": 1.6954502974677943
+        },
+        {
+          "checksum": "187c9bfb1a",
+          "kernel_ns": 185253200,
+          "wall_ms": 2405.115900095552,
+          "cpu_ms": 2265.625,
+          "cpu_ms_adjusted": 2250.0,
+          "peak_commit_mb": 95.84375,
+          "energy_j": 2.204126433114009
+        },
+        {
+          "checksum": "187c9bfb1a",
+          "kernel_ns": 176866800,
+          "wall_ms": 1793.7162001617253,
+          "cpu_ms": 1765.625,
+          "cpu_ms_adjusted": 1750.0,
+          "peak_commit_mb": 95.8203125,
+          "energy_j": 1.7112725806263998
+        },
+        {
+          "checksum": "187c9bfb1a",
+          "kernel_ns": 157497300,
+          "wall_ms": 1642.0916998758912,
+          "cpu_ms": 1671.875,
+          "cpu_ms_adjusted": 1656.25,
+          "peak_commit_mb": 95.81640625,
+          "energy_j": 1.617407413270678
+        },
+        {
+          "checksum": "187c9bfb1a",
+          "kernel_ns": 168122100,
+          "wall_ms": 1759.3029998242855,
+          "cpu_ms": 1703.125,
+          "cpu_ms_adjusted": 1687.5,
+          "peak_commit_mb": 95.94921875,
+          "energy_j": 1.6514166452294752
+        }
+      ]
+    },
+    "good": {
+      "kernel_ns_iqr": 2843000.0,
+      "wall_ms": 609.74260000512,
+      "wall_ms_iqr": 19.808199955150485,
+      "cpu_ms": 593.75,
+      "cpu_ms_iqr": 0.0,
+      "cpu_ms_adjusted": 578.125,
+      "cpu_ms_adjusted_iqr": 0.0,
+      "peak_commit_mb": 96.125,
+      "peak_commit_mb_iqr": 0.28515625,
+      "energy_j": 0.5660173930323331,
+      "energy_j_iqr": 0.0007186984945632968,
+      "kernel_ns_med": 55982400,
+      "samples": [
+        {
+          "checksum": "187c9bfb1a",
+          "kernel_ns": 54377000,
+          "wall_ms": 609.74260000512,
+          "cpu_ms": 593.75,
+          "cpu_ms_adjusted": 578.125,
+          "peak_commit_mb": 95.859375,
+          "energy_j": 0.5660173930323331
+        },
+        {
+          "checksum": "187c9bfb1a",
+          "kernel_ns": 68437300,
+          "wall_ms": 797.1313002053648,
+          "cpu_ms": 781.25,
+          "cpu_ms_adjusted": 765.625,
+          "peak_commit_mb": 96.16015625,
+          "energy_j": 0.7492807240776638
+        },
+        {
+          "checksum": "187c9bfb1a",
+          "kernel_ns": 57220000,
+          "wall_ms": 622.3315000534058,
+          "cpu_ms": 593.75,
+          "cpu_ms_adjusted": 578.125,
+          "peak_commit_mb": 95.875,
+          "energy_j": 0.566517420448125
+        },
+        {
+          "checksum": "187c9bfb1a",
+          "kernel_ns": 55982400,
+          "wall_ms": 602.5233000982553,
+          "cpu_ms": 593.75,
+          "cpu_ms_adjusted": 578.125,
+          "peak_commit_mb": 96.125,
+          "energy_j": 0.5657987219535617
+        },
+        {
+          "checksum": "187c9bfb1a",
+          "kernel_ns": 53665500,
+          "wall_ms": 587.0480998419225,
+          "cpu_ms": 562.5,
+          "cpu_ms_adjusted": 546.875,
+          "peak_commit_mb": 96.1953125,
+          "energy_j": 0.5359073667438573
+        }
+      ]
+    },
+    "speedup": 3.0572679985138187,
+    "cpu_ratio": 2.9473684210526314,
+    "cpu_adjusted_ratio": 3.0,
+    "memory_ratio": 0.9968302990897269,
+    "checksum_equal": true,
+    "energy_j": {
+      "bad": 1.6954502974677943,
+      "good": 0.5660173930323331
+    },
+    "energy_saved_j": 1.1294329044354612,
+    "gco2e": {
+      "fr": 6.807970562847085e-06,
+      "eu": 6.682478017909812e-05,
+      "world": 0.00014839493438832587
+    },
+    "gco2e_per_variant": {
+      "bad": {
+        "fr": 1.0219797626403092e-05,
+        "eu": 0.00010031414260017783,
+        "world": 0.00022276333075062964
+      },
+      "good": {
+        "fr": 3.411827063556008e-06,
+        "eu": 3.348936242107971e-05,
+        "world": 7.436839636230377e-05
+      }
+    }
+  },
+  {
+    "case": "go/GS202-swell-export-capacity",
+    "rule": "GS202",
+    "language": "go",
+    "myth": false,
+    "note": "The correction preserves append and reserves one slot per input row. Benefits depend on workload size and allocator behavior.",
+    "runs": 5,
+    "energy_model": {
+      "watts_per_core": 0.9375,
+      "power_source": "AMD default TDP (15 W)",
+      "logical_cores": 16,
+      "memory_w_per_gb": 0.392,
+      "network_kwh_per_gb": 0.059,
+      "carbon_g_per_kwh": {
+        "fr": 21.7,
+        "eu": 213.0,
+        "world": 473.0
+      },
+      "carbon_year": 2024,
+      "relative_uncertainty": 0.5
+    },
+    "startup": {
+      "cpu_ms": 15.625,
+      "cpu_ms_iqr": 15.625,
+      "wall_ms": 25.927800219506025,
+      "wall_ms_iqr": 3.288599895313382,
+      "peak_commit_mb": 11.58203125,
+      "peak_commit_mb_iqr": 0.2421875,
+      "runtime": "go version go1.27.0 windows/amd64",
+      "runs": 5,
+      "samples": {
+        "cpu_ms": [
+          15.625,
+          0.0,
+          15.625,
+          0.0,
+          15.625
+        ],
+        "wall_ms": [
+          148.21390016004443,
+          22.116699954494834,
+          22.893200162798166,
+          26.18180005811155,
+          25.927800219506025
+        ],
+        "peak_commit_mb": [
+          11.57421875,
+          11.57421875,
+          11.82421875,
+          11.81640625,
+          11.58203125
+        ]
+      }
+    },
+    "env": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "AMD Ryzen 7 5825U with Radeon Graphics",
+      "memory_metric": "peak_commit_mb",
+      "runtime": "go version go1.27.0 windows/amd64"
+    },
+    "n": 500000,
+    "bad": {
+      "kernel_ns_iqr": 1256600.0,
+      "wall_ms": 103.63610018976033,
+      "wall_ms_iqr": 12.293100357055664,
+      "cpu_ms": 93.75,
+      "cpu_ms_iqr": 31.25,
+      "cpu_ms_adjusted": 78.125,
+      "cpu_ms_adjusted_iqr": 31.25,
+      "peak_commit_mb": 64.5390625,
+      "peak_commit_mb_iqr": 20.1796875,
+      "energy_j": 0.07599147207218214,
+      "energy_j_iqr": 0.02991554490930226,
+      "kernel_ns_med": 5916500,
+      "samples": [
+        {
+          "checksum": "e46e79055c6439c0",
+          "kernel_ns": 5040600,
+          "wall_ms": 228.34759997203946,
+          "cpu_ms": 62.5,
+          "cpu_ms_adjusted": 46.875,
+          "peak_commit_mb": 40.62890625,
+          "energy_j": 0.04775875816405202
+        },
+        {
+          "checksum": "e46e79055c6439c0",
+          "kernel_ns": 5916500,
+          "wall_ms": 103.63610018976033,
+          "cpu_ms": 93.75,
+          "cpu_ms_adjusted": 78.125,
+          "peak_commit_mb": 64.5390625,
+          "energy_j": 0.07599147207218214
+        },
+        {
+          "checksum": "e46e79055c6439c0",
+          "kernel_ns": 6477100,
+          "wall_ms": 101.23969987034798,
+          "cpu_ms": 78.125,
+          "cpu_ms_adjusted": 62.5,
+          "peak_commit_mb": 50.125,
+          "energy_j": 0.06067963910126953
+        },
+        {
+          "checksum": "e46e79055c6439c0",
+          "kernel_ns": 7519400,
+          "wall_ms": 113.53280022740364,
+          "cpu_ms": 109.375,
+          "cpu_ms_adjusted": 93.75,
+          "peak_commit_mb": 83.33203125,
+          "energy_j": 0.0917794580407218
+        },
+        {
+          "checksum": "e46e79055c6439c0",
+          "kernel_ns": 5220500,
+          "wall_ms": 93.58930005691946,
+          "cpu_ms": 109.375,
+          "cpu_ms_adjusted": 93.75,
+          "peak_commit_mb": 70.3046875,
+          "energy_j": 0.09059518401057179
+        }
+      ]
+    },
+    "good": {
+      "kernel_ns_iqr": 46200.0,
+      "wall_ms": 57.127000065520406,
+      "wall_ms_iqr": 8.458600146695971,
+      "cpu_ms": 46.875,
+      "cpu_ms_iqr": 0.0,
+      "cpu_ms_adjusted": 31.25,
+      "cpu_ms_adjusted_iqr": 0.0,
+      "peak_commit_mb": 34.45703125,
+      "peak_commit_mb_iqr": 23.5,
+      "energy_j": 0.0300995519763063,
+      "energy_j_iqr": 0.0008215777723169886,
+      "kernel_ns_med": 2650000,
+      "samples": [
+        {
+          "checksum": "e46e79055c6439c0",
+          "kernel_ns": 2650000,
+          "wall_ms": 180.69990002550185,
+          "cpu_ms": 109.375,
+          "cpu_ms_adjusted": 93.75,
+          "peak_commit_mb": 30.84765625,
+          "energy_j": 0.09018184116820857
+        },
+        {
+          "checksum": "e46e79055c6439c0",
+          "kernel_ns": 3168600,
+          "wall_ms": 65.53340004757047,
+          "cpu_ms": 46.875,
+          "cpu_ms_adjusted": 31.25,
+          "peak_commit_mb": 57.5234375,
+          "energy_j": 0.03084638189115097
+        },
+        {
+          "checksum": "e46e79055c6439c0",
+          "kernel_ns": 2618900,
+          "wall_ms": 56.6730999853462,
+          "cpu_ms": 46.875,
+          "cpu_ms_adjusted": 31.25,
+          "peak_commit_mb": 34.45703125,
+          "energy_j": 0.0300995519763063
+        },
+        {
+          "checksum": "e46e79055c6439c0",
+          "kernel_ns": 2665100,
+          "wall_ms": 57.127000065520406,
+          "cpu_ms": 46.875,
+          "cpu_ms_adjusted": 31.25,
+          "peak_commit_mb": 31.0,
+          "energy_j": 0.030024804118833983
+        },
+        {
+          "checksum": "e46e79055c6439c0",
+          "kernel_ns": 2605700,
+          "wall_ms": 57.074799900874496,
+          "cpu_ms": 31.25,
+          "cpu_ms_adjusted": 15.625,
+          "peak_commit_mb": 54.5,
+          "energy_j": 0.01592701447759668
+        }
+      ]
+    },
+    "speedup": 2.2326415094339622,
+    "cpu_ratio": 2.0,
+    "cpu_adjusted_ratio": 2.5,
+    "memory_ratio": 1.8730302686770208,
+    "checksum_equal": true,
+    "energy_j": {
+      "bad": 0.07599147207218214,
+      "good": 0.0300995519763063
+    },
+    "energy_saved_j": 0.04589192009587584,
+    "gco2e": {
+      "fr": 2.7662629613347383e-07,
+      "eu": 2.7152719390059873e-06,
+      "world": 6.029688390374798e-06
+    },
+    "gco2e_per_variant": {
+      "bad": {
+        "fr": 4.580597066573201e-07,
+        "eu": 4.49616209760411e-06,
+        "world": 9.984435080595042e-06
+      },
+      "good": {
+        "fr": 1.814334105238463e-07,
+        "eu": 1.7808901585981226e-06,
+        "world": 3.954746690220244e-06
+      }
+    }
+  },
+  {
+    "case": "go/GS202-swell-export-capacity",
+    "rule": "GS202",
+    "language": "go",
+    "myth": false,
+    "note": "The correction preserves append and reserves one slot per input row. Benefits depend on workload size and allocator behavior.",
+    "runs": 5,
+    "energy_model": {
+      "watts_per_core": 0.9375,
+      "power_source": "AMD default TDP (15 W)",
+      "logical_cores": 16,
+      "memory_w_per_gb": 0.392,
+      "network_kwh_per_gb": 0.059,
+      "carbon_g_per_kwh": {
+        "fr": 21.7,
+        "eu": 213.0,
+        "world": 473.0
+      },
+      "carbon_year": 2024,
+      "relative_uncertainty": 0.5
+    },
+    "startup": {
+      "cpu_ms": 15.625,
+      "cpu_ms_iqr": 15.625,
+      "wall_ms": 25.927800219506025,
+      "wall_ms_iqr": 3.288599895313382,
+      "peak_commit_mb": 11.58203125,
+      "peak_commit_mb_iqr": 0.2421875,
+      "runtime": "go version go1.27.0 windows/amd64",
+      "runs": 5,
+      "samples": {
+        "cpu_ms": [
+          15.625,
+          0.0,
+          15.625,
+          0.0,
+          15.625
+        ],
+        "wall_ms": [
+          148.21390016004443,
+          22.116699954494834,
+          22.893200162798166,
+          26.18180005811155,
+          25.927800219506025
+        ],
+        "peak_commit_mb": [
+          11.57421875,
+          11.57421875,
+          11.82421875,
+          11.81640625,
+          11.58203125
+        ]
+      }
+    },
+    "env": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "AMD Ryzen 7 5825U with Radeon Graphics",
+      "memory_metric": "peak_commit_mb",
+      "runtime": "go version go1.27.0 windows/amd64"
+    },
+    "n": 10000000,
+    "bad": {
+      "kernel_ns_iqr": 2600200.0,
+      "wall_ms": 1156.0241000261158,
+      "wall_ms_iqr": 27.150399750098586,
+      "cpu_ms": 1187.5,
+      "cpu_ms_iqr": 31.25,
+      "cpu_ms_adjusted": 1171.875,
+      "cpu_ms_adjusted_iqr": 31.25,
+      "peak_commit_mb": 346.1953125,
+      "peak_commit_mb_iqr": 9.1640625,
+      "energy_j": 1.2640785549318574,
+      "energy_j_iqr": 0.038737520681376925,
+      "kernel_ns_med": 102247900,
+      "samples": [
+        {
+          "checksum": "b69978df7db552c2",
+          "kernel_ns": 100319100,
+          "wall_ms": 1124.3055001832545,
+          "cpu_ms": 1171.875,
+          "cpu_ms_adjusted": 1156.25,
+          "peak_commit_mb": 336.5859375,
+          "energy_j": 1.239533038110393
+        },
+        {
+          "checksum": "b69978df7db552c2",
+          "kernel_ns": 104894300,
+          "wall_ms": 1197.9950997047126,
+          "cpu_ms": 1203.125,
+          "cpu_ms_adjusted": 1187.5,
+          "peak_commit_mb": 353.23828125,
+          "energy_j": 1.2872249824595585
+        },
+        {
+          "checksum": "b69978df7db552c2",
+          "kernel_ns": 98407300,
+          "wall_ms": 1142.6654001697898,
+          "cpu_ms": 1218.75,
+          "cpu_ms_adjusted": 1203.125,
+          "peak_commit_mb": 356.8203125,
+          "energy_j": 1.2955222057398978
+        },
+        {
+          "checksum": "b69978df7db552c2",
+          "kernel_ns": 102247900,
+          "wall_ms": 1156.0241000261158,
+          "cpu_ms": 1171.875,
+          "cpu_ms_adjusted": 1156.25,
+          "peak_commit_mb": 346.1953125,
+          "energy_j": 1.2484874617781816
+        },
+        {
+          "checksum": "b69978df7db552c2",
+          "kernel_ns": 102919300,
+          "wall_ms": 1169.8157999198884,
+          "cpu_ms": 1187.5,
+          "cpu_ms_adjusted": 1171.875,
+          "peak_commit_mb": 344.07421875,
+          "energy_j": 1.2640785549318574
+        }
+      ]
+    },
+    "good": {
+      "kernel_ns_iqr": 1118300.0,
+      "wall_ms": 572.2400001250207,
+      "wall_ms_iqr": 23.053300101310015,
+      "cpu_ms": 546.875,
+      "cpu_ms_iqr": 62.5,
+      "cpu_ms_adjusted": 531.25,
+      "cpu_ms_adjusted_iqr": 62.5,
+      "peak_commit_mb": 344.5625,
+      "peak_commit_mb_iqr": 8.05859375,
+      "energy_j": 0.5746092126868301,
+      "energy_j_iqr": 0.06119909232851095,
+      "kernel_ns_med": 47015400,
+      "samples": [
+        {
+          "checksum": "b69978df7db552c2",
+          "kernel_ns": 47432700,
+          "wall_ms": 595.3469001688063,
+          "cpu_ms": 687.5,
+          "cpu_ms_adjusted": 671.875,
+          "peak_commit_mb": 351.4765625,
+          "energy_j": 0.7158935055843174
+        },
+        {
+          "checksum": "b69978df7db552c2",
+          "kernel_ns": 47114600,
+          "wall_ms": 572.2400001250207,
+          "cpu_ms": 546.875,
+          "cpu_ms_adjusted": 531.25,
+          "peak_commit_mb": 325.5,
+          "energy_j": 0.5746092126868301
+        },
+        {
+          "checksum": "b69978df7db552c2",
+          "kernel_ns": 43666600,
+          "wall_ms": 539.4858999643475,
+          "cpu_ms": 531.25,
+          "cpu_ms_adjusted": 515.625,
+          "peak_commit_mb": 339.37109375,
+          "energy_j": 0.558654402119477
+        },
+        {
+          "checksum": "b69978df7db552c2",
+          "kernel_ns": 45996300,
+          "wall_ms": 559.7522999159992,
+          "cpu_ms": 531.25,
+          "cpu_ms_adjusted": 515.625,
+          "peak_commit_mb": 347.4296875,
+          "energy_j": 0.5633356118689871
+        },
+        {
+          "checksum": "b69978df7db552c2",
+          "kernel_ns": 47015400,
+          "wall_ms": 582.8056000173092,
+          "cpu_ms": 593.75,
+          "cpu_ms_adjusted": 578.125,
+          "peak_commit_mb": 344.5625,
+          "energy_j": 0.624534704197498
+        }
+      ]
+    },
+    "speedup": 2.174774648306725,
+    "cpu_ratio": 2.1714285714285713,
+    "cpu_adjusted_ratio": 2.2058823529411766,
+    "memory_ratio": 1.0047387992018864,
+    "checksum_equal": true,
+    "energy_j": {
+      "bad": 1.2640785549318574,
+      "good": 0.5746092126868301
+    },
+    "energy_saved_j": 0.6894693422450273,
+    "gco2e": {
+      "fr": 4.155967979643636e-06,
+      "eu": 4.079360274949745e-05,
+      "world": 9.05886108005272e-05
+    },
+    "gco2e_per_variant": {
+      "bad": {
+        "fr": 7.619584622783695e-06,
+        "eu": 7.479131450013489e-05,
+        "world": 0.00016608587680076904
+      },
+      "good": {
+        "fr": 3.463616643140059e-06,
+        "eu": 3.3997711750637445e-05,
+        "world": 7.549726600024184e-05
+      }
+    }
+  },
+  {
+    "case": "go/GS202-swell-export-capacity",
+    "rule": "GS202",
+    "language": "go",
+    "myth": false,
+    "note": "The correction preserves append and reserves one slot per input row. Benefits depend on workload size and allocator behavior.",
+    "runs": 5,
+    "energy_model": {
+      "watts_per_core": 0.9375,
+      "power_source": "AMD default TDP (15 W)",
+      "logical_cores": 16,
+      "memory_w_per_gb": 0.392,
+      "network_kwh_per_gb": 0.059,
+      "carbon_g_per_kwh": {
+        "fr": 21.7,
+        "eu": 213.0,
+        "world": 473.0
+      },
+      "carbon_year": 2024,
+      "relative_uncertainty": 0.5
+    },
+    "startup": {
+      "cpu_ms": 15.625,
+      "cpu_ms_iqr": 15.625,
+      "wall_ms": 25.927800219506025,
+      "wall_ms_iqr": 3.288599895313382,
+      "peak_commit_mb": 11.58203125,
+      "peak_commit_mb_iqr": 0.2421875,
+      "runtime": "go version go1.27.0 windows/amd64",
+      "runs": 5,
+      "samples": {
+        "cpu_ms": [
+          15.625,
+          0.0,
+          15.625,
+          0.0,
+          15.625
+        ],
+        "wall_ms": [
+          148.21390016004443,
+          22.116699954494834,
+          22.893200162798166,
+          26.18180005811155,
+          25.927800219506025
+        ],
+        "peak_commit_mb": [
+          11.57421875,
+          11.57421875,
+          11.82421875,
+          11.81640625,
+          11.58203125
+        ]
+      }
+    },
+    "env": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "AMD Ryzen 7 5825U with Radeon Graphics",
+      "memory_metric": "peak_commit_mb",
+      "runtime": "go version go1.27.0 windows/amd64"
+    },
+    "n": 11000000,
+    "bad": {
+      "kernel_ns_iqr": 2219500.0,
+      "wall_ms": 1255.5646998807788,
+      "wall_ms_iqr": 21.697700023651123,
+      "cpu_ms": 1296.875,
+      "cpu_ms_iqr": 0.0,
+      "cpu_ms_adjusted": 1281.25,
+      "cpu_ms_adjusted_iqr": 0.0,
+      "peak_commit_mb": 377.41796875,
+      "peak_commit_mb_iqr": 7.3359375,
+      "energy_j": 1.399165798907594,
+      "energy_j_iqr": 0.006772023953152795,
+      "kernel_ns_med": 110455400,
+      "samples": [
+        {
+          "checksum": "f22464df99c5fb11",
+          "kernel_ns": 114621400,
+          "wall_ms": 1294.9778998736292,
+          "cpu_ms": 1312.5,
+          "cpu_ms_adjusted": 1296.875,
+          "peak_commit_mb": 370.75390625,
+          "energy_j": 1.4131689228142263
+        },
+        {
+          "checksum": "f22464df99c5fb11",
+          "kernel_ns": 109527100,
+          "wall_ms": 1276.2722000479698,
+          "cpu_ms": 1296.875,
+          "cpu_ms_adjusted": 1281.25,
+          "peak_commit_mb": 377.41796875,
+          "energy_j": 1.399165798907594
+        },
+        {
+          "checksum": "f22464df99c5fb11",
+          "kernel_ns": 111746600,
+          "wall_ms": 1247.8667001705617,
+          "cpu_ms": 1296.875,
+          "cpu_ms_adjusted": 1281.25,
+          "peak_commit_mb": 393.625,
+          "energy_j": 1.4030721216466717
+        },
+        {
+          "checksum": "f22464df99c5fb11",
+          "kernel_ns": 110455400,
+          "wall_ms": 1255.5646998807788,
+          "cpu_ms": 1296.875,
+          "cpu_ms_adjusted": 1281.25,
+          "peak_commit_mb": 378.08984375,
+          "energy_j": 1.396300097693519
+        },
+        {
+          "checksum": "f22464df99c5fb11",
+          "kernel_ns": 109100000,
+          "wall_ms": 1254.5745000243187,
+          "cpu_ms": 1296.875,
+          "cpu_ms_adjusted": 1281.25,
+          "peak_commit_mb": 360.34765625,
+          "energy_j": 1.3869968735092624
+        }
+      ]
+    },
+    "good": {
+      "kernel_ns_iqr": 3915800.0,
+      "wall_ms": 622.4360000342131,
+      "wall_ms_iqr": 14.024899806827307,
+      "cpu_ms": 609.375,
+      "cpu_ms_iqr": 31.25,
+      "cpu_ms_adjusted": 593.75,
+      "cpu_ms_adjusted_iqr": 31.25,
+      "peak_commit_mb": 380.23828125,
+      "peak_commit_mb_iqr": 30.578125,
+      "energy_j": 0.6613321035814648,
+      "energy_j_iqr": 0.033334599214568605,
+      "kernel_ns_med": 51283500,
+      "samples": [
+        {
+          "checksum": "f22464df99c5fb11",
+          "kernel_ns": 52161600,
+          "wall_ms": 630.5394999217242,
+          "cpu_ms": 640.625,
+          "cpu_ms_adjusted": 625.0,
+          "peak_commit_mb": 378.6171875,
+          "energy_j": 0.6840667779733398
+        },
+        {
+          "checksum": "f22464df99c5fb11",
+          "kernel_ns": 48054300,
+          "wall_ms": 616.5146001148969,
+          "cpu_ms": 609.375,
+          "cpu_ms_adjusted": 593.75,
+          "peak_commit_mb": 371.296875,
+          "energy_j": 0.6507321787587712
+        },
+        {
+          "checksum": "f22464df99c5fb11",
+          "kernel_ns": 48245800,
+          "wall_ms": 582.9574998933822,
+          "cpu_ms": 578.125,
+          "cpu_ms_adjusted": 562.5,
+          "peak_commit_mb": 418.07421875,
+          "energy_j": 0.6275226505730074
+        },
+        {
+          "checksum": "f22464df99c5fb11",
+          "kernel_ns": 51283500,
+          "wall_ms": 644.7827001102269,
+          "cpu_ms": 671.875,
+          "cpu_ms_adjusted": 656.25,
+          "peak_commit_mb": 380.23828125,
+          "energy_j": 0.7160099291794013
+        },
+        {
+          "checksum": "f22464df99c5fb11",
+          "kernel_ns": 52315300,
+          "wall_ms": 622.4360000342131,
+          "cpu_ms": 609.375,
+          "cpu_ms_adjusted": 593.75,
+          "peak_commit_mb": 409.1953125,
+          "energy_j": 0.6613321035814648
+        }
+      ]
+    },
+    "speedup": 2.1538194546004075,
+    "cpu_ratio": 2.128205128205128,
+    "cpu_adjusted_ratio": 2.1578947368421053,
+    "memory_ratio": 0.9925827760142181,
+    "checksum_equal": true,
+    "energy_j": {
+      "bad": 1.399165798907594,
+      "good": 0.6613321035814648
+    },
+    "energy_saved_j": 0.7378336953261293,
+    "gco2e": {
+      "fr": 4.447497552382501e-06,
+      "eu": 4.365516030679598e-05,
+      "world": 9.694314941368311e-05
+    },
+    "gco2e_per_variant": {
+      "bad": {
+        "fr": 8.433860510081887e-06,
+        "eu": 8.278397643536598e-05,
+        "world": 0.00018383483968980333
+      },
+      "good": {
+        "fr": 3.986362957699385e-06,
+        "eu": 3.912881612857e-05,
+        "world": 8.689169027612024e-05
+      }
+    }
+  },
+  {
+    "case": "go/GS404-swell-http-client",
+    "rule": "GS404",
+    "language": "go",
+    "myth": false,
+    "note": "Each kernel issues the same number of requests. Loopback HTTP has no TLS and the fixed response latency can dominate the wall time.",
+    "runs": 5,
+    "energy_model": {
+      "watts_per_core": 0.9375,
+      "power_source": "AMD default TDP (15 W)",
+      "logical_cores": 16,
+      "memory_w_per_gb": 0.392,
+      "network_kwh_per_gb": 0.059,
+      "carbon_g_per_kwh": {
+        "fr": 21.7,
+        "eu": 213.0,
+        "world": 473.0
+      },
+      "carbon_year": 2024,
+      "relative_uncertainty": 0.5
+    },
+    "startup": {
+      "cpu_ms": 15.625,
+      "cpu_ms_iqr": 15.625,
+      "wall_ms": 25.927800219506025,
+      "wall_ms_iqr": 3.288599895313382,
+      "peak_commit_mb": 11.58203125,
+      "peak_commit_mb_iqr": 0.2421875,
+      "runtime": "go version go1.27.0 windows/amd64",
+      "runs": 5,
+      "samples": {
+        "cpu_ms": [
+          15.625,
+          0.0,
+          15.625,
+          0.0,
+          15.625
+        ],
+        "wall_ms": [
+          148.21390016004443,
+          22.116699954494834,
+          22.893200162798166,
+          26.18180005811155,
+          25.927800219506025
+        ],
+        "peak_commit_mb": [
+          11.57421875,
+          11.57421875,
+          11.82421875,
+          11.81640625,
+          11.58203125
+        ]
+      }
+    },
+    "env": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "AMD Ryzen 7 5825U with Radeon Graphics",
+      "memory_metric": "peak_commit_mb",
+      "runtime": "go version go1.27.0 windows/amd64"
+    },
+    "n": 8,
+    "bad": {
+      "kernel_ns_iqr": 41200.0,
+      "wall_ms": 265.32669994048774,
+      "wall_ms_iqr": 3.11450008302927,
+      "cpu_ms": 78.125,
+      "cpu_ms_iqr": 15.625,
+      "cpu_ms_adjusted": 62.5,
+      "cpu_ms_adjusted_iqr": 15.625,
+      "peak_commit_mb": 49.16796875,
+      "peak_commit_mb_iqr": 0.23046875,
+      "energy_j": 0.06636653150736227,
+      "energy_j_iqr": 0.014880310400015709,
+      "kernel_ns_med": 23110100,
+      "samples": [
+        {
+          "checksum": "2f4",
+          "kernel_ns": 24581100,
+          "wall_ms": 383.16830014809966,
+          "cpu_ms": 78.125,
+          "cpu_ms_adjusted": 62.5,
+          "peak_commit_mb": 49.3515625,
+          "energy_j": 0.06636653150736227
+        },
+        {
+          "checksum": "2f4",
+          "kernel_ns": 23147700,
+          "wall_ms": 267.2764000017196,
+          "cpu_ms": 62.5,
+          "cpu_ms_adjusted": 46.875,
+          "peak_commit_mb": 49.16796875,
+          "energy_j": 0.049346992594634334
+        },
+        {
+          "checksum": "2f4",
+          "kernel_ns": 23022000,
+          "wall_ms": 265.32669994048774,
+          "cpu_ms": 93.75,
+          "cpu_ms_adjusted": 78.125,
+          "peak_commit_mb": 49.359375,
+          "energy_j": 0.0786253388159091
+        },
+        {
+          "checksum": "2f4",
+          "kernel_ns": 23106500,
+          "wall_ms": 264.1618999186903,
+          "cpu_ms": 140.625,
+          "cpu_ms_adjusted": 125.0,
+          "peak_commit_mb": 49.12109375,
+          "energy_j": 0.12252114600610485
+        },
+        {
+          "checksum": "2f4",
+          "kernel_ns": 23110100,
+          "wall_ms": 257.03059998340905,
+          "cpu_ms": 78.125,
+          "cpu_ms_adjusted": 62.5,
+          "peak_commit_mb": 48.7578125,
+          "energy_j": 0.06374502841589338
+        }
+      ]
+    },
+    "good": {
+      "kernel_ns_iqr": 223000.0,
+      "wall_ms": 239.57710014656186,
+      "wall_ms_iqr": 0.681599834933877,
+      "cpu_ms": 46.875,
+      "cpu_ms_iqr": 78.125,
+      "cpu_ms_adjusted": 31.25,
+      "cpu_ms_adjusted_iqr": 78.125,
+      "peak_commit_mb": 47.4765625,
+      "peak_commit_mb_iqr": 0.0546875,
+      "energy_j": 0.036178315555770876,
+      "energy_j_iqr": 0.07323815768152014,
+      "kernel_ns_med": 20847900,
+      "samples": [
+        {
+          "checksum": "2f4",
+          "kernel_ns": 21016900,
+          "wall_ms": 352.0176000893116,
+          "cpu_ms": 46.875,
+          "cpu_ms_adjusted": 31.25,
+          "peak_commit_mb": 47.55859375,
+          "energy_j": 0.036178315555770876
+        },
+        {
+          "checksum": "2f4",
+          "kernel_ns": 21080200,
+          "wall_ms": 240.20899995230138,
+          "cpu_ms": 109.375,
+          "cpu_ms_adjusted": 93.75,
+          "peak_commit_mb": 47.44140625,
+          "energy_j": 0.09257479673640362
+        },
+        {
+          "checksum": "2f4",
+          "kernel_ns": 20787500,
+          "wall_ms": 239.57710014656186,
+          "cpu_ms": 93.75,
+          "cpu_ms_adjusted": 78.125,
+          "peak_commit_mb": 47.4765625,
+          "energy_j": 0.07791749899095352
+        },
+        {
+          "checksum": "2f4",
+          "kernel_ns": 20847900,
+          "wall_ms": 239.5274001173675,
+          "cpu_ms": 15.625,
+          "cpu_ms_adjusted": 0.0,
+          "peak_commit_mb": 47.52734375,
+          "energy_j": 0.004679341309433365
+        },
+        {
+          "checksum": "2f4",
+          "kernel_ns": 20793900,
+          "wall_ms": 236.83549999259412,
+          "cpu_ms": 15.625,
+          "cpu_ms_adjusted": 0.0,
+          "peak_commit_mb": 47.47265625,
+          "energy_j": 0.0046214293008904955
+        }
+      ]
+    },
+    "speedup": 1.1085097299967863,
+    "cpu_ratio": 1.6666666666666667,
+    "cpu_adjusted_ratio": 2.0,
+    "memory_ratio": 1.0356261313147934,
+    "checksum_equal": true,
+    "energy_j": {
+      "bad": 0.06636653150736227,
+      "good": 0.036178315555770876
+    },
+    "energy_saved_j": 0.030188215951591393,
+    "gco2e": {
+      "fr": 1.8196785726375922e-07,
+      "eu": 1.7861361104691574e-06,
+      "world": 3.9663961514174246e-06
+    },
+    "gco2e_per_variant": {
+      "bad": {
+        "fr": 4.00042703808267e-07,
+        "eu": 3.926686447518934e-06,
+        "world": 8.719824834161765e-06
+      },
+      "good": {
+        "fr": 2.1807484654450777e-07,
+        "eu": 2.1405503370497768e-06,
+        "world": 4.75342868274434e-06
+      }
+    }
+  },
+  {
+    "case": "go/GS404-swell-http-client",
+    "rule": "GS404",
+    "language": "go",
+    "myth": false,
+    "note": "Each kernel issues the same number of requests. Loopback HTTP has no TLS and the fixed response latency can dominate the wall time.",
+    "runs": 5,
+    "energy_model": {
+      "watts_per_core": 0.9375,
+      "power_source": "AMD default TDP (15 W)",
+      "logical_cores": 16,
+      "memory_w_per_gb": 0.392,
+      "network_kwh_per_gb": 0.059,
+      "carbon_g_per_kwh": {
+        "fr": 21.7,
+        "eu": 213.0,
+        "world": 473.0
+      },
+      "carbon_year": 2024,
+      "relative_uncertainty": 0.5
+    },
+    "startup": {
+      "cpu_ms": 15.625,
+      "cpu_ms_iqr": 15.625,
+      "wall_ms": 25.927800219506025,
+      "wall_ms_iqr": 3.288599895313382,
+      "peak_commit_mb": 11.58203125,
+      "peak_commit_mb_iqr": 0.2421875,
+      "runtime": "go version go1.27.0 windows/amd64",
+      "runs": 5,
+      "samples": {
+        "cpu_ms": [
+          15.625,
+          0.0,
+          15.625,
+          0.0,
+          15.625
+        ],
+        "wall_ms": [
+          148.21390016004443,
+          22.116699954494834,
+          22.893200162798166,
+          26.18180005811155,
+          25.927800219506025
+        ],
+        "peak_commit_mb": [
+          11.57421875,
+          11.57421875,
+          11.82421875,
+          11.81640625,
+          11.58203125
+        ]
+      }
+    },
+    "env": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "AMD Ryzen 7 5825U with Radeon Graphics",
+      "memory_metric": "peak_commit_mb",
+      "runtime": "go version go1.27.0 windows/amd64"
+    },
+    "n": 24,
+    "bad": {
+      "kernel_ns_iqr": 2510600.0,
+      "wall_ms": 755.271399859339,
+      "wall_ms_iqr": 36.74680017866194,
+      "cpu_ms": 234.375,
+      "cpu_ms_iqr": 140.625,
+      "cpu_ms_adjusted": 218.75,
+      "cpu_ms_adjusted_iqr": 140.625,
+      "peak_commit_mb": 52.03515625,
+      "peak_commit_mb_iqr": 0.48828125,
+      "energy_j": 0.22084399534476562,
+      "energy_j_iqr": 0.13273122588249325,
+      "kernel_ns_med": 72711300,
+      "samples": [
+        {
+          "checksum": "96c",
+          "kernel_ns": 71191300,
+          "wall_ms": 731.513500213623,
+          "cpu_ms": 234.375,
+          "cpu_ms_adjusted": 218.75,
+          "peak_commit_mb": 52.43359375,
+          "energy_j": 0.22084399534476562
+        },
+        {
+          "checksum": "96c",
+          "kernel_ns": 73701900,
+          "wall_ms": 771.2305001914501,
+          "cpu_ms": 359.375,
+          "cpu_ms_adjusted": 343.75,
+          "peak_commit_mb": 52.578125,
+          "energy_j": 0.3389333095067065
+        },
+        {
+          "checksum": "96c",
+          "kernel_ns": 72711300,
+          "wall_ms": 755.271399859339,
+          "cpu_ms": 156.25,
+          "cpu_ms_adjusted": 140.625,
+          "peak_commit_mb": 51.90234375,
+          "energy_j": 0.14794892200330814
+        },
+        {
+          "checksum": "96c",
+          "kernel_ns": 71015500,
+          "wall_ms": 734.4837000127882,
+          "cpu_ms": 171.875,
+          "cpu_ms_adjusted": 156.25,
+          "peak_commit_mb": 51.9453125,
+          "energy_j": 0.1621668464574474
+        },
+        {
+          "checksum": "96c",
+          "kernel_ns": 74145300,
+          "wall_ms": 775.0736998859793,
+          "cpu_ms": 312.5,
+          "cpu_ms_adjusted": 296.875,
+          "peak_commit_mb": 52.03515625,
+          "energy_j": 0.29489807233994064
+        }
+      ]
+    },
+    "good": {
+      "kernel_ns_iqr": 160000.0,
+      "wall_ms": 653.1481000129133,
+      "wall_ms_iqr": 1.4772000722587109,
+      "cpu_ms": 125.0,
+      "cpu_ms_iqr": 93.75,
+      "cpu_ms_adjusted": 109.375,
+      "cpu_ms_adjusted_iqr": 93.75,
+      "peak_commit_mb": 48.7109375,
+      "peak_commit_mb_iqr": 0.0625,
+      "energy_j": 0.11562350038654351,
+      "energy_j_iqr": 0.08803090320208648,
+      "kernel_ns_med": 61881300,
+      "samples": [
+        {
+          "checksum": "96c",
+          "kernel_ns": 61679400,
+          "wall_ms": 658.1818999256939,
+          "cpu_ms": 125.0,
+          "cpu_ms_adjusted": 109.375,
+          "peak_commit_mb": 48.7578125,
+          "energy_j": 0.1157300141417025
+        },
+        {
+          "checksum": "96c",
+          "kernel_ns": 61881300,
+          "wall_ms": 646.6238000430167,
+          "cpu_ms": 31.25,
+          "cpu_ms_adjusted": 15.625,
+          "peak_commit_mb": 48.84375,
+          "energy_j": 0.0276305887758446
+        },
+        {
+          "checksum": "96c",
+          "kernel_ns": 62308400,
+          "wall_ms": 652.0183000247926,
+          "cpu_ms": 31.25,
+          "cpu_ms_adjusted": 15.625,
+          "peak_commit_mb": 48.6953125,
+          "energy_j": 0.027699110939616016
+        },
+        {
+          "checksum": "96c",
+          "kernel_ns": 61992300,
+          "wall_ms": 653.4955000970513,
+          "cpu_ms": 125.0,
+          "cpu_ms_adjusted": 109.375,
+          "peak_commit_mb": 48.7109375,
+          "energy_j": 0.11562350038654351
+        },
+        {
+          "checksum": "96c",
+          "kernel_ns": 61832300,
+          "wall_ms": 653.1481000129133,
+          "cpu_ms": 203.125,
+          "cpu_ms_adjusted": 187.5,
+          "peak_commit_mb": 48.6484375,
+          "energy_j": 0.18884195271395365
+        }
+      ]
+    },
+    "speedup": 1.1750124835774296,
+    "cpu_ratio": 1.875,
+    "cpu_adjusted_ratio": 2.0,
+    "memory_ratio": 1.0682437850842021,
+    "checksum_equal": true,
+    "energy_j": {
+      "bad": 0.22084399534476562,
+      "good": 0.11562350038654351
+    },
+    "energy_saved_j": 0.10522049495822211,
+    "gco2e": {
+      "fr": 6.3424576127595e-07,
+      "eu": 6.225545951694809e-06,
+      "world": 1.382480392089974e-05
+    },
+    "gco2e_per_variant": {
+      "bad": {
+        "fr": 1.331198527494837e-06,
+        "eu": 1.3066603057898632e-05,
+        "world": 2.9016447166131703e-05
+      },
+      "good": {
+        "fr": 6.969527662188873e-07,
+        "eu": 6.8410571062038246e-06,
+        "world": 1.5191643245231967e-05
+      }
+    }
+  },
+  {
+    "case": "go/GS404-swell-http-client",
+    "rule": "GS404",
+    "language": "go",
+    "myth": false,
+    "note": "Each kernel issues the same number of requests. Loopback HTTP has no TLS and the fixed response latency can dominate the wall time.",
+    "runs": 5,
+    "energy_model": {
+      "watts_per_core": 0.9375,
+      "power_source": "AMD default TDP (15 W)",
+      "logical_cores": 16,
+      "memory_w_per_gb": 0.392,
+      "network_kwh_per_gb": 0.059,
+      "carbon_g_per_kwh": {
+        "fr": 21.7,
+        "eu": 213.0,
+        "world": 473.0
+      },
+      "carbon_year": 2024,
+      "relative_uncertainty": 0.5
+    },
+    "startup": {
+      "cpu_ms": 15.625,
+      "cpu_ms_iqr": 15.625,
+      "wall_ms": 25.927800219506025,
+      "wall_ms_iqr": 3.288599895313382,
+      "peak_commit_mb": 11.58203125,
+      "peak_commit_mb_iqr": 0.2421875,
+      "runtime": "go version go1.27.0 windows/amd64",
+      "runs": 5,
+      "samples": {
+        "cpu_ms": [
+          15.625,
+          0.0,
+          15.625,
+          0.0,
+          15.625
+        ],
+        "wall_ms": [
+          148.21390016004443,
+          22.116699954494834,
+          22.893200162798166,
+          26.18180005811155,
+          25.927800219506025
+        ],
+        "peak_commit_mb": [
+          11.57421875,
+          11.57421875,
+          11.82421875,
+          11.81640625,
+          11.58203125
+        ]
+      }
+    },
+    "env": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "AMD Ryzen 7 5825U with Radeon Graphics",
+      "memory_metric": "peak_commit_mb",
+      "runtime": "go version go1.27.0 windows/amd64"
+    },
+    "n": 48,
+    "bad": {
+      "kernel_ns_iqr": 3027600.0,
+      "wall_ms": 1498.857700265944,
+      "wall_ms_iqr": 53.24290017597377,
+      "cpu_ms": 578.125,
+      "cpu_ms_iqr": 140.625,
+      "cpu_ms_adjusted": 562.5,
+      "cpu_ms_adjusted_iqr": 140.625,
+      "peak_commit_mb": 52.63671875,
+      "peak_commit_mb_iqr": 0.1015625,
+      "energy_j": 0.5597921250383321,
+      "energy_j_iqr": 0.1293846865319982,
+      "kernel_ns_med": 147176600,
+      "samples": [
+        {
+          "checksum": "12d8",
+          "kernel_ns": 138553600,
+          "wall_ms": 1435.0177999585867,
+          "cpu_ms": 703.125,
+          "cpu_ms_adjusted": 687.5,
+          "peak_commit_mb": 52.63671875,
+          "energy_j": 0.6755791389899674
+        },
+        {
+          "checksum": "12d8",
+          "kernel_ns": 147176600,
+          "wall_ms": 1498.857700265944,
+          "cpu_ms": 578.125,
+          "cpu_ms_adjusted": 562.5,
+          "peak_commit_mb": 52.66796875,
+          "energy_j": 0.5597921250383321
+        },
+        {
+          "checksum": "12d8",
+          "kernel_ns": 147175600,
+          "wall_ms": 1490.8399998676032,
+          "cpu_ms": 718.75,
+          "cpu_ms_adjusted": 703.125,
+          "peak_commit_mb": 52.41796875,
+          "energy_j": 0.6913012900707461
+        },
+        {
+          "checksum": "12d8",
+          "kernel_ns": 150418300,
+          "wall_ms": 1544.082900043577,
+          "cpu_ms": 453.125,
+          "cpu_ms_adjusted": 437.5,
+          "peak_commit_mb": 52.70703125,
+          "energy_j": 0.44360848574959266
+        },
+        {
+          "checksum": "12d8",
+          "kernel_ns": 150203200,
+          "wall_ms": 1550.3844001796097,
+          "cpu_ms": 562.5,
+          "cpu_ms_adjusted": 546.875,
+          "peak_commit_mb": 52.56640625,
+          "energy_j": 0.5461944524579692
+        }
+      ]
+    },
+    "good": {
+      "kernel_ns_iqr": 1290000.0,
+      "wall_ms": 1272.7333998773247,
+      "wall_ms_iqr": 13.718600384891033,
+      "cpu_ms": 250.0,
+      "cpu_ms_iqr": 78.125,
+      "cpu_ms_adjusted": 234.375,
+      "cpu_ms_adjusted_iqr": 78.125,
+      "peak_commit_mb": 50.53515625,
+      "peak_commit_mb_iqr": 0.35546875,
+      "energy_j": 0.24600952012269786,
+      "energy_j_iqr": 0.07354241883545432,
+      "kernel_ns_med": 124062400,
+      "samples": [
+        {
+          "checksum": "12d8",
+          "kernel_ns": 123533800,
+          "wall_ms": 1270.9658998064697,
+          "cpu_ms": 250.0,
+          "cpu_ms_adjusted": 234.375,
+          "peak_commit_mb": 50.86328125,
+          "energy_j": 0.2462985630292072
+        },
+        {
+          "checksum": "12d8",
+          "kernel_ns": 123065600,
+          "wall_ms": 1263.6427998077124,
+          "cpu_ms": 250.0,
+          "cpu_ms_adjusted": 234.375,
+          "peak_commit_mb": 50.6015625,
+          "energy_j": 0.24600952012269786
+        },
+        {
+          "checksum": "12d8",
+          "kernel_ns": 124062400,
+          "wall_ms": 1272.7333998773247,
+          "cpu_ms": 171.875,
+          "cpu_ms_adjusted": 156.25,
+          "peak_commit_mb": 50.21875,
+          "energy_j": 0.17275614419375288
+        },
+        {
+          "checksum": "12d8",
+          "kernel_ns": 125025900,
+          "wall_ms": 1286.6680000443012,
+          "cpu_ms": 93.75,
+          "cpu_ms_adjusted": 78.125,
+          "peak_commit_mb": 50.53515625,
+          "energy_j": 0.09996893392041514
+        },
+        {
+          "checksum": "12d8",
+          "kernel_ns": 124823800,
+          "wall_ms": 1284.6845001913607,
+          "cpu_ms": 265.625,
+          "cpu_ms_adjusted": 250.0,
+          "peak_commit_mb": 50.24609375,
+          "energy_j": 0.26090790297989896
+        }
+      ]
+    },
+    "speedup": 1.186311082165104,
+    "cpu_ratio": 2.3125,
+    "cpu_adjusted_ratio": 2.4,
+    "memory_ratio": 1.0415861482569375,
+    "checksum_equal": true,
+    "energy_j": {
+      "bad": 0.5597921250383321,
+      "good": 0.24600952012269786
+    },
+    "energy_saved_j": 0.31378260491563426,
+    "gco2e": {
+      "fr": 1.8914118129636843e-06,
+      "eu": 1.8565470790841695e-05,
+      "world": 4.122754781252639e-05
+    },
+    "gco2e_per_variant": {
+      "bad": {
+        "fr": 3.374302531481057e-06,
+        "eu": 3.3121034064767985e-05,
+        "world": 7.355046531753641e-05
+      },
+      "good": {
+        "fr": 1.4828907185173733e-06,
+        "eu": 1.455556327392629e-05,
+        "world": 3.232291750501002e-05
+      }
+    }
+  }
+]
