@@ -191,6 +191,10 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
 @media (max-width: 860px) { .costs, .kpis.three { grid-template-columns: 1fr; } .seg { font-size: 0.75rem; padding: 6px 8px; } .seg b { font-size: 1.2rem; } }
 .proof { margin-top: 12px; font-weight: 600; color: var(--accent); }
 .verdict.neutral { background: var(--bar-bg); color: var(--ink); }
+table.vs th, table.vs td { text-align: left; vertical-align: top; font-variant-numeric: tabular-nums; }
+table.vs td:first-child { color: var(--muted); }
+table.vs .us { background: var(--accent-soft); font-weight: 600; }
+table.vs th.us { color: var(--good); }
 </style>
 </head>
 <body>
@@ -395,6 +399,26 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
 
   <section>
     <div>
+      <h2>Face à green-claude, le skill de l'Institut du Numérique Responsable</h2>
+      <p class="sub"><a href="https://github.com/Institut-du-Numerique-Responsable/green-claude">green-claude</a> est la référence existante : plus de 240 règles pour 24 langages. Nous l'avons testé dans les mêmes conditions que GreenSkill.</p>
+    </div>
+    <div class="tablewrap">
+      <table class="vs">
+        <thead><tr><th></th><th>green-claude</th><th class="us">GreenSkill</th></tr></thead>
+        <tbody>
+          <tr><td>Détection</td><td>Expressions régulières, ligne par ligne</td><td class="us">Scanner qui tient compte du contexte, 0 piège déclenché sur 45</td></tr>
+          <tr><td>Après la détection</td><td>Des consignes pour Claude</td><td class="us">Correction vérifiée par un test de sortie identique, puis mesure avant et après</td></tr>
+          <tr><td>Défauts corrigés sur la galerie</td><td>32&nbsp;%</td><td class="us">68&nbsp;%</td></tr>
+          <tr><td>Galerie cassée</td><td>1 essai sur 2</td><td class="us">0 essai sur 2</td></tr>
+          <tr><td>Coût d'un essai sur la galerie</td><td>703&nbsp;k tokens · 0,36&nbsp;$</td><td class="us">449&nbsp;k tokens · 0,30&nbsp;$</td></tr>
+          <tr><td>Défauts corrigés sur les 3 applications</td><td>60&nbsp;%</td><td class="us">61&nbsp;%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div>
       <h2>Un scanner qui ne tombe pas dans les pièges</h2>
       <p class="sub">Aucune fausse alerte sur des pièges connus. Sur du vrai code, Claude relit chaque alerte avant de corriger.</p>
     </div>
@@ -468,11 +492,7 @@ python3 eval/llm_ab/run_ab.py --reps 1          # comparaison avec Claude seul (
     </details>
   </section>
 
-  <section class="cols">
-    <div style="display:grid;gap:12px;align-content:start">
-      <h3>Ce qui nous distingue de green-claude</h3>
-      <p><a href="https://github.com/Institut-du-Numerique-Responsable/green-claude">green-claude</a>, le skill de l'Institut du Numérique Responsable, guide Claude avec des règles de détection. GreenSkill ajoute un scanner sans IA qui cible les fichiers avant d'appeler Claude, une vérification que la sortie ne change pas, et une mesure avant et après. Sa fiabilité est publiée et testée contre des pièges.</p>
-    </div>
+  <section>
     <div style="display:grid;gap:12px;align-content:start">
       <h3>Limites</h3>
       <ul class="plain">
