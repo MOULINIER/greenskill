@@ -134,6 +134,18 @@ table.map td { vertical-align: top; font-variant-numeric: normal; }
 table.map td:first-child { white-space: nowrap; }
 table.repos td:nth-child(4) { white-space: nowrap; text-align: center; }
 table.repos td { font-size: 0.88rem; }
+.repolist { display: grid; gap: 12px; padding-top: 8px; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { display: inline-flex; align-items: baseline; gap: 8px; padding: 6px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; font-size: 0.9rem; }
+.chips a { font-weight: 600; }
+.chips span { font: 0.78rem var(--mono); color: var(--muted); white-space: nowrap; }
+details > summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+details[open] > summary { margin-bottom: 12px; }
+details.fold > summary { list-style: none; display: flex; align-items: baseline; gap: 10px; color: var(--ink); }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::after { content: "Afficher"; font: 600 0.85rem var(--body); color: var(--accent); }
+details.fold[open] > summary::after { content: "Masquer"; }
+details.fold { display: grid; gap: 16px; }
 .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 ul.plain { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; }
 ul.plain li { max-width: 65ch; }
@@ -202,14 +214,25 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
       <div><span class="n">0/45</span><p>pièges déclenchés sur 45 extraits qui ressemblent à un gaspillage sans en être un</p></div>
       <div><span class="n">×1,7</span><p>défauts corrigés par Claude avec GreenSkill sur la plus grosse application de test (le site du musée), par rapport à Claude seul (68&nbsp;% contre 39&nbsp;%), sans casser l'application</p></div>
     </div>
-    <p class="muted" style="font-size:0.9rem">Sur du code réel, la moitié des alertes du scanner demande du contexte. Claude relit donc chaque zone signalée avant de corriger.</p>
-  </section>
-
-  <section>
-    <div>
-      <h2>Les 12 projets open source analysés</h2>
-      <p class="muted" style="margin-top:8px">12 projets publics des Nuits de l'Info 2018 à 2026, soit 37 300 lignes de code, jamais utilisés pour construire le scanner. Pour chacun, nous avons fait vérifier jusqu'à 5 alertes une par une. La colonne « Vrais problèmes » compte celles qui méritent une correction.</p>
-    </div>
+    <div class="repolist">
+      <h3>Les 12 projets analysés, avec les vrais problèmes confirmés sur les alertes vérifiées</h3>
+      <ul class="chips">
+        <li><a href="https://github.com/YounesAbdennadher/moth" title="Assistance numérique à un explorateur en conditions extrêmes (tableau de bord, tâches et santé)">moth</a><span>2018 · 5&nbsp;/&nbsp;5</span></li>
+        <li><a href="https://github.com/ythepaut/nuit-info-2019" title="Accès aux ressources pour les étudiants en situation de précarité">nuit-info-2019</a><span>2019 · 1&nbsp;/&nbsp;5</span></li>
+        <li><a href="https://github.com/rigwild/nuit-info-2020" title="Suivi des activités des surfeurs et de leur exposition au milieu marin (Surfrider Foundation)">nuit-info-2020</a><span>2020 · 3&nbsp;/&nbsp;6</span></li>
+        <li><a href="https://github.com/flifloo/nuitdelinfo_2021" title="Histoire des sauvetages en mer">nuitdelinfo_2021</a><span>2021 · 5&nbsp;/&nbsp;5</span></li>
+        <li><a href="https://github.com/vanilla-extracts/API-NuitDeLinfo" title="SexInfo : prévention par le jeu, avec un quiz de désinformation">API-NuitDeLinfo</a><span>2022 · 0&nbsp;/&nbsp;4</span></li>
+        <li><a href="https://github.com/Les-bros-en-Nympho/NDL-2023" title="Sensibilisation au changement climatique">NDL-2023</a><span>2023 · 1&nbsp;/&nbsp;5</span></li>
+        <li><a href="https://github.com/VoidLR/NDI-2023" title="Changement climatique : distinguer le vrai du faux">NDI-2023</a><span>2023 · 2&nbsp;/&nbsp;5</span></li>
+        <li><a href="https://github.com/colindmg/ocean-heartbeat" title="Parallèles entre l’océan et le corps humain, dans une expérience interactive en 3D">ocean-heartbeat</a><span>2024 · 0&nbsp;/&nbsp;5</span></li>
+        <li><a href="https://github.com/Augustin-Erceville/Nuit2Info2025" title="Village Numérique Résistant : ressources et outils pour les établissements scolaires">Nuit2Info2025</a><span>2025 · 1&nbsp;/&nbsp;5</span></li>
+        <li><a href="https://github.com/NerionSoft/nuit-de-l-info" title="Simulateur Linux pour l’initiation des étudiants">nuit-de-l-info</a><span>2025 · 1&nbsp;/&nbsp;5</span></li>
+        <li><a href="https://github.com/alama24246/nuit-info-2026" title="Jumeau numérique pour le défi Ctrl+Alt+Lab">nuit-info-2026</a><span>2026 · 1&nbsp;/&nbsp;5</span></li>
+        <li><a href="https://github.com/Middl-War-s/musee-2046" title="Musée virtuel 3D Humanity 2046">musee-2046</a><span>2026 · 0&nbsp;/&nbsp;5</span></li>
+      </ul>
+      <details>
+        <summary>Sujet de chaque projet et exemple de problème trouvé</summary>
+        <p class="muted">12 projets publics des Nuits de l'Info 2018 à 2026, soit 37 300 lignes de code, jamais utilisés pour construire le scanner. Pour chacun, nous avons fait vérifier jusqu'à 5 alertes une par une. La colonne « Vrais problèmes » compte celles qui méritent une correction.</p>
     <div class="tablewrap">
       <table class="map repos">
         <thead><tr><th>Projet</th><th>Année</th><th>Sujet et technologies</th><th>Vrais problèmes</th><th>Exemple de problème confirmé</th></tr></thead>
@@ -229,7 +252,11 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
         </tbody>
       </table>
     </div>
+      </details>
+    </div>
+    <p class="muted" style="font-size:0.9rem">Sur du code réel, la moitié des alertes du scanner demande du contexte. Claude relit donc chaque zone signalée avant de corriger.</p>
   </section>
+
 
   <section>
     <div>
@@ -375,10 +402,9 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
   </section>
 
   <section>
-    <div>
-      <h2>Ce que contient le projet</h2>
-      <p class="muted" style="margin-top:8px">Le livrable est le skill. Le reste sert à le construire, à le vérifier et à prouver ses gains.</p>
-    </div>
+    <details class="fold">
+      <summary><h2>Ce que contient le projet</h2></summary>
+      <p class="muted">Le livrable est le skill. Le reste sert à le construire, à le vérifier et à prouver ses gains.</p>
     <div class="tablewrap">
       <table class="map">
         <thead><tr><th>Dossier</th><th>Contenu</th></tr></thead>
@@ -394,6 +420,7 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
       </table>
     </div>
     <p class="muted" style="font-size:0.9rem">Le code des 12 projets réels et celui de green-claude ne sont pas inclus. Seules leurs références (adresse et commit) le sont.</p>
+    </details>
   </section>
 
   <section>
@@ -421,20 +448,15 @@ greenscan.py --explain GS101           # fiche d'une règle</pre>
         <p class="muted" style="font-size:0.9rem">Le script est dans <code>.claude/skills/greenskill-analyser/scripts/</code>.</p>
       </div>
     </div>
-    <h3>Reproduire les chiffres de cette page</h3>
+    <details>
+      <summary>Reproduire les chiffres de cette page</summary>
 <pre>python3 tools/validate_dataset.py               # 165 éléments, 0 erreur
 python3 -m unittest discover -s tests/scanner   # tests du scanner
 python3 eval/scanner_eval.py                    # précision et rappel
 python3 bench/run.py --runs 5                   # accélérations mesurées
 python3 bench/apps.py                           # banc d'essai des 3 applications
 python3 eval/llm_ab/run_ab.py --reps 1          # comparaison A/B (consomme des tokens)</pre>
-  </section>
-
-  <section>
-    <div>
-      <h2>Ce qui nous distingue de green-claude</h2>
-    </div>
-    <p><a href="https://github.com/Institut-du-Numerique-Responsable/green-claude">green-claude</a>, le skill de l'INR, repère les problèmes avec des expressions régulières. Il ne corrige pas et ne mesure pas. GreenSkill ajoute un scanner contextuel dont la précision et le rappel sont publiés et testés contre des pièges. Chaque correction est vérifiée par un test de sortie identique, puis mesurée. Le projet fournit aussi un jeu de données mesuré en 12 langages, qui n'existait pas pour le web et le back-end.</p>
+    </details>
   </section>
 
   <section class="cols" style="border-top:1px solid var(--line)">
@@ -442,6 +464,8 @@ python3 eval/llm_ab/run_ab.py --reps 1          # comparaison A/B (consomme des 
       <h3>Base de connaissances</h3>
       <p>GreenSkill rassemble 61 règles et 315 paires d'exemples. Chaque règle renvoie vers creedengo, le référentiel RGESN 2024, les 115 bonnes pratiques et les analyseurs existants (Ruff, ESLint, Roslyn CA18xx).</p>
       <p>Les estimations carbone s'appuient sur les facteurs sourcés de RTE et Ember, soit 21,7 gCO₂e/kWh en France, 213 dans l'UE et 473 dans le monde.</p>
+      <h3 style="margin-top:8px">Ce qui nous distingue de green-claude</h3>
+      <p><a href="https://github.com/Institut-du-Numerique-Responsable/green-claude">green-claude</a>, le skill de l'INR, repère les problèmes avec des expressions régulières. Il ne corrige pas et ne mesure pas. GreenSkill ajoute un scanner contextuel dont la précision et le rappel sont publiés et testés contre des pièges. Chaque correction est vérifiée par un test de sortie identique, puis mesurée. Le projet fournit aussi un jeu de données mesuré en 12 langages, qui n'existait pas pour le web et le back-end.</p>
     </div>
     <div style="display:grid;gap:12px;align-content:start">
       <h3>Limites connues</h3>
