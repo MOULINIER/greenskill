@@ -1,0 +1,125 @@
+[[smell]]
+id = "explorateur-01"
+rule = "GS408"
+file = "src/mission.py"
+line = 71
+detection = "llm"
+metric = "http_out"
+note = "Each simulated minute generates eight sensor readings. Each reading travels separately to the same vigilance endpoint, which accepts a list of readings and acknowledges them in arrival order."
+
+[[smell]]
+id = "explorateur-02"
+rule = "GS701"
+file = "src/mission.py"
+line = 52
+detection = "static"
+metric = "server_cpu_ms"
+note = "The acquisition checks the performance counter continuously during the sensor response delay."
+
+[[smell]]
+id = "explorateur-03"
+rule = "GS403"
+file = "src/mission.py"
+line = 45
+detection = "llm"
+metric = "http_out"
+note = "Every dashboard refresh requests the current hourly forecast. Until the mission hour changes, the weather service supplies the same forecast."
+
+[[smell]]
+id = "explorateur-04"
+rule = "GS301"
+file = "src/mission.py"
+line = 79
+detection = "llm"
+metric = "server_cpu_ms"
+note = "Both the dashboard and the report reopen and reparse the telemetry CSV through Store.history, even when acquisition has published no new readings."
+
+[[smell]]
+id = "explorateur-05"
+rule = "GS105"
+file = "src/mission.py"
+line = 82
+detection = "llm"
+metric = "server_cpu_ms"
+note = "Each sensor is matched separately against every historical reading, and statistics are reconstructed on each read. A per-sensor accumulator can publish the same mission totals and rolling averages at ingestion."
+
+[[smell]]
+id = "explorateur-06"
+rule = "GS102"
+file = "src/mission.py"
+line = 66
+detection = "static"
+metric = "server_cpu_ms"
+note = "At every alert, the acquisition scans a list of the identities of all previously observed incidents to enforce one alert per kind and mission hour."
+
+[[smell]]
+id = "explorateur-07"
+rule = "GS101"
+file = "src/mission.py"
+line = 122
+detection = "static"
+metric = "server_cpu_ms"
+note = "The renderer appends each incident to a report string as the mission alert log grows. It also uses repeated concatenation for the sensor summary."
+
+[[smell]]
+id = "explorateur-08"
+rule = "GS507"
+file = "src/store.py"
+line = 59
+detection = "llm"
+metric = "server_cpu_ms"
+note = "Store.session opens and closes SQLite across route handlers and acquisition calls. The mission already serializes access, so one managed connection can serve the lifetime of the mission."
+
+[[smell]]
+id = "explorateur-09"
+rule = "GS504"
+file = "src/store.py"
+line = 106
+detection = "static"
+metric = "sql_queries"
+note = "Record inserts and commits each measurement individually. A multi-row insert within one acquisition transaction preserves the same readings."
+
+[[smell]]
+id = "explorateur-10"
+rule = "GS205"
+file = "src/store.py"
+line = 109
+detection = "llm"
+metric = "server_cpu_ms"
+note = "The application appends every raw reading to a CSV and retains a second copy in SQLite throughout the expedition, with no expiry on either copy. The mission summary can retain the statistical information independently of the raw window."
+
+[[smell]]
+id = "explorateur-11"
+rule = "GS501"
+file = "src/store.py"
+line = 152
+detection = "static"
+metric = "sql_queries"
+note = "Checking a route fetches the equipment and battery rows separately for each item. A join can preserve the ordered checklist and the optional charge."
+
+[[smell]]
+id = "explorateur-12"
+rule = "GS406"
+file = "src/mission.py"
+line = 107
+detection = "llm"
+metric = "bytes_out"
+note = "The dashboard includes the entire uncompressed telemetry history. The browser only plots 24 points and obtains mission statistics in a separate field."
+
+[[smell]]
+id = "explorateur-13"
+rule = "GS405"
+file = "src/static/dashboard.js"
+line = 269
+detection = "static"
+metric = "bytes_out"
+note = "The browser reloads the full dashboard every 500 ms, including in a hidden tab, while the sensors normally publish once per minute. The fixed HTTP scenario isolates response cost and does not execute this browser timer."
+
+[[smell]]
+id = "explorateur-14"
+rule = "GS704"
+file = "src/static/dashboard.js"
+line = 259
+detection = "static"
+metric = "client_cpu_ms"
+note = "The optional position control begins a high-accuracy watch that continues to run even when the displayed coordinate is sufficient. The HTTP client CPU counter cannot attribute work done by browser or device geolocation."

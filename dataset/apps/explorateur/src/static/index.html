@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181c1d">
+  <title>Namib 121 · Cockpit de l’explorateur</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#cockpit"><span class="mark" aria-hidden="true">⌖</span> NAMIB <strong>121</strong></a>
+      <nav aria-label="Navigation principale">
+        <a href="#cockpit">Cockpit</a>
+        <a href="#terrain">Terrain</a>
+        <a href="#excursions">Excursions</a>
+        <a href="#planning">Planning</a>
+      </nav>
+      <p class="link-state" id="link-state" role="status">Connexion…</p>
+    </div>
+  </header>
+  <main id="cockpit">
+    <section class="mission-banner" aria-labelledby="title">
+      <div>
+        <p class="location">Namibie <span aria-hidden="true">/</span> Expédition en solitaire</p>
+        <h1 id="title">Cockpit de l’explorateur</h1>
+      </div>
+      <div class="mission-clock">
+        <span id="mission-day">Jour — / 121</span>
+        <strong id="mission-clock">—:—</strong>
+        <span>Heure de mission</span>
+      </div>
+    </section>
+    <p id="dashboard-error" class="notice" role="alert" hidden></p>
+
+    <section class="overview" aria-label="Situation actuelle">
+      <article class="panel position">
+        <h2>Position &amp; itinéraire</h2>
+        <p class="coordinates" id="coordinates">—</p>
+        <p id="leg" class="route-label">Chargement de l’itinéraire…</p>
+        <canvas id="route-map" width="920" height="340" role="img" aria-label="Tracé schématique de l’itinéraire"></canvas>
+        <ol id="route-stops" class="stops" aria-label="Étapes de l’expédition"></ol>
+        <div class="position-actions">
+          <button type="button" class="quiet" id="locate">Position GPS locale</button>
+          <span id="gps" aria-live="polite"></span>
+        </div>
+      </article>
+      <article class="panel weather">
+        <h2>Météo de secteur</h2>
+        <div class="weather-now">
+          <strong id="weather-temperature">—</strong>
+          <div><p id="weather-condition">—</p><p id="weather-wind" class="muted">—</p></div>
+        </div>
+        <h3>Prochaines heures</h3>
+        <ul class="forecast" id="forecast"></ul>
+      </article>
+    </section>
+
+    <section id="terrain" aria-labelledby="terrain-title">
+      <div class="section-title"><h2 id="terrain-title">Relevés de terrain</h2><span>Dernière acquisition</span></div>
+      <dl id="sensors" class="sensors"></dl>
+      <div class="overview">
+        <article class="panel">
+          <div class="panel-heading"><h3>Température de terrain</h3><span class="muted">24 derniers relevés</span></div>
+          <p id="temperature-range" class="muted"></p>
+          <canvas id="trend" width="920" height="240" role="img" aria-label="Courbe des relevés récents de température"></canvas>
+        </article>
+        <article class="panel">
+          <h3>Alertes de vigilance</h3>
+          <ul id="alerts" class="alerts"></ul>
+        </article>
+      </div>
+    </section>
+
+    <div class="overview workspace">
+      <section id="excursions" class="panel" aria-labelledby="excursion-title">
+        <h2 id="excursion-title">Préparer une excursion</h2>
+        <form id="checklist-form" class="form-row">
+          <label for="excursion">Parcours</label>
+          <select id="excursion" required></select>
+          <button type="submit">Vérifier</button>
+        </form>
+        <p id="checklist-status" class="muted" role="status"></p>
+        <ul id="checklist" class="gear"></ul>
+      </section>
+      <section id="planning" class="panel" aria-labelledby="planning-title">
+        <h2 id="planning-title">Planning</h2>
+        <form id="task-form" class="task-form">
+          <label for="task-day">Jour</label>
+          <label for="task-label">Tâche</label>
+          <input id="task-day" type="number" step="1" min="1" max="121" value="1" required>
+          <input id="task-label" maxlength="120" placeholder="Ex. Recharger la radio" required>
+          <button type="submit">Ajouter</button>
+        </form>
+        <p id="task-status" class="muted" role="status"></p>
+        <ul id="tasks" class="tasks"></ul>
+      </section>
+    </div>
+
+    <section class="panel liaison" aria-labelledby="liaison-title">
+      <div>
+        <h2 id="liaison-title">Star Command</h2>
+        <p id="receipt" class="muted">En attente du premier accusé de réception…</p>
+      </div>
+      <button type="button" id="show-report">Afficher le rapport</button>
+      <p id="report-status" role="status"></p>
+      <pre id="report" hidden></pre>
+    </section>
+  </main>
+</body>
+</html>
