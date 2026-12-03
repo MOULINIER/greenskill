@@ -24,7 +24,11 @@ Il se déclenche sur « réduis la consommation de … », « éco-conception »
 | Défauts semés dans les 3 applis « sujet national » | 18/20 statiques trouvés par le scanner, le reste relève de la revue LLM guidée |
 | A/B Claude Sonnet, 22 essais mesurés, 3 applis | Musée : **68 % des défauts corrigés avec GreenSkill vs 39 % sans skill et 32 % avec green-claude, 0 régression** (1/2 pour chacune des deux autres). Sur l'ensemble : parité avec Sonnet seul ([détail](#ab-honnête--claude-avec-et-sans-skill)) |
 
-### Avant / après sur les 3 applis du sujet national (sortie identique, checksum vérifié)
+### Banc d'essai : 3 applis du sujet national à défauts semés (sortie identique, checksum vérifié)
+
+Nous avons volontairement semé 14 défauts réalistes dans chaque appli, pour savoir exactement ce qu'il y a à trouver.
+Ce tableau compare l'appli piégée à la solution de référence : c'est le **gain maximal atteignable**, pas une
+performance du skill. Ce que l'agent en récupère est mesuré par l'A/B plus bas.
 
 | Appli (stack) | Requêtes SQL | Réseau | CPU serveur |
 |---|---|---|---|
