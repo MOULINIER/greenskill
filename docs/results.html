@@ -43,7 +43,9 @@ a { color: var(--accent); }
 /* Hero */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; align-items: center; padding-bottom: 40px; }
 .hero p.lead { font-size: 1.2rem; margin-top: 16px; }
-.cmd { display: inline-block; margin-top: 20px; padding: 8px 14px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font: 600 0.95rem var(--mono); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 20px; }
+.gh { padding: 8px 14px; border-radius: 6px; border: 1px solid var(--line); font: 600 0.95rem var(--body); text-decoration: none; }
+.cmd { display: inline-block; padding: 8px 14px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font: 600 0.95rem var(--mono); }
 .ee { margin: 0; display: grid; gap: 12px; }
 .ee-title { font-size: 1.15rem; }
 .ee-grid { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 5.6rem); grid-template-rows: auto repeat(7, 34px); column-gap: 6px; row-gap: 5px; align-items: center; }
@@ -161,7 +163,7 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
       <h1>GreenSkill</h1>
       <p class="lead">Une extension pour l'assistant de code Claude qui détecte, corrige <em>et mesure</em> le code qui surconsomme le processeur, la mémoire, le disque, le réseau ou la base de données, dans 12 langages.</p>
       <p class="muted" style="margin-top:10px">Un scanner déterministe repère d'abord les zones coûteuses. Claude les corrige ensuite sans modifier le résultat du programme, puis mesure le gain. On le lance en demandant de réduire la consommation ou avec cette commande.</p>
-      <span class="cmd">/greenskill-analyser</span>
+      <div class="actions"><span class="cmd">/greenskill-analyser</span><a class="gh" href="https://github.com/MOULINIER/greenskill">Code source sur GitHub</a></div>
     </div>
     <figure class="ee" aria-label="Note du code de A à G pour les 3 applications du banc d'essai : Musée passe de F à D, Explorateur de G à E, SurfTrack de G à E après correction">
       <h2 class="ee-title">Note du code, avant → après correction</h2>
@@ -193,8 +195,8 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
   <section class="big-sec">
     <h2>Testé sur du code que nous n'avons pas écrit</h2>
     <div class="big">
-      <div><span class="n">20</span><p>vrais problèmes de consommation trouvés sur 60 alertes vérifiées dans 12 projets réels d'anciennes Nuits de l'Info jamais vus, comme une requête SQL par annonce pour retrouver son auteur (nuit-info-2019)</p></div>
-      <div><span class="n">8/11</span><p>défauts de consommation repérés dans les fichiers de test publiés par l'INR (Institut du Numérique Responsable), écrits par d'autres et jamais vus, sans aucune fausse alerte</p></div>
+      <div><span class="n">20</span><p>vrais problèmes de consommation trouvés sur 60 alertes vérifiées dans 12 projets réels d'anciennes Nuits de l'Info jamais vus, comme une requête SQL par annonce pour retrouver son auteur (<a href="https://github.com/ythepaut/nuit-info-2019">nuit-info-2019</a>)</p></div>
+      <div><span class="n">8/11</span><p>défauts de consommation repérés dans les <a href="https://github.com/Institut-du-Numerique-Responsable/skill-nr">fichiers de test publiés par l'INR</a> (Institut du Numérique Responsable), écrits par d'autres et jamais vus, sans aucune fausse alerte</p></div>
       <div><span class="n">0/45</span><p>pièges déclenchés sur 45 extraits qui ressemblent à un gaspillage sans en être un</p></div>
       <div><span class="n">×1,7</span><p>défauts corrigés par Claude avec GreenSkill sur la plus grosse application (Musée), par rapport à Claude seul (68&nbsp;% contre 39&nbsp;%), sans casser l'application</p></div>
     </div>
@@ -286,7 +288,7 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
   <section>
     <div>
       <h2>Ce que coûte un passage du skill, et quand il se rembourse</h2>
-      <p class="muted" style="margin-top:8px">Nous avons lancé GreenSkill sur un vrai projet open source de la Nuit de l'Info 2026, musee-2046 (React), jamais utilisé pour écrire le skill. Nous le comparons à l'appli Musée du banc d'essai. L'énergie d'un appel au modèle n'est pas publiée pour Claude : nous donnons une fourchette tirée des chiffres publiés par Google et Epoch AI.</p>
+      <p class="muted" style="margin-top:8px">Nous avons lancé GreenSkill sur un vrai projet open source de la Nuit de l'Info 2026, <a href="https://github.com/Middl-War-s/musee-2046">musee-2046</a> (React), jamais utilisé pour écrire le skill. Nous le comparons à l'appli Musée du banc d'essai. L'énergie d'un appel au modèle n'est pas publiée pour Claude : nous donnons une fourchette tirée des chiffres publiés par Google et Epoch AI.</p>
     </div>
     <div class="tablewrap">
       <table>
@@ -363,7 +365,7 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
         </tbody>
       </table>
     </div>
-    <p class="muted" style="font-size:0.9rem">Le code des 12 projets réels et celui de green-claude ne sont pas inclus. Seules leurs références (adresse et commit) le sont.</p>
+    <p class="muted" style="font-size:0.9rem">Le code des 12 projets réels et celui de green-claude ne sont pas inclus. Seules leurs références (adresse et commit) le sont. Les 12 projets publics des Nuits de l'Info 2018 à 2026 : <a href="https://github.com/YounesAbdennadher/moth">YounesAbdennadher/moth</a>, <a href="https://github.com/ythepaut/nuit-info-2019">ythepaut/nuit-info-2019</a>, <a href="https://github.com/rigwild/nuit-info-2020">rigwild/nuit-info-2020</a>, <a href="https://github.com/flifloo/nuitdelinfo_2021">flifloo/nuitdelinfo_2021</a>, <a href="https://github.com/vanilla-extracts/API-NuitDeLinfo">vanilla-extracts/API-NuitDeLinfo</a>, <a href="https://github.com/Les-bros-en-Nympho/NDL-2023">Les-bros-en-Nympho/NDL-2023</a>, <a href="https://github.com/VoidLR/NDI-2023">VoidLR/NDI-2023</a>, <a href="https://github.com/colindmg/ocean-heartbeat">colindmg/ocean-heartbeat</a>, <a href="https://github.com/Augustin-Erceville/Nuit2Info2025">Augustin-Erceville/Nuit2Info2025</a>, <a href="https://github.com/NerionSoft/nuit-de-l-info">NerionSoft/nuit-de-l-info</a>, <a href="https://github.com/alama24246/nuit-info-2026">alama24246/nuit-info-2026</a>, <a href="https://github.com/Middl-War-s/musee-2046">Middl-War-s/musee-2046</a>.</p>
   </section>
 
   <section>
@@ -404,7 +406,7 @@ python3 eval/llm_ab/run_ab.py --reps 1          # comparaison A/B (consomme des 
     <div>
       <h2>Ce qui nous distingue de green-claude</h2>
     </div>
-    <p>green-claude, le skill de l'INR, repère les problèmes avec des expressions régulières. Il ne corrige pas et ne mesure pas. GreenSkill ajoute un scanner contextuel dont la précision et le rappel sont publiés et testés contre des pièges. Chaque correction est vérifiée par un test de sortie identique, puis mesurée. Le projet fournit aussi un jeu de données mesuré en 12 langages, qui n'existait pas pour le web et le back-end.</p>
+    <p><a href="https://github.com/Institut-du-Numerique-Responsable/green-claude">green-claude</a>, le skill de l'INR, repère les problèmes avec des expressions régulières. Il ne corrige pas et ne mesure pas. GreenSkill ajoute un scanner contextuel dont la précision et le rappel sont publiés et testés contre des pièges. Chaque correction est vérifiée par un test de sortie identique, puis mesurée. Le projet fournit aussi un jeu de données mesuré en 12 langages, qui n'existait pas pour le web et le back-end.</p>
   </section>
 
   <section class="cols" style="border-top:1px solid var(--line)">
@@ -424,7 +426,7 @@ python3 eval/llm_ab/run_ab.py --reps 1          # comparaison A/B (consomme des 
   </section>
 
   <footer>
-    GreenSkill, Nuit de l'Info 2026, défi porté par l'IUT de Villetaneuse (Université Sorbonne Paris Nord). Toutes les mesures sont reproductibles depuis le dépôt dans <code>eval/</code> et <code>bench/</code>.
+    GreenSkill, Nuit de l'Info 2026, défi porté par l'IUT de Villetaneuse (Université Sorbonne Paris Nord). Toutes les mesures sont reproductibles depuis le <a href="https://github.com/MOULINIER/greenskill">dépôt GitHub</a>, dans <code>eval/</code> et <code>bench/</code>.
   </footer>
 </div>
 </body>
