@@ -1,0 +1,16 @@
+rule = "GS102"
+language = "c"
+title = "Recherche de marques dans une archive"
+description = "Vérifier si chaque code à deux caractères apparaît dans une archive immuable."
+runnable = true
+bench_n = [3000, 48000, 90000]
+default_n = 48000
+timeout_s = 10
+build = "gcc"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.c"
+line = 23
+rule = "GS102"

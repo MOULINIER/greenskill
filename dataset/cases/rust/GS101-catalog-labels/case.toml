@@ -1,0 +1,16 @@
+rule = "GS101"
+language = "rust"
+title = "Assembler un catalogue"
+description = "Écrire une ligne par notice dans le catalogue d'une collection."
+runnable = true
+bench_n = [1000, 11000, 25000]
+default_n = 11000
+timeout_s = 10
+build = "rustc"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.rs"
+line = 8
+rule = "GS101"

@@ -16,6 +16,7 @@ DEFAULT_SKIP_DIRS = frozenset({
     "node_modules", "bin", "obj", ".git", "dist", "build", "vendor", "venv", ".venv", "env", "__pycache__",
     ".tox", ".mypy_cache", ".pytest_cache", ".idea", ".vs", ".vscode", "target", "coverage", ".next",
     ".nuxt", ".svelte-kit", ".cache", "out", ".gradle", "site-packages", "bower_components", ".terraform",
+    "CMakeFiles", "_deps",
 })
 
 EXT_LANG: dict[str, str] = {
@@ -23,6 +24,10 @@ EXT_LANG: dict[str, str] = {
     ".js": "javascript", ".mjs": "javascript", ".cjs": "javascript", ".jsx": "javascript",
     ".ts": "typescript", ".mts": "typescript", ".cts": "typescript", ".tsx": "typescript",
     ".java": "java", ".cs": "csharp", ".go": "go", ".rs": "rust", ".php": "php",
+    ".c": "c", ".h": "c",
+    ".cpp": "cpp", ".cc": "cpp", ".cxx": "cpp", ".c++": "cpp",
+    ".hpp": "cpp", ".hh": "cpp", ".hxx": "cpp", ".h++": "cpp",
+    ".ipp": "cpp", ".inl": "cpp", ".tpp": "cpp",
     ".sql": "sql", ".html": "html", ".htm": "html",
     ".css": "css", ".scss": "css", ".sass": "css", ".less": "css",
     ".vue": "html", ".svelte": "html", ".astro": "html",
@@ -39,6 +44,21 @@ CONFIG_NAMES = re.compile(r"^(\.env(\..+)?|appsettings(\.[\w-]+)?\.json|applicat
 MAX_TEXT_BYTES = 1_500_000
 MAX_LINE_LEN = 1000          # a line longer than this in a code file means minified/generated
 MINIFIED_NAME = re.compile(r"[.-]min\.(js|css)$|\.bundle\.js$|\.map$", re.I)
+_CPP_HEADER = re.compile(r"\b(?:namespace|class)\s+\w+|\btemplate\s*<|(?<!:)::(?!:)")
+_HEADER_SAMPLE_BYTES = 65536
+
+
+def _header_language(path: Path) -> str:
+    # Most headers expose their declarations near the top. Ignore markers in comments and literals.
+    from .lexer import mask
+
+    try:
+        with path.open("rb") as stream:
+            sample = stream.read(_HEADER_SAMPLE_BYTES)
+    except OSError:
+        return "c"
+    text = sample.decode("utf-8-sig", errors="replace").replace("\r\n", "\n").replace("\r", "\n")
+    return "cpp" if _CPP_HEADER.search(mask(text, "cpp")[0]) else "c"
 
 
 @dataclass
@@ -67,7 +87,7 @@ def detect_language(path: Path) -> tuple[str | None, str]:
     ext = os.path.splitext(low)[1]
     if ext in ASSET_EXTS:
         return "asset", "asset"
-    lang = EXT_LANG.get(ext)
+    lang = _header_language(path) if ext == ".h" else EXT_LANG.get(ext)
     if not lang:
         return None, ""
     if ext in (".cshtml", ".razor", ".twig"):
@@ -140,7 +160,8 @@ def discover(paths: list[str], exclude: list[str] | None = None,
             continue
         for dirpath, dirnames, filenames in os.walk(p):
             dirnames[:] = sorted(d for d in dirnames
-                                 if d not in DEFAULT_SKIP_DIRS and (not d.startswith(".") or d == ".github"))
+                                 if d not in DEFAULT_SKIP_DIRS and not d.startswith("cmake-build-")
+                                 and (not d.startswith(".") or d == ".github"))
             if exclude:
                 base = Path(dirpath)
                 kept = []

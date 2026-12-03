@@ -1,0 +1,10 @@
+rule = "GS201"
+language = "cpp"
+title = "Compter les entrées dans un fichier de scène"
+description = "Traiter un manifeste texte rangé ligne par ligne."
+runnable = false
+
+[[expected]]
+file = "bad.cpp"
+line = 7
+rule = "GS201"

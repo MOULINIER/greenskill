@@ -1,0 +1,16 @@
+rule = "GS101"
+language = "cpp"
+title = "Exporter les noms de scène"
+description = "Produire un manifeste textuel à partir des ressources présentes dans une scène."
+runnable = true
+bench_n = [1000, 10000, 24000]
+default_n = 10000
+timeout_s = 10
+build = "g++"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.cpp"
+line = 22
+rule = "GS101"

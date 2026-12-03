@@ -1,0 +1,10 @@
+rule = "GS301"
+language = "cpp"
+title = "Calibrer les caméras d'une scène"
+description = "Utiliser le facteur de calibration du niveau pour chaque caméra."
+runnable = false
+
+[[expected]]
+file = "bad.cpp"
+line = 8
+rule = "GS301"

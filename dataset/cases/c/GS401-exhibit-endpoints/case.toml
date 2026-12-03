@@ -1,0 +1,10 @@
+rule = "GS401"
+language = "c"
+title = "Récupérer les notices des expositions"
+description = "Comparer les requêtes individuelles à un endpoint par lot avec libcurl."
+runnable = false
+
+[[expected]]
+file = "bad.c"
+line = 7
+rule = "GS401"

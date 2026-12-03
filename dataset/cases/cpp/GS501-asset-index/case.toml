@@ -1,0 +1,10 @@
+rule = "GS501"
+language = "cpp"
+title = "Lire le catalogue des ressources"
+description = "Remplacer les requêtes de ressources individuelles par une seule lecture de résultats SQLite."
+runnable = false
+
+[[expected]]
+file = "bad.cpp"
+line = 8
+rule = "GS501"

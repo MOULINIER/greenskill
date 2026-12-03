@@ -6,7 +6,8 @@ import re
 
 from ..pyctx import ScopeTypes, dotted, kind_of_expr, walk_with_func
 from ..registry import FileContext, call_rule, detector
-from .common import BRACE, JS, first_ident, last_ident, receiver_before, var_kind
+from .common import BRACE, C_FAMILY, JS, depends_on, first_ident, last_ident, loop_names
+from .common import native_declaration, receiver_before, var_kind
 
 # ---------------------------------------------------------------------------------------------------------
 # Shared helpers
@@ -14,6 +15,7 @@ from .common import BRACE, JS, first_ident, last_ident, receiver_before, var_kin
 _STRINGY_NAME = re.compile(r"(?i)(?:html|csv|out(?:put)?|text|markup|sql|json|xml|str|buf(?:fer)?|line|body|content|"
                            r"message|msg|report|label|result|manifest|catalog(?:ue)?|export|page|doc|payload|query|"
                            r"row|summary|template|svg|css|items|list|log)$")
+_CPP_STRING = r"\bstd\s*::\s*(?:string|wstring|u8string|u16string|u32string)"
 
 
 def _decl_offset(ctx: FileContext, name: str, before: int) -> int:
@@ -117,9 +119,52 @@ def gs101_python(ctx: FileContext) -> None:
             ctx.report("GS101", off, conf="low")
 
 
+@detector("GS101", ("cpp",))
+def gs101_cpp(ctx: FileContext) -> None:
+    for m in re.finditer(r"(?<![\w.:>])(\w+)\s*=\s*\1\s*\+(?!\+)", ctx.masked):
+        loops = ctx.loops(m.start())
+        if not loops:
+            continue
+        decl = native_declaration(ctx, m.group(1), _CPP_STRING, m.start())
+        if decl and decl.start() < loops[0].head_start:
+            ctx.report("GS101", m.start(),
+                       message="Concaténation dans une boucle : l'opérateur + recopie le préfixe croissant à chaque tour")
+
+
 # ---------------------------------------------------------------------------------------------------------
 # GS102 - linear search inside a loop
 # ---------------------------------------------------------------------------------------------------------
+@detector("GS102", C_FAMILY)
+def gs102_native(ctx: FileContext) -> None:
+    src = ctx.masked
+    pattern = r"\b(strstr)\s*\("
+    if ctx.lang == "cpp":
+        pattern += r"|\b(std\s*::\s*(?:ranges\s*::\s*)?find)\s*\("
+    for m in re.finditer(pattern, src):
+        loops = ctx.loops(m.start())
+        if not loops:
+            continue
+        args = ctx.call_args(m.end() - 1)
+        if m.group(1):
+            operands = re.fullmatch(r"\s*(\w+)\s*,\s*(\w+)(?:\s*\[\s*\w+\s*\])?\s*", args)
+            op = "strstr()"
+        else:
+            if "ranges" in m.group(2):
+                operands = re.fullmatch(r"\s*(\w+)\s*,\s*(\w+)(?:\s*\[\s*\w+\s*\])?\s*", args)
+            else:
+                operands = re.fullmatch(r"\s*(\w+)\s*\.\s*c?begin\s*\(\s*\)\s*,\s*\1\s*\.\s*c?end\s*\(\s*\)"
+                                        r"\s*,\s*(\w+)(?:\s*\[\s*\w+\s*\])?\s*", args)
+            op = re.sub(r"\s+", "", m.group(2)) + "()"
+        if operands:
+            haystack = operands.group(1)
+            names = loop_names(ctx, loops, loops[0].end)
+            mutation = (r"\b" + re.escape(haystack) + r"\s*\.\s*"
+                        r"(?:assign|clear|emplace(?:_back)?|erase|insert|push_back|pop_back|resize|swap)\s*\(")
+            if (haystack not in names and not ctx.small_literal(haystack, m.start())
+                    and not re.search(mutation, ctx.index.body(loops[0]))):
+                ctx.report("GS102", m.start(), conf="medium" if m.group(1) else "high", op=op)
+
+
 @detector("GS102", BRACE)
 def gs102_brace(ctx: FileContext) -> None:
     src = ctx.masked
@@ -265,6 +310,19 @@ call_rule("GS103", ("csharp",), r"\bRegex\.(?:IsMatch|Match|Matches|Replace|Spli
 call_rule("GS103", ("go",), r"\bregexp\.(?:MustCompile|Compile|MustCompilePOSIX|CompilePOSIX|MatchString|Match)\s*\(",
           needles=("regexp.",))
 call_rule("GS103", ("rust",), r"\bRegex(?:Builder)?::new\s*\(", needles=("Regex",))
+
+
+@detector("GS103", ("cpp",))
+def gs103_cpp(ctx: FileContext) -> None:
+    src = ctx.masked
+    pattern = r"\b(?:(static)\s+)?(?:const\s+)?std\s*::\s*(?:w?regex)\b(?:\s+\w+\s*(?:=\s*)?)?\s*[({]"
+    for m in re.finditer(pattern, src):
+        if m.group(1) or not ctx.in_loop(m.start()):
+            continue
+        # A literal pattern identifies compilation and excludes default/copy construction.
+        args = ctx.call_args(m.end() - 1)
+        if re.match(r'\s*(?:u8|u|U|L)?"', args):
+            ctx.report("GS103", m.start())
 call_rule("GS103", ("php",), r"\bpreg_(?:match|match_all|replace|split)\s*\(\s*(?:\$\w+\s*\.|['\"][^'\"]*['\"]\s*\.)",
           conf="medium", needles=("preg_",))
 

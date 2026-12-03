@@ -1,0 +1,10 @@
+rule = "GS401"
+language = "cpp"
+title = "Charger les métadonnées des textures"
+description = "Regrouper les demandes de métadonnées sur un service HTTP interne."
+runnable = false
+
+[[expected]]
+file = "bad.cpp"
+line = 9
+rule = "GS401"

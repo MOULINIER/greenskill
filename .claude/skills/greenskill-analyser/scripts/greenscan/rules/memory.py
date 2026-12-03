@@ -7,11 +7,36 @@ import re
 
 from ..pyctx import dotted
 from ..registry import FileContext, detector
-from .common import JS
+from .common import C_FAMILY, JS
 
 # ---------------------------------------------------------------------------------------------------------
 # GS201 - whole file read into memory then split
 # ---------------------------------------------------------------------------------------------------------
+@detector("GS201", C_FAMILY)
+def gs201_native(ctx: FileContext) -> None:
+    src = ctx.masked
+    if ctx.lang == "cpp":
+        # Two stream iterators initialize a complete copy of the input.
+        for m in re.finditer(r"\bstd\s*::\s*(?:string|vector\s*<\s*char\s*>)\s+\w+\s*[({]\s*"
+                             r"std\s*::\s*istreambuf_iterator\s*<\s*char\s*>\s*[({]", src):
+            if re.match(r"\s*\w+\s*[)}]\s*,\s*(?:std\s*::\s*istreambuf_iterator\s*<\s*char\s*>\s*"
+                        r"(?:\(\s*\)|\{\s*\})|\{\s*\})", src[m.end():m.end() + 180]):
+                ctx.report("GS201", m.start(), conf="medium", op="copie complète via istreambuf_iterator")
+    else:
+        for m in re.finditer(r"\b(\w+)\s*=\s*ftell\s*\(\s*(\w+)\s*\)", src):
+            size, stream = map(re.escape, m.groups())
+            fn = ctx.index.function(m.start())
+            if fn is None or not re.search(r"\bfseek\s*\(\s*" + stream + r"\s*,\s*0L?\s*,\s*SEEK_END\s*\)",
+                                           src[fn.start:m.start()]):
+                continue
+            read = re.search(r"\bfread\s*\(\s*(\w+)\s*,\s*(?:1\s*,\s*(?:\(\s*size_t\s*\)\s*)?" + size +
+                             r"|(?:\(\s*size_t\s*\)\s*)?" + size + r"\s*,\s*1)\s*,\s*" + stream + r"\s*\)",
+                             src[m.end():fn.end])
+            if read and re.search(r"\bstrtok(?:_r)?\s*\(\s*" + re.escape(read.group(1)) + r"\s*,",
+                                  src[m.end() + read.end():fn.end]):
+                ctx.report("GS201", m.end() + read.start(), op="ftell + fread + strtok")
+
+
 @detector("GS201", JS + ("java", "csharp", "go", "rust", "php"))
 def gs201_brace(ctx: FileContext) -> None:
     src = ctx.masked
@@ -106,12 +131,14 @@ _GS202_DECL = {
     "go": r"\bvar\s+(\w+)\s+\[\][\w.*]+\s*$|\b(\w+)\s*:?=\s*(?:\[\][\w.*]+\s*\{\s*\}|make\s*\(\s*\[\][\w.*]+\s*,\s*0\s*\))",
     "rust": r"\blet\s+mut\s+(\w+)\s*(?::\s*[\w<>]+\s*)?=\s*(?:Vec::new\s*\(\s*\)|vec!\s*\[\s*\]|String::new\s*\(\s*\)|"
             r"HashMap::new\s*\(\s*\))",
+    "cpp": r"\bstd\s*::\s*vector\s*<[^;{}()]+>\s+(\w+)\s*(?:\{\s*\})?\s*;",
 }
 _GS202_ADD = {"java": r"\.\s*(?:add|put|append)\s*\(", "csharp": r"\.\s*(?:Add|Append|Enqueue|Push)\s*\(",
-              "go": r"=\s*append\s*\(", "rust": r"\.\s*(?:push|push_str|insert)\s*\("}
+              "go": r"=\s*append\s*\(", "rust": r"\.\s*(?:push|push_str|insert)\s*\(",
+              "cpp": r"\.\s*(?:push_back|emplace_back)\s*\("}
 
 
-@detector("GS202", ("java", "csharp", "go", "rust"))
+@detector("GS202", ("java", "csharp", "go", "rust", "cpp"))
 def gs202(ctx: FileContext) -> None:
     src = ctx.masked
     lang = ctx.lang
@@ -133,8 +160,19 @@ def gs202(ctx: FileContext) -> None:
         lp = loops[-1]  # outermost loop in this function
         if lp.start < m.start() or lp.infinite or not lp.iterable or lp.extra.get("filtered"):
             continue
-        if lang in ("java", "csharp", "rust") and not lp.loop_vars:
+        if lang in ("java", "csharp", "rust", "cpp") and not lp.loop_vars:
             continue
+        if lang == "cpp":
+            # Only suggest reserving for a simple range or a counted loop with a clear bound.
+            range_bound = ";" not in lp.head and re.fullmatch(r"\w+(?:\.\w+)*", lp.iterable)
+            counter_bound = re.fullmatch(r"\s*" + re.escape(lp.loop_vars[0]) + r"\s*<\s*\w+\s*", lp.iterable)
+            if len(loops) != 1 or not (range_bound or counter_bound):
+                continue
+            if fn is None or idx.function(am.start()) is not fn or re.search(
+                    r"\b" + re.escape(name) + r"\s*\.\s*(?:reserve|resize|swap)\s*\(", src[m.end():am.start()]):
+                continue
+            if re.search(r"\b(?:break|continue|return)\b", idx.body(lp)):
+                continue
         # unconditional append: no if/else/switch/continue between loop and append
         conditional = False
         for r in idx.chain(am.start()):

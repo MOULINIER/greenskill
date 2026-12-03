@@ -1,0 +1,3 @@
+language = "c"
+trap_for = ["GS301", "GS201"]
+why_ok = "Un seul fopen, puis des lectures successives bornées par la taille du tampon."

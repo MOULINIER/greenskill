@@ -7,7 +7,7 @@ import re
 
 from ..pyctx import dotted
 from ..registry import FileContext, call_rule, detector
-from .common import ALL_CODE, FILE_READ, JS, args_with_holes, depends_on, local_calls, loop_names, rx
+from .common import ALL_CODE, C_FAMILY, FILE_READ, JS, args_with_holes, depends_on, local_calls, loop_names, rx
 
 # ---------------------------------------------------------------------------------------------------------
 # GS301 - same file opened/read in every iteration (or every request)
@@ -24,7 +24,7 @@ _APPEND_OPEN = {
 _APPEND_OPEN["typescript"] = _APPEND_OPEN["javascript"]
 
 
-@detector("GS301", ALL_CODE)
+@detector("GS301", ALL_CODE + C_FAMILY)
 def gs301(ctx: FileContext) -> None:
     lang = ctx.lang
     src = ctx.masked
@@ -42,7 +42,21 @@ def gs301(ctx: FileContext) -> None:
             if ctx.line_of(off) in seen:
                 continue
             loops = ctx.loops(off)
-            args = args_with_holes(ctx, src.find("(", m.start(), m.end() + 1)) if "(" in m.group(0) else ""
+            if lang in C_FAMILY:
+                args = ctx.call_args(m.end() - 1)
+                path = args.split(",", 1)[0].strip()
+                if not re.fullmatch(r'"\s*"|\w+(?:\.\w+)*', path):
+                    continue
+                if "ofstream" in m[0] and not re.search(r"\bstd\s*::\s*ios(?:_base)?\s*::\s*app\b", args):
+                    continue
+                if "fopen" in m[0]:
+                    lits = ctx.index.literals_in(m.end(), m.end() + len(args))
+                    if not lits or not lits[-1].value.startswith(("r", "a")) or "," not in args:
+                        continue
+                if not loops:
+                    continue
+            else:
+                args = args_with_holes(ctx, src.find("(", m.start(), m.end() + 1)) if "(" in m.group(0) else ""
             if lang == "python" and m.group(0).startswith("."):
                 # path.open(...) / path.read_text(): the receiver is the path
                 recv = re.search(r"([\w.\[\]]+)\s*$", src[max(0, off - 60):off])
@@ -63,6 +77,8 @@ def gs301(ctx: FileContext) -> None:
                     seen.add(ctx.line_of(off))
                     ctx.report("GS301", off, conf="medium", op="configuration relue à chaque requête")
     # local helper that reads a file, called in a loop with loop-invariant arguments
+    if lang in C_FAMILY:
+        return
     for m, name in local_calls(ctx, "file"):
         off = m.start()
         loops = ctx.loops(off)
