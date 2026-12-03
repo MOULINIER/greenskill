@@ -8,11 +8,11 @@
 
 io · major · heuristic · n ouvertures et parsings → 1 par version
 
-**Pourquoi** — Même avec le cache de pages OS, reprendre un chemin, ouvrir, lire, décoder et parser implique des syscalls et des allocations. Une configuration lue par requête répète ce coût au débit du service.
+**Pourquoi** - Même avec le cache de pages OS, reprendre un chemin, ouvrir, lire, décoder et parser implique des syscalls et des allocations. Une configuration lue par requête répète ce coût au débit du service.
 
-**Correction** — Charger un instantané au démarrage ou hors boucle et le passer au consommateur. Prévoir un rechargement atomique par version si le fichier peut changer.
+**Correction** - Charger un instantané au démarrage ou hors boucle et le passer au consommateur. Prévoir un rechargement atomique par version si le fichier peut changer.
 
-**Quand conserver le code** — Un fichier modifié à chaque requête, des droits dépendant de l’utilisateur ou un outil CLI ponctuel peuvent rendre la relecture nécessaire.
+**Quand conserver le code** - Un fichier modifié à chaque requête, des droits dépendant de l’utilisateur ou un outil CLI ponctuel peuvent rendre la relecture nécessaire.
 
 **Cas de référence**
 
@@ -152,11 +152,11 @@ for (const row of rows) process(row, settings);
 
 io · major · static · n appels → environ n / taille du tampon
 
-**Pourquoi** — Lire ou écrire chaque octet directement multiplie les transitions noyau et les copies. Un tampon de 8 Kio peut agréger jusqu’à 8 192 appels unitaires en un seul.
+**Pourquoi** - Lire ou écrire chaque octet directement multiplie les transitions noyau et les copies. Un tampon de 8 Kio peut agréger jusqu’à 8 192 appels unitaires en un seul.
 
-**Correction** — Utiliser les flux bufferisés ou écrire un bloc complet. Vider explicitement aux frontières de protocole et vérifier les erreurs de flush ou fermeture.
+**Correction** - Utiliser les flux bufferisés ou écrire un bloc complet. Vider explicitement aux frontières de protocole et vérifier les erreurs de flush ou fermeture.
 
-**Quand conserver le code** — Un dialogue interactif ou un accusé de réception doit sortir immédiatement. Vérifier si le flux sous-jacent est déjà bufferisé et distinguer flush et durabilité.
+**Quand conserver le code** - Un dialogue interactif ou un accusé de réception doit sortir immédiatement. Vérifier si le flux sous-jacent est déjà bufferisé et distinguer flush et durabilité.
 
 **Cas de référence**
 
@@ -253,13 +253,13 @@ out.flush()?;
 
 io · major · heuristic · Blocage par opération → attente non bloquante ou déportée
 
-**Pourquoi** — Un appel synchrone monopolise le thread de la boucle ou un worker pendant une E/S. En Node, 50 ms de lecture bloquante retardent pendant 50 ms tous les callbacks de la boucle.
+**Pourquoi** - Un appel synchrone monopolise le thread de la boucle ou un worker pendant une E/S. En Node, 50 ms de lecture bloquante retardent pendant 50 ms tous les callbacks de la boucle.
 
-**Correction** — Employer une API async et propager l’annulation. Déporter une bibliothèque synchrone dans un pool borné si aucune API async n’existe. Mesurer la saturation et les latences p95.
+**Correction** - Employer une API async et propager l’annulation. Déporter une bibliothèque synchrone dans un pool borné si aucune API async n’existe. Mesurer la saturation et les latences p95.
 
-**Quand conserver le code** — La lecture d’initialisation avant le service est rarement critique. Une opération CPU coûteuse peut toujours bloquer une boucle même derrière une signature async.
+**Quand conserver le code** - La lecture d’initialisation avant le service est rarement critique. Une opération CPU coûteuse peut toujours bloquer une boucle même derrière une signature async.
 
-**Références** — 115 BP (RWEB) `RWEB_0086` · Linters `Roslyn:CA1849`
+**Références** - 115 BP (RWEB) `RWEB_0086` · Linters `Roslyn:CA1849`
 
 **Cas de référence**
 
@@ -338,13 +338,13 @@ const report = async (path: string) => readFile(path, 'utf8');
 
 io · major · heuristic · n lignes → un résumé ou un échantillon
 
-**Pourquoi** — Une ligne formatée crée des chaînes même si le niveau est filtré. Un niveau actif ajoute verrou, E/S et stockage. À 1 000 lignes/s de 200 octets, la charge brute dépasse 17 Go/jour.
+**Pourquoi** - Une ligne formatée crée des chaînes même si le niveau est filtré. Un niveau actif ajoute verrou, E/S et stockage. À 1 000 lignes/s de 200 octets, la charge brute dépasse 17 Go/jour.
 
-**Correction** — Utiliser le formatage différé ou `LoggerMessage`, garder les calculs coûteux derrière un test du niveau, puis échantillonner ou agréger les événements répétitifs.
+**Correction** - Utiliser le formatage différé ou `LoggerMessage`, garder les calculs coûteux derrière un test du niveau, puis échantillonner ou agréger les événements répétitifs.
 
-**Quand conserver le code** — Les événements d’audit, d’erreur et de sécurité peuvent exiger une ligne individuelle et fiable. Préserver les champs qui servent à corréler et expliquer les incidents.
+**Quand conserver le code** - Les événements d’audit, d’erreur et de sécurité peuvent exiger une ligne individuelle et fiable. Préserver les champs qui servent à corréler et expliquer les incidents.
 
-**Références** — creedengo `GCI111` · 115 BP (RWEB) `RWEB_0087` · Linters `Roslyn:CA1848` `Roslyn:CA1873`
+**Références** - creedengo `GCI111` · 115 BP (RWEB) `RWEB_0087` · Linters `Roslyn:CA1848` `Roslyn:CA1873`
 
 **Cas de référence**
 

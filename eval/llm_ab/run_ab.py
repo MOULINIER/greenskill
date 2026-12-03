@@ -321,7 +321,7 @@ def summarize(rows: list[dict[str, Any]], conditions: list[str]) -> dict[str, An
 
 
 def display(number: float | None, digits: int = 0, scale: float = 1) -> str:
-    return "—" if number is None else f"{number * scale:.{digits}f}"
+    return "-" if number is None else f"{number * scale:.{digits}f}"
 
 
 def markdown(data: dict[str, Any]) -> str:
@@ -452,7 +452,7 @@ def main() -> None:
                         row = future.result()
                         rows.append(row)
                         print(json.dumps(row, ensure_ascii=False), file=journal, flush=True)
-                        print(f"{pending[future].name} — {row['status']}", flush=True)
+                        print(f"{pending[future].name} - {row['status']}", flush=True)
     rows.sort(key=lambda row: (row["app"], row["condition"], row["rep"]))
     data = {
         "model": args.model, "max_turns": args.max_turns, "prompt": PROMPT,

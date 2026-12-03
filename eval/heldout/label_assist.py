@@ -62,7 +62,7 @@ def main() -> None:
         print(f"{result['unlabeled']} findings à renseigner dans {args.labels}.")
         for index, item in enumerate(samples, 1):
             if not item.get("verdict"):
-                print(f"\n[{index}] {item['repo']}/{item['file']}:{item['line']} — {item['rule']}")
+                print(f"\n[{index}] {item['repo']}/{item['file']}:{item['line']} - {item['rule']}")
                 print(item["snippet"])
 
 

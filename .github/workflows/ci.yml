@@ -1,0 +1,74 @@
+# GreenSkill : tests du scanner, validation du dataset et de la KB, seuils qualité.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tests unitaires du scanner
+        run: python -m unittest discover -s tests/scanner
+
+      - name: Validation du dataset
+        run: python tools/validate_dataset.py
+
+      - name: Vérification de la base de connaissances
+        run: python tools/build_kb.py --check
+
+      - name: Évaluation du scanner et seuils qualité
+        run: |
+          python eval/scanner_eval.py
+          python - <<'PY'
+          import json
+          import pathlib
+          import sys
+
+          data = json.loads(
+              pathlib.Path("eval/results/scanner_eval.json").read_text(encoding="utf-8")
+          )
+          overall = data.get("overall") or {}
+          traps = data.get("traps") or {}
+          problems = data.get("problems") or []
+
+          precision = overall.get("precision")
+          recall = overall.get("recall")
+          triggered = traps.get("triggered")
+
+          print(
+              f"greenscan eval: precision={precision}, recall={recall}, "
+              f"traps_triggered={triggered}/{traps.get('total')}, "
+              f"problems={len(problems)}"
+          )
+
+          errors = []
+          if precision is None or precision < 1.0:
+              errors.append(f"precision {precision} < 1.0")
+          if recall is None or recall < 0.90:
+              errors.append(f"recall {recall} < 0.90")
+          if triggered is None or triggered > 0:
+              errors.append(f"traps triggered: {triggered} > 0")
+          if problems:
+              errors.append(f"evaluation problems: {len(problems)}")
+
+          if errors:
+              for err in errors:
+                  print(f"FAIL: {err}", file=sys.stderr)
+              sys.exit(1)
+          PY

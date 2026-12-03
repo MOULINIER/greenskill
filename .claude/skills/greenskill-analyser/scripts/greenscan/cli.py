@@ -1,4 +1,4 @@
-"""Command line interface (frozen contract — docs/contracts.md §6).
+"""Command line interface (frozen contract - docs/contracts.md §6).
 
 ::
 
@@ -15,6 +15,7 @@ import argparse
 import json
 import os
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 from . import VERSION
@@ -46,7 +47,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--rules", metavar="PATTERNS", help="comma separated rule ids or globs (GS101,GS5*)")
     p.add_argument("--exclude", metavar="GLOB", action="append", default=[],
                    help="exclude paths matching GLOB (repeatable, comma separated)")
-    p.add_argument("--min-confidence", choices=("low", "medium", "high"), default="low")
+    p.add_argument("--min-confidence", choices=("low", "medium", "high"),
+                   help="minimum confidence (default: medium for brief, low for other formats and --json-out)")
     p.add_argument("--changed", nargs="?", const="HEAD", metavar="REF",
                    help="only scan files changed vs git REF (default HEAD) + untracked files")
     p.add_argument("--baseline", metavar="JSON", help="previous JSON report: only report new findings")
@@ -141,7 +143,7 @@ def main(argv: list[str] | None = None) -> int:
     opts = ScanOptions(
         rules=_split_csv(args.rules),
         exclude=_split_csv(args.exclude),
-        min_confidence=args.min_confidence,
+        min_confidence=args.min_confidence or "low",
         only_files=only_files,
     )
     result = scan(paths, opts)
@@ -162,18 +164,21 @@ def main(argv: list[str] | None = None) -> int:
             sys.stderr.write(f"greenscan: cannot write {args.json_out}: {exc}\n")
             return 2
 
-    if args.top and args.top > 0:
-        result.findings = sorted(result.findings, key=lambda f: -f.impact_score())[: args.top]
+    fmt = args.format or "text"
+    top = args.top if args.top and args.top > 0 else None
+    findings = sorted(result.findings, key=lambda f: -f.impact_score()) if top else result.findings
+    displayed = findings
+    if fmt == "brief" and args.min_confidence is None:
+        displayed = [f for f in findings if f.confidence != "low"]
 
     from . import output
-    fmt = args.format or "text"
     color = (fmt == "text" and not args.no_color and not args.output and sys.stdout.isatty()
              and os.environ.get("NO_COLOR") is None)
-    _emit(output.render(result, fmt, color=color), args.output)
+    _emit(output.render(replace(result, findings=displayed[:top]), fmt, color=color), args.output)
 
     if args.fail_on:
         threshold = SEV_RANK[args.fail_on]
-        if any(SEV_RANK.get(f.severity, 2) >= threshold for f in result.findings):
+        if any(SEV_RANK.get(f.severity, 2) >= threshold for f in findings[:top]):
             return 1
     return 0
 

@@ -25,7 +25,7 @@ repo = "alama24246__nuit-info-2026"
 file = "components/twin/TwinProvider.tsx"
 line = 69
 rule = "GS115"
-snippet = "   66         const s = DEVICE.sensors.find((x) => x.id === r.sensorId)!;\n   67         const worse = RANK[r.status] > RANK[before];\n   68         const value = r.value === null ? \"—\" : `${r.value.toFixed(s.decimals)} ${s.unit}`;\n   69 >       entries.unshift({\n   70           id: nextId++,\n   71           t: snap.t,\n   72           sensorId: s.id,"
+snippet = "   66         const s = DEVICE.sensors.find((x) => x.id === r.sensorId)!;\n   67         const worse = RANK[r.status] > RANK[before];\n   68         const value = r.value === null ? \"-\" : `${r.value.toFixed(s.decimals)} ${s.unit}`;\n   69 >       entries.unshift({\n   70           id: nextId++,\n   71           t: snap.t,\n   72           sensorId: s.id,"
 verdict = "debatable"
 comment = "Insertion en t?te, mais le lot temporaire contient au plus cinq changements."
 
@@ -196,7 +196,7 @@ repo = "alama24246__nuit-info-2026"
 file = "components/twin/useAlertSignals.ts"
 line = 69
 rule = "GS702"
-snippet = "   66         return;\n   67       }\n   68       let on = false;\n   69 >     const id = setInterval(() => {\n   70         on = !on;\n   71         document.title = on ? `🚨 ALERTE — ${base}` : base;\n   72       }, 800);"
+snippet = "   66         return;\n   67       }\n   68       let on = false;\n   69 >     const id = setInterval(() => {\n   70         on = !on;\n   71         document.title = on ? `🚨 ALERTE - ${base}` : base;\n   72       }, 800);"
 verdict = "fp"
 comment = "Le clignotement sert explicitement aux onglets masqu?s et le minuteur est nettoy?."
 
@@ -493,7 +493,7 @@ repo = "alama24246__nuit-info-2026"
 file = "components/twin/TwinProvider.tsx"
 line = 66
 rule = "GS105"
-snippet = "   63     for (const r of snap.readings) {\n   64       const before = prevStatus[r.sensorId];\n   65       if (before && before !== r.status) {\n   66 >       const s = DEVICE.sensors.find((x) => x.id === r.sensorId)!;\n   67         const worse = RANK[r.status] > RANK[before];\n   68         const value = r.value === null ? \"—\" : `${r.value.toFixed(s.decimals)} ${s.unit}`;\n   69         entries.unshift({"
+snippet = "   63     for (const r of snap.readings) {\n   64       const before = prevStatus[r.sensorId];\n   65       if (before && before !== r.status) {\n   66 >       const s = DEVICE.sensors.find((x) => x.id === r.sensorId)!;\n   67         const worse = RANK[r.status] > RANK[before];\n   68         const value = r.value === null ? \"-\" : `${r.value.toFixed(s.decimals)} ${s.unit}`;\n   69         entries.unshift({"
 verdict = "debatable"
 comment = "La recherche parcourt cinq capteurs et survient seulement au changement de statut."
 

@@ -1,57 +1,5 @@
 {
   "repos": {
-    "alama24246__nuit-info-2026": {
-      "files": 34,
-      "loc": 2832,
-      "exclude": [
-        ".git",
-        ".next",
-        ".nuxt",
-        ".svelte-kit",
-        ".venv",
-        "__pycache__",
-        "bin",
-        "bower_components",
-        "build",
-        "coverage",
-        "dist",
-        "generated",
-        "node_modules",
-        "obj",
-        "site-packages",
-        "target",
-        "third-party",
-        "third_party",
-        "vendor",
-        "vendored",
-        "venv",
-        "*.lock",
-        "*-lock.*",
-        "*.min.*",
-        "*.bundle.*",
-        "*.generated.*",
-        "*.g.cs",
-        "*.designer.cs",
-        "*.map",
-        "mavenwrapperdownloader.java"
-      ],
-      "findings": 11,
-      "findings_per_kloc": 3.884180790960452,
-      "by_rule": {
-        "GS105": 5,
-        "GS115": 1,
-        "GS610": 4,
-        "GS702": 1
-      },
-      "by_category": {
-        "cpu": 6,
-        "frontend": 4,
-        "idle": 1
-      },
-      "by_severity": {
-        "major": 11
-      }
-    },
     "Augustin-Erceville__Nuit2Info2025": {
       "files": 112,
       "loc": 11265,
@@ -112,6 +60,321 @@
       },
       "by_severity": {
         "major": 131
+      }
+    },
+    "Les-bros-en-Nympho__NDL-2023": {
+      "files": 58,
+      "loc": 2196,
+      "exclude": [
+        ".git",
+        ".next",
+        ".nuxt",
+        ".svelte-kit",
+        ".venv",
+        "__pycache__",
+        "bin",
+        "bower_components",
+        "build",
+        "coverage",
+        "dist",
+        "generated",
+        "node_modules",
+        "obj",
+        "site-packages",
+        "target",
+        "third-party",
+        "third_party",
+        "vendor",
+        "vendored",
+        "venv",
+        "*.lock",
+        "*-lock.*",
+        "*.min.*",
+        "*.bundle.*",
+        "*.generated.*",
+        "*.g.cs",
+        "*.designer.cs",
+        "*.map",
+        "mavenwrapperdownloader.java",
+        "NDL-2023.Server/Migrations/*"
+      ],
+      "findings": 7,
+      "findings_per_kloc": 3.1876138433515484,
+      "by_rule": {
+        "GS110": 1,
+        "GS203": 1,
+        "GS407": 1,
+        "GS605": 1,
+        "GS607": 2,
+        "GS612": 1
+      },
+      "by_category": {
+        "cpu": 1,
+        "frontend": 4,
+        "memory": 1,
+        "network": 1
+      },
+      "by_severity": {
+        "major": 7
+      }
+    },
+    "Middl-War-s__musee-2046": {
+      "files": 64,
+      "loc": 3907,
+      "exclude": [
+        ".git",
+        ".next",
+        ".nuxt",
+        ".svelte-kit",
+        ".venv",
+        "__pycache__",
+        "bin",
+        "bower_components",
+        "build",
+        "coverage",
+        "dist",
+        "generated",
+        "node_modules",
+        "obj",
+        "site-packages",
+        "target",
+        "third-party",
+        "third_party",
+        "vendor",
+        "vendored",
+        "venv",
+        "*.lock",
+        "*-lock.*",
+        "*.min.*",
+        "*.bundle.*",
+        "*.generated.*",
+        "*.g.cs",
+        "*.designer.cs",
+        "*.map",
+        "mavenwrapperdownloader.java"
+      ],
+      "findings": 13,
+      "findings_per_kloc": 3.3273611466598414,
+      "by_rule": {
+        "GS102": 3,
+        "GS610": 7,
+        "GS611": 3
+      },
+      "by_category": {
+        "cpu": 3,
+        "frontend": 10
+      },
+      "by_severity": {
+        "major": 13
+      }
+    },
+    "NerionSoft__nuit-de-l-info": {
+      "files": 54,
+      "loc": 6761,
+      "exclude": [
+        ".git",
+        ".next",
+        ".nuxt",
+        ".svelte-kit",
+        ".venv",
+        "__pycache__",
+        "bin",
+        "bower_components",
+        "build",
+        "coverage",
+        "dist",
+        "generated",
+        "node_modules",
+        "obj",
+        "site-packages",
+        "target",
+        "third-party",
+        "third_party",
+        "vendor",
+        "vendored",
+        "venv",
+        "*.lock",
+        "*-lock.*",
+        "*.min.*",
+        "*.bundle.*",
+        "*.generated.*",
+        "*.g.cs",
+        "*.designer.cs",
+        "*.map",
+        "mavenwrapperdownloader.java",
+        ".claude/*"
+      ],
+      "findings": 5,
+      "findings_per_kloc": 0.7395355716609969,
+      "by_rule": {
+        "GS102": 1,
+        "GS113": 1,
+        "GS607": 2,
+        "GS702": 1
+      },
+      "by_category": {
+        "cpu": 2,
+        "frontend": 2,
+        "idle": 1
+      },
+      "by_severity": {
+        "major": 5
+      }
+    },
+    "VoidLR__NDI-2023": {
+      "files": 58,
+      "loc": 1542,
+      "exclude": [
+        ".git",
+        ".next",
+        ".nuxt",
+        ".svelte-kit",
+        ".venv",
+        "__pycache__",
+        "bin",
+        "bower_components",
+        "build",
+        "coverage",
+        "dist",
+        "generated",
+        "node_modules",
+        "obj",
+        "site-packages",
+        "target",
+        "third-party",
+        "third_party",
+        "vendor",
+        "vendored",
+        "venv",
+        "*.lock",
+        "*-lock.*",
+        "*.min.*",
+        "*.bundle.*",
+        "*.generated.*",
+        "*.g.cs",
+        "*.designer.cs",
+        "*.map",
+        "mavenwrapperdownloader.java",
+        "sfapp/migrations/*"
+      ],
+      "findings": 22,
+      "findings_per_kloc": 14.267185473411155,
+      "by_rule": {
+        "GS601": 18,
+        "GS611": 2,
+        "GS612": 1,
+        "GS802": 1
+      },
+      "by_category": {
+        "frontend": 21,
+        "infra": 1
+      },
+      "by_severity": {
+        "major": 22
+      }
+    },
+    "YounesAbdennadher__moth": {
+      "files": 61,
+      "loc": 1468,
+      "exclude": [
+        ".git",
+        ".next",
+        ".nuxt",
+        ".svelte-kit",
+        ".venv",
+        "__pycache__",
+        "bin",
+        "bower_components",
+        "build",
+        "coverage",
+        "dist",
+        "generated",
+        "node_modules",
+        "obj",
+        "site-packages",
+        "target",
+        "third-party",
+        "third_party",
+        "vendor",
+        "vendored",
+        "venv",
+        "*.lock",
+        "*-lock.*",
+        "*.min.*",
+        "*.bundle.*",
+        "*.generated.*",
+        "*.g.cs",
+        "*.designer.cs",
+        "*.map",
+        "mavenwrapperdownloader.java",
+        "flutter/moth/android/*",
+        "flutter/moth/ios/*"
+      ],
+      "findings": 10,
+      "findings_per_kloc": 6.8119891008174385,
+      "by_rule": {
+        "GS601": 5,
+        "GS606": 1,
+        "GS611": 3,
+        "GS612": 1
+      },
+      "by_category": {
+        "frontend": 10
+      },
+      "by_severity": {
+        "major": 10
+      }
+    },
+    "alama24246__nuit-info-2026": {
+      "files": 34,
+      "loc": 2832,
+      "exclude": [
+        ".git",
+        ".next",
+        ".nuxt",
+        ".svelte-kit",
+        ".venv",
+        "__pycache__",
+        "bin",
+        "bower_components",
+        "build",
+        "coverage",
+        "dist",
+        "generated",
+        "node_modules",
+        "obj",
+        "site-packages",
+        "target",
+        "third-party",
+        "third_party",
+        "vendor",
+        "vendored",
+        "venv",
+        "*.lock",
+        "*-lock.*",
+        "*.min.*",
+        "*.bundle.*",
+        "*.generated.*",
+        "*.g.cs",
+        "*.designer.cs",
+        "*.map",
+        "mavenwrapperdownloader.java"
+      ],
+      "findings": 11,
+      "findings_per_kloc": 3.884180790960452,
+      "by_rule": {
+        "GS105": 5,
+        "GS115": 1,
+        "GS610": 4,
+        "GS702": 1
+      },
+      "by_category": {
+        "cpu": 6,
+        "frontend": 4,
+        "idle": 1
+      },
+      "by_severity": {
+        "major": 11
       }
     },
     "colindmg__ocean-heartbeat": {
@@ -220,168 +483,6 @@
         "major": 11
       }
     },
-    "Les-bros-en-Nympho__NDL-2023": {
-      "files": 58,
-      "loc": 2196,
-      "exclude": [
-        ".git",
-        ".next",
-        ".nuxt",
-        ".svelte-kit",
-        ".venv",
-        "__pycache__",
-        "bin",
-        "bower_components",
-        "build",
-        "coverage",
-        "dist",
-        "generated",
-        "node_modules",
-        "obj",
-        "site-packages",
-        "target",
-        "third-party",
-        "third_party",
-        "vendor",
-        "vendored",
-        "venv",
-        "*.lock",
-        "*-lock.*",
-        "*.min.*",
-        "*.bundle.*",
-        "*.generated.*",
-        "*.g.cs",
-        "*.designer.cs",
-        "*.map",
-        "mavenwrapperdownloader.java",
-        "NDL-2023.Server/Migrations/*"
-      ],
-      "findings": 8,
-      "findings_per_kloc": 3.6429872495446265,
-      "by_rule": {
-        "GS105": 1,
-        "GS110": 1,
-        "GS203": 1,
-        "GS407": 1,
-        "GS605": 1,
-        "GS607": 2,
-        "GS612": 1
-      },
-      "by_category": {
-        "cpu": 2,
-        "frontend": 4,
-        "memory": 1,
-        "network": 1
-      },
-      "by_severity": {
-        "major": 8
-      }
-    },
-    "Middl-War-s__musee-2046": {
-      "files": 64,
-      "loc": 3907,
-      "exclude": [
-        ".git",
-        ".next",
-        ".nuxt",
-        ".svelte-kit",
-        ".venv",
-        "__pycache__",
-        "bin",
-        "bower_components",
-        "build",
-        "coverage",
-        "dist",
-        "generated",
-        "node_modules",
-        "obj",
-        "site-packages",
-        "target",
-        "third-party",
-        "third_party",
-        "vendor",
-        "vendored",
-        "venv",
-        "*.lock",
-        "*-lock.*",
-        "*.min.*",
-        "*.bundle.*",
-        "*.generated.*",
-        "*.g.cs",
-        "*.designer.cs",
-        "*.map",
-        "mavenwrapperdownloader.java"
-      ],
-      "findings": 14,
-      "findings_per_kloc": 3.5833120040952138,
-      "by_rule": {
-        "GS102": 3,
-        "GS607": 1,
-        "GS610": 7,
-        "GS611": 3
-      },
-      "by_category": {
-        "cpu": 3,
-        "frontend": 11
-      },
-      "by_severity": {
-        "major": 14
-      }
-    },
-    "NerionSoft__nuit-de-l-info": {
-      "files": 54,
-      "loc": 6761,
-      "exclude": [
-        ".git",
-        ".next",
-        ".nuxt",
-        ".svelte-kit",
-        ".venv",
-        "__pycache__",
-        "bin",
-        "bower_components",
-        "build",
-        "coverage",
-        "dist",
-        "generated",
-        "node_modules",
-        "obj",
-        "site-packages",
-        "target",
-        "third-party",
-        "third_party",
-        "vendor",
-        "vendored",
-        "venv",
-        "*.lock",
-        "*-lock.*",
-        "*.min.*",
-        "*.bundle.*",
-        "*.generated.*",
-        "*.g.cs",
-        "*.designer.cs",
-        "*.map",
-        "mavenwrapperdownloader.java",
-        ".claude/*"
-      ],
-      "findings": 9,
-      "findings_per_kloc": 1.3311640289897944,
-      "by_rule": {
-        "GS102": 3,
-        "GS113": 1,
-        "GS114": 2,
-        "GS607": 2,
-        "GS702": 1
-      },
-      "by_category": {
-        "cpu": 6,
-        "frontend": 2,
-        "idle": 1
-      },
-      "by_severity": {
-        "major": 9
-      }
-    },
     "rigwild__nuit-info-2020": {
       "files": 29,
       "loc": 1312,
@@ -475,124 +576,19 @@
         "mavenwrapperdownloader.java",
         "*/ExampleHelpers.java"
       ],
-      "findings": 4,
-      "findings_per_kloc": 2.609262883235486,
+      "findings": 3,
+      "findings_per_kloc": 1.9569471624266144,
       "by_rule": {
         "GS202": 1,
         "GS203": 1,
-        "GS502": 1,
-        "GS507": 1
+        "GS502": 1
       },
       "by_category": {
-        "db": 2,
+        "db": 1,
         "memory": 2
       },
       "by_severity": {
-        "major": 4
-      }
-    },
-    "VoidLR__NDI-2023": {
-      "files": 58,
-      "loc": 1542,
-      "exclude": [
-        ".git",
-        ".next",
-        ".nuxt",
-        ".svelte-kit",
-        ".venv",
-        "__pycache__",
-        "bin",
-        "bower_components",
-        "build",
-        "coverage",
-        "dist",
-        "generated",
-        "node_modules",
-        "obj",
-        "site-packages",
-        "target",
-        "third-party",
-        "third_party",
-        "vendor",
-        "vendored",
-        "venv",
-        "*.lock",
-        "*-lock.*",
-        "*.min.*",
-        "*.bundle.*",
-        "*.generated.*",
-        "*.g.cs",
-        "*.designer.cs",
-        "*.map",
-        "mavenwrapperdownloader.java",
-        "sfapp/migrations/*"
-      ],
-      "findings": 22,
-      "findings_per_kloc": 14.267185473411155,
-      "by_rule": {
-        "GS601": 18,
-        "GS611": 2,
-        "GS612": 1,
-        "GS802": 1
-      },
-      "by_category": {
-        "frontend": 21,
-        "infra": 1
-      },
-      "by_severity": {
-        "major": 22
-      }
-    },
-    "YounesAbdennadher__moth": {
-      "files": 61,
-      "loc": 1468,
-      "exclude": [
-        ".git",
-        ".next",
-        ".nuxt",
-        ".svelte-kit",
-        ".venv",
-        "__pycache__",
-        "bin",
-        "bower_components",
-        "build",
-        "coverage",
-        "dist",
-        "generated",
-        "node_modules",
-        "obj",
-        "site-packages",
-        "target",
-        "third-party",
-        "third_party",
-        "vendor",
-        "vendored",
-        "venv",
-        "*.lock",
-        "*-lock.*",
-        "*.min.*",
-        "*.bundle.*",
-        "*.generated.*",
-        "*.g.cs",
-        "*.designer.cs",
-        "*.map",
-        "mavenwrapperdownloader.java",
-        "flutter/moth/android/*",
-        "flutter/moth/ios/*"
-      ],
-      "findings": 10,
-      "findings_per_kloc": 6.8119891008174385,
-      "by_rule": {
-        "GS601": 5,
-        "GS606": 1,
-        "GS611": 3,
-        "GS612": 1
-      },
-      "by_category": {
-        "frontend": 10
-      },
-      "by_severity": {
-        "major": 10
+        "major": 3
       }
     },
     "ythepaut__nuit-info-2019": {
@@ -686,15 +682,15 @@
     },
     {
       "rule": "GS607",
-      "count": 7
+      "count": 6
     },
     {
       "rule": "GS105",
-      "count": 6
+      "count": 5
     },
     {
-      "rule": "GS102",
-      "count": 6
+      "rule": "GS501",
+      "count": 4
     }
   ],
   "sample": {

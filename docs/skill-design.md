@@ -1,4 +1,4 @@
-# GreenSkill — conception du skill `greenskill-analyser`
+# GreenSkill - conception du skill `greenskill-analyser`
 
 Ce document explique **pourquoi** le skill est construit ainsi, quels mécanismes de Claude Code il
 utilise (vérifiés, avec sources) et comment l'installer : skill de projet, plugin, claude.ai, CI.
@@ -16,7 +16,7 @@ d'explorateur avec télémétrie, suivi de sessions de surf).
 | Choix | Raison |
 |---|---|
 | **Un seul skill**, mesure intégrée | Un utilisateur dit « réduis la consommation » : il attend détection + correction + preuve en un geste. Deux skills = deux descriptions en concurrence dans le contexte et un risque de ne déclencher que la moitié du travail. |
-| **Déterministe d'abord** (`greenscan`, stdlib, ms) | Le LLM ne relit pas tout le dépôt : il lit les ~40 zones signalées. Moins de tokens = moins d'énergie côté IA : la sobriété s'applique aussi à l'outil. Le résultat est reproductible (même entrée → mêmes findings, score A–G). |
+| **Déterministe d'abord** (`greenscan`, stdlib, ms) | Le LLM ne relit pas tout le dépôt : il lit les ~40 zones signalées. Moins de tokens = moins d'énergie côté IA : la sobriété s'applique aussi à l'outil. Le résultat est reproductible (même entrée → mêmes findings, score A-G). |
 | **Revue IA ciblée** (`references/llm-checklist.md`) | Ce que l'analyse statique ne voit pas (N+1 réparti sur plusieurs fonctions, cache/TTL absent, polling vs push, télémétrie non groupée, pagination, compression, rétention, appels IA, chargement ORM). La checklist donne des **motifs Grep** : on cherche, on ne lit pas tout. |
 | **Correction prouvée** (`references/fix-protocol.md`) | Oracle de comportement **avant** de modifier (tests > scénario > `greenbench snapshot`), une correction à la fois, retour arrière si la sortie change, re-scan `--baseline` (le finding disparaît, rien de nouveau). |
 | **Mesurer, ne pas affirmer** (`references/measure.md`) | `greenbench` compare avant/après (sorties identiques exigées), ratio à N donné, énergie et CO₂ **estimés ±50 %**. Pas de chiffre → « non mesuré ». Un « mythe » (motif optimisé par le runtime) est dit honnêtement. |
@@ -79,14 +79,18 @@ essai réel `claude -p` sur cette machine (Windows 11, Git Bash).
   portée, et ce n'est pas portable sur claude.ai.
 - `hooks` dans le frontmatter : autorisés, même format que settings ; actifs **après** l'invocation du skill
   et jusqu'à la fin de la session (testé : hook PostToolUse déclenché après un Write en mode `-p`).
-  Constats empiriques (testé) : `${CLAUDE_SKILL_DIR}` n'est **pas** substitué dans la commande d'un hook de
-  skill, et n'est pas exporté ; en revanche la variable d'environnement `CLAUDE_PLUGIN_ROOT` vaut le dossier
-  du skill. D'où la commande du hook du skill :
-  `[ -f "${CLAUDE_PLUGIN_ROOT}/scripts/run.sh" ] && sh "${CLAUDE_PLUGIN_ROOT}/scripts/run.sh" greenscan.py --hook; exit 0`
-  — dans un plugin, `CLAUDE_PLUGIN_ROOT` devrait désigner la racine du plugin (non vérifié) : le test `-f`
-  échoue alors et c'est le hook du plugin (toujours actif) qui prend le relais, sans double exécution. Même
-  dans le pire cas (double exécution), `greenscan --hook` mémorise par session les empreintes déjà
-  signalées : le second passage reste silencieux.
+  Selon le mode d'installation et la version de Claude Code, les variables exposées diffèrent :
+  `${CLAUDE_SKILL_DIR}` (dossier du skill, parfois non substitué dans les hooks de frontmatter),
+  `${CLAUDE_PROJECT_DIR}` (racine du projet en mode skill de projet) ou `${CLAUDE_PLUGIN_ROOT}` (racine du
+  plugin en mode plugin, ou dossier du skill dans certaines versions). La commande du hook de frontmatter
+  applique donc deux règles :
+  1. **garde anti-doublon plugin** : si `${CLAUDE_PLUGIN_ROOT}` est défini et contient `hooks/hooks.json`, le
+     hook du frontmatter rend la main immédiatement (`exit 0`) car `hooks/hooks.json` du plugin tourne déjà ;
+  2. **résolution portable de `run.sh`** : teste dans l'ordre `${CLAUDE_SKILL_DIR}/scripts/run.sh`,
+     `${CLAUDE_PLUGIN_ROOT}/scripts/run.sh`, `${CLAUDE_PROJECT_DIR}/.claude/skills/greenskill-analyser/scripts/run.sh`,
+     puis le chemin relatif `.claude/skills/greenskill-analyser/scripts/run.sh`.
+  En filet de sécurité supplémentaire, `greenscan --hook` mémorise par session les empreintes déjà signalées :
+  un éventuel second passage reste silencieux.
 
 **Hooks PostToolUse**
 - Entrée JSON (stdin) : `session_id`, `transcript_path`, `cwd`, `permission_mode`, `hook_event_name`,
@@ -198,7 +202,7 @@ audit sans écriture disque, déclencheurs anglais plus génériques.
 
 Limites constatées : Haiku sous-déclenche sur des prompts anglais génériques (Sonnet déclenche) ; les
 modèles lisent encore souvent les petits fichiers en entier (acceptable sous 150 lignes) ; en mode
-non interactif il faut autoriser `Skill(greenskill-analyser)` (`--allowedTools`) — en interactif,
+non interactif il faut autoriser `Skill(greenskill-analyser)` (`--allowedTools`) - en interactif,
 l'utilisateur valide simplement l'invocation.
 
 Hook garde vert vérifié à part : JSON PostToolUse simulé sur un fichier contenant une concaténation en

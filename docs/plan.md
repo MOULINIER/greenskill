@@ -1,4 +1,4 @@
-# GreenSkill — Plan d'implémentation (v1, à revoir par l'advisor)
+# GreenSkill - Plan d'implémentation (v1, à revoir par l'advisor)
 
 ## Contexte
 - Défi GreenSkill (Nuit de l'Info 2026, hub IUT Villetaneuse, sponsor Salvia Développement) : skill(s) Claude
@@ -35,7 +35,7 @@
 ## Workstreams (agents)
 | WS | Contenu | Agent | Dépend de |
 |---|---|---|---|
-| R | État de l'art (`docs/research/state-of-the-art.md`) | Opus | — (en cours) |
+| R | État de l'art (`docs/research/state-of-the-art.md`) | Opus | - (en cours) |
 | A | Scanner `greenscan` (moteur, lexers, règles statiques, formats text/json/sarif/md/html, score, baseline, changed, suppression, adapters externes) | **Opus** | contrats |
 | B | KB `kb/rules/*.toml` + `kb/libs/heavy-deps.toml` + `tools/build_kb.py` (→ references md, rules.json) | Sol high | R, contrats |
 | C1 | Micro-cas Python + SQL (sqlite) + pièges | Sol medium | contrats |
@@ -56,7 +56,7 @@ commite), décisions consignées dans `docs/decisions.md`.
 ## Séquencement
 1. (fait) contrats ; (en cours) recherche.
 2. Revue du plan par advisor Opus → v2.
-3. Lancement parallèle : A, C1–C4, D, E1–E3 ; B dès que R termine ; F dès que A a figé la CLI.
+3. Lancement parallèle : A, C1-C4, D, E1-E3 ; B dès que R termine ; F dès que A a figé la CLI.
 4. Intégration : scanner sur dataset → itérations précision/rappel (A ↔ G) ; bench sur dataset (D).
 5. A/B LLM (G) sur les 3 applis ; démonstration avant/après.
 6. Rapport + dashboard + README + packaging.

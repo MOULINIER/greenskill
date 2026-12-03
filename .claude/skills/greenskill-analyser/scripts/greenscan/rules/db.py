@@ -244,7 +244,7 @@ def _lazy_relations(ctx: FileContext, reported: set[int]) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS503 — filtering / aggregation done in the application
+# GS503 - filtering / aggregation done in the application
 # ---------------------------------------------------------------------------------------------------------
 @detector("GS503", ("python",))
 def gs503_python(ctx: FileContext) -> None:
@@ -315,7 +315,7 @@ def gs503_brace(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS505 (ORM side) — list endpoint without pagination
+# GS505 (ORM side) - list endpoint without pagination
 # ---------------------------------------------------------------------------------------------------------
 _RESPONSE = re.compile(r"response\s*\(\s*\)\s*->\s*json|JsonResponse|json_encode|\bres\.(?:json|send)\s*\(|"
                        r"\bjsonify\s*\(|\bJsonResponse\s*\(|\bResults\.(?:Ok|Json)\s*\(|\breturn\s+Ok\s*\(|"
@@ -351,7 +351,7 @@ def gs505_orm(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS507 — database connection opened per call / iteration
+# GS507 - database connection opened per call / iteration
 # ---------------------------------------------------------------------------------------------------------
 _CONNECT = {
     "python": r"\b(?:sqlite3|psycopg2?|pymysql|MySQLdb|mysql\.connector|pyodbc|cx_Oracle|duckdb)\.connect\s*\(|"
@@ -383,6 +383,11 @@ def gs507(ctx: FileContext) -> None:
         fn = ctx.index.named_function(off)
         if fn is None or _SETUP_FN.match(fn.name or ""):
             continue
+        if lang == "java":
+            cls = ctx.index.in_kind(off, {"class"})
+            assignment = ctx.masked[ctx.index.offset_of_line(ctx.line_of(off)):off]
+            if cls and fn.name == cls.name and re.search(r"\bthis\.\w+\s*=\s*$", assignment):
+                continue  # The connection is retained by the object.
         if any(r.start > off for r in ctx.index.iter_regions(("loop", "iter")) if fn.start <= r.start <= fn.end):
             continue  # the connection is opened once then reused by a loop: that is the batched form
         if ctx.in_handler(off):
@@ -403,7 +408,7 @@ def _called_in_loop(ctx: FileContext, name: str) -> bool:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS511 — EF Core read tracking / Include chains, JPA EAGER
+# GS511 - EF Core read tracking / Include chains, JPA EAGER
 # ---------------------------------------------------------------------------------------------------------
 @detector("GS511", ("csharp", "java"))
 def gs511(ctx: FileContext) -> None:

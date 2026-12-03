@@ -84,7 +84,7 @@ def project_detectors(wanted: Callable[[str], bool] | None = None) -> list[Calla
 
 
 def rule_matrix() -> dict[str, list[str]]:
-    """``{rule: [languages implemented]}`` — the evaluation only measures recall on these pairs."""
+    """``{rule: [languages implemented]}`` - the evaluation only measures recall on these pairs."""
     from . import rules as _  # noqa: F401  (import registers everything)
     return {r: sorted(_MATRIX[r]) for r in sorted(_MATRIX)}
 
@@ -121,6 +121,8 @@ class FileContext:
         return bool(self.loops(off))
 
     def _small_var_loop(self, r: Region) -> bool:
+        if self.lang == "python" and self.tree is not None:
+            return False  # The AST already tracks simple bindings and collection mutations.
         key = ("smallvar", r.start)
         if key not in self.cache:
             it = r.iterable.strip()

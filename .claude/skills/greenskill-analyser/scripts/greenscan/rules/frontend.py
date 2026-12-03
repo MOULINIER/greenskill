@@ -194,7 +194,7 @@ def _block_end(src: str, start: int) -> int:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS611 — heavy assets on disk
+# GS611 - heavy assets on disk
 # ---------------------------------------------------------------------------------------------------------
 _ASSET_LIMITS = {  # extension group → (medium, high) thresholds in bytes
     "img": (300_000, 1_000_000), "font": (150_000, 400_000), "video": (5_000_000, 20_000_000),
@@ -223,7 +223,7 @@ def gs611(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS602 — whole heavy dependency imported
+# GS602 - whole heavy dependency imported
 # ---------------------------------------------------------------------------------------------------------
 _HEAVY = {  # module → (confidence, label)
     "moment": ("high", "moment (~300 Ko avec les locales)"),
@@ -267,7 +267,7 @@ def gs602(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS604 — DOM queries / layout reads interleaved with writes inside loops
+# GS604 - DOM queries / layout reads interleaved with writes inside loops
 # ---------------------------------------------------------------------------------------------------------
 _DOM_QUERY = re.compile(r"\bdocument\s*\.\s*(querySelector(?:All)?|getElementById|getElementsBy\w+)\s*\(")
 _LAYOUT_READ = re.compile(r"\.\s*(getBoundingClientRect|getClientRects)\s*\(|\.\s*(offset(?:Width|Height|Top|Left)|"
@@ -318,7 +318,7 @@ def gs604(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS605 — useEffect without dependency array
+# GS605 - useEffect without dependency array
 # ---------------------------------------------------------------------------------------------------------
 @detector("GS605", JS)
 def gs605(ctx: FileContext) -> None:
@@ -350,7 +350,7 @@ def gs605(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS607 — high-frequency events without debounce / throttle
+# GS607 - high-frequency events without debounce / throttle
 # ---------------------------------------------------------------------------------------------------------
 _HF_EVENTS = r"input|scroll|resize|mousemove|pointermove|touchmove|wheel|keyup|keydown|keypress|drag|dragover|" \
              r"deviceorientation|devicemotion|selectionchange"
@@ -376,6 +376,7 @@ def gs607(ctx: FileContext) -> None:
         if _REGULATED.search(handler):
             continue
         body = handler
+        raw_body = handler
         hm = re.fullmatch(r"(?:this\.)?([\w$]+)", handler)
         if hm:
             name = hm.group(1)
@@ -391,8 +392,14 @@ def gs607(ctx: FileContext) -> None:
             raw_body = ctx.text[brace:_block_end(src, brace + 1)] if brace >= 0 else ""
             if _REGULATED.search(raw_body):
                 continue
-        if lit.value in ("scroll", "touchmove", "wheel") and re.search(r"passive\s*:\s*true", options) and \
-                not _HEAVY_HANDLER.search(body):
-            continue
-        conf = "high" if _HEAVY_HANDLER.search(body) else "medium"
+        heavy = bool(_HEAVY_HANDLER.search(body))
+        if not heavy:
+            if lit.value in ("scroll", "touchmove", "wheel") and re.search(r"passive\s*:\s*true", options):
+                continue
+            if lit.value in ("keydown", "keyup") and re.fullmatch(
+                r"""\{\s*if\s*\(\s*[\w$]+\.key\s*={2,3}\s*(['"])Escape\1\s*\)\s*\{[^{}]*\}\s*\}?""",
+                raw_body.strip()
+            ):
+                continue
+        conf = "high" if heavy else "medium"
         ctx.report("GS607", m.start(), conf=conf, op=lit.value)

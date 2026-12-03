@@ -119,7 +119,7 @@ Le CPU et le temps écoulé peuvent varier entre deux mesures du même code.
 |---|---:|---:|---:|---:|---:|
 | none | 100.0 % | 83.7 % | 77.4 % | 97.1 % | 96.7 % |
 | green-claude | 99.9 % | 41.8 % | 77.4 % | 96.3 % | 95.0 % |
-| greenskill-v1 | — | — | — | — | — |
+| greenskill-v1 | - | - | - | - | - |
 | greenskill-v1.1 | 99.9 % | 83.7 % | 0.0 % | 97.4 % | 96.2 % |
 
 Le CPU et le temps écoulé peuvent varier entre deux mesures du même code.

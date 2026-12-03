@@ -182,7 +182,7 @@ def _telemetry_callbacks(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS404 — new HTTP client / connection per call
+# GS404 - new HTTP client / connection per call
 # ---------------------------------------------------------------------------------------------------------
 _CLIENT_NEW = {
     "python": r"\b(?:http\.client\.)?HTTPS?Connection\s*\(|\brequests\.Session\s*\(|\bhttpx\.(?:Async)?Client\s*\(|"
@@ -238,7 +238,7 @@ def _called_in_loop(ctx: FileContext, name: str) -> bool:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS405 — high-frequency polling
+# GS405 - high-frequency polling
 # ---------------------------------------------------------------------------------------------------------
 _SLEEP = {
     "python": r"\b(?:time\.)?sleep\s*\(\s*([\d.]+)\s*\)|\basyncio\.sleep\s*\(\s*([\d.]+)\s*\)",
@@ -331,7 +331,7 @@ def polling(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS407 — no compression / cache headers
+# GS407 - no compression / cache headers
 # ---------------------------------------------------------------------------------------------------------
 @detector("GS407", JS + ("csharp", "python"))
 def gs407(ctx: FileContext) -> None:

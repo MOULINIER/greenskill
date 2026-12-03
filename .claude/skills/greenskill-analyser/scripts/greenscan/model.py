@@ -55,7 +55,7 @@ class Finding:
     fingerprint: str = ""
 
     def compute_fingerprint(self) -> str:
-        """``sha1(rule|file|snippet-without-whitespace)`` — no line number, stable across edits."""
+        """``sha1(rule|file|snippet-without-whitespace)`` - no line number, stable across edits."""
         raw = f"{self.rule}|{self.file}|{_WS.sub('', self.snippet)}"
         self.fingerprint = hashlib.sha1(raw.encode("utf-8", "replace")).hexdigest()
         return self.fingerprint

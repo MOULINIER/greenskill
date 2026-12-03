@@ -26,7 +26,7 @@ Mémoire peak_commit_mb en Mio. Le drapeau mythe provient du manifeste.
 | csharp/GS108-sensor-voltage-parse | 3000 | 4.671 | 0.0553 | 84.46× | 2.045× | 0.05906 | OK | non |
 | csharp/GS108-sensor-voltage-parse | 35000 | 52.79 | 0.4564 | 115.7× | 2.302× | 0.5904 | OK | non |
 | csharp/GS108-sensor-voltage-parse | 120000 | 140.9 | 1.359 | 103.7× | 2.165× | 1.464 | OK | non |
-| csharp/GS109-boxed-session-durations | 100000 | — | — | — | — | — | erreur | non |
+| csharp/GS109-boxed-session-durations | 100000 | - | - | - | - | - | erreur | non |
 | csharp/GS109-boxed-session-durations | 1000000 | 66.78 | 2.312 | 28.89× | 3.348× | 0.4847 | OK | non |
 | csharp/GS109-boxed-session-durations | 3000000 | 219.3 | 7.703 | 28.47× | 1.662× | 2.118 | OK | non |
 | csharp/GS110-receipt-json-options | 4000 | 5.525 | 2.388 | 2.314× | 1.368× | 0.01553 | OK | non |
@@ -44,16 +44,16 @@ Mémoire peak_commit_mb en Mio. Le drapeau mythe provient du manifeste.
 | csharp/GS401-batch-surf-spots | 8 | 124.9 | 15.52 | 8.046× | 1.884× | 0.3455 | OK | non |
 | csharp/GS401-batch-surf-spots | 40 | 623.3 | 31.49 | 19.8× | 2.005× | 0.8534 | OK | non |
 | csharp/GS401-batch-surf-spots | 56 | 872.2 | 46.83 | 18.62× | 1.776× | 1.077 | OK | non |
-| csharp/GS404-reuse-http-client | 8 | — | — | — | — | — | erreur | oui |
+| csharp/GS404-reuse-http-client | 8 | - | - | - | - | - | erreur | oui |
 | csharp/GS404-reuse-http-client | 40 | 621.5 | 622.9 | 0.9978× | 1.481× | 1.181 | OK | oui |
 | csharp/GS404-reuse-http-client | 44 | 681.5 | 683.8 | 0.9967× | 1.464× | 1.08 | OK | oui |
 | csharp/GS501-lease-receipt-join | 300 | 1.075 | 0.2605 | 4.126× | 1.468× | 0.01503 | OK | non |
 | csharp/GS501-lease-receipt-join | 3500 | 10.25 | 2.584 | 3.968× | 2.094× | 0.08944 | OK | non |
 | csharp/GS501-lease-receipt-join | 10000 | 31.04 | 7.91 | 3.924× | 1.957× | 0.2368 | OK | non |
-| csharp/GS504-batch-receipt-inserts | 15 | — | — | — | — | — | erreur | non |
+| csharp/GS504-batch-receipt-inserts | 15 | - | - | - | - | - | erreur | non |
 | csharp/GS504-batch-receipt-inserts | 45 | 246.9 | 14.81 | 16.67× | 1.151× | 0.843 | OK | non |
 | csharp/GS504-batch-receipt-inserts | 90 | 515.9 | 14.76 | 34.96× | 1.121× | 1.733 | OK | non |
-| csharp/GS511-filter-outstanding-receipts | 4000 | — | — | — | — | — | erreur | non |
+| csharp/GS511-filter-outstanding-receipts | 4000 | - | - | - | - | - | erreur | non |
 | csharp/GS511-filter-outstanding-receipts | 45000 | 48.5 | 7.771 | 6.241× | 1.398× | 0.54 | OK | non |
 | csharp/GS511-filter-outstanding-receipts | 90000 | 84.71 | 14.53 | 5.831× | 1.454× | 0.813 | OK | non |
 | csharp/GS511-lease-receipt-navigation | 100 | 12.1 | 1.754 | 6.899× | 1.147× | 0.07602 | OK | non |
@@ -65,7 +65,7 @@ Mémoire peak_commit_mb en Mio. Le drapeau mythe provient du manifeste.
 
 ## Erreurs
 
-- csharp/GS109-boxed-session-durations (N=100000) — bad run 1: timed out after 10 s
-- csharp/GS404-reuse-http-client (N=8) — bad run 1: timed out after 10 s
-- csharp/GS504-batch-receipt-inserts (N=15) — bad run 1: timed out after 10 s
-- csharp/GS511-filter-outstanding-receipts (N=4000) — bad run 1: timed out after 10 s
+- csharp/GS109-boxed-session-durations (N=100000) - bad run 1: timed out after 10 s
+- csharp/GS404-reuse-http-client (N=8) - bad run 1: timed out after 10 s
+- csharp/GS504-batch-receipt-inserts (N=15) - bad run 1: timed out after 10 s
+- csharp/GS511-filter-outstanding-receipts (N=4000) - bad run 1: timed out after 10 s

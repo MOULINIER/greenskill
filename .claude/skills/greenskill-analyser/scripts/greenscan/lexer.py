@@ -2,10 +2,10 @@
 
 Two products:
 
-1. :func:`mask` — the source with comments blanked and string/template/regex literal *contents* blanked
+1. :func:`mask` - the source with comments blanked and string/template/regex literal *contents* blanked
    (delimiters kept, newlines kept → offsets/lines unchanged). Literal contents stay available in a side
    table (:class:`Literal`) for SQL-in-string detection, event names, URLs…
-2. :class:`CodeIndex` — a tree of :class:`Region` (brace blocks + selected call-argument parentheses)
+2. :class:`CodeIndex` - a tree of :class:`Region` (brace blocks + selected call-argument parentheses)
    classified as loop / iteration callback / function / lambda / handler / timer / effect / listener…,
    with a query API: *is this offset in a loop? which one? depth? enclosing function? handler? async?*
 

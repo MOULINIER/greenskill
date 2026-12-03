@@ -1,4 +1,4 @@
-# Mesurer au lieu d'affirmer — `greenbench.py`
+# Mesurer au lieu d'affirmer - `greenbench.py`
 
 `$GS` = dossier `scripts/` du skill. Toutes les commandes passent par `sh "$GS/run.sh" greenbench.py …`
 (ou `py -3 "$GS/greenbench.py" …` sous PowerShell sans `sh`).
@@ -8,7 +8,7 @@
 | Situation | Mode | Commande |
 |---|---|---|
 | Fonction Python pure (synchrone) | `py` (in-process, alloc. via tracemalloc) | `greenbench.py py --before before_mod:fn --after pkg.mod:fn --args-json '[10000]'` |
-| Tout autre langage, script, CLI, scénario d'appli | `cmd` (processus enfants alternés, CPU + pic mémoire) | `greenbench.py cmd --before "<cmd avant>" --after "<cmd après>" --runs 7` |
+| Tout autre langage, script, CLI, scénario d'appli | `cmd` (processus enfants alternés, CPU + pic mémoire : pic commit sous Windows, pic RSS sous Linux/macOS) | `greenbench.py cmd --before "<cmd avant>" --after "<cmd après>" --runs 7` |
 | Oracle de non-régression | `snapshot` puis `verify` (SHA-256 du stdout exact) | voir `fix-protocol.md` |
 
 Les deux modes comparent aussi les sorties (stdout ou valeur de retour) : `Results/Stdout OK` est
@@ -23,7 +23,7 @@ Les deux versions doivent coexister le temps de la mesure, **hors du code source
   projet dans `PYTHONPATH` pour importer la version corrigée.
 - `cmd` : un petit pilote par version (`.greenskill/bench/drive_before.*`, `drive_after.*`) qui exécute
   le code concerné **en boucle sur une taille N réaliste** et imprime un résultat déterministe.
-  Sinon le démarrage du processus (≈ 50–300 ms) noie le gain : le ratio CPU tombe vers 1× et peut
+  Sinon le démarrage du processus (≈ 50-300 ms) noie le gain : le ratio CPU tombe vers 1× et peut
   même s'inverser. Viser ≥ 100 ms de travail utile par exécution.
 - Réseau / BDD : compter plutôt que chronométrer (nombre de requêtes SQL, d'appels HTTP, octets
   transférés) avec l'instrumentation existante de l'appli ou un compteur dans le pilote ; c'est la

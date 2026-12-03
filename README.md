@@ -1,6 +1,6 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# GreenSkill — `/greenskill-analyser`
+# GreenSkill - `/greenskill-analyser`
 
 **Défi GreenSkill, Nuit de l'Info 2026 (hub IUT de Villetaneuse / USPN).** Un skill Claude qui détecte,
 corrige **et mesure** le code qui surconsomme CPU, mémoire, E/S, réseau ou base de données, dans 12 langages.
@@ -20,7 +20,7 @@ Il se déclenche sur « réduis la consommation de … », « éco-conception »
 | Scanner `greenscan` sur le dataset (170 défauts attendus, 12 langages) | **précision 100 %, rappel 91,2 %, F1 95,4 %** |
 | Pièges à faux positifs (code qui *ressemble* à un défaut mais n'en est pas un) | **0 / 45 déclenchés** |
 | Validation externe : fichiers pièges de l'INR (`skill-nr`), jamais vus | **8/11 défauts « ressources » détectés, 0 faux positif**, en 111 ms ([détail](eval/results/external_skillnr.md)) |
-| Corpus réel jamais vu : 12 dépôts Nuit de l'Info 2018-2026 (37 300 LOC, 278 findings) | précision stricte **54 %** (IC95 38-69 %), motif réel présent **72 %** sur 60 findings étiquetés ([détail](eval/results/heldout_precision.md)) |
+| Corpus réel jamais vu : 12 dépôts Nuit de l'Info 2018-2026 (37 300 LOC, 278 findings) | v1.0, mesure à l'aveugle : précision stricte **54 %** (IC95 38-69 %), motif réel présent **72 %** sur 60 findings étiquetés. v1.1 : **62,5 %** (20 VP, 12 FP, 271 findings) sur les mêmes étiquettes, mais ces étiquettes ont guidé les corrections : ce n'est plus une mesure à l'aveugle ([détail](eval/results/heldout_precision.md)) |
 | Défauts semés dans les 3 applis « sujet national » | 18/20 statiques trouvés par le scanner, le reste relève de la revue LLM guidée |
 | A/B Claude Sonnet, 22 essais mesurés, 3 applis | Musée : **68 % des défauts corrigés avec GreenSkill vs 39 % sans skill et 32 % avec green-claude, 0 régression** (1/2 pour chacune des deux autres). Sur l'ensemble : parité avec Sonnet seul ([détail](#ab-honnête--claude-avec-et-sans-skill)) |
 
@@ -55,7 +55,8 @@ Valeurs à la plus grande taille mesurée. Campagne complète et propre, 5 exéc
 [JavaScript](bench/results/micro_javascript.md), [TypeScript](bench/results/micro_typescript.md),
 [Java](bench/results/micro_java.md), [Go](bench/results/micro_go.md), [C#](bench/results/micro_csharp.md). Énergie et CO2 estimés via un
 modèle sourcé (21,7 / 213 / 473 gCO2e/kWh pour la France, l'UE et le monde, RTE et Ember), à ±50 % :
-[`docs/energy-model.md`](docs/energy-model.md).
+[`docs/energy-model.md`](docs/energy-model.md). Métrique mémoire (`bench/process_metrics.py`) : pic commit
+(`peak_commit_mb`, Job Object) sous Windows, pic RSS (`peak_rss_mb`, `getrusage`) sous Linux et macOS.
 
 **Mythes démontés et documentés** (le skill ne les « corrige » pas) : `+=` sur les chaînes en V8 et en PHP,
 lecture en streaming plus lente que la lecture complète (CPython et Node), `structuredClone` plus lent que la
@@ -97,40 +98,47 @@ Ce que nous en retenons, sans enjoliver :
 | [`docs/research/state-of-the-art.md`](docs/research/state-of-the-art.md) | État de l'art : green-claude et skill-nr (INR), CNaught, DR. GREENS, creedengo, RGESN, 115 bonnes pratiques, linters, outils de mesure, datasets académiques |
 | [`kb/`](kb/README.md) | Base de connaissances : 61 règles, 315 paires d'exemples, chacune mappée sur creedengo, RGESN 2024, les 115 bonnes pratiques et les linters existants (Ruff, ESLint, Roslyn CA18xx…) |
 | [`dataset/`](dataset) | 117 paires bad/good (dont 80 exécutables avec test différentiel), 45 pièges, 3 applis complètes avec 42 défauts semés + vérité terrain + solution |
-| [`bench/`](bench) | Harnais multi-runtime (Python, Node, Java, .NET, Go), CPU et mémoire par Job Object Windows, modèle énergie/CO2 |
+| [`bench/`](bench) | Harnais multi-runtime (Python, Node, Java, .NET, Go), CPU et mémoire (pic commit via Job Object sous Windows, pic RSS via `getrusage` sous Linux/macOS), modèle énergie/CO2 |
 | [`eval/`](eval) | Précision/rappel du scanner, corpus réel tenu à l'écart, A/B headless sans skill / green-claude / GreenSkill |
 | `hooks/`, `.claude-plugin/`, `.github/workflows/` | Hook « garde vert » (scan après chaque édition), packaging plugin, CI avec rapport SARIF |
 
 ## Le scanner `greenscan`
 
-Python 3.11+, **bibliothèque standard uniquement**, 12 langages (Python, JS, TS, Java, C#, Go, PHP, SQL, HTML,
+Python 3.10+, **bibliothèque standard uniquement**, 12 langages (Python, JS, TS, Java, C#, Go, PHP, SQL, HTML,
 CSS, Dockerfile, assets), lexer qui ignore commentaires et chaînes, analyse de portée (boucles, types
 inférés) et niveaux de confiance.
 
 ```sh
-py .claude/skills/greenskill-analyser/scripts/greenscan.py src/                 # rapport texte + score A-F
-py .claude/skills/greenskill-analyser/scripts/greenscan.py --format brief src/  # une ligne par finding, pour le LLM
-py .claude/skills/greenskill-analyser/scripts/greenscan.py --format sarif -o gs.sarif .   # GitHub code scanning
-py .claude/skills/greenskill-analyser/scripts/greenscan.py --changed main       # revue de PR : seulement le nouveau
-py .claude/skills/greenskill-analyser/scripts/greenscan.py --explain GS101      # fiche règle
+# Via le lanceur multiplateforme (Linux, macOS, Git Bash Windows) :
+sh .claude/skills/greenskill-analyser/scripts/run.sh greenscan.py src/                 # rapport texte + score A-G
+sh .claude/skills/greenskill-analyser/scripts/run.sh greenscan.py --format brief src/  # une ligne par finding, pour le LLM
+sh .claude/skills/greenskill-analyser/scripts/run.sh greenscan.py --format sarif -o gs.sarif .   # GitHub code scanning
+sh .claude/skills/greenskill-analyser/scripts/run.sh greenscan.py --changed main       # revue de PR : seulement le nouveau
+sh .claude/skills/greenskill-analyser/scripts/run.sh greenscan.py --explain GS101      # fiche règle
 ```
+
+Il est aussi possible d'appeler directement `python3 .claude/skills/greenskill-analyser/scripts/greenscan.py ...`
+(ou `py -3` sous Windows PowerShell).
 
 ## Installation
 
 - **Claude Code (ce dépôt)** : le skill est déjà dans `.claude/skills/`, il suffit d'ouvrir le projet.
 - **Claude Code (autre projet)** : `/plugin marketplace add <chemin-ou-url-du-dépôt>` puis `/plugin install greenskill`.
-- **claude.ai** : `py tools/package_skill.py` produit `dist/greenskill-analyser.zip` (261 Ko) à téléverser dans
-  *Paramètres → Capacités → Skills*.
+- **claude.ai** : `python3 tools/package_skill.py` (`py -3` sous Windows) produit `dist/greenskill-analyser.zip`
+  (261 Ko) à téléverser dans *Paramètres → Capacités → Skills*.
 
 ## Reproduire
 
+Les scripts du dépôt (`tools/`, `eval/`, `bench/`) requièrent **Python 3.11+** (`tomllib`, bibliothèque standard
+uniquement). Sous Windows PowerShell, remplacer `python3` par `py -3`.
+
 ```sh
-py tools/validate_dataset.py                       # 165 éléments, 0 erreur
-py -m unittest discover -s tests/scanner           # tests du scanner
-py eval/scanner_eval.py                            # précision / rappel → eval/results/scanner_eval.md
-py bench/run.py --runs 5                           # micro-cas → bench/results/latest.md
-py bench/apps.py                                   # scénarios des 3 applis
-py eval/llm_ab/run_ab.py --reps 1 --model sonnet   # A/B (consomme des tokens)
+python3 tools/validate_dataset.py                       # 165 éléments, 0 erreur
+python3 -m unittest discover -s tests/scanner           # tests du scanner
+python3 eval/scanner_eval.py                            # précision / rappel -> eval/results/scanner_eval.md
+python3 bench/run.py --runs 5                           # micro-cas -> bench/results/latest.md
+python3 bench/apps.py                                   # scénarios des 3 applis
+python3 eval/llm_ab/run_ab.py --reps 1 --model sonnet   # A/B (consomme des tokens)
 ```
 
 ## Positionnement

@@ -1,5 +1,13 @@
 # Précision sur du code réel (corpus tenu à l'écart)
 
+Avec greenscan 1.1.0, les 12 dépôts produisent 271 findings (278 avec la version 1.0.0).
+En rejouant les 60 étiquettes d'origine par dépôt, fichier, ligne et règle, 55 findings restent.
+La précision stricte passe de **54,1 % (20 VP, 17 FP)** à **62,5 % (20 VP, 12 FP)**.
+Les 23 findings discutables restent présents. Les étiquettes ont guidé les corrections, et les findings
+hors de cet échantillon n'ont pas fait l'objet d'une nouvelle revue.
+
+## Échantillon initial avec greenscan 1.0.0
+
 12 dépôts publics Nuit de l'Info 2018-2026 (37 300 LOC, jamais utilisés pour construire le scanner).
 Échantillon stratifié de 60 findings (au plus 5 par règle, graine 20261203), étiqueté par un agent
 indépendant (GPT-6.2 Sol) avec consigne de sévérité : verdicts dans [`eval/heldout/labels.toml`](../heldout/labels.toml).

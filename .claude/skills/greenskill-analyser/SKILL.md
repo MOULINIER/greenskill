@@ -8,11 +8,11 @@ hooks:
     - matcher: "Edit|Write|MultiEdit"
       hooks:
         - type: command
-          command: '[ -f "${CLAUDE_PLUGIN_ROOT}/scripts/run.sh" ] && sh "${CLAUDE_PLUGIN_ROOT}/scripts/run.sh" greenscan.py --hook; exit 0'
+          command: 'if [ -n "${CLAUDE_PLUGIN_ROOT}" ] && [ -f "${CLAUDE_PLUGIN_ROOT}/hooks/hooks.json" ]; then exit 0; fi; r=""; if [ -n "${CLAUDE_SKILL_DIR}" ] && [ -f "${CLAUDE_SKILL_DIR}/scripts/run.sh" ]; then r="${CLAUDE_SKILL_DIR}/scripts/run.sh"; elif [ -n "${CLAUDE_PLUGIN_ROOT}" ] && [ -f "${CLAUDE_PLUGIN_ROOT}/scripts/run.sh" ]; then r="${CLAUDE_PLUGIN_ROOT}/scripts/run.sh"; elif [ -n "${CLAUDE_PROJECT_DIR}" ] && [ -f "${CLAUDE_PROJECT_DIR}/.claude/skills/greenskill-analyser/scripts/run.sh" ]; then r="${CLAUDE_PROJECT_DIR}/.claude/skills/greenskill-analyser/scripts/run.sh"; elif [ -f ".claude/skills/greenskill-analyser/scripts/run.sh" ]; then r=".claude/skills/greenskill-analyser/scripts/run.sh"; fi; [ -n "$r" ] && sh "$r" greenscan.py --hook; exit 0'
           timeout: 10
 ---
 
-# GreenSkill — réduire la consommation du code, preuves à l'appui
+# GreenSkill - réduire la consommation du code, preuves à l'appui
 
 Principe : **déterministe d'abord, LLM ensuite, mesure toujours**. Le scanner trouve les motifs en
 millisecondes ; tu ne lis que les zones signalées (la sobriété en tokens fait partie de l'éco-conception) ;
@@ -23,7 +23,7 @@ Demande de l'utilisateur : $ARGUMENTS
 `SKILL` = `${CLAUDE_SKILL_DIR}` (sur claude.ai : le dossier où tu as lu ce fichier).
 Dans les fichiers `references/`, `$GS` désigne `SKILL/scripts` : écris toujours le chemin complet dans
 les commandes (chaque appel Bash repart d'un shell neuf). Le shell est déjà à la racine du projet : pas de
-`cd … &&`, pas de `mkdir`/`cp` enchaînés — une opération par appel (moins de demandes d'autorisation).
+`cd … &&`, pas de `mkdir`/`cp` enchaînés - une opération par appel (moins de demandes d'autorisation).
 
 ## 0. Portée et mode
 
@@ -45,9 +45,9 @@ sh "${CLAUDE_SKILL_DIR}/scripts/run.sh" greenscan.py <PORTÉE> --format json -o 
 - Mode *audit seul* : n'écris rien sur disque, lance seulement la seconde commande (`--format brief`).
 - `<PORTÉE>` = chemins (défaut `.`), ou `--changed [REF]`. Ajoute `--exclude` pour les dossiers
   générés / vendored / tests de charge s'ils polluent.
-- Pas de `sh` (PowerShell) : `py -3 "${CLAUDE_SKILL_DIR}/scripts/greenscan.py" …` ; sinon `python3`, puis `python`.
+- Pas de `sh` (PowerShell) : `py -3 "${CLAUDE_SKILL_DIR}/scripts/greenscan.py" …` ; sinon `python3`, puis `python` (Python 3.10+).
 - Fiche d'une règle (pourquoi, correction, quand ne pas corriger) : `greenscan.py --explain GS501`
-  — préfère-la à la lecture d'un fichier entier de règles.
+  - préfère-la à la lecture d'un fichier entier de règles.
 - Scanner en échec ou langage non couvert : le dire, et continuer avec l'étape 3 seule.
 
 ## 2. Lire seulement ce qui est signalé
@@ -91,7 +91,7 @@ Charge `references/fix-protocol.md` et suis-le strictement :
 1. oracle de comportement **avant** de modifier (tests existants > scénario de l'appli >
    `greenbench.py snapshot` d'un pilote de caractérisation) ;
 2. une correction minimale à la fois, en suivant `references/languages/<langage>.md` et la fiche de la
-   règle (`greenscan.py --explain GSxxx`, sinon son lien dans `references/rules-index.md`) — ne charge que
+   règle (`greenscan.py --explain GSxxx`, sinon son lien dans `references/rules-index.md`) - ne charge que
    le langage concerné (`html-css.md` pour HTML/CSS) ;
 3. re-vérifie l'oracle : sortie différente → annule la correction ;
 4. re-scanne : `greenscan.py <PORTÉE> --baseline .greenskill/baseline.json --format brief` → le finding a
@@ -110,7 +110,7 @@ après et compte requêtes SQL / appels HTTP / octets (c'est rapide et c'est la 
 ## 7. Rapporter
 
 Score après : `greenscan.py <PORTÉE> --format json -o .greenskill/after.json` (champ `score` :
-grade A–G et valeur), puis rapport selon `references/report-template.md` : tableau (problème, règle,
+grade A-G et valeur), puis rapport selon `references/report-template.md` : tableau (problème, règle,
 fichier:ligne, correction, gain mesuré ou « non mesuré »), score avant → après, recommandations non
 appliquées, ce qui a été volontairement laissé et pourquoi. En français, concis.
 

@@ -1,6 +1,6 @@
-# GreenSkill — revue éco-conception des pull requests.
+# GreenSkill - revue éco-conception des pull requests.
 # 1. greenscan sur les fichiers modifiés de la PR -> SARIF -> GitHub code scanning (annotations dans la PR)
-# 2. score éco-conception (grade A–G) de la base vs de la PR -> commentaire unique mis à jour à chaque push
+# 2. score éco-conception (grade A-G) de la base vs de la PR -> commentaire unique mis à jour à chaque push
 # Ne bloque pas la PR par défaut (mettre GREENSKILL_FAIL_ON: major pour bloquer).
 name: GreenSkill
 
@@ -81,14 +81,14 @@ jobs:
           delta = ""
           if isinstance(bs.get("value"), (int, float)) and isinstance(hs.get("value"), (int, float)):
               d = hs["value"] - bs["value"]
-              delta = f" — {'🟢' if d > 0 else '🔴' if d < 0 else '⚪'} {d:+.1f}"
+              delta = f" - {'🟢' if d > 0 else '🔴' if d < 0 else '⚪'} {d:+.1f}"
           base_fp = {f.get("fingerprint") for f in base.get("findings", [])}
           head_fp = {f.get("fingerprint") for f in head.get("findings", [])}
           new_md = tmp / "new.md"
           new = new_md.read_text(encoding="utf-8").strip() if new_md.exists() else ""
           body = [
               "<!-- greenskill-report -->",
-              "## 🌱 GreenSkill — éco-conception",
+              "## 🌱 GreenSkill - éco-conception",
               f"Score : {fmt(bs)} → {fmt(hs)}{delta}",
               f"Findings : {len(head_fp - base_fp)} nouveau(x), {len(base_fp - head_fp)} corrigé(s).",
               "",

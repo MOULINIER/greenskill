@@ -296,7 +296,7 @@ def classify_decl(type_text: str, init: str) -> str | None:
 def var_kind(ctx: FileContext, name: str, before: int) -> str | None:
     """Kind of variable ``name`` from its closest declaration before offset ``before`` (masked text).
 
-    String literal contents are masked, so ``= "abc"`` shows as ``= "   "`` — still a string."""
+    String literal contents are masked, so ``= "abc"`` shows as ``= "   "`` - still a string."""
     key = ("vk", name, ctx.index.named_function(before).start if ctx.index.named_function(before) else -1)
     if key in ctx.cache:
         return ctx.cache[key]

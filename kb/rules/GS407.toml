@@ -5,7 +5,7 @@ category = "network"
 severity = "major"
 detection = "heuristic"
 languages = ["csharp","java","javascript","php","python","typescript"]
-complexity = "Octets texte souvent réduits de 60–80 % selon le corpus"
+complexity = "Octets texte souvent réduits de 60-80 % selon le corpus"
 impact = { cpu = 2, memory = 0, io = 2, network = 3 }
 why = "Les réponses textuelles répètent des motifs compressibles. Sans cache, chaque visite retransfère le corps et réveille le serveur. Un cache frais sert localement et un 304 évite le corps mais garde l’aller-retour."
 fix = "Négocier gzip ou Brotli, ajouter `Vary: Accept-Encoding` et mesurer le coût CPU. Donner un cache long aux assets à nom versionné et des validateurs ou un TTL adapté aux GET stables."

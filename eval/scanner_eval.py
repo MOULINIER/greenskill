@@ -250,8 +250,10 @@ class Evaluation:
                 **totals, "coverage": ratio(totals["detected"], totals["total"]),
                 "recall": ratio(totals["detected_implemented"], totals["implemented"]),
             }
-        seconds = self.stats["duration_ms"] / 1000
-        wall_seconds = self.stats["elapsed_ms"] / 1000
+        implemented = (
+            {rule: sorted(langs) for rule, langs in sorted(self.matrix.items())}
+            if self.matrix is not None else None
+        )
         return {
             "overall": metrics(total),
             "by_rule": {key: metrics(value) for key, value in sorted(rules.items())},
@@ -260,21 +262,39 @@ class Evaluation:
                 {"rule": key[0], "language": key[1], **metrics(value)}
                 for key, value in sorted(self.counts.items())
             ],
-            "implemented": self.matrix,
+            "implemented": implemented,
             "llm_only_coverage": coverage_rows(self.coverage),
             "unknown_coverage": coverage_rows(self.unclassified),
             "traps": {"total": 0, "triggered": 0, "targeted_findings": 0,
                       "other_findings": 0, **self.traps,
                       "false_positive_rate": ratio(self.traps["triggered"], self.traps["total"])},
-            "other_findings": {key: dict(value) for key, value in self.other.items()},
-            "apps": {"overall": app_total, "by_app": self.apps},
-            "timing": {"scans": 0, "cases": 0, "files": 0, "loc": 0, "duration_ms": 0,
-                       "elapsed_ms": 0, **self.stats,
-                       "files_per_s": ratio(self.stats["files"], seconds),
-                       "loc_per_s": ratio(self.stats["loc"], seconds),
-                       "files_per_s_wall": ratio(self.stats["files"], wall_seconds),
-                       "loc_per_s_wall": ratio(self.stats["loc"], wall_seconds)},
+            "other_findings": {
+                key: dict(sorted(value.items())) for key, value in sorted(self.other.items())
+            },
+            "apps": {"overall": app_total, "by_app": dict(sorted(self.apps.items()))},
+            "stats": {
+                "scans": int(self.stats["scans"]),
+                "cases": int(self.stats["cases"]),
+                "files": int(self.stats["files"]),
+                "loc": int(self.stats["loc"]),
+            },
             "issues": self.issues, "problems": self.problems,
+        }
+
+    def throughput(self) -> dict[str, Any]:
+        seconds = self.stats["duration_ms"] / 1000
+        wall_seconds = self.stats["elapsed_ms"] / 1000
+        return {
+            "scans": int(self.stats["scans"]),
+            "cases": int(self.stats["cases"]),
+            "files": int(self.stats["files"]),
+            "loc": int(self.stats["loc"]),
+            "duration_ms": self.stats["duration_ms"],
+            "elapsed_ms": self.stats["elapsed_ms"],
+            "files_per_s": ratio(self.stats["files"], seconds),
+            "loc_per_s": ratio(self.stats["loc"], seconds),
+            "files_per_s_wall": ratio(self.stats["files"], wall_seconds),
+            "loc_per_s_wall": ratio(self.stats["loc"], wall_seconds),
         }
 
 
@@ -319,16 +339,18 @@ def summary(data: dict[str, Any]) -> str:
             lines += ["", f"## {title}", "", "| Règle | Langage | Attentes |", "|---|---|---:|"]
             lines += [f"| {row['rule']} | {row['language']} | {row['expected']} |"
                       for row in data[key]]
-    timing = data["timing"]
-    lines += ["", "## Débit", "", "| Mesure | Fichiers/s | LOC/s |", "|---|---:|---:|"]
-    for name, suffix in (("Scanner", ""), ("Processus complet", "_wall")):
-        files = timing["files_per_s" + suffix]
-        loc = timing["loc_per_s" + suffix]
-        lines.append(f"| {name} | {format(files, '.1f') if files is not None else '—'} | "
-                     f"{format(loc, '.1f') if loc is not None else '—'} |")
+    stats = data["stats"]
+    lines += [
+        "", "## Volume", "",
+        "| Analyses | Cas | Fichiers | LOC |",
+        "|---:|---:|---:|---:|",
+        f"| {stats['scans']} | {stats['cases']} | {stats['files']} | {stats['loc']} |",
+        "",
+        "Le débit local (dépendant de la machine) est écrit dans `throughput.local.json` (non suivi par Git).",
+    ]
     if data["problems"]:
         lines += ["", "## Cibles indisponibles ou en échec", ""]
-        lines += [f"- {p['target']} — {p['error']}" for p in data["problems"]]
+        lines += [f"- {p['target']} : {p['error']}" for p in data["problems"]]
     return "\n".join(lines) + "\n"
 
 
@@ -351,11 +373,14 @@ def main() -> None:
     parser.add_argument("--scanner", type=Path, default=SCANNER)
     parser.add_argument("--output", type=Path, default=EVAL / "results")
     args = parser.parse_args()
-    data = Evaluation(args.dataset.resolve(), args.scanner.resolve()).run()
+    evaluation = Evaluation(args.dataset.resolve(), args.scanner.resolve())
+    data = evaluation.run()
+    throughput = evaluation.throughput()
     write_json(args.output / "scanner_eval.json", data)
+    write_json(args.output / "throughput.local.json", throughput)
     (args.output / "scanner_eval.md").write_text(summary(data), encoding="utf-8")
     (args.output / "scanner_errors.md").write_text(errors_report(data["issues"]), encoding="utf-8")
-    print(f"{args.output} — {data['timing'].get('scans', 0)} analyses, "
+    print(f"{args.output} : {data['stats'].get('scans', 0)} analyses, "
           f"{len(data['problems'])} cibles indisponibles ou en échec.")
 
 

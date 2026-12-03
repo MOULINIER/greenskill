@@ -101,6 +101,21 @@ class Cli(unittest.TestCase):
             src.write_text(FIXTURES[0][1], encoding="utf-8")
             self.assertEqual(self.run_cli(str(src), "--fail-on", "major", "--format", "brief").returncode, 1)
 
+    def test_brief_omits_low_confidence_from_display(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            src = Path(d) / "processor.py"
+            src.write_text("for event in events:\n    print(event)\n", encoding="utf-8")
+            full = Path(d) / "full.json"
+            out = self.run_cli(str(src), "--format", "brief", "--json-out", str(full))
+            self.assertEqual(out.returncode, 0)
+            self.assertNotIn("GS304", out.stdout)
+            self.assertIn("0 finding(s)", out.stdout)
+            self.assertEqual(json.loads(full.read_text(encoding="utf-8"))["findings"][0]["confidence"], "low")
+            self.assertIn("GS304", self.run_cli(str(src), "--format", "brief", "--min-confidence", "low").stdout)
+            self.assertIn("GS304", self.run_cli(str(src), "--format", "json").stdout)
+            self.assertIn("GS304", self.run_cli(str(src), "--format", "sarif").stdout)
+            self.assertEqual(self.run_cli(str(src), "--format", "brief", "--fail-on", "major").returncode, 1)
+
     def test_hook_reports_only_new(self) -> None:
         with tempfile.TemporaryDirectory() as d:
             src = Path(d) / "a.py"

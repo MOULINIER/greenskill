@@ -1,6 +1,6 @@
 # Corpus d’évaluation indépendant de GreenSkill
 
-Ce corpus réunit **12 projets publics**, issus de **9 éditions de la Nuit de l’Info (2018–2026)**, pour **41 939 lignes de code**. Il est destiné à mesurer la précision de GreenSkill après annotation manuelle. Figer les règles du scanner avant de lancer l’évaluation évite de les adapter aux résultats de ce corpus.
+Ce corpus réunit **12 projets publics**, issus de **9 éditions de la Nuit de l’Info (2018-2026)**, pour **41 939 lignes de code**. Il est destiné à mesurer la précision de GreenSkill après annotation manuelle. Figer les règles du scanner avant de lancer l’évaluation évite de les adapter aux résultats de ce corpus.
 
 ## Sélection
 

@@ -70,7 +70,7 @@ def require_keys(value: object, required: set[str], context: str,
             details.append(f"clés manquantes {', '.join(sorted(missing))}")
         if unexpected:
             details.append(f"clés inattendues {', '.join(sorted(unexpected))}")
-        raise ValueError(f"{context} — {', '.join(details)}")
+        raise ValueError(f"{context} - {', '.join(details)}")
 
 
 def require_text(value: object, context: str) -> None:
@@ -89,10 +89,10 @@ def catalogue_ids() -> set[str]:
     path = ROOT / "docs/contracts.md"
     content = path.read_text(encoding="utf-8")
     section = re.search(r"^## 1\. .*?(?=^## 2\.)", content, re.MULTILINE | re.DOTALL)
-    require(section is not None, "docs/contracts.md — section 1 introuvable")
+    require(section is not None, "docs/contracts.md - section 1 introuvable")
     rules = re.findall(r"^\|\s*(GS[1-9]\d{2})\s*\|", section[0], re.MULTILINE)
-    require(bool(rules), "docs/contracts.md — aucune règle dans le tableau de la section 1")
-    require(len(rules) == len(set(rules)), "docs/contracts.md — identifiants en double")
+    require(bool(rules), "docs/contracts.md - aucune règle dans le tableau de la section 1")
+    require(len(rules) == len(set(rules)), "docs/contracts.md - identifiants en double")
     return set(rules)
 
 
@@ -130,7 +130,7 @@ def validate_rule(path: Path, data: dict) -> None:
     for url in data["refs"]["other"]:
         parsed = urlsplit(url)
         require(parsed.scheme in {"http", "https"} and bool(parsed.netloc),
-                f"refs.other — URL HTTP(S) attendue, reçu {url!r}")
+                f"refs.other - URL HTTP(S) attendue, reçu {url!r}")
 
     measured = data["measured"]
     require(isinstance(measured, str), "measured doit être une chaîne")
@@ -197,17 +197,17 @@ def load_kb() -> tuple[list[dict], int, list[str]]:
             validate_rule(path, data)
             rules.append(data)
         except (ValueError, OSError) as exc:
-            errors.append(f"{path.as_posix()} — {exc}")
+            errors.append(f"{path.as_posix()} - {exc}")
     try:
         if missing := catalogue_ids() - {path.stem for path in sources}:
-            errors.append(f"Règles du contrat manquantes — {', '.join(sorted(missing))}")
+            errors.append(f"Règles du contrat manquantes - {', '.join(sorted(missing))}")
     except (ValueError, OSError) as exc:
         errors.append(str(exc))
     dependency_count = 0
     try:
         dependency_count = validate_dependencies()
     except (ValueError, OSError) as exc:
-        errors.append(f"kb/libs/heavy-deps.toml — {exc}")
+        errors.append(f"kb/libs/heavy-deps.toml - {exc}")
     return rules, dependency_count, errors
 
 
@@ -231,7 +231,7 @@ def load_measurements(cases: dict[str, list[str]]) -> dict[str, list[tuple[int, 
         return {}
     if isinstance(records, dict):
         records = [records]
-    require(isinstance(records, list), f"{BENCH_RESULTS} — liste de résultats attendue")
+    require(isinstance(records, list), f"{BENCH_RESULTS} - liste de résultats attendue")
     known_cases = {case: rule_id for rule_id, paths in cases.items() for case in paths}
     results = defaultdict(set)
     for record in records:
@@ -312,10 +312,10 @@ def case_lines(paths: list[str], measurements: dict, source: Path) -> list[str]:
             value = f"{ratio:.3g}".replace(".", ",")
             annotation = " (cas mythe)" if myth else ""
             details.append(f"N={size} {value}×{annotation}")
-        suffix = " — " + " · ".join(details) if details else ""
+        suffix = " - " + " · ".join(details) if details else ""
         lines.append(f"- [{label}]({link}){suffix}")
         for note in sorted({note for _, _, _, note in samples if note}):
-            lines.append(f"  - Note du harnais — {escape(note)}")
+            lines.append(f"  - Note du harnais - {escape(note)}")
     if any(measurements.get(path) for path in paths):
         link = relative_link(source, BENCH_RESULTS.as_posix())
         lines += ["", "Ratio mesuré du temps médian du noyau avant/après, sur paires à checksum égal. "
@@ -328,9 +328,9 @@ def rule_section(rule: dict, paths: list[str], measurements: dict, source: Path,
     lines = [
         f"{heading} {rule['id']}", "", f"**{rule['title']}**", "",
         f"{rule['category']} · {rule['severity']} · {rule['detection']} · {rule['complexity']}", "",
-        f"**Pourquoi** — {rule['why']}", "",
-        f"**Correction** — {rule['fix']}", "",
-        f"**Quand conserver le code** — {rule['when_not_to_fix']}", "",
+        f"**Pourquoi** - {rule['why']}", "",
+        f"**Correction** - {rule['fix']}", "",
+        f"**Quand conserver le code** - {rule['when_not_to_fix']}", "",
     ]
     references = []
     for key, label in REF_LABELS.items():
@@ -341,7 +341,7 @@ def rule_section(rule: dict, paths: list[str], measurements: dict, source: Path,
             ]
             references.append(f"{label} {' '.join(formatted)}")
     if references:
-        lines += ["**Références** — " + " · ".join(references), ""]
+        lines += ["**Références** - " + " · ".join(references), ""]
     lines += case_lines(paths, measurements, source)
     for example in examples_for(rule):
         lines += example_blocks(example)
@@ -428,7 +428,7 @@ def scanner_document(rules: list[dict]) -> str:
         previous = {"schema": 1, "rules": {}}
     require_keys(previous, {"schema", "rules"}, SCANNER.as_posix())
     require(type(previous["schema"]) is int and previous["schema"] == 1
-            and isinstance(previous["rules"], dict), "rules.json — schéma 1 attendu")
+            and isinstance(previous["rules"], dict), "rules.json - schéma 1 attendu")
     merged = dict(previous["rules"])
     for rule in rules:
         metadata = {key: rule[key] for key in SCANNER_KEYS}
@@ -436,7 +436,7 @@ def scanner_document(rules: list[dict]) -> str:
         metadata["refs"] = {key: sorted(rule["refs"][key]) for key in SCANNER_REFS}
         merged[rule["id"]] = metadata
     for rule_id, data in merged.items():
-        require(RULE_ID.fullmatch(rule_id) is not None, f"rules.json — id invalide {rule_id!r}")
+        require(RULE_ID.fullmatch(rule_id) is not None, f"rules.json - id invalide {rule_id!r}")
         require_keys(data, set(SCANNER_KEYS), f"rules.json {rule_id}")
         validate_metadata(rule_id, data, SCANNER_REFS)
     return json.dumps({"schema": 1, "rules": merged}, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
@@ -457,9 +457,9 @@ def documents(rules: list[dict], cases: dict, measurements: dict, dependency_cou
             rule_id = rule["id"]
             lines += rule_section(rule, cases[rule_id], measurements, path)
             # L’entrée CLI --explain charge directement ce fichier.
-            single = [f"# {rule_id} — {rule['title']}", "", AUTOGENERATED, "",
-                      f"**Pourquoi** — {rule['why']}", "",
-                      f"**Quand conserver le code** — {rule['when_not_to_fix']}", "",
+            single = [f"# {rule_id} - {rule['title']}", "", AUTOGENERATED, "",
+                      f"**Pourquoi** - {rule['why']}", "",
+                      f"**Quand conserver le code** - {rule['when_not_to_fix']}", "",
                       f"[Exemples dans la fiche de catégorie]({category}.md#{rule_id.lower()})", ""]
             single_path = path.with_name(f"{rule_id}.md")
             single += case_lines(cases[rule_id], measurements, single_path)
@@ -490,10 +490,10 @@ def write_if_changed(path: Path, content: str) -> None:
 
 def print_stats(rules: list[dict], dependency_count: int) -> None:
     examples = count_examples(rules)
-    print(f"Validation réussie — {len(rules)} règles, {sum(examples.values())} paires, "
+    print(f"Validation réussie - {len(rules)} règles, {sum(examples.values())} paires, "
           f"{dependency_count} dépendances, 0 erreur.")
-    print("Exemples — " + ", ".join(f"{key} {count}" for key, count in sorted(examples.items())))
-    print("Couverture — " + ", ".join(f"{REF_LABELS[key]} {count}/{len(rules)}"
+    print("Exemples - " + ", ".join(f"{key} {count}" for key, count in sorted(examples.items())))
+    print("Couverture - " + ", ".join(f"{REF_LABELS[key]} {count}/{len(rules)}"
                                      for key, count in count_mappings(rules).items()))
 
 
@@ -514,9 +514,9 @@ def main() -> int:
             for path, content in sorted(outputs.items()):
                 write_if_changed(path, content)
         except (ValueError, OSError) as exc:
-            print(f"Génération interrompue — {exc}", file=sys.stderr)
+            print(f"Génération interrompue - {exc}", file=sys.stderr)
             return 1
-        print(f"Génération — {len(outputs)} fichiers, {sum(map(len, cases.values()))} cas liés, "
+        print(f"Génération - {len(outputs)} fichiers, {sum(map(len, cases.values()))} cas liés, "
               f"{sum(map(len, measurements.values()))} mesures appariées.")
     return 0
 

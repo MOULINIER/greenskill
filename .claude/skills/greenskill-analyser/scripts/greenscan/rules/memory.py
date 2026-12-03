@@ -10,7 +10,7 @@ from ..registry import FileContext, detector
 from .common import JS
 
 # ---------------------------------------------------------------------------------------------------------
-# GS201 — whole file read into memory then split
+# GS201 - whole file read into memory then split
 # ---------------------------------------------------------------------------------------------------------
 @detector("GS201", JS + ("java", "csharp", "go", "rust", "php"))
 def gs201_brace(ctx: FileContext) -> None:
@@ -98,7 +98,7 @@ def gs201_python(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS202 — growable collection without initial capacity although the size is known
+# GS202 - growable collection without initial capacity although the size is known
 # ---------------------------------------------------------------------------------------------------------
 _GS202_DECL = {
     "java": r"\b(\w+)\s*=\s*new\s+(?:ArrayList|HashMap|HashSet|StringBuilder|ArrayDeque|LinkedHashMap)\s*<[^>]*>?\s*\(\s*\)",
@@ -151,7 +151,7 @@ def gs202(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS203 — useless materialisation
+# GS203 - useless materialisation
 # ---------------------------------------------------------------------------------------------------------
 @detector("GS203", ("python",))
 def gs203_python(ctx: FileContext) -> None:
@@ -223,7 +223,7 @@ def gs203_brace(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS204 — unbounded growth (module-level cache without eviction, listeners never removed)
+# GS204 - unbounded growth (module-level cache without eviction, listeners never removed)
 # ---------------------------------------------------------------------------------------------------------
 _CACHEY = re.compile(r"(?i)cache|memo|seen|history|events?$|buffer|store|sessions|samples|readings|requests|visits|"
                      r"registry|log$|logs$|pending|queue")
