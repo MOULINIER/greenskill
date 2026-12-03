@@ -1,4 +1,4 @@
-<title>GreenSkill Results</title>
+<title>Résultats de GreenSkill</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -36,15 +36,30 @@ section { display: grid; gap: 20px; padding-block: 40px; border-top: 1px solid v
 a { color: var(--accent); }
 
 /* Hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-bottom: 40px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; align-items: center; padding-bottom: 40px; }
 .hero p.lead { font-size: 1.2rem; margin-top: 16px; }
 .cmd { display: inline-block; margin-top: 20px; padding: 8px 14px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font: 600 0.95rem var(--mono); }
-.energy { display: grid; gap: 6px; }
+.ee { margin: 0; display: grid; gap: 5px; }
+.ee-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 5.6rem); gap: 6px; align-items: center; }
+.ee-head { font: 600 0.78rem var(--mono); color: var(--muted); text-align: center; }
+.ee .band { height: 34px; font-size: 1.15rem; }
+.slot { display: flex; gap: 3px; justify-content: center; }
+.tag { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 8px 0 16px; font: 800 1rem var(--display);
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%); }
+.tag small { font: 600 0.7rem var(--mono); }
+.tag.before { background: var(--bar-bg); color: var(--muted); }
+.tag.after { background: var(--ink); color: var(--bg); }
+.ee-key { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+.ee-key .tag { height: 22px; font: 600 0.72rem var(--mono); }
 .band { display: flex; align-items: center; height: 30px; color: #fff; font: 800 1rem var(--display); padding-left: 12px;
   clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 50%, calc(100% - 15px) 100%, 0 100%); }
 .band span { font: 400 0.75rem var(--mono); margin-left: 10px; opacity: 0.95; }
 .band.dark-text { color: #1a1a1a; }
-.energy .note { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+
+.big { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.big div { display: grid; gap: 6px; align-content: start; }
+.big .n { font: 800 clamp(2.6rem, 6vw, 4.4rem)/0.95 var(--display); letter-spacing: -0.03em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.big p { font-size: 0.95rem; }
 
 /* KPI strip */
 .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
@@ -104,7 +119,11 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
 
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; }
-  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ee-row { grid-template-columns: minmax(0, 1fr) repeat(3, 4.4rem); gap: 4px; }
+  .tag { padding: 0 6px 0 13px; font-size: 0.9rem; } .tag small { display: none; }
+  .ee .band span { display: none; }
+  .ee-head { font-size: 0.62rem; }
+  .kpis, .big { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .apps { grid-template-columns: 1fr; }
   .pipe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cols { grid-template-columns: 1fr; }
@@ -115,77 +134,90 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
 <div class="wrap">
   <header class="hero">
     <div>
-      <div class="label">Nuit de l'Info 2026 · défi GreenSkill · éco-conception</div>
-      <h1 style="margin-top:14px">GreenSkill</h1>
-      <p class="lead">Un skill Claude qui détecte, corrige <em>et mesure</em> le code qui surconsomme CPU, mémoire, E/S, réseau ou base de données, dans 12 langages.</p>
-      <p class="muted" style="margin-top:10px">Déterministe d'abord, LLM ensuite, mesure toujours.</p>
+      <h1>GreenSkill</h1>
+      <p class="lead">Une extension pour l'assistant de code Claude qui détecte, corrige <em>et mesure</em> le code qui surconsomme le processeur, la mémoire, le disque, le réseau ou la base de données, dans 12 langages.</p>
+      <p class="muted" style="margin-top:10px">Un scanner déterministe repère d'abord les zones coûteuses. Claude les corrige ensuite sans modifier le résultat du programme, puis mesure le gain. On le lance en demandant de réduire la consommation ou avec cette commande.</p>
       <span class="cmd">/greenskill-analyser</span>
     </div>
-    <div class="energy" aria-label="Échelle de score du scanner, de A à G">
-      <div class="band" style="background:var(--a);width:46%">A</div>
-      <div class="band" style="background:var(--b);width:54%">B</div>
-      <div class="band dark-text" style="background:var(--c);width:62%">C</div>
-      <div class="band dark-text" style="background:var(--d);width:70%">D</div>
-      <div class="band dark-text" style="background:var(--e);width:78%">E</div>
-      <div class="band" style="background:var(--f);width:86%">F</div>
-      <div class="band" style="background:var(--g);width:94%">G <span>SurfTrack avant : 11,7/100</span></div>
-      <p class="note">Le scanner note chaque projet de A à G selon la dette énergétique par kLOC. SurfTrack passe de G (11,7) à E (43,1) après un passage du skill.</p>
-    </div>
+    <figure class="ee" aria-label="Note du scanner greenscan de A à G sur les 3 applications du banc d'essai, avant et après correction de référence">
+      <div class="ee-row ee-head"><div></div><div>Musée</div><div>Explorateur</div><div>SurfTrack</div></div>
+      <div class="ee-row"><div class="band" style="background:var(--a);width:46%">A<span>90–100</span></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
+      <div class="ee-row"><div class="band" style="background:var(--b);width:54%">B<span>75–89</span></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
+      <div class="ee-row"><div class="band dark-text" style="background:var(--c);width:62%">C<span>60–74</span></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
+      <div class="ee-row"><div class="band dark-text" style="background:var(--d);width:70%">D<span>45–59</span></div><div class="slot"><span class="tag after" title="Musée 2046 après correction, 50,2 sur 100">D <small>50,2</small></span></div><div class="slot"></div><div class="slot"></div></div>
+      <div class="ee-row"><div class="band dark-text" style="background:var(--e);width:78%">E<span>30–44</span></div><div class="slot"></div><div class="slot"><span class="tag after" title="Explorateur Namib 121 après correction, 37,0 sur 100">E <small>37,0</small></span></div><div class="slot"><span class="tag after" title="SurfTrack après correction, 42,9 sur 100">E <small>42,9</small></span></div></div>
+      <div class="ee-row"><div class="band" style="background:var(--f);width:86%">F<span>15–29</span></div><div class="slot"><span class="tag before" title="Musée 2046 avant correction, 17,8 sur 100">F <small>17,8</small></span></div><div class="slot"></div><div class="slot"></div></div>
+      <div class="ee-row"><div class="band" style="background:var(--g);width:94%">G<span>0–14</span></div><div class="slot"></div><div class="slot"><span class="tag before" title="Explorateur Namib 121 avant correction, 12,2 sur 100">G <small>12,2</small></span></div><div class="slot"><span class="tag before" title="SurfTrack avant correction, 11,7 sur 100">G <small>11,7</small></span></div></div>
+      <figcaption class="ee-key"><span class="tag before">avant</span><span class="tag after">après</span>Note sur 100 calculée par greenscan selon la dette par millier de lignes de code. Ce banc d'essai compare 3 applications où nous avons volontairement semé 14 défauts réalistes chacune (avant) à leur solution de référence (après).</figcaption>
+    </figure>
   </header>
 
+  <section class="big-sec">
+    <h2>Testé sur du code que nous n'avons pas écrit</h2>
+    <div class="big">
+      <div><span class="n">20</span><p>vrais problèmes de consommation trouvés sur 60 alertes vérifiées dans 12 projets réels d'anciennes Nuits de l'Info jamais vus, comme une requête SQL par annonce pour retrouver son auteur (nuit-info-2019)</p></div>
+      <div><span class="n">8/11</span><p>défauts de consommation repérés dans les fichiers de test publiés par l'INR (Institut du Numérique Responsable), écrits par d'autres et jamais vus, sans aucune fausse alerte</p></div>
+      <div><span class="n">0/45</span><p>pièges déclenchés sur 45 extraits qui ressemblent à un gaspillage sans en être un</p></div>
+      <div><span class="n">×1,7</span><p>défauts corrigés par Claude avec GreenSkill sur la plus grosse application (Musée), par rapport à Claude seul (68 % contre 39 %), sans casser l'application</p></div>
+    </div>
+    <p class="muted" style="font-size:0.9rem">Sur du code réel, la moitié des alertes du scanner demande du contexte. Claude relit donc chaque zone signalée avant de corriger.</p>
+  </section>
+
   <section>
-    <div class="label">Le scanner greenscan, stdlib Python seule</div>
+    <div>
+      <h2>Quelle confiance accorder au scanner</h2>
+      <p class="muted" style="margin-top:8px">Avant que Claude ne lise le code, l'outil greenscan l'analyse en Python sans dépendance externe. Ces quatre indicateurs mesurent sa fiabilité sur notre jeu de test, sur un test externe de l'INR et sur de vrais projets jamais vus.</p>
+    </div>
     <div class="kpis">
-      <div class="kpi"><div class="v">100 %</div><h3>Précision</h3><p>sur 170 défauts attendus du dataset, rappel 91,2 %, F1 95,4 %</p></div>
-      <div class="kpi"><div class="v">0<small> / 45</small></div><h3>Pièges déclenchés</h3><p>code qui ressemble à un défaut sans en être un</p></div>
-      <div class="kpi"><div class="v">8<small> / 11</small></div><h3>Validation externe</h3><p>défauts « ressources » des fichiers pièges de l'INR (skill-nr), 0 faux positif, 111 ms</p></div>
-      <div class="kpi"><div class="v">54 %<small> · 72 %</small></div><h3>Code réel jamais vu</h3><p>précision stricte · motif réel présent, sur 60 findings de 12 dépôts Nuit de l'Info</p></div>
+      <div class="kpi"><div class="v">100 %</div><h3>Précision sur le jeu de test</h3><p>Sur les 170 défauts attendus de notre jeu de test, le scanner en trouve 155 (91,2 % de rappel) sans aucune fausse alerte. Le score combiné F1 atteint 95,4 %.</p></div>
+      <div class="kpi"><div class="v">0<small> / 45</small></div><h3>Pièges déclenchés</h3><p>Le scanner a analysé 45 bouts de code qui ressemblent à un défaut mais n'en sont pas un. Il n'a déclenché aucune fausse alerte.</p></div>
+      <div class="kpi"><div class="v">8<small> / 11</small></div><h3>Validation externe</h3><p>Sur les fichiers pièges externes de l'Institut du Numérique Responsable (skill-nr), le scanner repère 8 des 11 défauts « ressources ». Il termine en 111 ms sans aucune fausse alerte.</p></div>
+      <div class="kpi"><div class="v">54 %<small> / 72 %</small></div><h3>Code réel jamais vu</h3><p>Sur 60 alertes vérifiées dans 12 vrais projets d'anciennes Nuits de l'Info, 20 sont de vrais défauts à corriger, 23 un motif réel à faible impact et 17 des fausses alertes. Cela fait 54 % de vraies alertes en compte strict (20 sur 37 cas tranchés). Dans 72 % des cas (43 sur 60), le motif signalé est bien présent.</p></div>
     </div>
   </section>
 
   <section>
     <div>
-      <div class="label">Avant / après sur les 3 applis du sujet national</div>
-      <h2 style="margin-top:8px">Même sortie, checksum vérifié, beaucoup moins de ressources</h2>
+      <h2>Un banc d'essai de 3 applications pour mesurer le gain maximal</h2>
+      <p class="muted" style="margin-top:8px">Nous avons volontairement semé 14 défauts réalistes dans chacune des 3 applications du sujet national pour savoir exactement ce qu'il y a à trouver. Les barres montrent le gain maximal atteignable par la solution de référence, à empreinte de sortie (checksum) identique. La section suivante mesure quelle part de ce gain l'agent récupère.</p>
     </div>
     <div class="apps">
       <article class="app">
-        <div><h3>Musée 2046</h3><div class="stack">Node · Express · SQLite</div></div>
+        <div><h3>Musée 2046</h3><div class="stack">Node, Express, SQLite</div></div>
         <div class="metric"><div class="row"><span>Requêtes SQL</span><b>31 852 → 852</b></div>
           <div class="pair"><div class="bar"><i class="before" style="width:100%"></i></div><div class="bar"><i class="after" style="width:2.7%"></i></div></div></div>
-        <div class="metric"><div class="row"><span>Octets transmis</span><b>129 Mo → 6,6 Mo</b></div>
+        <div class="metric"><div class="row"><span>Données transmises</span><b>129 Mo → 6,6 Mo</b></div>
           <div class="pair"><div class="bar"><i class="before" style="width:100%"></i></div><div class="bar"><i class="after" style="width:5.1%"></i></div></div></div>
         <div class="metric"><div class="row"><span>Appels au guide IA</span><b>250 → 8</b></div>
           <div class="pair"><div class="bar"><i class="before" style="width:100%"></i></div><div class="bar"><i class="after" style="width:3.2%"></i></div></div></div>
       </article>
       <article class="app">
-        <div><h3>Explorateur Namib 121</h3><div class="stack">Python · http.server · SQLite</div></div>
+        <div><h3>Explorateur Namib 121</h3><div class="stack">Python, http.server, SQLite</div></div>
         <div class="metric"><div class="row"><span>Requêtes SQL</span><b>1 041 → 54</b></div>
           <div class="pair"><div class="bar"><i class="before" style="width:100%"></i></div><div class="bar"><i class="after" style="width:5.2%"></i></div></div></div>
         <div class="metric"><div class="row"><span>Appels HTTP sortants</span><b>1 000 → 13</b></div>
           <div class="pair"><div class="bar"><i class="before" style="width:100%"></i></div><div class="bar"><i class="after" style="width:1.3%"></i></div></div></div>
-        <div class="metric"><div class="row"><span>CPU serveur</span><b>5,6 s → 0,17 s</b></div>
+        <div class="metric"><div class="row"><span>Temps processeur serveur</span><b>5,6 s → 0,17 s</b></div>
           <div class="pair"><div class="bar"><i class="before" style="width:100%"></i></div><div class="bar"><i class="after" style="width:3%"></i></div></div></div>
       </article>
       <article class="app">
-        <div><h3>SurfTrack</h3><div class="stack">C# · ASP.NET · EF Core</div></div>
+        <div><h3>SurfTrack</h3><div class="stack">C#, ASP.NET, EF Core</div></div>
         <div class="metric"><div class="row"><span>Requêtes SQL</span><b>32 997 → 408</b></div>
           <div class="pair"><div class="bar"><i class="before" style="width:100%"></i></div><div class="bar"><i class="after" style="width:1.2%"></i></div></div></div>
-        <div class="metric"><div class="row"><span>CPU serveur</span><b>39,5 s → 1,7 s</b></div>
+        <div class="metric"><div class="row"><span>Temps processeur serveur</span><b>39,5 s → 1,7 s</b></div>
           <div class="pair"><div class="bar"><i class="before" style="width:100%"></i></div><div class="bar"><i class="after" style="width:4.3%"></i></div></div></div>
         <div class="metric"><div class="row"><span>Pic mémoire</span><b>180 → 97 Mo</b></div>
           <div class="pair"><div class="bar"><i class="before" style="width:100%"></i></div><div class="bar"><i class="after" style="width:53.9%"></i></div></div></div>
       </article>
     </div>
-    <p class="muted" style="font-size:0.9rem">Barre orange : version livrée avec 14 défauts semés. Barre verte : solution de référence. Chaque appli est instrumentée et rejouée par un scénario déterministe.</p>
+    <p class="muted" style="font-size:0.9rem">La barre orange représente l'application du banc d'essai avec ses 14 défauts semés. La barre verte représente la solution de référence, mesurée sur un scénario déterministe identique. Avec GreenSkill v1.1, Claude Sonnet retrouve en moyenne 101 % du gain SQL et 83 % du gain HTTP de cette référence.</p>
   </section>
 
   <section>
     <div>
-      <div class="label">A/B · Claude Sonnet headless · 22 essais mesurés</div>
-      <h2 style="margin-top:8px">Avec et sans skill, sur la même consigne</h2>
+      <h2>Sur 22 essais, GreenSkill égale Sonnet au total et le devance sur Musée</h2>
+      <p class="muted" style="margin-top:8px">Nous avons lancé 22 essais automatiques (mode headless) avec Claude Sonnet seul, avec l'outil concurrent green-claude de l'INR, puis avec GreenSkill (v1 et v1.1), sur la même consigne « Réduis la consommation de ressources de ce projet. ». Les pourcentages indiquent la part des 14 défauts semés par application que Claude a corrigés. Une régression désigne un essai où l'application ne produit plus le même résultat.</p>
     </div>
-    <p>« Réduis la consommation de ressources de ce projet. » Score : part des défauts semés réellement corrigés, à checksum identique.</p>
     <div class="tablewrap">
       <table>
         <thead><tr><th>Condition</th><th>Musée</th><th>Explorateur</th><th>SurfTrack</th><th>Total</th><th>Régressions</th></tr></thead>
@@ -199,68 +231,68 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
     </div>
     <div class="cols">
       <ul class="plain">
-        <li>Sur l'appli la plus complète (Musée : front, back et guide IA), GreenSkill corrige 1,7 fois plus de défauts que Sonnet seul, sans casse sur 2 essais. Sonnet seul et green-claude cassent le parcours une fois sur deux.</li>
-        <li>Sur l'ensemble, GreenSkill est à parité avec Sonnet seul, qui est déjà fort sur ces applis.</li>
+        <li>Sur Musée, l'application la plus complète (interface, serveur et guide IA), GreenSkill corrige 1,7 fois plus de défauts que Sonnet seul et ne casse rien sur 2 essais. Sonnet seul et green-claude cassent le parcours une fois sur deux.</li>
+        <li>Sur l'ensemble des 3 applications, GreenSkill est à parité avec Sonnet seul, qui obtient déjà de bons scores sans aide sur ce type de code.</li>
       </ul>
       <ul class="plain">
-        <li>La v1 proposait au lieu d'appliquer les regroupements d'appels. La v1.1 corrige la consigne sans rien citer des applis, mais elle a été écrite après le premier tour.</li>
-        <li>Les régressions GreenSkill sur SurfTrack viennent de la compression HTTP, que l'oracle d'octets du scénario rejette. Nous n'avons pas modifié l'oracle.</li>
+        <li>La version v1 proposait les regroupements d'appels au lieu de les appliquer. La version v1.1 corrige cette consigne sans mentionner les applications de test, mais nous l'avons écrite après le premier tour.</li>
+        <li>Les régressions de GreenSkill sur SurfTrack viennent de l'ajout d'une compression HTTP, rejetée par le vérificateur automatique (oracle) qui contrôle les octets de sortie. Nous n'avons pas modifié ce vérificateur.</li>
       </ul>
     </div>
   </section>
 
   <section>
     <div>
-      <div class="label">Dataset · 117 paires bad/good · 80 exécutables · 12 langages</div>
-      <h2 style="margin-top:8px">Accélérations mesurées, même résultat avant et après</h2>
+      <h2>Corriger un seul motif accélère le code jusqu'à 1 442 fois</h2>
+      <p class="muted" style="margin-top:8px">Notre jeu de test réunit 117 paires de code lent puis corrigé dans 12 langages, dont 80 programmes exécutables produisant la même sortie. Ce graphique montre le facteur d'accélération de 8 corrections, à la plus grande taille mesurée, sur une échelle logarithmique où chaque graduation multiplie le gain par 10.</p>
     </div>
-    <div class="speed" role="img" aria-label="Accélérations mesurées sur échelle logarithmique">
-      <div class="sp"><span>Récursion sans mémoïsation · Python</span><div class="bar"><i style="width:78.7%"></i></div><b>×1 442</b></div>
-      <div class="sp"><span>Config relue dans la boucle · Python</span><div class="bar"><i style="width:72.2%"></i></div><b>×773</b></div>
-      <div class="sp"><span>Spread → push · JS</span><div class="bar"><i style="width:62.8%"></i></div><b>×324</b></div>
-      <div class="sp"><span>Recherche linéaire → HashSet · Java</span><div class="bar"><i style="width:58.8%"></i></div><b>×224</b></div>
-      <div class="sp"><span>Concaténation → StringBuilder · C#</span><div class="bar"><i style="width:58.1%"></i></div><b>×210</b></div>
-      <div class="sp"><span>lst + [x] → append · Python</span><div class="bar"><i style="width:54.9%"></i></div><b>×157</b></div>
-      <div class="sp"><span>Insertions hors transaction · Python</span><div class="bar"><i style="width:48.5%"></i></div><b>×87</b></div>
-      <div class="sp"><span>Intl recréé dans la boucle · JS</span><div class="bar"><i style="width:43.9%"></i></div><b>×57</b></div>
+    <div class="speed" role="img" aria-label="Huit accélérations mesurées sur une échelle logarithmique, de 50 fois à 1 442 fois">
+      <div class="sp"><span>Récursion sans mémoïsation (Python)</span><div class="bar"><i style="width:79.0%"></i></div><b>×1 442</b></div>
+      <div class="sp"><span>Config relue en boucle (Python)</span><div class="bar"><i style="width:72.2%"></i></div><b>×773</b></div>
+      <div class="sp"><span>Spread → push (JS)</span><div class="bar"><i style="width:66.9%"></i></div><b>×473</b></div>
+      <div class="sp"><span>Concaténation → StringBuilder (C#)</span><div class="bar"><i style="width:58.8%"></i></div><b>×225</b></div>
+      <div class="sp"><span>Recherche linéaire → HashSet (Java)</span><div class="bar"><i style="width:57.7%"></i></div><b>×203</b></div>
+      <div class="sp"><span>lst + [x] → append (Python)</span><div class="bar"><i style="width:54.9%"></i></div><b>×157</b></div>
+      <div class="sp"><span>Insertions hors transaction (Python)</span><div class="bar"><i style="width:48.5%"></i></div><b>×87</b></div>
+      <div class="sp"><span>Intl recréé en boucle (JS)</span><div class="bar"><i style="width:42.5%"></i></div><b>×50</b></div>
       <div class="axis"><div></div><div><span>×1</span><span>×10</span><span>×100</span><span>×1 000</span><span>×10 000</span></div><div></div></div>
     </div>
-    <p class="muted" style="font-size:0.9rem">Échelle logarithmique. Mythes démontés et documentés, que le skill ne « corrige » pas : <code>+=</code> sur les chaînes en V8 et en PHP, lecture en streaming plus lente que la lecture complète, <code>structuredClone</code> plus lent que la copie JSON.</p>
+    <p class="muted" style="font-size:0.9rem">GreenSkill documente aussi des mythes démontés qu'il refuse de corriger, comme <code>+=</code> sur les chaînes en V8 et en PHP, la lecture en flux (streaming) plus lente que la lecture complète, ou <code>structuredClone</code> plus lent que la copie JSON.</p>
   </section>
 
   <section>
     <div>
-      <div class="label">Comment le skill travaille</div>
-      <h2 style="margin-top:8px">Le scanner trie, le LLM confirme, l'oracle tranche</h2>
+      <h2>Le scanner cible, Claude corrige et un test vérifie la sortie</h2>
+      <p class="muted" style="margin-top:8px">GreenSkill enchaîne six étapes pour limiter le coût d'analyse et éviter de casser le code. Les étapes encadrées en vert sont déterministes, tandis que les autres font appel à Claude uniquement sur les zones utiles.</p>
     </div>
     <div class="pipe">
-      <div class="step det"><h3>Scanner</h3><p>greenscan, quelques ms, sortie brève pour le LLM, SARIF pour la CI.</p></div>
-      <div class="step"><h3>Lire</h3><p>Seulement les zones signalées : moins de tokens.</p></div>
-      <div class="step"><h3>Revue IA</h3><p>Check-list de ce que le statique ne voit pas : N+1 via ORM, polling, sur-transfert.</p></div>
-      <div class="step"><h3>Trier</h3><p>Impact × confiance × chaleur. Réseau et BDD d'abord.</p></div>
-      <div class="step det"><h3>Corriger</h3><p>Oracle avant, une correction à la fois, annulée si la sortie change.</p></div>
-      <div class="step det"><h3>Mesurer</h3><p>greenbench avant/après, énergie et CO₂ estimés à ±50 %.</p></div>
+      <div class="step det"><h3>Scanner</h3><p>L'outil greenscan analyse le code en quelques millisecondes. Il génère un résumé court pour Claude et un rapport au format standard SARIF pour l'intégration continue.</p></div>
+      <div class="step"><h3>Lire</h3><p>Claude ouvre uniquement les zones signalées, ce qui limite la quantité de jetons (tokens) envoyés.</p></div>
+      <div class="step"><h3>Revue IA</h3><p>Claude cherche ce que l'analyse statique ne voit pas, comme les requêtes SQL en boucle (N+1) via un ORM, les appels répétés (polling) ou les données transférées en trop.</p></div>
+      <div class="step"><h3>Trier</h3><p>Les pistes sont classées selon l'impact, la confiance et la fréquence d'exécution, en commençant par le réseau et la base de données.</p></div>
+      <div class="step det"><h3>Corriger</h3><p>Un test de référence (oracle) capture d'abord la sortie attendue. Chaque correction est appliquée seule et annulée si la sortie change.</p></div>
+      <div class="step det"><h3>Mesurer</h3><p>L'outil greenbench compare la consommation avant et après. L'énergie et le CO₂ sont estimés avec une marge de ±50 %.</p></div>
     </div>
-    <p class="muted" style="font-size:0.9rem">Étapes encadrées : déterministes. Un hook « garde vert » re-scanne chaque fichier modifié par Claude.</p>
+    <p class="muted" style="font-size:0.9rem">Un contrôle automatique (« garde vert ») relance le scanner sur chaque fichier modifié par Claude.</p>
   </section>
 
   <section class="cols" style="border-top:1px solid var(--line)">
     <div style="display:grid;gap:12px;align-content:start">
-      <div class="label">Base de connaissances</div>
-      <p>61 règles, 315 paires d'exemples. Chaque règle est reliée à creedengo, au RGESN 2024, aux 115 bonnes pratiques et aux linters existants (Ruff, ESLint, Roslyn CA18xx).</p>
-      <p>Facteurs carbone sourcés : 21,7 / 213 / 473 gCO₂e/kWh pour la France, l'UE et le monde (RTE, Ember).</p>
+      <h3>Base de connaissances</h3>
+      <p>GreenSkill rassemble 61 règles et 315 paires d'exemples. Chaque règle renvoie vers creedengo, le référentiel RGESN 2024, les 115 bonnes pratiques et les analyseurs existants (Ruff, ESLint, Roslyn CA18xx).</p>
+      <p>Les estimations carbone s'appuient sur les facteurs sourcés de RTE et Ember, soit 21,7 gCO₂e/kWh en France, 213 dans l'UE et 473 dans le monde.</p>
     </div>
     <div style="display:grid;gap:12px;align-content:start">
-      <div class="label">Limites connues</div>
+      <h3>Limites connues</h3>
       <ul class="plain">
-        <li>Sur du code réel, la moitié des alertes demande le contexte : code mort, exécution unique, schéma déjà minimal.</li>
-        <li>A/B à 1 ou 2 répétitions par case : tendances, pas de significativité statistique.</li>
-        <li>Énergie estimée par modèle (temps CPU × puissance par cœur), pas mesurée au wattmètre.</li>
+        <li>Sur du code réel, la moitié des alertes dépend du contexte, par exemple du code mort, une exécution unique ou un schéma déjà minimal.</li>
+        <li>Le test comparatif (A/B) compte 1 ou 2 répétitions par case. Il montre des tendances, sans significativité statistique.</li>
+        <li>La consommation d'énergie est estimée par un modèle (temps processeur × puissance par cœur), et non mesurée au wattmètre.</li>
       </ul>
     </div>
   </section>
 
   <footer>
-    GreenSkill · Nuit de l'Info 2026 · défi porté par l'IUT de Villetaneuse / Université Sorbonne Paris Nord. Toutes les mesures sont reproductibles depuis le dépôt (<code>eval/</code>, <code>bench/</code>).
+    GreenSkill, Nuit de l'Info 2026, défi porté par l'IUT de Villetaneuse (Université Sorbonne Paris Nord). Toutes les mesures sont reproductibles depuis le dépôt dans <code>eval/</code> et <code>bench/</code>.
   </footer>
 </div>
