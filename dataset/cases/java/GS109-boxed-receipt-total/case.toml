@@ -1,0 +1,16 @@
+rule = "GS109"
+language = "java"
+title = "Boxed receipt total"
+description = "Sum rent receipt amounts in cents for the accounting report."
+runnable = true
+bench_n = [150000, 1500000, 4000000]
+default_n = 1500000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "Bad.java"
+line = 29
+rule = "GS109"

@@ -1,0 +1,16 @@
+rule = "GS107"
+language = "csharp"
+title = "Calibrated telemetry rollup"
+description = "Calculate the total and peak voltage from the same feed after sample-level filtering."
+runnable = true
+bench_n = [10000, 500000, 2000000]
+default_n = 500000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.cs"
+line = 30
+rule = "GS107"

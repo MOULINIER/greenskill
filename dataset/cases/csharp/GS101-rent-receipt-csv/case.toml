@@ -1,0 +1,16 @@
+rule = "GS101"
+language = "csharp"
+title = "Rent receipt CSV export"
+description = "Build the accounting export from prepared receipt rows."
+runnable = true
+bench_n = [1000, 4500, 6500]
+default_n = 4500
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.cs"
+line = 28
+rule = "GS101"

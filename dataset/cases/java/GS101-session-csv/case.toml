@@ -1,0 +1,16 @@
+rule = "GS101"
+language = "java"
+title = "Surf session CSV export"
+description = "Build CSV text for the association's surf session import."
+runnable = true
+bench_n = [1000, 3500, 8000]
+default_n = 3500
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "Bad.java"
+line = 29
+rule = "GS101"

@@ -1,0 +1,16 @@
+rule = "GS511"
+language = "csharp"
+title = "Load lease receipts for a report"
+description = "Retrieve the receipt navigation for each exported lease before calculating the report aggregate."
+runnable = true
+bench_n = [100, 1300, 3000]
+default_n = 1300
+timeout_s = 10
+build = "none"
+myth = false
+note = "Requires Microsoft.EntityFrameworkCore.Sqlite 10.0.15, the latest stable .NET 10 line. Each kernel creates a fresh context over the same in-memory fixture. The baseline explicitly loads children per lease, modeling a lazy-loading access pattern without a proxy dependency."
+
+[[expected]]
+file = "bad.cs"
+line = 35
+rule = "GS511"

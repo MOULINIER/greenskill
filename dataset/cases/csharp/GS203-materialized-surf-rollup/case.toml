@@ -1,0 +1,16 @@
+rule = "GS203"
+language = "csharp"
+title = "Surf association rollup"
+description = "Reduce filtered surf sessions into weighted minutes in one pass."
+runnable = true
+bench_n = [50000, 1000000, 4000000]
+default_n = 1000000
+timeout_s = 10
+build = "none"
+myth = false
+note = "The source-launch validator measured a timing reversal at N=50000. The Release benchmark showed a 1.60x speedup at default_n=1000000."
+
+[[expected]]
+file = "bad.cs"
+line = 24
+rule = "GS203"

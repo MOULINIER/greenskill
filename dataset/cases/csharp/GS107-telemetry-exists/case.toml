@@ -1,0 +1,16 @@
+rule = "GS107"
+language = "csharp"
+title = "Telemetry export preflight"
+description = "Detect whether a filtered feed contains an undervoltage alert."
+runnable = true
+bench_n = [10000, 500000, 2000000]
+default_n = 500000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.cs"
+line = 26
+rule = "GS107"

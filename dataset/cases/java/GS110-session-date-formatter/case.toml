@@ -1,0 +1,16 @@
+rule = "GS110"
+language = "java"
+title = "Surf session date formatter"
+description = "Render session dates using the exchange format for the association report."
+runnable = true
+bench_n = [10000, 160000, 400000]
+default_n = 160000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "Bad.java"
+line = 34
+rule = "GS110"

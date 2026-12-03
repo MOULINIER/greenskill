@@ -1,0 +1,16 @@
+rule = "GS404"
+language = "csharp"
+title = "Reuse the surf spot client"
+description = "Fetch the same spot resources over loopback while isolating HTTP client lifetime."
+runnable = true
+bench_n = [8, 40, 44]
+default_n = 40
+timeout_s = 10
+build = "none"
+myth = true
+note = "The fixed loopback response delay dominates client lifetime overhead here. Connection reuse still avoids creating a pool and opening a TCP connection for every request."
+
+[[expected]]
+file = "bad.cs"
+line = 37
+rule = "GS404"

@@ -78,9 +78,12 @@ def read_lines(path: Path) -> list[str]:
 
 def check_hints(path: Path, rep: Report) -> None:
     for i, line in enumerate(read_lines(path), 1):
-        m = HINT_RE.search(line)
-        if m:
+        for m in HINT_RE.finditer(line):
+            # Java cases must name their classes Bad/Good (contracts §4): allowed exception.
+            if path.suffix == ".java" and m.group(0) in ("Bad", "Good"):
+                continue
             rep.err(path, f"line {i}: hint word '{m.group(0)}' is forbidden (contracts §4): {line.strip()[:90]}")
+            break
 
 
 def code_file(case_dir: Path, lang: str, stem: str) -> Path:

@@ -1,0 +1,16 @@
+rule = "GS108"
+language = "java"
+title = "Ingest voltage telemetry"
+description = "Import unsigned millivolt fields and ignore invalid values outside the sensor's 16-bit range."
+runnable = true
+bench_n = [3000, 35000, 120000]
+default_n = 35000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "Bad.java"
+line = 35
+rule = "GS108"

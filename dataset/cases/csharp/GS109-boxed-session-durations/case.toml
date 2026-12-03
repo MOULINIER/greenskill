@@ -1,0 +1,16 @@
+rule = "GS109"
+language = "csharp"
+title = "Session duration export buffer"
+description = "Collect duration values before reducing the report totals."
+runnable = true
+bench_n = [100000, 1000000, 3000000]
+default_n = 1000000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.cs"
+line = 26
+rule = "GS109"

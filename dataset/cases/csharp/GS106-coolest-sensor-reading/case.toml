@@ -1,0 +1,16 @@
+rule = "GS106"
+language = "csharp"
+title = "Coolest sensor reading"
+description = "Select the earliest reading among those reporting the lowest temperature."
+runnable = true
+bench_n = [50000, 500000, 2000000]
+default_n = 500000
+timeout_s = 10
+build = "none"
+myth = false
+note = "The .NET 10 LINQ iterator handles OrderBy(...).First() with a single scan; this comparison does not imply a full sort."
+
+[[expected]]
+file = "bad.cs"
+line = 28
+rule = "GS106"

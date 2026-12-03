@@ -1,0 +1,16 @@
+rule = "GS103"
+language = "csharp"
+title = "Exhibit accession codes"
+description = "Validate museum accession codes on an imported inventory sheet."
+runnable = true
+bench_n = [3000, 30000, 120000]
+default_n = 30000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.cs"
+line = 30
+rule = "GS103"

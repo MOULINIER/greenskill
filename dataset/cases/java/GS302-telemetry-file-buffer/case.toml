@@ -1,0 +1,16 @@
+rule = "GS302"
+language = "java"
+title = "Telemetry capture file"
+description = "Spool sample bytes to a temporary binary log and verify the resulting payload."
+runnable = true
+bench_n = [5000, 35000, 120000]
+default_n = 35000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "Bad.java"
+line = 37
+rule = "GS302"

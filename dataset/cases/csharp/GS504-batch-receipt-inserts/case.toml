@@ -1,0 +1,16 @@
+rule = "GS504"
+language = "csharp"
+title = "Import rent receipts into SQLite"
+description = "Persist a receipt import and verify the row values with an aggregate."
+runnable = true
+bench_n = [15, 45, 90]
+default_n = 45
+timeout_s = 10
+build = "none"
+myth = false
+note = "Requires Microsoft.Data.Sqlite 11.0.0. Both variants use a fresh on-disk database, the same parameterized statement, and SQLite's default durability settings."
+
+[[expected]]
+file = "bad.cs"
+line = 46
+rule = "GS504"

@@ -1,0 +1,16 @@
+rule = "GS501"
+language = "csharp"
+title = "Lease receipt lookup"
+description = "Read receipt amounts for the leases in the accounting export."
+runnable = true
+bench_n = [300, 3500, 10000]
+default_n = 3500
+timeout_s = 10
+build = "none"
+myth = false
+note = "Requires Microsoft.Data.Sqlite 11.0.0, which targets .NET 10. Schema and fixtures are created in memory outside the timed kernel."
+
+[[expected]]
+file = "bad.cs"
+line = 45
+rule = "GS501"

@@ -1,0 +1,16 @@
+rule = "GS401"
+language = "csharp"
+title = "Batch surf spot API requests"
+description = "Collect spot totals via a loopback association API with a fixed delay per request."
+runnable = true
+bench_n = [8, 40, 56]
+default_n = 40
+timeout_s = 10
+build = "none"
+myth = false
+note = "Both variants reuse one client. Each request carries up to 20 spot IDs in the batched variant; the server applies the same per-spot calculation."
+
+[[expected]]
+file = "bad.cs"
+line = 31
+rule = "GS401"

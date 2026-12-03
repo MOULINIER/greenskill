@@ -1,0 +1,16 @@
+rule = "GS202"
+language = "csharp"
+title = "Receivable list capacity"
+description = "Build one receivable amount per uploaded rent charge."
+runnable = true
+bench_n = [50000, 1000000, 4000000]
+default_n = 1000000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.cs"
+line = 23
+rule = "GS202"

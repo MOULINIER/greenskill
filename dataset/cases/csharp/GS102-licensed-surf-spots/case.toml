@@ -1,0 +1,16 @@
+rule = "GS102"
+language = "csharp"
+title = "Authorized surf spots"
+description = "Sum session minutes for spot IDs approved for the association export."
+runnable = true
+bench_n = [3000, 35000, 85000]
+default_n = 35000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.cs"
+line = 27
+rule = "GS102"

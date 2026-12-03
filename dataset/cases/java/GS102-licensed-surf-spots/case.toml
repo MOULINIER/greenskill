@@ -1,0 +1,16 @@
+rule = "GS102"
+language = "java"
+title = "Authorized surf spots"
+description = "Check whether each session's spot is eligible for association reporting."
+runnable = true
+bench_n = [1000, 12000, 22000]
+default_n = 12000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "Bad.java"
+line = 34
+rule = "GS102"

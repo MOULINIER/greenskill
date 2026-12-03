@@ -1,0 +1,16 @@
+rule = "GS108"
+language = "csharp"
+title = "Ingest voltage telemetry"
+description = "Import millivolt fields and ignore missing, malformed, or out-of-range values."
+runnable = true
+bench_n = [3000, 35000, 120000]
+default_n = 35000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.cs"
+line = 34
+rule = "GS108"

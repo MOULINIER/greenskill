@@ -1,0 +1,16 @@
+rule = "GS103"
+language = "java"
+title = "Validate accession codes"
+description = "Validate accession codes before importing museum exhibit records."
+runnable = true
+bench_n = [10000, 120000, 300000]
+default_n = 120000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "Bad.java"
+line = 29
+rule = "GS103"

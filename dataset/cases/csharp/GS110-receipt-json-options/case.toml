@@ -1,0 +1,16 @@
+rule = "GS110"
+language = "csharp"
+title = "Receipt JSON options"
+description = "Export draft rent receipts with the same camel-case JSON settings."
+runnable = true
+bench_n = [4000, 40000, 120000]
+default_n = 40000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.cs"
+line = 29
+rule = "GS110"

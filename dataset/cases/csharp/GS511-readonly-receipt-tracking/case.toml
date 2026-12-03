@@ -1,0 +1,16 @@
+rule = "GS511"
+language = "csharp"
+title = "Read-only receipt tracking"
+description = "Produce an accounting rollup from entities that are never edited."
+runnable = true
+bench_n = [4000, 45000, 70000]
+default_n = 45000
+timeout_s = 10
+build = "none"
+myth = false
+note = "Requires Microsoft.EntityFrameworkCore.Sqlite 10.0.15, the latest stable .NET 10 line. Each kernel creates a fresh context over the same in-memory fixture."
+
+[[expected]]
+file = "bad.cs"
+line = 30
+rule = "GS511"

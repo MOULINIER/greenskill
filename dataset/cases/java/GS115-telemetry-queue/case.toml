@@ -1,0 +1,16 @@
+rule = "GS115"
+language = "java"
+title = "Drain telemetry queue"
+description = "Drain pending sensor samples in arrival order for the cockpit log."
+runnable = true
+bench_n = [2500, 27000, 64000]
+default_n = 27000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "Bad.java"
+line = 34
+rule = "GS115"
