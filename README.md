@@ -18,8 +18,9 @@ Il se déclenche sur « réduis la consommation de … », « éco-conception »
 | Scanner `greenscan` sur le dataset (170 défauts attendus, 12 langages) | **précision 100 %, rappel 91,2 %, F1 95,4 %** |
 | Pièges à faux positifs (code qui *ressemble* à un défaut mais n'en est pas un) | **0 / 45 déclenchés** |
 | Validation externe : fichiers pièges de l'INR (`skill-nr`), jamais vus | **8/11 défauts « ressources » détectés, 0 faux positif**, en 111 ms ([détail](eval/results/external_skillnr.md)) |
-| Corpus réel : 12 dépôts Nuit de l'Info 2018-2026 (37 300 LOC) | 278 findings, précision étiquetée : voir [heldout_eval.md](eval/results/heldout_eval.md) |
+| Corpus réel jamais vu : 12 dépôts Nuit de l'Info 2018-2026 (37 300 LOC, 278 findings) | précision stricte **54 %** (IC95 38-69 %), motif réel présent **72 %** sur 60 findings étiquetés ([détail](eval/results/heldout_precision.md)) |
 | Défauts semés dans les 3 applis « sujet national » | 18/20 statiques trouvés par le scanner, le reste relève de la revue LLM guidée |
+| A/B Claude Sonnet, 22 essais mesurés, 3 applis | Musée : **68 % des défauts corrigés avec GreenSkill vs 39 % sans skill et 32 % avec green-claude, 0 régression** (1/2 pour chacune des deux autres). Sur l'ensemble : parité avec Sonnet seul ([détail](#ab-honnête--claude-avec-et-sans-skill)) |
 
 ### Avant / après sur les 3 applis du sujet national (sortie identique, checksum vérifié)
 
@@ -49,6 +50,34 @@ modèle sourcé (21,7 / 213 / 473 gCO2e/kWh pour la France, l'UE et le monde, RT
 **Mythes démontés et documentés** (le skill ne les « corrige » pas) : `+=` sur les chaînes en V8 et en PHP,
 lecture en streaming plus lente que la lecture complète (CPython et Node), `structuredClone` plus lent que la
 copie JSON. Le streaming n'apporte qu'une mémoire bornée : la base de connaissances le nuance.
+
+## A/B honnête : Claude avec et sans skill
+
+Même consigne (« Réduis la consommation de ressources de ce projet… »), Claude Sonnet en mode headless,
+40 tours max, bac à sable isolé (`--setting-sources project`, aucun skill utilisateur ne fuit). Score =
+défauts semés corrigés (vérité terrain) et gains mesurés par le scénario de chaque appli, **à checksum
+identique** (sinon : régression). Harnais : [`eval/llm_ab/`](eval/llm_ab), résultats : [`eval/results/llm_ab.md`](eval/results/llm_ab.md).
+
+| Défauts corrigés | Musée (Node) | Explorateur (Python) | SurfTrack (C#) | Total | Régressions |
+|---|---:|---:|---:|---:|---:|
+| Sonnet seul | 39 % | 71 % | 71 % | 62 % | 1/7 |
+| + green-claude (INR) | 32 % | 82 % | 64 % | 60 % | 1/6 |
+| + GreenSkill v1 | 64 % | 57 % | 0 % | 41 % | 1/3 |
+| + **GreenSkill v1.1** | **68 %** | 71 % | 43 % | 61 % | 1/6 |
+
+Ce que nous en retenons, sans enjoliver :
+- **Sonnet seul est déjà fort** sur ces applis ; le skill ne « rend pas intelligent », il structure.
+  Le gain net est sur la plus grosse appli (Musée, 14 défauts, front + back + IA) : ×1,7 défauts corrigés et
+  aucune casse, là où les deux autres conditions cassent le parcours une fois sur deux.
+- **La v1 était trop prudente** : elle *proposait* au lieu d'appliquer les regroupements d'appels HTTP/SQL
+  (le plus gros gain). La v1.1 corrige la consigne de façon générique (aucune mention des applis). Elle a été
+  écrite **après** avoir vu le premier tour sur ces mêmes applis : c'est un réglage sur le jeu de dev, à
+  confirmer sur d'autres projets.
+- Les 2 « régressions » GreenSkill sur SurfTrack viennent de l'activation de la **compression HTTP** : le
+  scénario vérifie que les octets comptés côté serveur égalent ceux reçus côté client, ce que la compression
+  rompt. Nous n'avons pas modifié l'oracle après coup ; elles restent comptées comme échecs.
+- Incident de harnais : un agent testé a lancé `taskkill` sur **tous** les `python.exe` de la machine, tuant
+  le runner. Les bacs terminés ont été re-scorés sans nouvel appel LLM ([`rescore.py`](eval/llm_ab/rescore.py)).
 
 ## Ce qu'il y a dans le dépôt
 
