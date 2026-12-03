@@ -1,0 +1,101 @@
+id = "GS301"
+title = "Relecture d’un fichier invariant"
+title_en = "Repeated reads of invariant files"
+category = "io"
+severity = "major"
+detection = "heuristic"
+languages = ["csharp","go","java","javascript","php","python","rust","typescript"]
+complexity = "n ouvertures et parsings → 1 par version"
+impact = { cpu = 1, memory = 2, io = 3, network = 0 }
+why = "Même avec le cache de pages OS, reprendre un chemin, ouvrir, lire, décoder et parser implique des syscalls et des allocations. Une configuration lue par requête répète ce coût au débit du service."
+fix = "Charger un instantané au démarrage ou hors boucle et le passer au consommateur. Prévoir un rechargement atomique par version si le fichier peut changer."
+when_not_to_fix = "Un fichier modifié à chaque requête, des droits dépendant de l’utilisateur ou un outil CLI ponctuel peuvent rendre la relecture nécessaire."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = [], other = [] }
+
+[[examples]]
+language = "python"
+bad = '''
+for row in rows:
+    process(row, Path('settings.json').read_text(encoding='utf-8'))
+'''
+good = '''
+settings = Path('settings.json').read_text(encoding='utf-8')
+for row in rows:
+    process(row, settings)
+'''
+
+[[examples]]
+language = "javascript"
+bad = '''
+for (const row of rows) process(row, await readFile(file, 'utf8'));
+'''
+good = '''
+const settings = await readFile(file, 'utf8');
+for (const row of rows) process(row, settings);
+'''
+
+[[examples]]
+language = "typescript"
+bad = '''
+for (const row of rows) process(row, await readFile(path, 'utf8'));
+'''
+good = '''
+const settings: string = await readFile(path, 'utf8');
+for (const row of rows) process(row, settings);
+'''
+
+[[examples]]
+language = "java"
+bad = '''
+for (var row : rows) process(row, Files.readString(path));
+'''
+good = '''
+String settings = Files.readString(path);
+for (var row : rows) process(row, settings);
+'''
+
+[[examples]]
+language = "csharp"
+bad = '''
+foreach (var row in rows) Process(row, File.ReadAllText(path));
+'''
+good = '''
+var settings = File.ReadAllText(path);
+foreach (var row in rows) Process(row, settings);
+'''
+
+[[examples]]
+language = "php"
+bad = '''
+foreach ($rows as $row) process($row, file_get_contents($path));
+'''
+good = '''
+$settings = file_get_contents($path);
+foreach ($rows as $row) process($row, $settings);
+'''
+
+[[examples]]
+language = "go"
+bad = '''
+for _, row := range rows {
+    settings, err := os.ReadFile(path)
+    if err != nil { return err }
+    process(row, settings)
+}
+'''
+good = '''
+settings, err := os.ReadFile(path)
+if err != nil { return err }
+for _, row := range rows { process(row, settings) }
+'''
+
+[[examples]]
+language = "rust"
+bad = '''
+for row in rows { process(row, &std::fs::read_to_string(path)?); }
+'''
+good = '''
+let settings = std::fs::read_to_string(path)?;
+for row in rows { process(row, &settings); }
+'''

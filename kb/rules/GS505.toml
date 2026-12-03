@@ -1,0 +1,109 @@
+id = "GS505"
+title = "Liste de résultats sans limite"
+title_en = "Unbounded result list"
+category = "db"
+severity = "major"
+detection = "heuristic"
+languages = ["csharp","go","java","javascript","php","python","rust","sql","typescript"]
+complexity = "Lignes en mémoire O(total) → O(taille de page)"
+impact = { cpu = 2, memory = 3, io = 3, network = 3 }
+why = "Une liste non bornée expose coût et mémoire à la taille de table. Un OFFSET profond peut toujours faire parcourir les N lignes précédentes même si la page ne contient que 50 objets."
+fix = "Borner la taille de page, imposer un ordre unique et retourner un curseur. Indexer l’ordre de pagination, par exemple `(date, id)` pour départager les égalités."
+when_not_to_fix = "Un export complet peut utiliser un curseur serveur ou un flux en tâche dédiée. Définir les garanties quand les données changent durant la pagination."
+measured = ""
+refs = { creedengo = ["GCI24"], rgesn = [], bp115 = ["RWEB_0017"], linters = [], other = [] }
+
+[[examples]]
+language = "sql"
+bad = '''
+SELECT id, title FROM books ORDER BY id;
+'''
+good = '''
+SELECT id, title FROM books WHERE id > :after_id ORDER BY id LIMIT 50;
+'''
+
+[[examples]]
+language = "python"
+framework = "Django"
+bad = '''
+books = list(Book.objects.order_by('id'))
+'''
+good = '''
+books = list(Book.objects.filter(id__gt=after_id).order_by('id')[:50])
+'''
+
+[[examples]]
+language = "csharp"
+framework = "EF Core"
+bad = '''
+return await db.Books.OrderBy(b => b.Id).ToListAsync(ct);
+'''
+good = '''
+return await db.Books.Where(b => b.Id > afterId)
+    .OrderBy(b => b.Id).Take(50).ToListAsync(ct);
+'''
+
+[[examples]]
+language = "java"
+framework = "Spring Data JPA"
+bad = '''
+List<Book> findAllByOrderByIdAsc();
+'''
+good = '''
+List<Book> findTop50ByIdGreaterThanOrderByIdAsc(long afterId);
+'''
+
+[[examples]]
+language = "php"
+framework = "Laravel Eloquent"
+bad = '''
+return Book::orderBy('id')->get();
+'''
+good = '''
+return Book::orderBy('id')->cursorPaginate(50);
+'''
+
+[[examples]]
+language = "javascript"
+framework = "Prisma"
+bad = '''
+const books = await prisma.book.findMany({ orderBy: { id: 'asc' } });
+'''
+good = '''
+const books = await prisma.book.findMany({
+  where: { id: { gt: afterId } }, orderBy: { id: 'asc' }, take: 50
+});
+'''
+
+[[examples]]
+language = "typescript"
+framework = "Prisma"
+bad = '''
+const list = () => prisma.book.findMany({ orderBy: { id: 'asc' } });
+'''
+good = '''
+const list = (afterId: number) => prisma.book.findMany({
+  where: { id: { gt: afterId } }, orderBy: { id: 'asc' }, take: 50
+});
+'''
+
+[[examples]]
+language = "go"
+framework = "PostgreSQL"
+bad = '''
+rows, err := db.QueryContext(ctx, `SELECT id, title FROM books ORDER BY id`)
+'''
+good = '''
+rows, err := db.QueryContext(ctx, `SELECT id, title FROM books WHERE id > $1 ORDER BY id LIMIT 50`, afterID)
+'''
+
+[[examples]]
+language = "rust"
+framework = "SQLx et PostgreSQL"
+bad = '''
+let rows = sqlx::query("SELECT id, title FROM books ORDER BY id").fetch_all(pool).await?;
+'''
+good = '''
+let rows = sqlx::query("SELECT id, title FROM books WHERE id > $1 ORDER BY id LIMIT 50")
+    .bind(after_id).fetch_all(pool).await?;
+'''

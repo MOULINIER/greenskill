@@ -1,0 +1,64 @@
+id = "GS303"
+title = "E/S synchrone dans un contexte asynchrone"
+title_en = "Synchronous I/O in async code"
+category = "io"
+severity = "major"
+detection = "heuristic"
+languages = ["csharp","javascript","python","typescript"]
+complexity = "Blocage par opération → attente non bloquante ou déportée"
+impact = { cpu = 2, memory = 0, io = 3, network = 1 }
+why = "Un appel synchrone monopolise le thread de la boucle ou un worker pendant une E/S. En Node, 50 ms de lecture bloquante retardent pendant 50 ms tous les callbacks de la boucle."
+fix = "Employer une API async et propager l’annulation. Déporter une bibliothèque synchrone dans un pool borné si aucune API async n’existe. Mesurer la saturation et les latences p95."
+when_not_to_fix = "La lecture d’initialisation avant le service est rarement critique. Une opération CPU coûteuse peut toujours bloquer une boucle même derrière une signature async."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = ["RWEB_0086"], linters = ["Roslyn:CA1849"], other = [] }
+
+[[examples]]
+language = "javascript"
+framework = "Express, readFile de node:fs/promises"
+bad = '''
+app.get('/report', (req, res) => res.send(readFileSync(path)));
+'''
+good = '''
+app.get('/report', async (req, res, next) => {
+  try { res.send(await readFile(path)); }
+  catch (error) { next(error); }
+});
+'''
+
+[[examples]]
+language = "typescript"
+framework = "Node.js, readFile de node:fs/promises"
+bad = '''
+const report = async (path: string) => readFileSync(path, 'utf8');
+'''
+good = '''
+const report = async (path: string) => readFile(path, 'utf8');
+'''
+
+[[examples]]
+language = "python"
+framework = "Transition via pool, préférer un client async réutilisé"
+bad = '''
+async def download(url):
+    return requests.get(url, timeout=5).content
+'''
+good = '''
+async def download(url):
+    return await asyncio.to_thread(lambda: requests.get(url, timeout=5).content)
+'''
+
+[[examples]]
+language = "csharp"
+bad = '''
+public async Task<string> Report(CancellationToken ct) {
+    await AuthorizeAsync(ct);
+    return File.ReadAllText(path);
+}
+'''
+good = '''
+public async Task<string> Report(CancellationToken ct) {
+    await AuthorizeAsync(ct);
+    return await File.ReadAllTextAsync(path, ct);
+}
+'''

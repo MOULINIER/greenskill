@@ -1,0 +1,39 @@
+id = "GS704"
+title = "Capteurs actifs en continu ou précision excessive"
+title_en = "Always-on or high-accuracy sensors"
+category = "idle"
+severity = "major"
+detection = "heuristic"
+languages = ["javascript","typescript"]
+complexity = "Durée active continue → durée des actions utiles"
+impact = { cpu = 2, memory = 0, io = 3, network = 1 }
+why = "La haute précision peut activer GNSS et d’autres capteurs, réveiller le SoC et consommer même quand aucun nouvel affichage ne dépend d’une position."
+fix = "Demander une mesure ponctuelle ou réutiliser une mesure assez récente. En suivi, limiter précision et durée et arrêter via `clearWatch` ou nettoyage d’événements."
+when_not_to_fix = "Une navigation active ou une mesure terrain demandant la précision peut nécessiter un suivi continu. Donner un contrôle d’arrêt et préciser la durée utile."
+measured = ""
+refs = { creedengo = [], rgesn = ["6.6"], bp115 = [], linters = [], other = [] }
+
+[[examples]]
+language = "javascript"
+framework = "Position ponctuelle"
+bad = '''
+navigator.geolocation.watchPosition(update, onError, { enableHighAccuracy: true });
+'''
+good = '''
+navigator.geolocation.getCurrentPosition(update, onError, {
+  enableHighAccuracy: false, maximumAge: 60_000, timeout: 5000
+});
+'''
+
+[[examples]]
+language = "typescript"
+framework = "Service actif seulement pendant l’écran de suivi"
+bad = '''
+navigator.geolocation.watchPosition(update, onError, { enableHighAccuracy: true });
+'''
+good = '''
+const watch: number = navigator.geolocation.watchPosition(update, onError, {
+  enableHighAccuracy: false, maximumAge: 30_000
+});
+return () => navigator.geolocation.clearWatch(watch);
+'''

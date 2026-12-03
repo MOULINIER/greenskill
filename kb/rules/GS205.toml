@@ -1,0 +1,107 @@
+id = "GS205"
+title = "Rétention de données sans limite"
+title_en = "Unbounded data retention"
+category = "memory"
+severity = "major"
+detection = "llm"
+languages = ["csharp","go","java","javascript","php","python","rust","sql","typescript"]
+complexity = "Stockage brut ≈ débit × durée"
+impact = { cpu = 0, memory = 2, io = 3, network = 0 }
+why = "À un échantillon de 1 Kio par seconde, une source produit environ 86 Mo/jour avant index et réplication. Les scans, sauvegardes et copies croissent avec l’historique."
+fix = "Définir une durée par classe de données et automatiser purge ou archivage. Agréger avant purge si l’historique est utile, puis appliquer le cycle de vie aux sauvegardes et réplicas."
+when_not_to_fix = "Les obligations de conservation, les incidents en cours et les données de référence peuvent imposer une durée supérieure. Les agrégats doivent préserver les statistiques requises."
+measured = ""
+refs = { creedengo = [], rgesn = ["7.2"], bp115 = ["RWEB_0023","RWEB_0079"], linters = [], other = [] }
+
+[[examples]]
+language = "sql"
+framework = "PostgreSQL, index ou partitions par ts à gros volume"
+bad = '''
+CREATE TABLE samples (ts timestamptz NOT NULL, reading double precision);
+'''
+good = '''
+-- Tâche quotidienne, après rollup et contrôle de la rétention
+DELETE FROM samples WHERE ts < now() - INTERVAL '30 days';
+'''
+
+[[examples]]
+language = "python"
+framework = "PyMongo, captured_at doit être une date BSON"
+bad = '''
+def ingest(rows): raw.insert_many(rows)
+'''
+good = '''
+raw.create_index('captured_at', expireAfterSeconds=30 * 86_400)
+def ingest(rows): raw.insert_many(rows)
+'''
+
+[[examples]]
+language = "javascript"
+framework = "node-redis"
+bad = '''
+await redis.set(key, JSON.stringify(event));
+'''
+good = '''
+await redis.set(key, JSON.stringify(event), { EX: 30 * 86400 });
+'''
+
+[[examples]]
+language = "typescript"
+framework = "node-redis"
+bad = '''
+const store = (key: string, event: Sample) => redis.set(key, JSON.stringify(event));
+'''
+good = '''
+const store = (key: string, event: Sample) =>
+  redis.set(key, JSON.stringify(event), { EX: 30 * 86400 });
+'''
+
+[[examples]]
+language = "java"
+framework = "Jedis"
+bad = '''
+redis.set(key, json);
+'''
+good = '''
+redis.setex(key, 30L * 24 * 3600, json);
+'''
+
+[[examples]]
+language = "csharp"
+framework = "StackExchange.Redis"
+bad = '''
+await redis.StringSetAsync(key, json);
+'''
+good = '''
+await redis.StringSetAsync(key, json, TimeSpan.FromDays(30));
+'''
+
+[[examples]]
+language = "php"
+framework = "PhpRedis"
+bad = '''
+$redis->set($key, $json);
+'''
+good = '''
+$redis->setEx($key, 30 * 86400, $json);
+'''
+
+[[examples]]
+language = "go"
+framework = "go-redis"
+bad = '''
+return redisClient.Set(ctx, key, payload, 0).Err()
+'''
+good = '''
+return redisClient.Set(ctx, key, payload, 30*24*time.Hour).Err()
+'''
+
+[[examples]]
+language = "rust"
+framework = "crate redis"
+bad = '''
+let _: () = redis::Commands::set(&mut conn, key, payload)?;
+'''
+good = '''
+let _: () = redis::Commands::set_ex(&mut conn, key, payload, 30 * 86_400)?;
+'''

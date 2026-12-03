@@ -1,0 +1,135 @@
+id = "GS105"
+title = "Jointure par boucles imbriquées"
+title_en = "Nested-loop join"
+category = "cpu"
+severity = "major"
+detection = "static"
+languages = ["csharp","go","java","javascript","php","python","rust","typescript"]
+complexity = "O(n·m) → O(n+m+k) en moyenne"
+impact = { cpu = 3, memory = 2, io = 0, network = 0 }
+why = "Pour n lignes et m clés de référence, tester chaque paire multiplie le travail. Un index hash évite les paires incompatibles et ne parcourt que les k correspondances produites."
+fix = "Indexer par clé une fois. Si la clé de droite se répète, indexer par groupe et garder l’ordre du groupe. Les exemples supposent des clés de droite uniques."
+when_not_to_fix = "Petites tables, faible taux de réutilisation, jointure non équi ou table trop grande pour la mémoire. Des données triées permettent aussi une jointure par fusion."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = [], other = [] }
+
+[[examples]]
+language = "python"
+bad = '''
+for order in orders:
+    for customer in customers:
+        if customer.id == order.customer_id:
+            emit(order, customer)
+'''
+good = '''
+by_id = {customer.id: customer for customer in customers}
+for order in orders:
+    if order.customer_id in by_id:
+        emit(order, by_id[order.customer_id])
+'''
+
+[[examples]]
+language = "javascript"
+bad = '''
+for (const order of orders) {
+  for (const c of customers) if (c.id === order.customerId) emit(order, c);
+}
+'''
+good = '''
+const byId = new Map(customers.map(c => [c.id, c]));
+for (const order of orders) {
+  const c = byId.get(order.customerId);
+  if (c !== undefined) emit(order, c);
+}
+'''
+
+[[examples]]
+language = "typescript"
+bad = '''
+for (const order of orders) {
+  for (const c of customers) if (c.id === order.customerId) emit(order, c);
+}
+'''
+good = '''
+const byId = new Map<number, Customer>(customers.map(c => [c.id, c]));
+for (const order of orders) {
+  const c = byId.get(order.customerId);
+  if (c !== undefined) emit(order, c);
+}
+'''
+
+[[examples]]
+language = "java"
+bad = '''
+for (Order order : orders)
+    for (Customer c : customers)
+        if (c.id() == order.customerId()) emit(order, c);
+'''
+good = '''
+var byId = new HashMap<Long, Customer>();
+for (Customer c : customers) byId.put(c.id(), c);
+for (Order order : orders) {
+    var c = byId.get(order.customerId());
+    if (c != null) emit(order, c);
+}
+'''
+
+[[examples]]
+language = "csharp"
+bad = '''
+foreach (var order in orders)
+    foreach (var c in customers)
+        if (c.Id == order.CustomerId) Emit(order, c);
+'''
+good = '''
+foreach (var pair in orders.Join(customers,
+    o => o.CustomerId, c => c.Id, (o, c) => (o, c)))
+    Emit(pair.o, pair.c);
+'''
+
+[[examples]]
+language = "php"
+bad = '''
+foreach ($orders as $order) {
+    foreach ($customers as $c) {
+        if ($c->id === $order->customer_id) emit($order, $c);
+    }
+}
+'''
+good = '''
+$byId = array_column($customers, null, 'id');
+foreach ($orders as $order) {
+    if (isset($byId[$order->customer_id])) emit($order, $byId[$order->customer_id]);
+}
+'''
+
+[[examples]]
+language = "go"
+bad = '''
+for _, o := range orders {
+    for _, c := range customers {
+        if c.ID == o.CustomerID { emit(o, c) }
+    }
+}
+'''
+good = '''
+byID := make(map[int]Customer, len(customers))
+for _, c := range customers { byID[c.ID] = c }
+for _, o := range orders {
+    if c, ok := byID[o.CustomerID]; ok { emit(o, c) }
+}
+'''
+
+[[examples]]
+language = "rust"
+bad = '''
+for o in &orders {
+    for c in &customers { if c.id == o.customer_id { emit(o, c); } }
+}
+'''
+good = '''
+let by_id: std::collections::HashMap<_, _> = customers.iter().map(|c| (c.id, c)).collect();
+for o in &orders {
+    if let Some(c) = by_id.get(&o.customer_id) { emit(o, c); }
+}
+'''

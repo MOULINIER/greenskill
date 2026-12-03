@@ -1,0 +1,133 @@
+id = "GS504"
+title = "Insertions unitaires sans lot ni transaction"
+title_en = "Row-by-row inserts without batching or a transaction"
+category = "db"
+severity = "major"
+detection = "heuristic"
+languages = ["csharp","go","java","javascript","php","python","rust","sql","typescript"]
+complexity = "n commits → 1 par lot"
+impact = { cpu = 2, memory = 2, io = 3, network = 3 }
+why = "En autocommit, chaque INSERT peut déclencher son aller-retour et sa synchronisation du journal. Un lot de 100 réduit jusqu’à 100 validations séparées à une validation."
+fix = "Utiliser batch du driver, insert multi-valeurs, COPY ou BulkCopy selon le moteur. Borner le lot par paramètres et bytes, puis définir l’atomicité et le traitement des erreurs."
+when_not_to_fix = "Une transaction géante allonge les verrous et le journal. Préserver les événements, valeurs par défaut et identifiants générés si le chemin bulk les traite différemment."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = ["RWEB_0065"], linters = [], other = [] }
+
+[[examples]]
+language = "python"
+framework = "sqlite3, transaction activée"
+bad = '''
+for row in rows:
+    with connection:
+        connection.execute('INSERT INTO labels(name) VALUES (?)', row)
+'''
+good = '''
+with connection:
+    connection.executemany('INSERT INTO labels(name) VALUES (?)', rows)
+'''
+
+[[examples]]
+language = "javascript"
+framework = "Prisma, si retours unitaires inutiles"
+bad = '''
+for (const row of rows) await prisma.label.create({ data: row });
+'''
+good = '''
+for (let i = 0; i < rows.length; i += 100) {
+  await prisma.label.createMany({ data: rows.slice(i, i + 100) });
+}
+'''
+
+[[examples]]
+language = "typescript"
+framework = "Prisma, entrées typées CreateManyInput"
+bad = '''
+for (const row of rows) await prisma.label.create({ data: row });
+'''
+good = '''
+for (let i = 0; i < rows.length; i += 100) {
+  await prisma.label.createMany({ data: rows.slice(i, i + 100) });
+}
+'''
+
+[[examples]]
+language = "java"
+framework = "JDBC, connexion dédiée initialement en autocommit et lot borné"
+bad = '''
+for (String name : names) {
+    stmt.setString(1, name);
+    stmt.executeUpdate();
+}
+'''
+good = '''
+conn.setAutoCommit(false);
+try {
+    for (String name : names) { stmt.setString(1, name); stmt.addBatch(); }
+    stmt.executeBatch();
+    conn.commit();
+} catch (SQLException failure) { conn.rollback(); throw failure; }
+finally { conn.setAutoCommit(true); }
+'''
+
+[[examples]]
+language = "csharp"
+framework = "EF Core, contexte d’import dédié"
+bad = '''
+foreach (var label in labels) {
+    db.Labels.Add(label);
+    await db.SaveChangesAsync(ct);
+}
+'''
+good = '''
+foreach (var chunk in labels.Chunk(100)) {
+    db.Labels.AddRange(chunk);
+    await db.SaveChangesAsync(ct);
+    db.ChangeTracker.Clear();
+}
+'''
+
+[[examples]]
+language = "php"
+framework = "Laravel Query Builder"
+bad = '''
+foreach ($rows as $row) DB::table('labels')->insert($row);
+'''
+good = '''
+foreach (array_chunk($rows, 100) as $batch) DB::table('labels')->insert($batch);
+'''
+
+[[examples]]
+language = "go"
+framework = "pgx, lot borné"
+bad = '''
+for _, row := range rows {
+    if _, err := pool.Exec(ctx, `INSERT INTO labels(name) VALUES($1)`, row[0]); err != nil { return err }
+}
+'''
+good = '''
+_, err := pool.CopyFrom(ctx, pgx.Identifier{"labels"}, []string{"name"}, pgx.CopyFromRows(rows))
+if err != nil { return err }
+'''
+
+[[examples]]
+language = "rust"
+framework = "SQLx et PostgreSQL"
+bad = '''
+for name in names {
+    sqlx::query("INSERT INTO labels(name) VALUES ($1)").bind(name).execute(pool).await?;
+}
+'''
+good = '''
+sqlx::query("INSERT INTO labels(name) SELECT unnest($1::text[])")
+    .bind(&names).execute(pool).await?;
+'''
+
+[[examples]]
+language = "sql"
+bad = '''
+INSERT INTO labels (name) VALUES ('A');
+INSERT INTO labels (name) VALUES ('B');
+'''
+good = '''
+INSERT INTO labels (name) VALUES ('A'), ('B');
+'''

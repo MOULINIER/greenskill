@@ -1,0 +1,109 @@
+id = "GS110"
+title = "Objet coûteux instancié dans une boucle"
+title_en = "Expensive object construction inside a loop"
+category = "cpu"
+severity = "major"
+detection = "heuristic"
+languages = ["csharp","go","java","javascript","php","python","rust","typescript"]
+complexity = "n initialisations → 1"
+impact = { cpu = 3, memory = 2, io = 0, network = 0 }
+why = "Construire un formateur localisé ou un sérialiseur peut charger des tables, peupler des caches et multiplier les allocations. Avec des réglages stables, n appels refont une partie de l’initialisation."
+fix = "Réutiliser par configuration stable, avec une durée de vie compatible avec le thread et les mutations. Préférer une fonction stateless ou un objet immutable."
+when_not_to_fix = "Un générateur aléatoire peut porter une graine ou un état propre à l’appel. `SimpleDateFormat` n’est pas thread-safe et un pool d’objets bon marché peut coûter plus cher."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = ["PMD:AvoidInstantiatingObjectsInLoops","Roslyn:CA1869"], other = [] }
+
+[[examples]]
+language = "python"
+bad = '''
+for dt in dates:
+    zone = ZoneInfo.no_cache("Europe/Paris")
+    emit(dt.astimezone(zone))
+'''
+good = '''
+zone = ZoneInfo("Europe/Paris")
+for dt in dates:
+    emit(dt.astimezone(zone))
+'''
+
+[[examples]]
+language = "javascript"
+bad = '''
+const out = prices.map(p => new Intl.NumberFormat('fr-FR', options).format(p));
+'''
+good = '''
+const format = new Intl.NumberFormat('fr-FR', options);
+const out = prices.map(p => format.format(p));
+'''
+
+[[examples]]
+language = "typescript"
+bad = '''
+const out = prices.map((p: number) => new Intl.NumberFormat('fr-FR', options).format(p));
+'''
+good = '''
+const format = new Intl.NumberFormat('fr-FR', options);
+const out = prices.map((p: number) => format.format(p));
+'''
+
+[[examples]]
+language = "java"
+framework = "Jackson"
+bad = '''
+for (Entry entry : entries) emit(new ObjectMapper().writeValueAsString(entry));
+'''
+good = '''
+var mapper = new ObjectMapper();
+for (Entry entry : entries) emit(mapper.writeValueAsString(entry));
+'''
+
+[[examples]]
+language = "csharp"
+bad = '''
+foreach (var entry in entries)
+    Emit(JsonSerializer.Serialize(entry, new JsonSerializerOptions()));
+'''
+good = '''
+var options = new JsonSerializerOptions();
+foreach (var entry in entries)
+    Emit(JsonSerializer.Serialize(entry, options));
+'''
+
+[[examples]]
+language = "php"
+bad = '''
+foreach ($prices as $price) {
+    emit((new NumberFormatter('fr_FR', NumberFormatter::DECIMAL))->format($price));
+}
+'''
+good = '''
+$format = new NumberFormatter('fr_FR', NumberFormatter::DECIMAL);
+foreach ($prices as $price) emit($format->format($price));
+'''
+
+[[examples]]
+language = "go"
+bad = '''
+for _, data := range blocks {
+    h := sha256.New()
+    h.Write(data)
+    emit(h.Sum(nil))
+}
+'''
+good = '''
+for _, data := range blocks {
+    digest := sha256.Sum256(data)
+    emit(digest[:])
+}
+'''
+
+[[examples]]
+language = "rust"
+framework = "crate regex"
+bad = '''
+for code in codes { if Regex::new(expr)?.is_match(code) { emit(code); } }
+'''
+good = '''
+let pattern = Regex::new(expr)?;
+for code in codes { if pattern.is_match(code) { emit(code); } }
+'''

@@ -1,0 +1,45 @@
+id = "GS510"
+title = "Traitement SQL ligne par ligne"
+title_en = "Row-by-row SQL processing"
+category = "db"
+severity = "major"
+detection = "heuristic"
+languages = ["sql"]
+complexity = "n recherches et écritures → une opération ensembliste"
+impact = { cpu = 3, memory = 2, io = 3, network = 0 }
+why = "Le curseur répète interprétation et accès pour chaque ligne. Une UDF scalaire peut empêcher une optimisation globale, rendre le prédicat opaque et bloquer la parallélisation si elle n’est pas inlinée."
+fix = "Écrire `UPDATE` avec JOIN, `INSERT SELECT` ou une agrégation. Dédupliquer la source par clé, conserver la logique d’erreurs et vérifier le plan avec et sans inlining."
+when_not_to_fix = "Certaines actions ont un ordre ou un effet externe par ligne. Traiter alors par lots et documenter les verrous et reprises. Un moteur peut déjà inliner une UDF simple."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = ["RWEB_0066"], linters = [], other = [] }
+
+[[examples]]
+language = "sql"
+framework = "SQL Server, mêmes effets en l’absence de triggers par instruction dépendants du lot"
+bad = '''
+DECLARE c CURSOR LOCAL FAST_FORWARD FOR SELECT id FROM labels WHERE expired = 1;
+OPEN c;
+DECLARE @id int;
+FETCH NEXT FROM c INTO @id;
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    UPDATE labels SET active = 0 WHERE id = @id;
+    FETCH NEXT FROM c INTO @id;
+END;
+CLOSE c;
+DEALLOCATE c;
+'''
+good = '''
+UPDATE labels SET active = 0 WHERE expired = 1;
+'''
+
+[[examples]]
+language = "sql"
+framework = "SQL Server, @day de type date et DayOfLog sans conversion de fuseau"
+bad = '''
+SELECT id FROM logs WHERE dbo.DayOfLog(created_at) = @day;
+'''
+good = '''
+SELECT id FROM logs
+WHERE created_at >= @day AND created_at < DATEADD(day, 1, @day);
+'''

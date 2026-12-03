@@ -1,0 +1,98 @@
+id = "GS408"
+title = "Télémétrie émise échantillon par échantillon"
+title_en = "One telemetry request per sample"
+category = "network"
+severity = "major"
+detection = "llm"
+languages = ["csharp","go","java","javascript","php","python","rust","typescript"]
+complexity = "n transmissions → ⌈n / taille de lot⌉"
+impact = { cpu = 2, memory = 1, io = 2, network = 3 }
+why = "Un petit échantillon peut peser moins que ses en-têtes. Sur mobile, les envois rapprochés multiplient les réveils radio et peuvent empêcher le retour en veille."
+fix = "Tamponner par taille et délai, transmettre sur changement si toléré et inclure timestamp, séquence et reprise idempotente. Borner le buffer et vider selon la politique de perte."
+when_not_to_fix = "Les alertes urgentes ou les données temps réel peuvent exiger un envoi immédiat. Préserver la résolution des signaux utiles et les bornes de latence."
+measured = ""
+refs = { creedengo = [], rgesn = ["6.6"], bp115 = ["RWEB_0021"], linters = [], other = [] }
+
+[[examples]]
+language = "python"
+bad = '''
+for sample in samples: send([sample])
+'''
+good = '''
+from itertools import batched
+for chunk in batched(samples, 32): send(chunk)
+'''
+
+[[examples]]
+language = "javascript"
+bad = '''
+for (const sample of samples) await send([sample]);
+'''
+good = '''
+for (let i = 0; i < samples.length; i += 32) await send(samples.slice(i, i + 32));
+'''
+
+[[examples]]
+language = "typescript"
+bad = '''
+async function upload(samples: Sample[]) {
+  for (const sample of samples) await send([sample]);
+}
+'''
+good = '''
+async function upload(samples: Sample[]) {
+  for (let i = 0; i < samples.length; i += 32) await send(samples.slice(i, i + 32));
+}
+'''
+
+[[examples]]
+language = "java"
+framework = "Liste à accès indexé, envoi synchrone"
+bad = '''
+for (Sample sample : samples) send(List.of(sample));
+'''
+good = '''
+for (int i = 0; i < samples.size(); i += 32)
+    send(samples.subList(i, Math.min(i + 32, samples.size())));
+'''
+
+[[examples]]
+language = "csharp"
+bad = '''
+foreach (var sample in samples) await SendAsync(new[] { sample }, ct);
+'''
+good = '''
+foreach (var batch in samples.Chunk(32)) await SendAsync(batch, ct);
+'''
+
+[[examples]]
+language = "php"
+framework = "Tableau déjà borné"
+bad = '''
+foreach ($samples as $sample) send([$sample]);
+'''
+good = '''
+foreach (array_chunk($samples, 32) as $batch) send($batch);
+'''
+
+[[examples]]
+language = "go"
+bad = '''
+for _, sample := range samples {
+    if err := send(ctx, []Sample{sample}); err != nil { return err }
+}
+'''
+good = '''
+for batch := range slices.Chunk(samples, 32) {
+    if err := send(ctx, batch); err != nil { return err }
+}
+'''
+
+[[examples]]
+language = "rust"
+bad = '''
+for sample in &samples { send(std::slice::from_ref(sample)).await?; }
+'''
+good = '''
+for batch in samples.chunks(32) { send(batch).await?; }
+'''

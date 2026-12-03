@@ -1,0 +1,64 @@
+id = "GS902"
+title = "Résultats IA stables recalculés"
+title_en = "Recomputing stable AI results"
+category = "ai"
+severity = "major"
+detection = "llm"
+languages = ["javascript","python","typescript"]
+complexity = "Calculs ≈ requêtes × (1 − taux de hit)"
+impact = { cpu = 3, memory = 2, io = 2, network = 3 }
+why = "Une requête identique fait à nouveau préremplissage, décodage et transferts. À 90 % de hits, environ 9 appels sur 10 sont évités si le résultat est réutilisable."
+fix = "Mettre en cache par périmètre, révision du modèle, prompt, paramètres, version des sources et entrée normalisée. Définir TTL, taille, invalidation et politique de données sensibles."
+when_not_to_fix = "Éviter le cache si la réponse dépend d’une autorisation variable, d’un outil en temps réel ou d’échantillons stochastiques indépendants. Une température nulle ne garantit pas la reproductibilité entre versions."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = [], other = [] }
+
+[[examples]]
+language = "python"
+framework = "revision inclut modèle, prompt, réglages et sources"
+bad = '''
+def label(text, scope, revision):
+    return infer(text, scope=scope, revision=revision)
+'''
+good = '''
+@cachetools.func.ttl_cache(maxsize=1024, ttl=300)
+def label(text, scope, revision):
+    return infer(text, scope=scope, revision=revision)
+'''
+
+[[examples]]
+language = "javascript"
+framework = "lru-cache, coalescer les miss sur service fortement concurrent"
+bad = '''
+const label = (text, scope, revision) => infer({ text, scope, revision });
+'''
+good = '''
+const outputs = new LRUCache({ max: 1024, ttl: 300_000 });
+async function label(text, scope, revision) {
+  const key = JSON.stringify([scope, revision, text]);
+  const cached = outputs.get(key);
+  if (cached !== undefined) return cached;
+  const value = await infer({ text, scope, revision });
+  outputs.set(key, value);
+  return value;
+}
+'''
+
+[[examples]]
+language = "typescript"
+framework = "lru-cache, périmètre opaque et révision complète"
+bad = '''
+const label = (text: string, scope: string, revision: string) =>
+  infer({ text, scope, revision });
+'''
+good = '''
+const outputs = new LRUCache<string, Label>({ max: 1024, ttl: 300_000 });
+async function label(text: string, scope: string, revision: string): Promise<Label> {
+  const key = JSON.stringify([scope, revision, text]);
+  const cached = outputs.get(key);
+  if (cached !== undefined) return cached;
+  const value = await infer({ text, scope, revision });
+  outputs.set(key, value);
+  return value;
+}
+'''

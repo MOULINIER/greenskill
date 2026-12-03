@@ -1,0 +1,86 @@
+id = "GS104"
+title = "Calcul invariant coûteux dans la condition de boucle"
+title_en = "Expensive loop condition invariant"
+category = "cpu"
+severity = "major"
+detection = "heuristic"
+languages = ["csharp","go","java","javascript","php","rust","typescript"]
+complexity = "(n+1) évaluations → 1"
+impact = { cpu = 3, memory = 0, io = 0, network = 0 }
+why = "Une condition de `for` est réévaluée avant chaque tour. Si elle relance un parcours, une requête DOM ou un `count()` ORM, l’opération entière peut être répétée n+1 fois."
+fix = "Sortir uniquement le calcul pur qui dépend de données stables. Utiliser une propriété de taille constante quand elle existe et préférer l’itération directe lorsque l’indice est inutile."
+when_not_to_fix = "`strlen` sur une chaîne et `count` sur un tableau PHP sont constants. Conserver une condition dynamique si le corps modifie le DOM ou la collection à observer."
+measured = ""
+refs = { creedengo = ["GCI3","GCI69"], rgesn = [], bp115 = [], linters = [], other = [] }
+
+[[examples]]
+language = "php"
+framework = "Laravel"
+bad = '''
+for ($i = 0; $i < $query->count(); ++$i) { emit($i); }
+'''
+good = '''
+$total = $query->count();
+for ($i = 0; $i < $total; ++$i) { emit($i); }
+'''
+
+[[examples]]
+language = "csharp"
+bad = '''
+for (int i = 0; i < entries.Where(IsActive).Count(); i++) Emit(i);
+'''
+good = '''
+int total = entries.Count(IsActive);
+for (int i = 0; i < total; i++) Emit(i);
+'''
+
+[[examples]]
+language = "javascript"
+bad = '''
+for (let i = 0; i < root.querySelectorAll('li').length; i++) emit(i);
+'''
+good = '''
+const total = root.querySelectorAll('li').length;
+for (let i = 0; i < total; i++) emit(i);
+'''
+
+[[examples]]
+language = "typescript"
+bad = '''
+for (let i = 0; i < items.filter(isActive).length; i++) emit(i);
+'''
+good = '''
+const total = items.filter(isActive).length;
+for (let i = 0; i < total; i++) emit(i);
+'''
+
+[[examples]]
+language = "java"
+bad = '''
+for (int i = 0; i < rows.stream().filter(Row::active).count(); i++) emit(i);
+'''
+good = '''
+long total = rows.stream().filter(Row::active).count();
+for (long i = 0; i < total; i++) emit(i);
+'''
+
+[[examples]]
+language = "go"
+bad = '''
+for i := 0; i < countActive(rows); i++ { emit(i) }
+'''
+good = '''
+total := countActive(rows)
+for i := 0; i < total; i++ { emit(i) }
+'''
+
+[[examples]]
+language = "rust"
+bad = '''
+let mut i = 0;
+while i < rows.iter().filter(|row| row.active).count() { emit(i); i += 1; }
+'''
+good = '''
+let total = rows.iter().filter(|row| row.active).count();
+for i in 0..total { emit(i); }
+'''

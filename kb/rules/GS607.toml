@@ -1,0 +1,46 @@
+id = "GS607"
+title = "Événements haute fréquence traités sans régulation"
+title_en = "Unthrottled high-frequency event handlers"
+category = "frontend"
+severity = "major"
+detection = "heuristic"
+languages = ["javascript","typescript"]
+complexity = "Une action par événement → une action par rafale ou créneau"
+impact = { cpu = 2, memory = 1, io = 2, network = 3 }
+why = "Le scroll et la saisie peuvent produire des dizaines d’événements par seconde. Lancer une recherche à chaque frappe consomme réseau, CPU serveur et rendus, même si les résultats sont déjà périmés."
+fix = "Débouncer les recherches, annuler les anciennes demandes et ignorer les réponses obsolètes. Limiter les mises à jour visuelles à une par frame et utiliser `passive` pour les événements annulables non bloqués."
+when_not_to_fix = "Un clavier instrument, un jeu ou une validation locale accessible peut demander chaque entrée. `passive` est inadapté quand le handler doit appeler `preventDefault`."
+measured = ""
+refs = { creedengo = [], rgesn = ["4.9"], bp115 = ["RWEB_0014"], linters = [], other = [] }
+
+[[examples]]
+language = "javascript"
+framework = "search doit gérer l’annulation et les erreurs"
+bad = '''
+input.addEventListener('input', () => search(input.value));
+'''
+good = '''
+let timer;
+let pending;
+input.addEventListener('input', () => {
+  clearTimeout(timer);
+  pending?.abort();
+  pending = new AbortController();
+  const { signal } = pending;
+  timer = setTimeout(() => search(input.value, signal), 250);
+});
+'''
+
+[[examples]]
+language = "typescript"
+framework = "Calcul tiré de la position de la page, aucun preventDefault"
+bad = '''
+window.addEventListener('wheel', updateViewport);
+'''
+good = '''
+let frame: number | undefined;
+window.addEventListener('wheel', () => {
+  if (frame !== undefined) return;
+  frame = requestAnimationFrame(() => { frame = undefined; updateViewport(); });
+}, { passive: true });
+'''

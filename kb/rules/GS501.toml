@@ -1,0 +1,162 @@
+id = "GS501"
+title = "Requêtes SQL ou relations ORM dans une boucle"
+title_en = "SQL or ORM queries inside a loop"
+category = "db"
+severity = "major"
+detection = "heuristic"
+languages = ["csharp","go","java","javascript","php","python","rust","sql","typescript"]
+complexity = "1+n requêtes → 1 ou 2 par page"
+impact = { cpu = 2, memory = 2, io = 3, network = 3 }
+why = "Une requête charge les parents puis chaque accès ou lookup envoie une requête supplémentaire. Les allers-retours, exécutions et parsings se multiplient même sur une relation indexée."
+fix = "Charger les relations et projections par page avec un JOIN ou des lots IN. Vérifier le nombre de requêtes et la cardinalité, car joindre plusieurs collections multiplie les lignes."
+when_not_to_fix = "En pagination très petite, des relations rarement accédées peuvent justifier le lazy. Pour plusieurs grandes collections, charger par requêtes séparées et borner les paramètres IN."
+measured = ""
+refs = { creedengo = ["GCI1","GCI72"], rgesn = [], bp115 = ["RWEB_0065"], linters = ["Semgrep:python.django.performance.access-foreign-keys"], other = [] }
+
+[[examples]]
+language = "python"
+framework = "Django, FK / OneToOne"
+bad = '''
+for book in Book.objects.all():
+    emit(book.author.name)
+'''
+good = '''
+for book in Book.objects.select_related('author'):
+    emit(book.author.name)
+'''
+
+[[examples]]
+language = "python"
+framework = "Django, collection inverse"
+bad = '''
+for author in Author.objects.all():
+    emit(list(author.books.all()))
+'''
+good = '''
+for author in Author.objects.prefetch_related('books'):
+    emit(list(author.books.all()))
+'''
+
+[[examples]]
+language = "python"
+framework = "SQLAlchemy"
+bad = '''
+for author in session.scalars(select(Author)):
+    emit(author.books)
+'''
+good = '''
+query = select(Author).options(selectinload(Author.books))
+for author in session.scalars(query):
+    emit(author.books)
+'''
+
+[[examples]]
+language = "javascript"
+framework = "Prisma"
+bad = '''
+const books = await prisma.book.findMany();
+for (const book of books) emit(await prisma.author.findUnique({ where: { id: book.authorId } }));
+'''
+good = '''
+const books = await prisma.book.findMany({ include: { author: true } });
+for (const book of books) emit(book.author);
+'''
+
+[[examples]]
+language = "typescript"
+framework = "Prisma, FK non nullable"
+bad = '''
+const books = await prisma.book.findMany();
+for (const book of books) emit(await prisma.author.findUnique({ where: { id: book.authorId } }));
+'''
+good = '''
+const books = await prisma.book.findMany({ include: { author: true } });
+for (const { author } of books) emit(author);
+'''
+
+[[examples]]
+language = "java"
+framework = "Spring Data JPA, relation to-one"
+bad = '''
+List<Book> findByPublishedTrue();
+// Le service lit book.getAuthor().getName() pour chaque livre.
+'''
+good = '''
+@EntityGraph(attributePaths = "author")
+List<Book> findByPublishedTrue();
+'''
+
+[[examples]]
+language = "csharp"
+framework = "EF Core, relation de référence"
+bad = '''
+foreach (var book in await db.Books.ToListAsync(ct))
+    Emit(book.Author.Name);
+'''
+good = '''
+var books = await db.Books.Include(b => b.Author).AsNoTracking().ToListAsync(ct);
+foreach (var book in books) Emit(book.Author.Name);
+'''
+
+[[examples]]
+language = "php"
+framework = "Laravel Eloquent"
+bad = '''
+foreach (Book::all() as $book) emit($book->author->name);
+'''
+good = '''
+foreach (Book::with('author')->get() as $book) emit($book->author->name);
+'''
+
+[[examples]]
+language = "php"
+framework = "Doctrine, fetch join par sélection de l’alias"
+bad = '''
+$books = $em->createQuery('SELECT b FROM App\Entity\Book b')->getResult();
+foreach ($books as $book) emit($book->getAuthor()->getName());
+'''
+good = '''
+$dql = 'SELECT b, a FROM App\Entity\Book b LEFT JOIN b.author a';
+foreach ($em->createQuery($dql)->getResult() as $book) emit($book->getAuthor()->getName());
+'''
+
+[[examples]]
+language = "go"
+framework = "PostgreSQL, même ensemble de livres et même ordre"
+bad = '''
+for _, book := range books {
+    var name string
+    if err := db.QueryRowContext(ctx, `SELECT name FROM authors WHERE id=$1`, book.AuthorID).Scan(&name); err != nil { return err }
+    emit(book.ID, name)
+}
+'''
+good = '''
+return streamBookAuthors(ctx, db, `
+    SELECT b.id, a.name FROM books b JOIN authors a ON a.id=b.author_id
+    ORDER BY b.id`)
+'''
+
+[[examples]]
+language = "rust"
+framework = "SQLx, même ensemble de livres"
+bad = '''
+for book in books { emit(author_name(pool, book.author_id).await?); }
+'''
+good = '''
+let names = sqlx::query_scalar::<_, String>(
+    "SELECT a.name FROM books b JOIN authors a ON a.id=b.author_id ORDER BY b.id"
+).fetch_all(pool).await?;
+for name in names { emit(name); }
+'''
+
+[[examples]]
+language = "sql"
+framework = "FK non nullable, parents existants"
+bad = '''
+SELECT id, author_id FROM books;
+-- Application, une requête par livre
+SELECT name FROM authors WHERE id = :author_id;
+'''
+good = '''
+SELECT b.id, a.name FROM books b JOIN authors a ON a.id = b.author_id;
+'''

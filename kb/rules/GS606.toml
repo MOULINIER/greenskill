@@ -1,0 +1,40 @@
+id = "GS606"
+title = "Polices web trop volumineuses"
+title_en = "Oversized web fonts"
+category = "frontend"
+severity = "major"
+detection = "heuristic"
+languages = ["css","html"]
+complexity = "Dizaines de Ko par fichier, multipliées par variantes"
+impact = { cpu = 2, memory = 1, io = 1, network = 3 }
+why = "Chaque graisse et jeu de glyphes peut ajouter un transfert et du décodage. Une police bloquante retarde le texte ou entraîne un changement de métriques au swap."
+fix = "Préférer une pile système ou servir quelques variantes WOFF2 et sous-ensembles réellement utiles. Prévoir des glyphes de repli et choisir `font-display` selon le rendu cible."
+when_not_to_fix = "Une police spécialisée peut être requise pour la lisibilité ou la couverture d’une langue. Un fichier variable peut dépasser la somme de deux variantes statiques utilisées."
+measured = ""
+refs = { creedengo = [], rgesn = ["4.8"], bp115 = ["RWEB_0032"], linters = ["@next/next/no-page-custom-font"], other = [] }
+
+[[examples]]
+language = "html"
+framework = "La feuille ne déclare qu’une variante WOFF2 utile"
+bad = '''
+<link rel="stylesheet" href="/fonts/all-families.css">
+'''
+good = '''
+<link rel="stylesheet" href="/fonts/brand-regular.css">
+'''
+
+[[examples]]
+language = "css"
+bad = '''
+@font-face { font-family: Brand; src: url('/brand-full.ttf'); }
+body { font-family: Brand, sans-serif; }
+'''
+good = '''
+@font-face {
+  font-family: Brand;
+  src: url('/brand-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+body { font-family: Brand, system-ui, sans-serif; }
+'''

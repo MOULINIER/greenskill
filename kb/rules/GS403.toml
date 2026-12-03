@@ -1,0 +1,113 @@
+id = "GS403"
+title = "Appel distant récurrent sans cache"
+title_en = "Repeated remote request without caching"
+category = "network"
+severity = "major"
+detection = "llm"
+languages = ["csharp","go","java","javascript","php","python","rust","typescript"]
+complexity = "Appels amont ≈ requêtes × (1 − taux de hit)"
+impact = { cpu = 2, memory = 1, io = 1, network = 3 }
+why = "Lire toujours la même version répète transferts, décodage et travail serveur. À 95 % de hits, le nombre d’appels amont tombe à environ un vingtième."
+fix = "Mettre en cache par ressource, version, paramètres et périmètre d’accès. Borner taille et TTL, coalescer les miss concurrents et invalider sur écriture."
+when_not_to_fix = "Une réponse temps réel ou privée peut exiger une lecture amont à chaque fois. Un ETag valide la fraîcheur avec un aller-retour et supprime seulement le corps si inchangé."
+measured = ""
+refs = { creedengo = [], rgesn = ["7.1"], bp115 = ["RWEB_0016","RWEB_0025","RWEB_0072"], linters = [], other = [] }
+
+[[examples]]
+language = "python"
+bad = '''
+def label(key): return upstream.get_label(key)
+'''
+good = '''
+@cachetools.func.ttl_cache(maxsize=512, ttl=30)
+def label(key): return upstream.get_label(key)
+'''
+
+[[examples]]
+language = "javascript"
+framework = "lru-cache, catalogue public"
+bad = '''
+const label = key => upstream.getLabel(key);
+'''
+good = '''
+const cache = new LRUCache({ max: 512, ttl: 30_000 });
+async function label(key) {
+  const cached = cache.get(key);
+  if (cached !== undefined) return cached;
+  const value = await upstream.getLabel(key);
+  cache.set(key, value);
+  return value;
+}
+'''
+
+[[examples]]
+language = "typescript"
+framework = "lru-cache, catalogue public"
+bad = '''
+const label = (key: string) => upstream.getLabel(key);
+'''
+good = '''
+const labels = new LRUCache<string, string>({ max: 512, ttl: 30_000 });
+async function label(key: string) {
+  const cached = labels.get(key);
+  if (cached !== undefined) return cached;
+  const value = await upstream.getLabel(key);
+  labels.set(key, value);
+  return value;
+}
+'''
+
+[[examples]]
+language = "java"
+framework = "Caffeine"
+bad = '''
+String label(String key) { return upstream.getLabel(key); }
+'''
+good = '''
+Cache<String, String> labels = Caffeine.newBuilder().maximumSize(512)
+    .expireAfterWrite(Duration.ofSeconds(30)).build();
+String label(String key) { return labels.get(key, upstream::getLabel); }
+'''
+
+[[examples]]
+language = "csharp"
+framework = "IMemoryCache dédié avec SizeLimit"
+bad = '''
+return await upstream.GetLabelAsync(key, ct);
+'''
+good = '''
+return await cache.GetOrCreateAsync(key, async entry => {
+    entry.SetSize(1).SetAbsoluteExpiration(TimeSpan.FromSeconds(30));
+    return await upstream.GetLabelAsync(key, ct);
+});
+'''
+
+[[examples]]
+language = "php"
+framework = "Laravel"
+bad = '''
+$label = $upstream->getLabel($id);
+'''
+good = '''
+$label = Cache::remember('public-label:' . $id, 30, fn () => $upstream->getLabel($id));
+'''
+
+[[examples]]
+language = "go"
+framework = "Cache borné de l’application"
+bad = '''
+label, err := upstream.GetLabel(ctx, id)
+'''
+good = '''
+label, err := cachedLabels.GetOrLoad(ctx, id, 30*time.Second, upstream.GetLabel)
+'''
+
+[[examples]]
+language = "rust"
+framework = "moka::future::Cache, capacity et TTL configurés"
+bad = '''
+let label = upstream.get_label(&key).await?;
+'''
+good = '''
+let label = labels.try_get_with(key.clone(), upstream.get_label(&key)).await?;
+'''

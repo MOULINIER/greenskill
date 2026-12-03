@@ -1,0 +1,107 @@
+id = "GS102"
+title = "Recherche linéaire répétée dans une boucle"
+title_en = "Repeated linear membership tests"
+category = "cpu"
+severity = "major"
+detection = "static"
+languages = ["csharp","go","java","javascript","php","python","rust","typescript"]
+complexity = "O(n·m) → O(n+m) en moyenne"
+impact = { cpu = 3, memory = 2, io = 0, network = 0 }
+why = "Pour n recherches et m clés, une liste sans correspondance coûte n·m comparaisons. Une table de hachage paie la construction une fois puis une recherche amortie constante."
+fix = "Construire un set hors boucle avec la même égalité. Parcourir la liste initiale si l’ordre ou les doublons en sortie comptent."
+when_not_to_fix = "Sur quelques éléments, avec une seule recherche ou si les premiers éléments répondent presque toujours, la construction et la mémoire du set peuvent dominer."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = ["unicorn/prefer-set-has","Ruff:PLR6201"], other = [] }
+
+[[examples]]
+language = "python"
+bad = '''
+hits = [item for item in items if item in keys]
+'''
+good = '''
+key_set = set(keys)
+hits = [item for item in items if item in key_set]
+'''
+
+[[examples]]
+language = "javascript"
+bad = '''
+const hits = items.filter(item => keys.includes(item));
+'''
+good = '''
+const keySet = new Set(keys);
+const hits = items.filter(item => keySet.has(item));
+'''
+
+[[examples]]
+language = "typescript"
+bad = '''
+const hasAll = (tags: string[], keys: string[]) =>
+  tags.every(tag => keys.includes(tag));
+'''
+good = '''
+function hasAll(tags: string[], keys: string[]) {
+  const keySet = new Set(keys);
+  return tags.every(tag => keySet.has(tag));
+}
+'''
+
+[[examples]]
+language = "java"
+bad = '''
+var hits = items.stream().filter(keys::contains).toList();
+'''
+good = '''
+var keySet = new HashSet<>(keys);
+var hits = items.stream().filter(keySet::contains).toList();
+'''
+
+[[examples]]
+language = "csharp"
+bad = '''
+var hits = items.Where(x => keys.Contains(x)).ToList();
+'''
+good = '''
+var keySet = keys.ToHashSet();
+var hits = items.Where(keySet.Contains).ToList();
+'''
+
+[[examples]]
+language = "php"
+framework = "Clés PHP entières uniquement"
+bad = '''
+foreach ($items as $item) {
+    if (in_array($item, $ids, true)) { emit($item); }
+}
+'''
+good = '''
+$lookup = array_fill_keys($ids, true);
+foreach ($items as $item) {
+    if (isset($lookup[$item])) { emit($item); }
+}
+'''
+
+[[examples]]
+language = "go"
+bad = '''
+for _, id := range ids {
+    if slices.Contains(keys, id) { emit(id) }
+}
+'''
+good = '''
+keySet := make(map[int]struct{}, len(keys))
+for _, key := range keys { keySet[key] = struct{}{} }
+for _, id := range ids {
+    if _, ok := keySet[id]; ok { emit(id) }
+}
+'''
+
+[[examples]]
+language = "rust"
+bad = '''
+let hits: Vec<_> = items.iter().filter(|x| keys.contains(*x)).collect();
+'''
+good = '''
+let key_set: std::collections::HashSet<_> = keys.iter().collect();
+let hits: Vec<_> = items.iter().filter(|x| key_set.contains(*x)).collect();
+'''

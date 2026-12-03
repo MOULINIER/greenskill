@@ -1,0 +1,33 @@
+id = "GS508"
+title = "Tri aléatoire complet ou comptage pour tester l’existence"
+title_en = "Full random sort or counting for existence"
+category = "db"
+severity = "major"
+detection = "heuristic"
+languages = ["sql"]
+complexity = "Un test d’existence passe de n correspondances à au plus une"
+impact = { cpu = 3, memory = 1, io = 2, network = 0 }
+why = "`ORDER BY RAND()` attribue une valeur aléatoire à chaque candidat et inspecte tous les candidats, même si le moteur utilise un tri top-N. `COUNT(*)` parcourt toutes les correspondances logiques pour donner leur nombre."
+fix = "Utiliser EXISTS pour un booléen. Pour la sélection aléatoire, préciser si l’uniformité et la taille sont requises, puis choisir un échantillonnage adapté ou un index auxiliaire."
+when_not_to_fix = "Un échantillon de pages peut être déséquilibré et vide. Un `ORDER BY RANDOM()` sur un petit ensemble filtré peut rester le bon choix pour tirer uniformément."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = ["RWEB_0066"], linters = [], other = [] }
+
+[[examples]]
+language = "sql"
+bad = '''
+SELECT COUNT(*) > 0 FROM labels WHERE active;
+'''
+good = '''
+SELECT EXISTS (SELECT 1 FROM labels WHERE active);
+'''
+
+[[examples]]
+language = "sql"
+framework = "PostgreSQL, uniquement si échantillon approximatif et taille variable acceptés"
+bad = '''
+SELECT id FROM labels ORDER BY random() LIMIT 20;
+'''
+good = '''
+SELECT id FROM labels TABLESAMPLE SYSTEM (1) LIMIT 20;
+'''

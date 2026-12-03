@@ -1,0 +1,66 @@
+id = "GS108"
+title = "Exceptions comme contrôle de flux répétitif"
+title_en = "Exceptions used for repeated control flow"
+category = "cpu"
+severity = "major"
+detection = "heuristic"
+languages = ["csharp","java","python"]
+complexity = "Coût proportionnel au taux d’échec"
+impact = { cpu = 3, memory = 2, io = 0, network = 0 }
+why = "Créer une exception capture souvent une pile, alloue des objets et déroule des cadres. Dix mille valeurs invalides peuvent donc produire dix mille captures de pile."
+fix = "Préférer une API de conversion sans exception ou reconnaître le format attendu et les bornes avant conversion. Garder la gestion des échecs rares réels."
+when_not_to_fix = "Si la réussite domine, essayer puis gérer l’exception peut être pertinent, en particulier en Python. Une validation redondante peut faire deux parcours ou rejeter des formats valides."
+measured = ""
+refs = { creedengo = ["GCI109"], rgesn = [], bp115 = [], linters = ["Ruff:PERF203"], other = [] }
+
+[[examples]]
+language = "python"
+bad = '''
+for field in fields:
+    try:
+        value = states[field]
+    except KeyError:
+        continue
+    emit(value)
+'''
+good = '''
+missing = object()
+for field in fields:
+    value = states.get(field, missing)
+    if value is not missing:
+        emit(value)
+'''
+
+[[examples]]
+language = "java"
+framework = "Guava, entrée ASCII sans signe +"
+bad = '''
+for (String field : fields) {
+    int number;
+    try { number = Integer.parseInt(field); }
+    catch (NumberFormatException ignored) { continue; }
+    emit(number);
+}
+'''
+good = '''
+for (String field : fields) {
+    var number = com.google.common.primitives.Ints.tryParse(field);
+    if (number != null) emit(number);
+}
+'''
+
+[[examples]]
+language = "csharp"
+bad = '''
+foreach (var field in fields) {
+    int value;
+    try { value = int.Parse(field); }
+    catch (FormatException) { continue; }
+    catch (OverflowException) { continue; }
+    Emit(value);
+}
+'''
+good = '''
+foreach (var field in fields)
+    if (int.TryParse(field, out int value)) Emit(value);
+'''

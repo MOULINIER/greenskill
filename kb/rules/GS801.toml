@@ -1,0 +1,35 @@
+id = "GS801"
+title = "Image de conteneur inutilement lourde"
+title_en = "Unnecessarily large container image"
+category = "infra"
+severity = "major"
+detection = "heuristic"
+languages = ["dockerfile"]
+complexity = "De dizaines à centaines de Mo par image selon les couches"
+impact = { cpu = 1, memory = 2, io = 3, network = 3 }
+why = "Le SDK, la compilation et les caches de paquets voyagent avec chaque pull froid et gonflent stockage et analyse. Une couche ancienne reste distribuée même si elle est effacée dans une couche ultérieure."
+fix = "Compiler en multi-stage, copier seulement l’artefact et utiliser une base d’exécution compatible. Nettoyer les caches dans le `RUN` qui les crée et limiter le contexte de build."
+when_not_to_fix = "Une image de diagnostic peut nécessiter outils et symboles. Une image minimaliste restrictive peut manquer d’ICU, de certificats ou de composants natifs de l’application."
+measured = ""
+refs = { creedengo = [], rgesn = ["3.1"], bp115 = [], linters = [], other = [] }
+
+[[examples]]
+language = "dockerfile"
+framework = "ASP.NET Core"
+bad = '''
+FROM mcr.microsoft.com/dotnet/sdk:10.0
+WORKDIR /app
+COPY . .
+RUN dotnet publish -c Release -o /publish
+ENTRYPOINT ["dotnet", "/publish/Museum.dll"]
+'''
+good = '''
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+COPY . .
+RUN dotnet publish -c Release -o /publish
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+WORKDIR /app
+COPY --from=build /publish/ .
+ENTRYPOINT ["dotnet", "Museum.dll"]
+'''

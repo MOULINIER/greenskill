@@ -1,0 +1,27 @@
+id = "GS509"
+title = "Index absent sur une requête fréquente"
+title_en = "Missing index for a frequent query"
+category = "db"
+severity = "major"
+detection = "heuristic"
+languages = ["sql"]
+complexity = "Recherche sélective O(n) → O(log n + k)"
+impact = { cpu = 3, memory = 0, io = 3, network = 0 }
+why = "Sans index utilisable, un filtre peut parcourir toute la table et un tri demande mémoire ou disque. L’index accélère la lecture sélective mais augmente le volume disque et le coût de chaque écriture."
+fix = "Vérifier le plan réel et la sélectivité. Indexer dans l’ordre des colonnes d’égalité puis plage ou tri, en tenant compte des index existants et du coût de migration."
+when_not_to_fix = "Une petite table, un filtre non sélectif ou des écritures dominantes favorisent parfois le scan. Le schéma analysé peut omettre les index du déploiement."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = ["RWEB_0066"], linters = [], other = [] }
+
+[[examples]]
+language = "sql"
+framework = "Vérifier avec EXPLAIN et prévoir la stratégie de création en production"
+bad = '''
+SELECT id, start_at FROM events
+WHERE venue_id = 42 ORDER BY start_at LIMIT 50;
+'''
+good = '''
+CREATE INDEX events_venue_start_idx ON events (venue_id, start_at);
+SELECT id, start_at FROM events
+WHERE venue_id = 42 ORDER BY start_at LIMIT 50;
+'''

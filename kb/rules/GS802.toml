@@ -1,0 +1,108 @@
+id = "GS802"
+title = "Configuration de développement active en production"
+title_en = "Development configuration enabled in production"
+category = "infra"
+severity = "major"
+detection = "heuristic"
+languages = ["csharp","dockerfile","go","java","javascript","php","python","rust","typescript"]
+complexity = "Surcoût dépendant du bundle, du logging et de la charge"
+impact = { cpu = 2, memory = 2, io = 2, network = 2 }
+why = "Watchers, diagnostics, symboles téléchargés et logs peuvent accroître CPU, fichiers observés et octets envoyés. Les builds de développement JS désactivent souvent des optimisations de bundle."
+fix = "Activer la configuration de production au build et au runtime. Garder les symboles et sourcemaps hors des assets publics si réservés à l’observabilité et vérifier la configuration effective déployée."
+when_not_to_fix = "Un diagnostic temporaire et ciblé peut nécessiter davantage de journaux. Les symboles stockés séparément ne rendent pas forcément le runtime plus lent."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = ["RWEB_0077","RWEB_0087"], linters = [], other = [] }
+
+[[examples]]
+language = "python"
+framework = "Django, activer explicitement uniquement en développement"
+bad = '''
+DEBUG = True
+'''
+good = '''
+DEBUG = os.environ.get('DJANGO_DEBUG') == '1'
+'''
+
+[[examples]]
+language = "javascript"
+framework = "Configuration de build, lancer le build avec NODE_ENV=production"
+bad = '''
+const mode = 'development';
+'''
+good = '''
+const mode = process.env.NODE_ENV === 'development' ? 'development' : 'production';
+'''
+
+[[examples]]
+language = "typescript"
+framework = "Vite, si les cartes ne sont pas collectées par l’observabilité"
+bad = '''
+export default defineConfig({ build: { sourcemap: true } });
+'''
+good = '''
+export default defineConfig({ build: { sourcemap: false } });
+'''
+
+[[examples]]
+language = "java"
+framework = "Configuration Spring Boot de production"
+bad = '''
+logging.level.root=DEBUG
+'''
+good = '''
+logging.level.root=INFO
+'''
+
+[[examples]]
+language = "csharp"
+framework = "ASP.NET Core, middleware configuré après Build()"
+bad = '''
+app.UseDeveloperExceptionPage();
+'''
+good = '''
+if (app.Environment.IsDevelopment()) app.UseDeveloperExceptionPage();
+'''
+
+[[examples]]
+language = "php"
+framework = "Laravel, regénérer le cache de configuration"
+bad = '''
+APP_ENV=local
+APP_DEBUG=true
+'''
+good = '''
+APP_ENV=production
+APP_DEBUG=false
+'''
+
+[[examples]]
+language = "go"
+framework = "Le mux public ne monte que les routes applicatives"
+bad = '''
+http.ListenAndServe(publicAddr, debugMux)
+'''
+good = '''
+http.ListenAndServe(publicAddr, appMux)
+'''
+
+[[examples]]
+language = "rust"
+framework = "Profil Rust release, vérifier la politique de dépassement des entiers"
+bad = '''
+cargo run
+'''
+good = '''
+cargo build --release
+./target/release/museum
+'''
+
+[[examples]]
+language = "dockerfile"
+framework = "Assets construits en amont et script start de production"
+bad = '''
+CMD ["npm", "run", "dev"]
+'''
+good = '''
+ENV NODE_ENV=production
+CMD ["npm", "start"]
+'''

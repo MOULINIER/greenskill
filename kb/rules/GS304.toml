@@ -1,0 +1,101 @@
+id = "GS304"
+title = "Logs fréquents ou formatés avant filtrage"
+title_en = "Hot-loop or eagerly formatted logging"
+category = "io"
+severity = "major"
+detection = "heuristic"
+languages = ["csharp","go","java","javascript","php","python","rust","typescript"]
+complexity = "n lignes → un résumé ou un échantillon"
+impact = { cpu = 2, memory = 1, io = 3, network = 1 }
+why = "Une ligne formatée crée des chaînes même si le niveau est filtré. Un niveau actif ajoute verrou, E/S et stockage. À 1 000 lignes/s de 200 octets, la charge brute dépasse 17 Go/jour."
+fix = "Utiliser le formatage différé ou `LoggerMessage`, garder les calculs coûteux derrière un test du niveau, puis échantillonner ou agréger les événements répétitifs."
+when_not_to_fix = "Les événements d’audit, d’erreur et de sécurité peuvent exiger une ligne individuelle et fiable. Préserver les champs qui servent à corréler et expliquer les incidents."
+measured = ""
+refs = { creedengo = ["GCI111"], rgesn = [], bp115 = ["RWEB_0087"], linters = ["Roslyn:CA1848","Roslyn:CA1873"], other = [] }
+
+[[examples]]
+language = "python"
+bad = '''
+log.debug(f"Entrée {row.id}: {render(row)}")
+'''
+good = '''
+if log.isEnabledFor(logging.DEBUG):
+    log.debug("Entrée %s: %s", row.id, render(row))
+'''
+
+[[examples]]
+language = "javascript"
+framework = "Pino, résumé quand la trace individuelle est dispensable"
+bad = '''
+for (const row of rows) logger.debug(`Entrée ${row.id}`);
+'''
+good = '''
+logger.debug({ count: rows.length }, 'Entrées traitées');
+'''
+
+[[examples]]
+language = "typescript"
+framework = "Pino, résumé"
+bad = '''
+for (const row of rows) logger.debug(`Entrée ${row.id}`);
+'''
+good = '''
+logger.debug({ count: rows.length }, 'Entrées traitées');
+'''
+
+[[examples]]
+language = "java"
+framework = "SLF4J 2"
+bad = '''
+log.debug("Entrée " + row.id() + ": " + render(row));
+'''
+good = '''
+log.atDebug().setMessage("Entrée {}: {}")
+    .addArgument(row.id()).addArgument(() -> render(row)).log();
+'''
+
+[[examples]]
+language = "csharp"
+framework = "Méthode générée dans un type partial"
+bad = '''
+logger.LogDebug($"Entrée {row.Id}");
+'''
+good = '''
+LogEntry(logger, row.Id);
+[LoggerMessage(Level = LogLevel.Debug, Message = "Entrée {Id}")]
+static partial void LogEntry(ILogger logger, long id);
+'''
+
+[[examples]]
+language = "php"
+framework = "PSR-3, si le rendu complet est dispensable"
+bad = '''
+$log->debug('Entrée ' . $row->id . ': ' . render($row));
+'''
+good = '''
+$log->debug('Entrée {id}', ['id' => $row->id]);
+'''
+
+[[examples]]
+language = "go"
+bad = '''
+slog.Debug(fmt.Sprintf("Entrée %d: %s", row.ID, render(row)))
+'''
+good = '''
+if slog.Default().Enabled(ctx, slog.LevelDebug) {
+    slog.DebugContext(ctx, "Entrée", "id", row.ID, "details", render(row))
+}
+'''
+
+[[examples]]
+language = "rust"
+framework = "Le macro log::debug! peut déjà court-circuiter selon le niveau configuré"
+bad = '''
+let detail = format_row(row);
+log::debug!("Entrée {}", detail);
+'''
+good = '''
+if log::log_enabled!(log::Level::Debug) {
+    log::debug!("Entrée {}", format_row(row));
+}
+'''

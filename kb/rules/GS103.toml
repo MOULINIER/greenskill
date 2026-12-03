@@ -1,0 +1,109 @@
+id = "GS103"
+title = "Construction de regex dans une boucle"
+title_en = "Regex construction inside a loop"
+category = "cpu"
+severity = "major"
+detection = "static"
+languages = ["csharp","go","java","javascript","php","python","typescript"]
+complexity = "n constructions → 1"
+impact = { cpu = 3, memory = 2, io = 0, network = 0 }
+why = "La compilation analyse le motif et alloue les structures de l’automate. Répéter un motif invariant répète ce travail jusqu’à n fois selon le moteur et son cache."
+fix = "Compiler ou construire une fois hors boucle. Réinitialiser `lastIndex` ou éviter le flag `g`/`y` pour un test indépendant en JS. Réserver un cache borné aux motifs dynamiques récurrents."
+when_not_to_fix = "CPython et PHP mettent des motifs récents en cache. Un motif par entrée, ou un état de matcher propre à chaque entrée, interdit de remonter sans vérifier la sémantique."
+measured = ""
+refs = { creedengo = ["GCI77"], rgesn = [], bp115 = [], linters = ["SpotBugs:IIL_PATTERN_COMPILE_IN_LOOP","staticcheck:SA6000"], other = [] }
+
+[[examples]]
+language = "python"
+bad = '''
+for code in codes:
+    if re.compile(r"[A-Z]{2}\d+").fullmatch(code):
+        emit(code)
+'''
+good = '''
+pattern = re.compile(r"[A-Z]{2}\d+")
+for code in codes:
+    if pattern.fullmatch(code):
+        emit(code)
+'''
+
+[[examples]]
+language = "javascript"
+bad = '''
+for (const code of codes) {
+  if (new RegExp('^[A-Z]{2}\\d+$').test(code)) emit(code);
+}
+'''
+good = '''
+const pattern = /^[A-Z]{2}\d+$/;
+for (const code of codes) {
+  if (pattern.test(code)) emit(code);
+}
+'''
+
+[[examples]]
+language = "typescript"
+bad = '''
+const matching = (codes: string[], expr: string) =>
+  codes.filter(code => new RegExp(expr).test(code));
+'''
+good = '''
+function matching(codes: string[], expr: string) {
+  const pattern = new RegExp(expr);
+  return codes.filter(code => pattern.test(code));
+}
+'''
+
+[[examples]]
+language = "java"
+bad = '''
+for (String code : codes) {
+    if (Pattern.matches("[A-Z]{2}\\d+", code)) emit(code);
+}
+'''
+good = '''
+var pattern = Pattern.compile("[A-Z]{2}\\d+");
+for (String code : codes) {
+    if (pattern.matcher(code).matches()) emit(code);
+}
+'''
+
+[[examples]]
+language = "csharp"
+bad = '''
+foreach (var code in codes)
+    if (new Regex(@"\A[A-Z]{2}\d+\z").IsMatch(code)) Emit(code);
+'''
+good = '''
+var pattern = new Regex(@"\A[A-Z]{2}\d+\z");
+foreach (var code in codes)
+    if (pattern.IsMatch(code)) Emit(code);
+'''
+
+[[examples]]
+language = "go"
+bad = '''
+for _, code := range codes {
+    if regexp.MustCompile(`^[A-Z]{2}\d+$`).MatchString(code) { emit(code) }
+}
+'''
+good = '''
+pattern := regexp.MustCompile(`^[A-Z]{2}\d+$`)
+for _, code := range codes {
+    if pattern.MatchString(code) { emit(code) }
+}
+'''
+
+[[examples]]
+language = "php"
+bad = '''
+foreach ($codes as $code) {
+    if (preg_match('/\A' . preg_quote($prefix, '/') . '\d+\z/', $code)) emit($code);
+}
+'''
+good = '''
+$pattern = '/\A' . preg_quote($prefix, '/') . '\d+\z/';
+foreach ($codes as $code) {
+    if (preg_match($pattern, $code)) emit($code);
+}
+'''

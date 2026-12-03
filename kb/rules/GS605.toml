@@ -1,0 +1,43 @@
+id = "GS605"
+title = "Effet React réexécuté à chaque rendu"
+title_en = "React effect repeated on every render"
+category = "frontend"
+severity = "major"
+detection = "heuristic"
+languages = ["javascript","typescript"]
+complexity = "Rendu → effet → état → nouveau rendu"
+impact = { cpu = 2, memory = 2, io = 2, network = 3 }
+why = "Sans tableau de dépendances, React rejoue l’effet après chaque rendu validé. Si chaque réponse crée un nouvel état, une requête supplémentaire peut partir à chaque cycle."
+fix = "Déclarer les valeurs réactives réellement utilisées et annuler les requêtes obsolètes. Calculer les valeurs dérivées pendant le rendu et mémoriser un calcul réellement coûteux si ses dépendances sont stables."
+when_not_to_fix = "Un effet qui doit synchroniser un système externe après chaque rendu est valide s’il ne relance pas le cycle. Strict Mode peut rejouer les effets en développement pour vérifier le nettoyage."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = [], other = [] }
+
+[[examples]]
+language = "javascript"
+framework = "React, loadBook importé et compatible AbortSignal"
+bad = '''
+useEffect(() => {
+  loadBook(bookId).then(setBook, setError);
+});
+'''
+good = '''
+useEffect(() => {
+  const controller = new AbortController();
+  loadBook(bookId, controller.signal).then(setBook, error => {
+    if (!controller.signal.aborted) setError(error);
+  });
+  return () => controller.abort();
+}, [bookId]);
+'''
+
+[[examples]]
+language = "typescript"
+framework = "React, filtre pur et références stables"
+bad = '''
+const [visible, setVisible] = useState<Book[]>([]);
+useEffect(() => setVisible(expensiveFilter(books, filter)));
+'''
+good = '''
+const visible = useMemo(() => expensiveFilter(books, filter), [books, filter]);
+'''

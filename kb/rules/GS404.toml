@@ -1,0 +1,83 @@
+id = "GS404"
+title = "Client HTTP ou pool recréé par appel"
+title_en = "HTTP client or pool recreated per call"
+category = "network"
+severity = "major"
+detection = "heuristic"
+languages = ["csharp","go","java","javascript","python"]
+complexity = "Jusqu’à n handshakes → quelques connexions réutilisées"
+impact = { cpu = 2, memory = 0, io = 2, network = 3 }
+why = "Un nouveau pool peut rouvrir TCP, TLS et refaire la résolution DNS. À fort débit, sockets en TIME_WAIT et files de connexion augmentent la latence et la mémoire."
+fix = "Partager un client ou un transport long-vivant, lire ou fermer correctement les réponses et borner les délais. En .NET, utiliser IHttpClientFactory ou PooledConnectionLifetime."
+when_not_to_fix = "Un transport isolé peut être nécessaire pour des certificats ou des proxies différents. Un http.Client Go neuf avec le transport par défaut partage déjà ses connexions."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = [], other = [] }
+
+[[examples]]
+language = "python"
+framework = "Session par durée de vie ou worker, politique d’erreurs à conserver"
+bad = '''
+def get_item(url):
+    return requests.get(url, timeout=5).json()
+'''
+good = '''
+with requests.Session() as session:
+    for url in urls:
+        response = session.get(url, timeout=5)
+        response.raise_for_status()
+        emit(response.json())
+'''
+
+[[examples]]
+language = "javascript"
+framework = "Undici, fetch et Agent du même module"
+bad = '''
+for (const url of urls) {
+  const dispatcher = new Agent();
+  try { consume(await (await fetch(url, { dispatcher })).text()); }
+  finally { await dispatcher.close(); }
+}
+'''
+good = '''
+const dispatcher = new Agent();
+try {
+  for (const url of urls) consume(await (await fetch(url, { dispatcher })).text());
+} finally { await dispatcher.close(); }
+'''
+
+[[examples]]
+language = "java"
+framework = "Java 21"
+bad = '''
+for (var request : requests) {
+    emit(HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString()));
+}
+'''
+good = '''
+try (var client = HttpClient.newHttpClient()) {
+    for (var request : requests) emit(client.send(request, HttpResponse.BodyHandlers.ofString()));
+}
+'''
+
+[[examples]]
+language = "csharp"
+framework = "IHttpClientFactory, réutilisation des handlers"
+bad = '''
+using var client = new HttpClient();
+return await client.GetStringAsync(uri, ct);
+'''
+good = '''
+using var client = clientFactory.CreateClient("catalog");
+return await client.GetStringAsync(uri, ct);
+'''
+
+[[examples]]
+language = "go"
+framework = "sharedClient créé au démarrage, corps lu ou fermé"
+bad = '''
+client := &http.Client{Transport: &http.Transport{}, Timeout: 5 * time.Second}
+return fetchAndCloseBody(client, url)
+'''
+good = '''
+return fetchAndCloseBody(sharedClient, url)
+'''

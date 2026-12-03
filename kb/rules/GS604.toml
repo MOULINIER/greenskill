@@ -1,0 +1,44 @@
+id = "GS604"
+title = "Mutations DOM et mesures de layout entrelacées"
+title_en = "Interleaved DOM writes and layout reads"
+category = "frontend"
+severity = "major"
+detection = "heuristic"
+languages = ["javascript","typescript"]
+complexity = "Jusqu’à n recalculs synchrones → un par phase"
+impact = { cpu = 3, memory = 2, io = 0, network = 0 }
+why = "Écrire une propriété de géométrie invalide le layout puis lire `offsetWidth` peut forcer le navigateur à recalculer immédiatement. `innerHTML +=` reparcourt aussi le fragment croissant et peut recréer les nœuds."
+fix = "Lire les dimensions en bloc puis appliquer les écritures. Lorsque le résultat dépend d’une écriture précédente, regrouper toutes ces écritures avant toutes les lectures. Insérer les nouveaux nœuds par lot."
+when_not_to_fix = "La dernière dimension peut dépendre de l’écriture précédente, ou les éléments peuvent être imbriqués. Vérifier la géométrie et les effets de rendu avant de réordonner."
+measured = ""
+refs = { creedengo = ["GCI11","GCI12"], rgesn = [], bp115 = ["RWEB_0044","RWEB_0052","RWEB_0057"], linters = [], other = [] }
+
+[[examples]]
+language = "javascript"
+framework = "Cartes indépendantes pour le layout"
+bad = '''
+for (const card of cards) {
+  card.classList.add('expanded');
+  record(card.offsetWidth);
+}
+'''
+good = '''
+for (const card of cards) card.classList.add('expanded');
+for (const card of cards) record(card.offsetWidth);
+'''
+
+[[examples]]
+language = "typescript"
+framework = "Noms en texte simple, préserver les nœuds et leurs listeners"
+bad = '''
+for (const item of items) list.innerHTML += `<li>${item.name}</li>`;
+'''
+good = '''
+const children = document.createDocumentFragment();
+for (const item of items) {
+  const li = document.createElement('li');
+  li.textContent = item.name;
+  children.append(li);
+}
+list.append(children);
+'''

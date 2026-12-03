@@ -1,0 +1,43 @@
+id = "GS114"
+title = "Accumulation par recopie de collection"
+title_en = "Accumulation by copying the collection"
+category = "cpu"
+severity = "major"
+detection = "static"
+languages = ["javascript","python","typescript"]
+complexity = "O(n²) → O(n) amorti"
+impact = { cpu = 3, memory = 3, io = 0, network = 0 }
+why = "Spread, `concat` et `+` construisent un nouveau tableau. Chaque étape recopie le préfixe, soit environ n²/2 emplacements pour n ajouts unitaires."
+fix = "Muter un accumulateur local avec `append`/`push` ou produire directement une collection avec `map`/compréhension. Publier l’instantané une fois en sortie."
+when_not_to_fix = "Une mise à jour immutable isolée pour React ou un historique des versions exige de conserver les anciennes valeurs. Pour un historique long, utiliser une structure persistante."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = ["Ruff:RUF017"], other = [] }
+
+[[examples]]
+language = "python"
+bad = '''
+out = []
+for value in values:
+    out = out + [transform(value)]
+'''
+good = '''
+out = [transform(value) for value in values]
+'''
+
+[[examples]]
+language = "javascript"
+bad = '''
+const all = chunks.reduce((acc, chunk) => [...acc, ...chunk], []);
+'''
+good = '''
+const all = chunks.flat();
+'''
+
+[[examples]]
+language = "typescript"
+bad = '''
+const out = values.reduce<number[]>((acc, v) => [...acc, v * 2], []);
+'''
+good = '''
+const out: number[] = values.map(v => v * 2);
+'''

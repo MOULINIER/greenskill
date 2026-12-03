@@ -1,0 +1,25 @@
+id = "GS609"
+title = "Scripts tiers chargés sans nécessité"
+title_en = "Unnecessary third-party scripts"
+category = "frontend"
+severity = "major"
+detection = "heuristic"
+languages = ["html"]
+complexity = "Plusieurs origines, téléchargements et tâches longues par visite"
+impact = { cpu = 2, memory = 1, io = 2, network = 3 }
+why = "Chaque fournisseur peut ajouter DNS/TLS, scripts, cookies, requêtes secondaires et tâches du thread principal. Trois bundles de 100 Ko font déjà 300 Ko avant leurs sous-requêtes."
+fix = "Inventorier usage et coût, retirer les doublons, charger les intégrations facultatives quand l’utilisateur les active et utiliser une alternative de mesure minimale si suffisante."
+when_not_to_fix = "Un service tiers indispensable au paiement ou à l’accessibilité peut être requis sur l’écran concerné. Mesurer sa chaîne de dépendances et préserver l’action de l’utilisateur."
+measured = ""
+refs = { creedengo = [], rgesn = ["6.1","6.5"], bp115 = ["RWEB_0111"], linters = ["Lighthouse:third-party-summary"], other = [] }
+
+[[examples]]
+language = "html"
+framework = "Aucun indicateur métier ne dépend de ce traceur"
+bad = '''
+<script src="https://tracker.example/engagement.js" async></script>
+<p>Horaires et accès au musée</p>
+'''
+good = '''
+<p>Horaires et accès au musée</p>
+'''

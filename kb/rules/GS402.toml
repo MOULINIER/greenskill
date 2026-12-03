@@ -1,0 +1,65 @@
+id = "GS402"
+title = "Attentes séquentielles indépendantes"
+title_en = "Sequential waits for independent operations"
+category = "network"
+severity = "major"
+detection = "heuristic"
+languages = ["csharp","javascript","python","typescript"]
+complexity = "Latence idéale n·L → ⌈n/k⌉·L à concurrence k"
+impact = { cpu = 1, memory = 0, io = 3, network = 2 }
+why = "Chaque `await` empêche le départ du suivant. La concurrence réduit le temps d’attente total, mais le nombre d’appels et les octets peuvent rester identiques."
+fix = "Préférer un batch si disponible. Sinon borner les tâches simultanées, agréger les résultats dans l’ordre requis et gérer annulation, erreurs, délais et limites serveur."
+when_not_to_fix = "Garder le séquentiel quand les opérations se dépendent ou modifient un état partagé. EF Core interdit les opérations parallèles sur le même DbContext."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = ["ESLint:no-await-in-loop"], other = [] }
+
+[[examples]]
+language = "javascript"
+bad = '''
+const rows = [];
+for (const id of ids) rows.push(await load(id));
+'''
+good = '''
+const rows = [];
+for (let i = 0; i < ids.length; i += 8) {
+  rows.push(...await Promise.all(ids.slice(i, i + 8).map(id => load(id))));
+}
+'''
+
+[[examples]]
+language = "typescript"
+bad = '''
+const rows: Item[] = [];
+for (const id of ids) rows.push(await load(id));
+'''
+good = '''
+const rows: Item[] = [];
+for (let i = 0; i < ids.length; i += 8) {
+  const chunk = ids.slice(i, i + 8);
+  rows.push(...await Promise.all(chunk.map(id => load(id))));
+}
+'''
+
+[[examples]]
+language = "python"
+bad = '''
+rows = [await load(item_id) for item_id in ids]
+'''
+good = '''
+from itertools import batched
+rows = []
+for chunk in batched(ids, 8):
+    rows.extend(await asyncio.gather(*(load(x) for x in chunk)))
+'''
+
+[[examples]]
+language = "csharp"
+bad = '''
+var rows = new List<Item>();
+foreach (var id in ids) rows.Add(await LoadAsync(id, ct));
+'''
+good = '''
+var rows = new List<Item>();
+foreach (var chunk in ids.Chunk(8))
+    rows.AddRange(await Task.WhenAll(chunk.Select(id => LoadAsync(id, ct))));
+'''

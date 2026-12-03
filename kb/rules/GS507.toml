@@ -1,0 +1,112 @@
+id = "GS507"
+title = "Connexion à la base sans réutilisation"
+title_en = "Database connection opened without pooling"
+category = "db"
+severity = "major"
+detection = "heuristic"
+languages = ["csharp","go","java","javascript","php","python","rust","typescript"]
+complexity = "Jusqu’à n connexions physiques → quelques connexions durables"
+impact = { cpu = 2, memory = 0, io = 2, network = 3 }
+why = "Une connexion physique initie TCP, parfois TLS puis authentification et état de session. Les ouvertures répétées consomment des files, des sockets et des ressources SGBD."
+fix = "Créer un pool borné au démarrage par périmètre de connexion et emprunter pour la durée de la transaction. Fermer le handle logique, remettre l’état de session à zéro et borner l’attente."
+when_not_to_fix = "ADO.NET et certains pilotes mutualisent déjà les connexions par chaîne. L’ouverture et la fermeture logique par requête sont alors souhaitables. SQLite local a d’autres coûts et règles de concurrence."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = ["RWEB_0024"], linters = [], other = [] }
+
+[[examples]]
+language = "python"
+framework = "psycopg_pool, pool créé au démarrage"
+bad = '''
+with closing(psycopg.connect(dsn)) as conn:
+    return query(conn)
+'''
+good = '''
+with pool.connection() as conn:
+    return query(conn)
+'''
+
+[[examples]]
+language = "javascript"
+framework = "node-postgres, pool partagé et requête unitaire"
+bad = '''
+const client = new Client(config);
+await client.connect();
+try { return await client.query(sql); }
+finally { await client.end(); }
+'''
+good = '''
+return pool.query(sql);
+'''
+
+[[examples]]
+language = "typescript"
+framework = "node-postgres"
+bad = '''
+const client = new Client(config);
+await client.connect();
+try { return await client.query<Book>(sql); }
+finally { await client.end(); }
+'''
+good = '''
+return pool.query<Book>(sql);
+'''
+
+[[examples]]
+language = "java"
+framework = "JDBC, DataSource HikariCP partagé"
+bad = '''
+try (var conn = DriverManager.getConnection(url, user, password)) { return read(conn); }
+'''
+good = '''
+try (var conn = dataSource.getConnection()) { return read(conn); }
+'''
+
+[[examples]]
+language = "csharp"
+framework = "SqlClient, pooling par défaut et chaîne stable"
+bad = '''
+await using var conn = new SqlConnection(dsn + ";Pooling=false");
+await conn.OpenAsync(ct);
+return await ReadAsync(conn, ct);
+'''
+good = '''
+await using var conn = new SqlConnection(dsn);
+await conn.OpenAsync(ct);
+return await ReadAsync(conn, ct);
+'''
+
+[[examples]]
+language = "php"
+framework = "PDO, réutilisation dans le traitement courant"
+bad = '''
+foreach ($ids as $id) emit(readBook(new PDO($dsn, $user, $password), $id));
+'''
+good = '''
+$db = new PDO($dsn, $user, $password);
+foreach ($ids as $id) emit(readBook($db, $id));
+'''
+
+[[examples]]
+language = "go"
+framework = "database/sql, *sql.DB est un pool"
+bad = '''
+db, err := sql.Open(driver, dsn)
+if err != nil { return err }
+defer db.Close()
+return read(ctx, db)
+'''
+good = '''
+return read(ctx, sharedDB)
+'''
+
+[[examples]]
+language = "rust"
+framework = "SQLx, PgPool partagé"
+bad = '''
+let conn = PgConnection::connect(dsn).await?;
+return read(conn).await;
+'''
+good = '''
+let conn = pool.acquire().await?;
+return read(conn).await;
+'''

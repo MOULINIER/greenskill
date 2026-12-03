@@ -1,0 +1,51 @@
+id = "GS703"
+title = "Création d’un thread par tâche"
+title_en = "One platform thread per task"
+category = "idle"
+severity = "major"
+detection = "heuristic"
+languages = ["csharp","java","python"]
+complexity = "Threads simultanés O(tâches) → O(workers)"
+impact = { cpu = 2, memory = 3, io = 0, network = 0 }
+why = "Un thread système réserve une pile et ajoute ordonnancement et changements de contexte. Une rafale de 1 000 tâches peut créer 1 000 piles et saturer la machine."
+fix = "Choisir un pool et une file bornés, fixer la capacité selon CPU ou dépendance aval, propager les erreurs et définir la stratégie de saturation."
+when_not_to_fix = "Les threads virtuels Java et tâches async sont plus légers, mais l’accès aux ressources aval doit rester borné. Une tâche isolée qui doit vivre longtemps peut avoir un thread dédié."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = [], other = [] }
+
+[[examples]]
+language = "python"
+framework = "Python 3.14, pour tâches d’E/S"
+bad = '''
+threads = [Thread(target=process, args=(row,)) for row in rows]
+for thread in threads: thread.start()
+for thread in threads: thread.join()
+'''
+good = '''
+with ThreadPoolExecutor(max_workers=8) as pool:
+    for _ in pool.map(process, rows, buffersize=16):
+        pass
+'''
+
+[[examples]]
+language = "java"
+framework = "Java 21, exécution appelant en cas de saturation"
+bad = '''
+for (var row : rows) new Thread(() -> process(row)).start();
+'''
+good = '''
+try (var pool = new ThreadPoolExecutor(4, 4, 0, TimeUnit.SECONDS,
+        new ArrayBlockingQueue<>(64), new ThreadPoolExecutor.CallerRunsPolicy())) {
+    for (var row : rows) pool.execute(() -> process(row));
+}
+'''
+
+[[examples]]
+language = "csharp"
+framework = "Tâches CPU, utiliser Parallel.ForEachAsync pour les E/S"
+bad = '''
+foreach (var row in rows) new Thread(() => Process(row)).Start();
+'''
+good = '''
+Parallel.ForEach(rows, new ParallelOptions { MaxDegreeOfParallelism = 4 }, Process);
+'''

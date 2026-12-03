@@ -1,0 +1,96 @@
+id = "GS701"
+title = "Attente active sur une condition"
+title_en = "Busy waiting for a condition"
+category = "idle"
+severity = "major"
+detection = "static"
+languages = ["csharp","go","java","javascript","php","python","rust","typescript"]
+complexity = "Un cœur potentiellement saturé pendant l’attente"
+impact = { cpu = 3, memory = 0, io = 0, network = 0 }
+why = "Une boucle qui vérifie sans bloquer empêche le cœur de rester inactif et concurrence du travail utile. Une attente de 5 s peut consommer 5 s de CPU sur un cœur."
+fix = "Attendre un événement, une condition, un canal ou une promesse et conserver timeout et annulation. Sous verrou de condition, revérifier le prédicat après un réveil."
+when_not_to_fix = "Un spin borné de quelques cycles dans une primitive de synchronisation bas niveau peut éviter un changement de contexte. Le coût dépend de la contention."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = [], other = [] }
+
+[[examples]]
+language = "python"
+framework = "threading.Event"
+bad = '''
+while not ready.is_set():
+    pass
+'''
+good = '''
+ready.wait()
+'''
+
+[[examples]]
+language = "javascript"
+framework = "Promesse résolue par le producteur"
+bad = '''
+while (!ready()) { /* attente */ }
+'''
+good = '''
+await readyPromise;
+'''
+
+[[examples]]
+language = "typescript"
+framework = "Promesse résolue par le producteur"
+bad = '''
+while (!ready()) { /* attente */ }
+'''
+good = '''
+const result: Result = await readyPromise;
+'''
+
+[[examples]]
+language = "java"
+framework = "CountDownLatch"
+bad = '''
+while (latch.getCount() > 0) Thread.onSpinWait();
+'''
+good = '''
+latch.await();
+'''
+
+[[examples]]
+language = "csharp"
+framework = "ManualResetEventSlim, attente bloquante"
+bad = '''
+while (!ready.IsSet) Thread.SpinWait(32);
+'''
+good = '''
+ready.Wait(ct);
+'''
+
+[[examples]]
+language = "php"
+framework = "Adapter à une file avec lecture bloquante"
+bad = '''
+while (!$job->isReady()) {}
+'''
+good = '''
+$result = $queue->reserve($timeout);
+'''
+
+[[examples]]
+language = "go"
+framework = "Canal fermé par le producteur"
+bad = '''
+for !ready.Load() {}
+'''
+good = '''
+<-readyCh
+'''
+
+[[examples]]
+language = "rust"
+framework = "Condvar, le producteur écrit sous verrou puis notifie"
+bad = '''
+while !ready.load(Ordering::Acquire) { std::hint::spin_loop(); }
+'''
+good = '''
+let guard = mutex.lock()?;
+let _guard = event.wait_while(guard, |ready| !*ready)?;
+'''

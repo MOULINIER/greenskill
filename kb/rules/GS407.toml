@@ -1,0 +1,87 @@
+id = "GS407"
+title = "Compression HTTP et cache client absents"
+title_en = "Missing HTTP compression and client caching"
+category = "network"
+severity = "major"
+detection = "heuristic"
+languages = ["csharp","java","javascript","php","python","typescript"]
+complexity = "Octets texte souvent réduits de 60–80 % selon le corpus"
+impact = { cpu = 2, memory = 0, io = 2, network = 3 }
+why = "Les réponses textuelles répètent des motifs compressibles. Sans cache, chaque visite retransfère le corps et réveille le serveur. Un cache frais sert localement et un 304 évite le corps mais garde l’aller-retour."
+fix = "Négocier gzip ou Brotli, ajouter `Vary: Accept-Encoding` et mesurer le coût CPU. Donner un cache long aux assets à nom versionné et des validateurs ou un TTL adapté aux GET stables."
+when_not_to_fix = "JPEG, vidéos et petits corps peuvent coûter plus à recomprimer. Les réponses privées exigent une politique adaptée et la compression avec des secrets et du texte contrôlé mérite une protection spécifique."
+measured = ""
+refs = { creedengo = [], rgesn = ["6.2","6.3"], bp115 = ["RWEB_0074","RWEB_0075","RWEB_0076"], linters = ["Lighthouse:uses-text-compression"], other = [] }
+
+[[examples]]
+language = "javascript"
+framework = "Express, assets nommés par hash"
+bad = '''
+app.use('/assets', express.static('dist/assets'));
+'''
+good = '''
+app.use(compression());
+app.use('/assets', express.static('dist/assets', {
+  immutable: true, maxAge: '1y'
+}));
+'''
+
+[[examples]]
+language = "typescript"
+framework = "Express, assets nommés par hash"
+bad = '''
+app.use('/assets', express.static(assetsDir));
+'''
+good = '''
+const options = { immutable: true, maxAge: '1y' };
+app.use(compression());
+app.use('/assets', express.static(assetsDir, options));
+'''
+
+[[examples]]
+language = "python"
+framework = "Flask, assets versionnés et compression négociée par le proxy"
+bad = '''
+return send_from_directory('dist', name)
+'''
+good = '''
+return send_from_directory('dist', name, max_age=31536000, conditional=True)
+'''
+
+[[examples]]
+language = "csharp"
+framework = "ASP.NET Core, assets publics avec Cache-Control configuré au proxy"
+bad = '''
+app.UseStaticFiles();
+'''
+good = '''
+builder.Services.AddResponseCompression(o => o.EnableForHttps = true);
+var app = builder.Build();
+app.UseResponseCompression();
+app.UseStaticFiles();
+'''
+
+[[examples]]
+language = "java"
+framework = "Spring Boot, assets statiques versionnés"
+bad = '''
+server.compression.enabled=false
+spring.web.resources.cache.cachecontrol.no-store=true
+'''
+good = '''
+server.compression.enabled=true
+spring.web.resources.cache.cachecontrol.max-age=365d
+spring.web.resources.cache.cachecontrol.cache-public=true
+'''
+
+[[examples]]
+language = "php"
+framework = "GET public stable, compression négociée par le serveur HTTP"
+bad = '''
+header('Cache-Control: no-store');
+echo json_encode($publicCatalog, JSON_THROW_ON_ERROR);
+'''
+good = '''
+header('Cache-Control: public, max-age=60');
+echo json_encode($publicCatalog, JSON_THROW_ON_ERROR);
+'''

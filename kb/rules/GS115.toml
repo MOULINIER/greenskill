@@ -1,0 +1,64 @@
+id = "GS115"
+title = "Retrait ou insertion répétée en tête de liste"
+title_en = "Repeated insertion or removal at the front"
+category = "cpu"
+severity = "major"
+detection = "static"
+languages = ["java","javascript","python","typescript"]
+complexity = "O(n²) → O(n)"
+impact = { cpu = 3, memory = 2, io = 0, network = 0 }
+why = "Une liste ou un tableau contigu déplace les références après le premier emplacement. Vider par la tête peut déplacer jusqu’à n(n−1)/2 emplacements."
+fix = "Utiliser `deque`/`ArrayDeque` ou un indice de lecture. Pour une file JS longue, libérer les références consommées et compacter ou utiliser un tampon circulaire."
+when_not_to_fix = "Une file de taille bornée à quelques éléments ou des runtimes avec une optimisation de `shift` peuvent rendre le coût négligeable."
+measured = ""
+refs = { creedengo = ["GCI108"], rgesn = [], bp115 = [], linters = [], other = [] }
+
+[[examples]]
+language = "python"
+bad = '''
+while pending:
+    process(pending.pop(0))
+'''
+good = '''
+from collections import deque
+queue = deque(pending)
+while queue:
+    process(queue.popleft())
+'''
+
+[[examples]]
+language = "javascript"
+framework = "Parcours sans observation ni mutation de pending par handle"
+bad = '''
+while (pending.length) handle(pending.shift());
+'''
+good = '''
+for (let head = 0; head < pending.length; head++) handle(pending[head]);
+pending.length = 0;
+'''
+
+[[examples]]
+language = "typescript"
+framework = "Drain sans ajouts concurrents ni observation de la file"
+bad = '''
+function drain(events: Event[]) {
+  while (events.length) handle(events.shift()!);
+}
+'''
+good = '''
+function drain(events: Event[]) {
+  for (const event of events) handle(event);
+  events.length = 0;
+}
+'''
+
+[[examples]]
+language = "java"
+framework = "File sans null, source jetée après construction"
+bad = '''
+while (!pending.isEmpty()) handle(pending.remove(0));
+'''
+good = '''
+var queue = new ArrayDeque<>(pending);
+while (!queue.isEmpty()) handle(queue.removeFirst());
+'''

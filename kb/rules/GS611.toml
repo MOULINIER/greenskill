@@ -1,0 +1,39 @@
+id = "GS611"
+title = "Assets lourds conservés ou distribués"
+title_en = "Heavy assets stored or deployed"
+category = "frontend"
+severity = "major"
+detection = "heuristic"
+languages = ["css","html"]
+complexity = "Un asset de 2 Mo remplacé par 200 Ko économise environ 1,8 Mo par transfert froid"
+impact = { cpu = 2, memory = 1, io = 3, network = 3 }
+why = "Les originaux peuvent gonfler clone, artefact et réseau même s’ils sont rarement demandés. Une grande dimension peut dominer le coût de décodage malgré une compression correcte."
+fix = "Définir un budget par usage, générer des tailles adaptées en WebP/AVIF et convertir les polices web en WOFF2. Garder les originaux hors du build déployé et vérifier qualité et licences."
+when_not_to_fix = "Le seuil de 200 Ko est heuristique. L’impression, un zoom ou des images d’archive peuvent nécessiter un original, exposé par une action dédiée."
+measured = ""
+refs = { creedengo = ["GCI31"], rgesn = ["5.1","5.2","6.1"], bp115 = ["RWEB_0032","RWEB_0049"], linters = ["Lighthouse:modern-image-formats"], other = ["https://developers.google.com/speed/webp"] }
+
+[[examples]]
+language = "html"
+framework = "Générer la miniature à partir de l’original archivé"
+bad = '''
+<a href="/gallery/poster.jpg"><img src="/gallery/poster.jpg" alt="Affiche"></a>
+'''
+good = '''
+<a href="/archives/poster.jpg">
+  <img src="/gallery/poster-640.webp" width="640" height="480" alt="Affiche">
+</a>
+'''
+
+[[examples]]
+language = "css"
+bad = '''
+@font-face { font-family: Display; src: url('/fonts/display.ttf'); }
+'''
+good = '''
+@font-face {
+  font-family: Display;
+  src: url('/fonts/display.woff2') format('woff2');
+  font-display: swap;
+}
+'''

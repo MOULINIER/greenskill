@@ -1,0 +1,73 @@
+id = "GS302"
+title = "E/S unitaires sans tampon"
+title_en = "Unbuffered byte-by-byte I/O"
+category = "io"
+severity = "major"
+detection = "static"
+languages = ["csharp","go","java","python","rust"]
+complexity = "n appels → environ n / taille du tampon"
+impact = { cpu = 2, memory = 0, io = 3, network = 0 }
+why = "Lire ou écrire chaque octet directement multiplie les transitions noyau et les copies. Un tampon de 8 Kio peut agréger jusqu’à 8 192 appels unitaires en un seul."
+fix = "Utiliser les flux bufferisés ou écrire un bloc complet. Vider explicitement aux frontières de protocole et vérifier les erreurs de flush ou fermeture."
+when_not_to_fix = "Un dialogue interactif ou un accusé de réception doit sortir immédiatement. Vérifier si le flux sous-jacent est déjà bufferisé et distinguer flush et durabilité."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = [], other = [] }
+
+[[examples]]
+language = "python"
+bad = '''
+with open(path, 'wb', buffering=0) as out:
+    for byte in payload: out.write(bytes([byte]))
+'''
+good = '''
+with open(path, 'wb') as out:
+    out.write(payload)
+'''
+
+[[examples]]
+language = "java"
+bad = '''
+try (var out = Files.newOutputStream(path)) {
+    for (byte b : payload) out.write(b);
+}
+'''
+good = '''
+try (var out = Files.newOutputStream(path)) { out.write(payload); }
+'''
+
+[[examples]]
+language = "csharp"
+bad = '''
+using var output = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None, 1);
+foreach (byte b in payload) output.WriteByte(b);
+'''
+good = '''
+using var output = File.Create(path);
+output.Write(payload);
+'''
+
+[[examples]]
+language = "go"
+bad = '''
+for _, b := range payload {
+    if _, err := f.Write([]byte{b}); err != nil { return err }
+}
+'''
+good = '''
+out := bufio.NewWriter(f)
+for _, b := range payload {
+    if err := out.WriteByte(b); err != nil { return err }
+}
+return out.Flush()
+'''
+
+[[examples]]
+language = "rust"
+bad = '''
+for b in payload { file.write_all(&[b])?; }
+'''
+good = '''
+let mut out = std::io::BufWriter::new(file);
+for b in payload { out.write_all(&[b])?; }
+out.flush()?;
+'''

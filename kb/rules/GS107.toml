@@ -1,0 +1,32 @@
+id = "GS107"
+title = "Énumérations multiples et matérialisation LINQ/Stream"
+title_en = "Repeated LINQ or Stream enumeration"
+category = "cpu"
+severity = "major"
+detection = "static"
+languages = ["csharp","java"]
+complexity = "n éléments → au plus 1 pour l’existence"
+impact = { cpu = 3, memory = 2, io = 0, network = 0 }
+why = "`Count` sur une source différée peut consommer toute la séquence. `ToList` alloue et copie l’ensemble, et régénérer la séquence peut répéter l’E/S ou une projection coûteuse."
+fix = "Utiliser `Any`/`anyMatch` pour un test et une propriété `Count` sur une collection. Matérialiser une fois uniquement si un instantané réutilisé est voulu."
+when_not_to_fix = "Conserver une liste si l’appelant a besoin d’indexation ou d’une vue stable. `Count()` sait reconnaître certaines collections de taille connue."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = ["Roslyn:CA1827","Roslyn:CA1829","Roslyn:CA1851"], other = [] }
+
+[[examples]]
+language = "csharp"
+bad = '''
+if (rows.Where(IsActive).Count() > 0) Notify();
+'''
+good = '''
+if (rows.Any(IsActive)) Notify();
+'''
+
+[[examples]]
+language = "java"
+bad = '''
+if (rows.stream().filter(Row::active).toList().size() > 0) notifyUsers();
+'''
+good = '''
+if (rows.stream().anyMatch(Row::active)) notifyUsers();
+'''

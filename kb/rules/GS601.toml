@@ -1,0 +1,56 @@
+id = "GS601"
+title = "Images web non adaptées à l’affichage"
+title_en = "Images not optimized for display"
+category = "frontend"
+severity = "major"
+detection = "heuristic"
+languages = ["html","javascript","typescript"]
+complexity = "Rapport de pixels = (largeur source / largeur cible)² à ratio constant"
+impact = { cpu = 2, memory = 2, io = 2, network = 3 }
+why = "Un carré de 4 000 px décodé pour 400 px contient 100 fois plus de pixels et peut réserver environ 64 Mo en RGBA. Une image hors écran chargée tôt concurrence les ressources visibles."
+fix = "Fournir tailles, `srcset` et `sizes`, utiliser un format compressé adapté et différer les images hors écran. Réserver la taille avec `width` et `height`."
+when_not_to_fix = "L’image principale au-dessus de la ligne de flottaison doit généralement partir tôt. Les logos SVG, illustrations avec transparence et détails photo ont des contraintes distinctes."
+measured = ""
+refs = { creedengo = ["GCI31"], rgesn = ["5.1","5.2","6.4","6.5"], bp115 = ["RWEB_0048","RWEB_0049","RWEB_0051"], linters = ["@next/next/no-img-element","Lighthouse:uses-responsive-images","Lighthouse:offscreen-images"], other = ["https://developers.google.com/speed/webp"] }
+
+[[examples]]
+language = "html"
+framework = "Image secondaire hors écran"
+bad = '''
+<img src="reef-4000.jpg" alt="Récif">
+'''
+good = '''
+<img src="reef-800.webp" srcset="reef-400.webp 400w, reef-800.webp 800w"
+     sizes="(max-width: 600px) 100vw, 400px" width="800" height="500"
+     loading="lazy" alt="Récif">
+'''
+
+[[examples]]
+language = "javascript"
+framework = "Next.js / JSX, conteneur de largeur maximale 400 px"
+bad = '''
+export default function Reef() { return <img src="/reef-4000.jpg" alt="Récif" />; }
+'''
+good = '''
+import Image from 'next/image';
+export default function Reef() {
+  return <Image src="/reef-800.webp" alt="Récif" width={800} height={500}
+    sizes="(max-width: 600px) 100vw, 400px" style={{ width: '100%', height: 'auto' }} />;
+}
+'''
+
+[[examples]]
+language = "typescript"
+framework = "React / TSX"
+bad = '''
+export function Reef({ alt }: { alt: string }) {
+  return <img src="/reef-4000.jpg" alt={alt} />;
+}
+'''
+good = '''
+export function Reef({ alt }: { alt: string }) {
+  return <img src="/reef-800.webp" alt={alt} width={800} height={500}
+    loading="lazy" srcSet="/reef-400.webp 400w, /reef-800.webp 800w"
+    sizes="(max-width: 600px) 100vw, 400px" />;
+}
+'''

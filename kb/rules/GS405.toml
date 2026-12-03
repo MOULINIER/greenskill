@@ -1,0 +1,108 @@
+id = "GS405"
+title = "Sondage réseau trop fréquent"
+title_en = "High-frequency network polling"
+category = "network"
+severity = "major"
+detection = "heuristic"
+languages = ["csharp","go","java","javascript","php","python","rust","typescript"]
+complexity = "Requêtes périodiques ≈ clients × durée / intervalle"
+impact = { cpu = 2, memory = 1, io = 1, network = 3 }
+why = "À 1 Hz, un client actif émet 3 600 requêtes par heure même sans changement. Chaque réveil peut activer le CPU du serveur et rallumer ou maintenir la radio mobile."
+fix = "Employer SSE, webhook ou WebSocket si la source publie ses changements. Sinon suspendre hors usage, espacer avec jitter, utiliser ETag et éviter les requêtes simultanées."
+when_not_to_fix = "Une connexion maintenue est coûteuse ou impossible derrière certains proxies ou appareils. Si les mises à jour sont rares et tolèrent un délai, le polling espacé peut être préférable."
+measured = ""
+refs = { creedengo = ["GCI536"], rgesn = [], bp115 = ["RWEB_0047"], linters = [], other = [] }
+
+[[examples]]
+language = "javascript"
+bad = '''
+const timer = setInterval(refresh, 250);
+'''
+good = '''
+const updates = new EventSource('/status/events');
+updates.onmessage = event => render(JSON.parse(event.data));
+return () => updates.close();
+'''
+
+[[examples]]
+language = "typescript"
+bad = '''
+const timer = setInterval(refresh, 250);
+'''
+good = '''
+const updates = new EventSource('/status/events');
+updates.onmessage = (event: MessageEvent<string>) => render(JSON.parse(event.data));
+return () => updates.close();
+'''
+
+[[examples]]
+language = "python"
+framework = "Source SSE ou pub/sub, prévoir reprise après interruption"
+bad = '''
+while True:
+    render(get_status())
+    time.sleep(0.25)
+'''
+good = '''
+with open_status_events() as events:
+    for status in events:
+        render(status)
+'''
+
+[[examples]]
+language = "csharp"
+bad = '''
+while (!ct.IsCancellationRequested) {
+    Render(await GetStatusAsync(ct));
+    await Task.Delay(250, ct);
+}
+'''
+good = '''
+await foreach (var status in ReadStatusEventsAsync(ct)) Render(status);
+'''
+
+[[examples]]
+language = "java"
+bad = '''
+while (!Thread.currentThread().isInterrupted()) {
+    render(getStatus());
+    Thread.sleep(250);
+}
+'''
+good = '''
+try (var updates = openStatusStream()) { updates.forEachOrdered(App::render); }
+'''
+
+[[examples]]
+language = "php"
+bad = '''
+while (!$stop()) { render(getStatus()); usleep(250_000); }
+'''
+good = '''
+foreach (statusEvents() as $status) render($status);
+'''
+
+[[examples]]
+language = "go"
+bad = '''
+for ctx.Err() == nil {
+    render(getStatus(ctx))
+    time.Sleep(250 * time.Millisecond)
+}
+'''
+good = '''
+for status := range subscribeStatus(ctx) { render(status) }
+'''
+
+[[examples]]
+language = "rust"
+framework = "Tokio, le producteur pousse la valeur quand elle change"
+bad = '''
+loop {
+    render(get_status().await?);
+    tokio::time::sleep(Duration::from_millis(250)).await;
+}
+'''
+good = '''
+while let Some(status) = updates.recv().await { render(status); }
+'''

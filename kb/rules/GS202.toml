@@ -1,0 +1,59 @@
+id = "GS202"
+title = "Capacité connue mais collection sous-dimensionnée"
+title_en = "Missing capacity when size is known"
+category = "memory"
+severity = "major"
+detection = "heuristic"
+languages = ["csharp","go","java","rust"]
+complexity = "O(log n) réallocations → 0 avec capacité exacte"
+impact = { cpu = 2, memory = 2, io = 0, network = 0 }
+why = "Une collection à croissance géométrique réalloue de plus en plus gros et recopie O(n) éléments au total. Lors de la croissance, l’ancien et le nouveau buffer peuvent coexister."
+fix = "Réserver la taille connue avec `ArrayList(n)`, `List<T>(n)`, `make(..., 0, n)` ou `Vec::with_capacity(n)`. Utiliser une borne raisonnable quand peu d’éléments passent le filtre."
+when_not_to_fix = "Ne pas réserver une estimation non bornée fournie par l’utilisateur. Si le résultat est presque toujours vide ou petit, l’allocation immédiate peut coûter plus cher."
+measured = ""
+refs = { creedengo = ["GCI32"], rgesn = [], bp115 = [], linters = ["PMD:InsufficientStringBufferDeclaration","golangci-lint:prealloc"], other = [] }
+
+[[examples]]
+language = "java"
+bad = '''
+var out = new ArrayList<String>();
+for (Order order : orders) out.add(order.label());
+'''
+good = '''
+var out = new ArrayList<String>(orders.size());
+for (Order order : orders) out.add(order.label());
+'''
+
+[[examples]]
+language = "csharp"
+bad = '''
+var outRows = new List<Row>();
+foreach (var entry in entries) outRows.Add(Map(entry));
+'''
+good = '''
+var outRows = new List<Row>(entries.Count);
+foreach (var entry in entries) outRows.Add(Map(entry));
+'''
+
+[[examples]]
+language = "go"
+framework = "Si nil et vide sont équivalents, par exemple hors sérialisation JSON"
+bad = '''
+var out []string
+for _, row := range rows { out = append(out, row.Name) }
+'''
+good = '''
+out := make([]string, 0, len(rows))
+for _, row := range rows { out = append(out, row.Name) }
+'''
+
+[[examples]]
+language = "rust"
+bad = '''
+let mut out = Vec::new();
+for row in rows { out.push(row.name); }
+'''
+good = '''
+let mut out = Vec::with_capacity(rows.len());
+for row in rows { out.push(row.name); }
+'''

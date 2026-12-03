@@ -1,0 +1,104 @@
+id = "GS401"
+title = "Appels HTTP unitaires dans une boucle"
+title_en = "HTTP requests in a loop"
+category = "network"
+severity = "major"
+detection = "heuristic"
+languages = ["csharp","go","java","javascript","php","python","rust","typescript"]
+complexity = "n requêtes → ⌈n / taille de lot⌉"
+impact = { cpu = 2, memory = 1, io = 2, network = 3 }
+why = "Chaque requête a des en-têtes, un passage par le serveur et un aller-retour. Pour 100 objets à 20 ms de latence séquentielle, le plancher passe d’environ 2 s à 20 ms avec un seul lot."
+fix = "Dédupliquer les clés, appeler un endpoint batch par lots bornés, puis réassocier les résultats aux clés en conservant ordre et erreurs individuelles."
+when_not_to_fix = "Un endpoint peut interdire le batch ou imposer une réponse avant la requête suivante. Éviter les lots qui dépassent les limites serveur ou aggravent des retries partiels."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = ["RWEB_0021","RWEB_0047"], linters = [], other = [] }
+
+[[examples]]
+language = "python"
+bad = '''
+rows = [get_item(key) for key in ids]
+'''
+good = '''
+by_id = {row['id']: row for row in get_items(ids)}
+rows = [by_id[key] for key in ids]
+'''
+
+[[examples]]
+language = "javascript"
+bad = '''
+const rows = [];
+for (const id of ids) rows.push(await api.getItem(id));
+'''
+good = '''
+const byId = new Map((await api.getItems(ids)).map(row => [row.id, row]));
+const rows = ids.map(id => byId.get(id));
+'''
+
+[[examples]]
+language = "typescript"
+bad = '''
+const rows: Item[] = [];
+for (const id of ids) rows.push(await api.getItem(id));
+'''
+good = '''
+const byId = new Map<string, Item>((await api.getItems(ids)).map(row => [row.id, row]));
+const rows = ids.map(id => byId.get(id));
+'''
+
+[[examples]]
+language = "java"
+bad = '''
+var rows = new ArrayList<Item>();
+for (long id : ids) rows.add(api.getItem(id));
+'''
+good = '''
+var byId = api.getItemsById(ids);
+var rows = ids.stream().map(byId::get).toList();
+'''
+
+[[examples]]
+language = "csharp"
+bad = '''
+var rows = new List<Item>();
+foreach (var id in ids) rows.Add(await api.GetItemAsync(id, ct));
+'''
+good = '''
+var byId = await api.GetItemsByIdAsync(ids, ct);
+var rows = ids.Select(id => byId[id]).ToList();
+'''
+
+[[examples]]
+language = "php"
+bad = '''
+$rows = [];
+foreach ($ids as $id) $rows[] = $api->getItem($id);
+'''
+good = '''
+$byId = $api->getItemsById($ids);
+$rows = array_map(fn ($id) => $byId[$id], $ids);
+'''
+
+[[examples]]
+language = "go"
+bad = '''
+for _, id := range ids {
+    row, err := api.GetItem(ctx, id)
+    if err != nil { return err }
+    emit(row)
+}
+'''
+good = '''
+byID, err := api.GetItemsByID(ctx, ids)
+if err != nil { return err }
+for _, id := range ids { emit(byID[id]) }
+'''
+
+[[examples]]
+language = "rust"
+bad = '''
+for id in &ids { emit(api.get_item(*id).await?); }
+'''
+good = '''
+let by_id = api.get_items_by_id(&ids).await?;
+for id in &ids { emit(&by_id[id]); }
+'''

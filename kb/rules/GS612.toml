@@ -1,0 +1,26 @@
+id = "GS612"
+title = "Scripts bloquants ou packs CSS complets"
+title_en = "Parser-blocking scripts or full style packs"
+category = "frontend"
+severity = "major"
+detection = "heuristic"
+languages = ["html"]
+complexity = "Le transfert et l’exécution du script synchrone bloquent le parseur"
+impact = { cpu = 2, memory = 1, io = 2, network = 3 }
+why = "Un script classique dans le head suspend le parseur jusqu’au téléchargement et à l’exécution. Un pack d’icônes ou de styles complet augmente le transfert et le travail d’analyse CSS."
+fix = "Utiliser `defer` pour les scripts ordonnés et `async` pour les scripts indépendants. Inclure les styles utiles ou quelques SVG et contrôler l’ordre d’initialisation."
+when_not_to_fix = "Un script inline très court qui prépare le thème avant affichage peut éviter un flash. Les modules sont différés par défaut et `async` ne conserve pas l’ordre."
+measured = ""
+refs = { creedengo = ["GCI9"], rgesn = ["6.5"], bp115 = ["RWEB_0015","RWEB_0035","RWEB_0053"], linters = ["@next/next/no-sync-scripts","Lighthouse:unused-css-rules"], other = [] }
+
+[[examples]]
+language = "html"
+framework = "Construire app-components.css avec les composants utilisés"
+bad = '''
+<link rel="stylesheet" href="/vendor/bootstrap.min.css">
+<script src="/app.js"></script>
+'''
+good = '''
+<link rel="stylesheet" href="/app-components.css">
+<script src="/app.js" defer></script>
+'''

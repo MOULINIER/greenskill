@@ -1,0 +1,272 @@
+# Estimations indicatives en kB (1 kB = 1 000 octets), sans version garantie.
+approximate = true
+
+[size_bases]
+javascript = "Bundle minifié et gzip, côté client sauf mention explicite."
+python = "Archive de distribution compressée (wheel), hors dépendances transitives."
+php = "Archive de distribution compressée, hors dépendances transitives et extensions PHP."
+csharp = "Archive NuGet compressée, hors dépendances transitives et assemblies du runtime."
+
+[[dependencies]]
+ecosystem = "javascript"
+name = "@fortawesome/fontawesome-free"
+alternative = "SVG des seules icônes utilisées"
+size_kb = 90
+alternative_size_kb = 3
+note = "Estimation pour polices, CSS et quelques icônes côté alternative. Mesurer tous les assets chargés."
+
+[[dependencies]]
+ecosystem = "javascript"
+name = "@mui/material"
+alternative = "Composants natifs ou imports ciblés"
+size_kb = 95
+alternative_size_kb = 12
+note = "Mesurer avec Emotion et les composants effectivement importés."
+
+[[dependencies]]
+ecosystem = "javascript"
+name = "axios"
+alternative = "fetch"
+size_kb = 13
+alternative_size_kb = 0
+note = "Reprendre les timeouts, intercepteurs utiles et contrôles de statut HTTP."
+
+[[dependencies]]
+ecosystem = "javascript"
+name = "bootstrap"
+alternative = "Sass des composants utilisés"
+size_kb = 36
+alternative_size_kb = 9
+note = "Ordre de grandeur pour CSS et JS avec Popper avant sélection des composants."
+
+[[dependencies]]
+ecosystem = "javascript"
+name = "chart.js (auto)"
+alternative = "Imports et enregistrement des seuls contrôleurs et scales utilisés"
+size_kb = 65
+alternative_size_kb = 32
+note = "Dépend du type de graphique et des adaptateurs. Mesurer le bundle de la route."
+
+[[dependencies]]
+ecosystem = "javascript"
+name = "core-js (import global)"
+alternative = "Polyfills ciblés selon la matrice des navigateurs"
+size_kb = 65
+alternative_size_kb = 8
+note = "Conserver les polyfills requis par les navigateurs réellement pris en charge."
+
+[[dependencies]]
+ecosystem = "javascript"
+name = "crypto-js"
+alternative = "Web Crypto API"
+size_kb = 20
+alternative_size_kb = 0
+note = "Vérifier disponibilité des algorithmes et formats. SubtleCrypto est asynchrone et exige un contexte sécurisé."
+
+[[dependencies]]
+ecosystem = "javascript"
+name = "echarts"
+alternative = "echarts/core avec modules ciblés ou SVG simple"
+size_kb = 350
+alternative_size_kb = 90
+note = "L’accessibilité, les animations et l’interactivité d’un graphique complexe exigent une vérification."
+
+[[dependencies]]
+ecosystem = "javascript"
+name = "highlight.js (tous les langages)"
+alternative = "highlight.js/lib/core avec les seuls langages utiles"
+size_kb = 300
+alternative_size_kb = 28
+note = "Sur un site statique, envisager la coloration au build."
+
+[[dependencies]]
+ecosystem = "javascript"
+name = "i18next"
+alternative = "Intl et dictionnaires par locale"
+size_kb = 14
+alternative_size_kb = 3
+note = "Conserver i18next si l’application dépend des règles de fallback ou de chargements complexes."
+
+[[dependencies]]
+ecosystem = "javascript"
+name = "jquery"
+alternative = "querySelector et addEventListener"
+size_kb = 31
+alternative_size_kb = 0
+note = "Examiner les plugins, les événements délégués et les comportements des navigateurs pris en charge."
+
+[[dependencies]]
+ecosystem = "javascript"
+name = "lodash"
+alternative = "lodash-es avec tree shaking, lodash par méthode ou fonctions natives"
+size_kb = 25
+alternative_size_kb = 3
+note = "Mesurer les exports conservés. Comparer les règles d’égalité pour les groupes et doublons."
+
+[[dependencies]]
+ecosystem = "javascript"
+name = "marked"
+alternative = "Markdown rendu au build quand le contenu est statique"
+size_kb = 13
+alternative_size_kb = 0
+note = "Préserver la stratégie de nettoyage HTML si le contenu vient d’utilisateurs."
+
+[[dependencies]]
+ecosystem = "javascript"
+name = "moment (avec locales)"
+alternative = "Day.js, Intl ou Temporal selon support"
+size_kb = 70
+alternative_size_kb = 3
+note = "Tester locales, parsing et fuseaux. Vérifier la présence de Temporal ou le poids du polyfill."
+
+[[dependencies]]
+ecosystem = "javascript"
+name = "request"
+alternative = "fetch"
+size_kb = 45
+alternative_size_kb = 0
+note = "Paquet Node historique. Estimation d’un bundle hypothétique avec transitives, hors modules Node. Mesurer aussi les dépendances installées."
+
+[[dependencies]]
+ecosystem = "javascript"
+name = "rxjs"
+alternative = "AsyncIterator, EventTarget ou imports ciblés"
+size_kb = 47
+alternative_size_kb = 7
+note = "Conserver les opérateurs de temps, de replay ou de multicasting si le flux en dépend."
+
+[[dependencies]]
+ecosystem = "javascript"
+name = "three"
+alternative = "Canvas 2D ou modules Three ciblés"
+size_kb = 180
+alternative_size_kb = 20
+note = "La 3D interactive peut justifier Three. La taille alternative suppose une cible 2D simple."
+
+[[dependencies]]
+ecosystem = "javascript"
+name = "uuid"
+alternative = "crypto.randomUUID()"
+size_kb = 5
+alternative_size_kb = 0
+note = "UUID v4, conserver la lib pour v5/v7 ou plateformes incompatibles."
+
+[[dependencies]]
+ecosystem = "javascript"
+name = "video.js"
+alternative = "Élément <video> natif"
+size_kb = 185
+alternative_size_kb = 0
+note = "Confirmer les besoins en HLS/DASH, DRM, sous-titres et télémétrie."
+
+[[dependencies]]
+ecosystem = "python"
+name = "beautifulsoup4"
+alternative = "html.parser"
+size_kb = 110
+alternative_size_kb = 0
+note = "Pour extraction simple. Vérifier les sélecteurs en usage et la tolérance au HTML mal formé."
+
+[[dependencies]]
+ecosystem = "python"
+name = "matplotlib"
+alternative = "SVG statique simple ou rendu au build"
+size_kb = 8800
+alternative_size_kb = 0
+note = "La valeur concerne une illustration rudimentaire, sans tracé scientifique complexe."
+
+[[dependencies]]
+ecosystem = "python"
+name = "numpy"
+alternative = "statistics, array ou math pour petits jeux"
+size_kb = 16000
+alternative_size_kb = 0
+note = "Au-delà d’une petite charge, comparer la vectorisation native au travail Python."
+
+[[dependencies]]
+ecosystem = "python"
+name = "opencv-python"
+alternative = "Pillow pour redimensionnement et encodage"
+size_kb = 39000
+alternative_size_kb = 6500
+note = "Tailles variables selon l’OS. Préférer opencv-python-headless si OpenCV reste requis sans interface."
+
+[[dependencies]]
+ecosystem = "python"
+name = "pandas"
+alternative = "csv, collections et statistics"
+size_kb = 11000
+alternative_size_kb = 0
+note = "Un petit CSV ou un agrégat simple ne requiert pas de DataFrame. Vérifier NA, types et dialecte CSV."
+
+[[dependencies]]
+ecosystem = "python"
+name = "requests"
+alternative = "urllib.request pour un GET simple"
+size_kb = 65
+alternative_size_kb = 0
+note = "Estimation hors dépendances. Garder une Session pour un client réutilisé avec authentification et politique réseau."
+
+[[dependencies]]
+ecosystem = "php"
+name = "guzzlehttp/guzzle"
+alternative = "cURL natif pour un client HTTP simple"
+size_kb = 95
+alternative_size_kb = 0
+note = "Pour des API complexes, le client PSR et son middleware peuvent être préférables."
+
+[[dependencies]]
+ecosystem = "php"
+name = "intervention/image"
+alternative = "GD pour miniatures simples"
+size_kb = 100
+alternative_size_kb = 0
+note = "Le module GD doit être disponible. Vérifier profil couleur et orientation EXIF."
+
+[[dependencies]]
+ecosystem = "php"
+name = "nesbot/carbon"
+alternative = "DateTimeImmutable et IntlDateFormatter"
+size_kb = 230
+alternative_size_kb = 0
+note = "Comparer fuseaux, locales, mutabilité et comportement lors des changements d’heure."
+
+[[dependencies]]
+ecosystem = "php"
+name = "phpoffice/phpspreadsheet"
+alternative = "fputcsv et SplFileObject pour un export texte"
+size_kb = 440
+alternative_size_kb = 0
+note = "CSV ne conserve ni formules, ni styles, ni feuilles. Préserver le format métier requis."
+
+[[dependencies]]
+ecosystem = "csharp"
+name = "CsvHelper"
+alternative = "Microsoft.VisualBasic.FileIO.TextFieldParser pour imports simples"
+size_kb = 950
+alternative_size_kb = 0
+note = "Vérifier quoting, sauts de ligne et culture. Le parseur est fourni par .NET."
+
+[[dependencies]]
+ecosystem = "csharp"
+name = "Microsoft.EntityFrameworkCore"
+alternative = "DbCommand et un pilote ADO.NET mutualisé"
+size_kb = 1300
+alternative_size_kb = 0
+note = "Le coût du provider n’est pas inclus. Préserver paramètres, transactions et migrations requises."
+
+[[dependencies]]
+ecosystem = "csharp"
+name = "Newtonsoft.Json"
+alternative = "System.Text.Json"
+size_kb = 2400
+alternative_size_kb = 0
+note = "0 kB additionnels sur les runtimes qui le fournissent. Comparer polymorphisme, noms de membres et conversions."
+
+[[dependencies]]
+ecosystem = "csharp"
+name = "RestSharp"
+alternative = "HttpClient et System.Net.Http.Json"
+size_kb = 215
+alternative_size_kb = 0
+note = "Conserver configuration des cookies, authentification, annulation et sérialisation requises."

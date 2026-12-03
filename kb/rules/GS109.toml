@@ -1,0 +1,35 @@
+id = "GS109"
+title = "Boxing en boucle chaude"
+title_en = "Boxing in a hot loop"
+category = "cpu"
+severity = "major"
+detection = "heuristic"
+languages = ["csharp","java"]
+complexity = "Jusqu’à n objets enveloppes évitables"
+impact = { cpu = 3, memory = 2, io = 0, network = 0 }
+why = "Boxer un nombre stocke une valeur primitive dans un objet ou une représentation d’interface. Les objets qui échappent à la boucle ajoutent allocations, indirections et trafic GC."
+fix = "Conserver un tableau de primitives, une collection générique .NET ou les streams primitifs Java. Convertir seulement à la frontière qui exige des objets."
+when_not_to_fix = "Les petites valeurs peuvent utiliser un cache de wrappers Java. Le compilateur JIT peut éliminer un objet local et certains contrats exigent l’identité, `null` ou des objets."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = [], other = [] }
+
+[[examples]]
+language = "java"
+bad = '''
+List<Integer> counts = new ArrayList<>();
+for (int value : values) counts.add(value);
+'''
+good = '''
+int[] counts = values.clone();
+'''
+
+[[examples]]
+language = "csharp"
+bad = '''
+var counts = new System.Collections.ArrayList();
+foreach (int value in values) counts.Add(value);
+'''
+good = '''
+var counts = new List<int>();
+foreach (int value in values) counts.Add(value);
+'''

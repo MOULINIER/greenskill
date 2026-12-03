@@ -1,0 +1,110 @@
+id = "GS503"
+title = "Filtre ou agrégat déplacé vers l’application"
+title_en = "Client-side filtering or aggregation"
+category = "db"
+severity = "major"
+detection = "heuristic"
+languages = ["csharp","go","java","javascript","php","python","rust","sql","typescript"]
+complexity = "Un agrégat fait passer le transfert de n lignes à une seule"
+impact = { cpu = 2, memory = 3, io = 3, network = 3 }
+why = "Matérialiser les lignes pour compter ou filtrer impose réseau, décodage et allocations avant de jeter la plupart des données. Le SGBD peut exploiter index et agrégations natives."
+fix = "Appliquer `Where`, `Count`, `Exists` ou `GROUP BY` avant la matérialisation. Vérifier le SQL émis, la sémantique de NULL, le fuseau et la collation."
+when_not_to_fix = "Conserver le calcul client si le prédicat est impossible à traduire ou si la collection est déjà nécessaire en mémoire. Réduire alors le transfert avec un préfiltre équivalent."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = ["RWEB_0017","RWEB_0066"], linters = ["Semgrep:upsell-count"], other = [] }
+
+[[examples]]
+language = "python"
+framework = "Django"
+bad = '''
+count = len([b for b in Book.objects.all() if b.published])
+'''
+good = '''
+count = Book.objects.filter(published=True).count()
+'''
+
+[[examples]]
+language = "javascript"
+framework = "Prisma"
+bad = '''
+const count = (await prisma.book.findMany()).filter(b => b.published).length;
+'''
+good = '''
+const count = await prisma.book.count({ where: { published: true } });
+'''
+
+[[examples]]
+language = "typescript"
+framework = "Prisma"
+bad = '''
+const books: Book[] = await prisma.book.findMany();
+const count = books.filter(b => b.published).length;
+'''
+good = '''
+const count = await prisma.book.count({ where: { published: true } });
+'''
+
+[[examples]]
+language = "java"
+framework = "Spring Data JPA, déclarer la méthode dérivée"
+bad = '''
+long count = repository.findAll().stream().filter(Book::isPublished).count();
+'''
+good = '''
+long count = repository.countByPublishedTrue();
+'''
+
+[[examples]]
+language = "csharp"
+framework = "EF Core"
+bad = '''
+var count = (await db.Books.ToListAsync(ct)).Count(b => b.Published);
+'''
+good = '''
+var count = await db.Books.CountAsync(b => b.Published, ct);
+'''
+
+[[examples]]
+language = "php"
+framework = "Laravel Eloquent"
+bad = '''
+$count = Book::all()->where('published', true)->count();
+'''
+good = '''
+$count = Book::query()->where('published', true)->count();
+'''
+
+[[examples]]
+language = "go"
+bad = '''
+books, err := loadBooks(ctx, db)
+if err != nil { return err }
+var count int64
+for _, book := range books { if book.Published { count++ } }
+'''
+good = '''
+var count int64
+err := db.QueryRowContext(ctx, `SELECT COUNT(*) FROM books WHERE published`).Scan(&count)
+if err != nil { return err }
+'''
+
+[[examples]]
+language = "rust"
+framework = "SQLx"
+bad = '''
+let count = load_books(pool).await?.iter().filter(|book| book.published).count() as i64;
+'''
+good = '''
+let count = sqlx::query_scalar::<_, i64>("SELECT COUNT(*) FROM books WHERE published")
+    .fetch_one(pool).await?;
+'''
+
+[[examples]]
+language = "sql"
+bad = '''
+SELECT id, published FROM books;
+-- L’application compte les lignes publiées.
+'''
+good = '''
+SELECT count(*) FROM books WHERE published;
+'''

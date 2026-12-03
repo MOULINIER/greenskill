@@ -1,0 +1,103 @@
+id = "GS502"
+title = "Projection SQL trop large"
+title_en = "Overly broad SQL projection"
+category = "db"
+severity = "major"
+detection = "static"
+languages = ["csharp","go","java","javascript","php","python","rust","sql","typescript"]
+complexity = "Gain proportionnel aux colonnes écartées"
+impact = { cpu = 2, memory = 2, io = 3, network = 3 }
+why = "`SELECT *` force le serveur à lire et encoder les champs inutiles, augmente les copies client et peut exclure un plan couvert par un index. Une colonne BLOB peut dominer le coût."
+fix = "Lister les colonnes attendues avec alias explicites. Garder la projection cohérente avec le décodeur et le contrat du client."
+when_not_to_fix = "`COUNT(*)` ne lit pas toutes les colonnes et `EXISTS (SELECT *)` ignore en général la projection. Une exportation complète peut exiger tous les champs."
+measured = ""
+refs = { creedengo = ["GCI74"], rgesn = [], bp115 = ["RWEB_0017"], linters = ["SQLFluff:AM04"], other = [] }
+
+[[examples]]
+language = "sql"
+bad = '''
+SELECT * FROM books WHERE published;
+'''
+good = '''
+SELECT id, title FROM books WHERE published;
+'''
+
+[[examples]]
+language = "python"
+framework = "sqlite3, le consommateur ne lit que id et title"
+bad = '''
+rows = connection.execute('SELECT * FROM books').fetchall()
+'''
+good = '''
+rows = connection.execute('SELECT id, title FROM books').fetchall()
+'''
+
+[[examples]]
+language = "csharp"
+framework = "ADO.NET, adapter la lecture des colonnes"
+bad = '''
+command.CommandText = "SELECT * FROM books";
+'''
+good = '''
+command.CommandText = "SELECT id, title FROM books";
+'''
+
+[[examples]]
+language = "javascript"
+framework = "node-postgres"
+bad = '''
+const { rows } = await pool.query('SELECT * FROM books');
+'''
+good = '''
+const { rows } = await pool.query('SELECT id, title FROM books');
+'''
+
+[[examples]]
+language = "typescript"
+framework = "node-postgres"
+bad = '''
+const { rows } = await pool.query<Book>('SELECT * FROM books');
+'''
+good = '''
+const { rows } = await pool.query<Pick<Book, 'id' | 'title'>>('SELECT id, title FROM books');
+'''
+
+[[examples]]
+language = "java"
+framework = "JDBC"
+bad = '''
+var rows = statement.executeQuery("SELECT * FROM books");
+'''
+good = '''
+var rows = statement.executeQuery("SELECT id, title FROM books");
+'''
+
+[[examples]]
+language = "php"
+framework = "PDO"
+bad = '''
+$rows = $pdo->query('SELECT * FROM books');
+'''
+good = '''
+$rows = $pdo->query('SELECT id, title FROM books');
+'''
+
+[[examples]]
+language = "go"
+framework = "database/sql"
+bad = '''
+rows, err := db.QueryContext(ctx, `SELECT * FROM books`)
+'''
+good = '''
+rows, err := db.QueryContext(ctx, `SELECT id, title FROM books`)
+'''
+
+[[examples]]
+language = "rust"
+framework = "SQLx"
+bad = '''
+let books = sqlx::query_as::<_, Book>("SELECT * FROM books").fetch_all(pool).await?;
+'''
+good = '''
+let books = sqlx::query_as::<_, BookSummary>("SELECT id, title FROM books").fetch_all(pool).await?;
+'''

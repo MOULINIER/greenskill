@@ -1,0 +1,101 @@
+id = "GS101"
+title = "Concaténation de chaînes dans une boucle"
+title_en = "String concatenation in a loop"
+category = "cpu"
+severity = "major"
+detection = "static"
+languages = ["csharp","go","java","javascript","php","python","rust","typescript"]
+complexity = "O(n²) → O(n)"
+impact = { cpu = 3, memory = 2, io = 0, network = 0 }
+why = "Recopier un préfixe croissant à chaque ajout de fragment de taille fixe touche n(n−1)/2 fragments et crée des chaînes temporaires que le GC finit par traiter."
+fix = "Accumuler les fragments pour joindre une fois ou utiliser un builder. Écrire directement dans un flux si le résultat peut être consommé progressivement."
+when_not_to_fix = "Conserver le code sur une courte séquence. Les ropes de V8, certaines concaténations uniques CPython et l’ajout PHP `.=` sur une chaîne non partagée peuvent déjà éviter la copie systématique."
+measured = ""
+refs = { creedengo = ["GCI75","GCI105"], rgesn = [], bp115 = [], linters = ["PMD:UseStringBufferForStringAppends","SpotBugs:SBSC_USE_STRINGBUFFER_CONCATENATION"], other = [] }
+
+[[examples]]
+language = "python"
+bad = '''
+out = ""
+for part in parts:
+    out += part
+'''
+good = '''
+out = "".join(parts)
+'''
+
+[[examples]]
+language = "javascript"
+bad = '''
+let out = '';
+for (const part of parts) out += part;
+'''
+good = '''
+const out = parts.join('');
+'''
+
+[[examples]]
+language = "typescript"
+bad = '''
+function join(parts: string[]): string {
+  let out = '';
+  for (const part of parts) out += part;
+  return out;
+}
+'''
+good = '''
+const join = (parts: string[]): string => parts.join('');
+'''
+
+[[examples]]
+language = "java"
+bad = '''
+String out = "";
+for (String part : parts) out += part;
+'''
+good = '''
+var buffer = new StringBuilder();
+for (String part : parts) buffer.append(part);
+String out = buffer.toString();
+'''
+
+[[examples]]
+language = "csharp"
+bad = '''
+var output = "";
+foreach (var part in parts) output += part;
+'''
+good = '''
+var output = string.Concat(parts);
+'''
+
+[[examples]]
+language = "php"
+bad = '''
+$out = '';
+foreach ($parts as $part) { $out = $out . $part; }
+'''
+good = '''
+$out = implode('', $parts);
+'''
+
+[[examples]]
+language = "go"
+bad = '''
+var out string
+for _, part := range parts { out += part }
+'''
+good = '''
+out := strings.Join(parts, "")
+'''
+
+[[examples]]
+language = "rust"
+bad = '''
+let mut out = String::new();
+for part in parts { out = format!("{out}{part}"); }
+'''
+good = '''
+let mut out = String::new();
+for part in parts { out.push_str(part); }
+'''

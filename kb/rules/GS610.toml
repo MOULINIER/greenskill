@@ -1,0 +1,28 @@
+id = "GS610"
+title = "Animation CSS continue ou coûteuse pour le layout"
+title_en = "Continuous or layout-heavy CSS animation"
+category = "frontend"
+severity = "major"
+detection = "heuristic"
+languages = ["css"]
+complexity = "Jusqu’à 60 recalculs de layout par seconde sur écran 60 Hz"
+impact = { cpu = 3, memory = 1, io = 0, network = 0 }
+why = "Animer `left`, `width` ou `top` peut déclencher layout et peinture à chaque image. Une boucle décorative continue alors même que la page n’a plus de mise à jour utile."
+fix = "Préférer `transform` ou `opacity`, déclencher sur une action et limiter la durée. Prévoir `prefers-reduced-motion` et mesurer peinture, calques et batterie."
+when_not_to_fix = "Une animation qui modifie la géométrie réelle du document peut nécessiter le layout. Même une animation compositée utilise GPU et mémoire, donc borner la boucle."
+measured = ""
+refs = { creedengo = ["GCI29"], rgesn = ["4.1"], bp115 = ["RWEB_0009","RWEB_0052"], linters = [], other = [] }
+
+[[examples]]
+language = "css"
+bad = '''
+.marker { position: relative; animation: pulse 500ms alternate infinite; }
+@keyframes pulse { to { left: 8px; } }
+'''
+good = '''
+.marker.is-selected { animation: nudge 500ms ease-out; }
+@keyframes nudge { 50% { transform: translateX(8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .marker.is-selected { animation: none; }
+}
+'''

@@ -1,0 +1,102 @@
+id = "GS406"
+title = "Réponse API surdimensionnée"
+title_en = "Oversized API response"
+category = "network"
+severity = "major"
+detection = "llm"
+languages = ["csharp","go","java","javascript","php","python","rust","typescript"]
+complexity = "Transfert O(total × champs) → O(page × projection)"
+impact = { cpu = 2, memory = 2, io = 2, network = 3 }
+why = "Matérialiser puis envoyer 10 000 objets de 2 Kio coûte environ 20 Mo avant compression. Une page de 50 objets avec 300 octets utiles coûte environ 15 Ko."
+fix = "Définir un DTO ou une projection, une limite maximale et une pagination stable. Mesurer les octets transférés sur le fil et garder un export distinct si le volume complet est utile."
+when_not_to_fix = "Les clients qui doivent travailler hors ligne peuvent demander un snapshot compressé et versionné. Faire évoluer les contrats des clients avant de retirer des champs."
+measured = ""
+refs = { creedengo = ["GCI13"], rgesn = ["6.1"], bp115 = ["RWEB_0017"], linters = [], other = [] }
+
+[[examples]]
+language = "python"
+framework = "Django, première page"
+bad = '''
+return JsonResponse(list(Entry.objects.values()), safe=False)
+'''
+good = '''
+page = Entry.objects.order_by('id').values('id', 'title')[:50]
+return JsonResponse(list(page), safe=False)
+'''
+
+[[examples]]
+language = "javascript"
+framework = "Prisma"
+bad = '''
+res.json(await prisma.entry.findMany());
+'''
+good = '''
+res.json(await prisma.entry.findMany({
+  take: 50, orderBy: { id: 'asc' }, select: { id: true, title: true }
+}));
+'''
+
+[[examples]]
+language = "typescript"
+framework = "Prisma"
+bad = '''
+const entries = await prisma.entry.findMany();
+'''
+good = '''
+const entries = await prisma.entry.findMany({
+  take: 50, orderBy: { id: 'asc' }, select: { id: true, title: true }
+});
+'''
+
+[[examples]]
+language = "java"
+framework = "Spring Data, repository renvoyant une projection `EntrySummary`"
+bad = '''
+return repository.findAll();
+'''
+good = '''
+return repository.findByOrderByIdAsc(PageRequest.of(0, 50));
+'''
+
+[[examples]]
+language = "csharp"
+framework = "EF Core"
+bad = '''
+return await db.Entries.ToListAsync(ct);
+'''
+good = '''
+return await db.Entries.OrderBy(e => e.Id).Take(50)
+    .Select(e => new EntrySummary(e.Id, e.Title)).ToListAsync(ct);
+'''
+
+[[examples]]
+language = "php"
+framework = "Laravel"
+bad = '''
+return Entry::all();
+'''
+good = '''
+return Entry::select(['id', 'title'])->orderBy('id')->cursorPaginate(50);
+'''
+
+[[examples]]
+language = "go"
+framework = "Adapter Scan à la projection"
+bad = '''
+rows, err := db.QueryContext(ctx, `SELECT * FROM entries`)
+'''
+good = '''
+rows, err := db.QueryContext(ctx, `SELECT id, title FROM entries ORDER BY id LIMIT 50`)
+'''
+
+[[examples]]
+language = "rust"
+framework = "SQLx"
+bad = '''
+let entries = sqlx::query_as::<_, Entry>("SELECT * FROM entries").fetch_all(pool).await?;
+'''
+good = '''
+let entries = sqlx::query_as::<_, EntrySummary>(
+    "SELECT id, title FROM entries ORDER BY id LIMIT 50"
+).fetch_all(pool).await?;
+'''

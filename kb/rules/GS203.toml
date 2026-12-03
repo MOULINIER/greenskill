@@ -1,0 +1,60 @@
+id = "GS203"
+title = "Matérialisation d’un intermédiaire inutile"
+title_en = "Unnecessary intermediate materialization"
+category = "memory"
+severity = "major"
+detection = "static"
+languages = ["csharp","java","javascript","python","typescript"]
+complexity = "Mémoire auxiliaire O(n) → O(1)"
+impact = { cpu = 2, memory = 3, io = 0, network = 0 }
+why = "Construire une liste intermédiaire réserve n emplacements, peut retenir n valeurs et impose un second parcours. Un consommateur qui court-circuite peut souvent s’arrêter bien avant."
+fix = "Chaîner un itérateur ou fusionner production et consommation. Utiliser `any`/`some` pour une question d’existence avec un prédicat pur."
+when_not_to_fix = "Matérialiser si plusieurs passes, une frontière d’E/S, le tri ou un instantané l’exigent. Un itérateur garde parfois une ressource ouverte plus longtemps."
+measured = ""
+refs = { creedengo = ["GCI404"], rgesn = [], bp115 = [], linters = ["Ruff:PERF101","Ruff:C419","unicorn/prefer-array-find"], other = [] }
+
+[[examples]]
+language = "python"
+bad = '''
+exists = any([is_active(item) for item in items])
+'''
+good = '''
+exists = any(is_active(item) for item in items)
+'''
+
+[[examples]]
+language = "csharp"
+bad = '''
+foreach (var row in rows.Where(IsActive).ToList()) Emit(row);
+'''
+good = '''
+foreach (var row in rows.Where(IsActive)) Emit(row);
+'''
+
+[[examples]]
+language = "java"
+bad = '''
+var active = rows.stream().filter(Row::active).toList();
+active.forEach(App::emit);
+'''
+good = '''
+rows.stream().filter(Row::active).forEachOrdered(App::emit);
+'''
+
+[[examples]]
+language = "javascript"
+bad = '''
+const first = items.filter(isActive)[0];
+'''
+good = '''
+const first = items.find(isActive);
+'''
+
+[[examples]]
+language = "typescript"
+bad = '''
+const first = (items: Item[]) => items.filter(isActive)[0];
+'''
+good = '''
+const first = (items: Item[]): Item | undefined => items.find(isActive);
+'''

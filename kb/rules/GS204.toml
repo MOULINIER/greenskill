@@ -1,0 +1,103 @@
+id = "GS204"
+title = "Cache ou abonnements sans borne"
+title_en = "Unbounded cache or subscriptions"
+category = "memory"
+severity = "major"
+detection = "heuristic"
+languages = ["csharp","go","java","javascript","php","python","rust","typescript"]
+complexity = "Mémoire O(clés ou montages cumulés) → O(borne)"
+impact = { cpu = 2, memory = 3, io = 0, network = 0 }
+why = "Les références fortes empêchent le GC de libérer les entrées. Après un million de clés de 1 Kio, la charge utile seule approche 1 Gio. Les abonnements orphelins répètent aussi leurs callbacks."
+fix = "Borner par nombre ou poids avec éviction et TTL selon fraîcheur. Désabonner à la fin du cycle de vie, annuler les tâches et mesurer le taux de succès du cache."
+when_not_to_fix = "Un index immuable sur un domaine prouvé petit et fini peut vivre aussi longtemps que le processus. Un TTL seul ne borne pas les rafales."
+measured = ""
+refs = { creedengo = ["GCI89"], rgesn = [], bp115 = [], linters = [], other = [] }
+
+[[examples]]
+language = "python"
+bad = '''
+@functools.cache
+def display_name(key): return fetch_name(key)
+'''
+good = '''
+@functools.lru_cache(maxsize=1024)
+def display_name(key): return fetch_name(key)
+'''
+
+[[examples]]
+language = "javascript"
+bad = '''
+window.addEventListener('resize', update);
+'''
+good = '''
+window.addEventListener('resize', update);
+return () => window.removeEventListener('resize', update);
+'''
+
+[[examples]]
+language = "typescript"
+bad = '''
+function mount(update: () => void) {
+  window.addEventListener('resize', update);
+}
+'''
+good = '''
+function mount(update: () => void): () => void {
+  window.addEventListener('resize', update);
+  return () => window.removeEventListener('resize', update);
+}
+'''
+
+[[examples]]
+language = "java"
+framework = "Caffeine"
+bad = '''
+var cache = new ConcurrentHashMap<Long, Label>();
+'''
+good = '''
+Cache<Long, Label> cache = Caffeine.newBuilder().maximumSize(1_024).build();
+'''
+
+[[examples]]
+language = "csharp"
+framework = "Microsoft.Extensions.Caching.Memory, cache dédié"
+bad = '''
+var cache = new MemoryCache(new MemoryCacheOptions());
+cache.Set(key, value);
+'''
+good = '''
+var cache = new MemoryCache(new MemoryCacheOptions { SizeLimit = 1024 });
+cache.Set(key, value, new MemoryCacheEntryOptions().SetSize(1));
+'''
+
+[[examples]]
+language = "php"
+framework = "ReactPHP"
+bad = '''
+$eventLoop->addReadStream($stream, $onRead);
+'''
+good = '''
+$eventLoop->addReadStream($stream, $onRead);
+return fn() => $eventLoop->removeReadStream($stream);
+'''
+
+[[examples]]
+language = "go"
+framework = "Tampon local à un seul producteur, valeurs recalculables"
+bad = '''
+cache[id] = value
+'''
+good = '''
+if len(cache) >= 1024 { clear(cache) }
+cache[id] = value
+'''
+
+[[examples]]
+language = "rust"
+framework = "LruCache du crate lru, initialisé une fois avec capacité positive"
+bad = '''
+cache.insert(id, value);
+'''
+good = '''
+cache.put(id, value);
+'''

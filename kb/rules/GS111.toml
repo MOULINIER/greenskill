@@ -1,0 +1,127 @@
+id = "GS111"
+title = "Récursion sur sous-problèmes répétés"
+title_en = "Repeated recursive subproblems"
+category = "cpu"
+severity = "major"
+detection = "heuristic"
+languages = ["csharp","go","java","javascript","php","python","rust","typescript"]
+complexity = "Fibonacci naïf O(φⁿ) → O(n)"
+impact = { cpu = 3, memory = 2, io = 0, network = 0 }
+why = "Les sous-problèmes identiques forment un graphe mais la récursion naïve reconstruit un arbre d’appels. Fibonacci recalcule chaque branche de taille n−2 et croît exponentiellement."
+fix = "Mémoriser par état stable ou calculer dans l’ordre des dépendances. Pour Fibonacci, une itération avec deux accumulateurs suffit."
+when_not_to_fix = "Si les sous-problèmes sont disjoints ou modifiés par des effets de bord, un cache ne se justifie pas. Les exemples supposent un entier n positif ou nul. Contrôler le dépassement sur les entiers de taille fixe."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = [], other = [] }
+
+[[examples]]
+language = "python"
+bad = '''
+def fib(n):
+    return n if n < 2 else fib(n-1) + fib(n-2)
+'''
+good = '''
+def fib(n):
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+'''
+
+[[examples]]
+language = "javascript"
+bad = '''
+function fib(n) { return n < 2 ? n : fib(n-1) + fib(n-2); }
+'''
+good = '''
+function fib(n) {
+  let a = 0, b = 1;
+  for (let i = 0; i < n; i++) [a, b] = [b, a + b];
+  return a;
+}
+'''
+
+[[examples]]
+language = "typescript"
+bad = '''
+function fib(n: number): number {
+  return n < 2 ? n : fib(n-1) + fib(n-2);
+}
+'''
+good = '''
+function fib(n: number): number {
+  let a = 0, b = 1;
+  for (let i = 0; i < n; i++) [a, b] = [b, a + b];
+  return a;
+}
+'''
+
+[[examples]]
+language = "java"
+bad = '''
+static long fib(int n) { return n < 2 ? n : fib(n-1) + fib(n-2); }
+'''
+good = '''
+static long fib(int n) {
+    long a = 0, b = 1;
+    for (int i = 0; i < n; i++) { long next = a+b; a = b; b = next; }
+    return a;
+}
+'''
+
+[[examples]]
+language = "csharp"
+bad = '''
+static long Fib(int n) => n < 2 ? n : Fib(n-1) + Fib(n-2);
+'''
+good = '''
+static long Fib(int n) {
+    long a = 0, b = 1;
+    for (int i = 0; i < n; i++) (a, b) = (b, a+b);
+    return a;
+}
+'''
+
+[[examples]]
+language = "php"
+bad = '''
+function fib(int $n): int {
+    return $n < 2 ? $n : fib($n-1) + fib($n-2);
+}
+'''
+good = '''
+function fib(int $n): int {
+    [$a, $b] = [0, 1];
+    for ($i = 0; $i < $n; ++$i) [$a, $b] = [$b, $a+$b];
+    return $a;
+}
+'''
+
+[[examples]]
+language = "go"
+bad = '''
+func fib(n int) int {
+    if n < 2 { return n }; return fib(n-1) + fib(n-2)
+}
+'''
+good = '''
+func fib(n int) int {
+    a, b := 0, 1
+    for range n { a, b = b, a+b }
+    return a
+}
+'''
+
+[[examples]]
+language = "rust"
+bad = '''
+fn fib(n: u32) -> u64 {
+    if n < 2 { n.into() } else { fib(n-1) + fib(n-2) }
+}
+'''
+good = '''
+fn fib(n: u32) -> u64 {
+    let (mut a, mut b) = (0, 1);
+    for _ in 0..n { (a, b) = (b, a+b); }
+    a
+}
+'''

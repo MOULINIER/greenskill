@@ -1,0 +1,57 @@
+id = "GS113"
+title = "Copie profonde répétée d’objets"
+title_en = "Repeated deep copies"
+category = "cpu"
+severity = "major"
+detection = "heuristic"
+languages = ["javascript","python","typescript"]
+complexity = "O(taille du graphe) → O(taille du chemin modifié)"
+impact = { cpu = 3, memory = 2, io = 0, network = 0 }
+why = "Sérialiser puis relire parcourt deux fois les données et réserve un tampon texte. En boucle, copier tout le graphe multiplie son coût et peut modifier types, valeurs ou identité."
+fix = "Projeter les champs nécessaires ou copier seulement le chemin modifié si les branches partagées restent immuables. Si le graphe doit être isolé, choisir une primitive de copie adaptée."
+when_not_to_fix = "Un instantané indépendant qui sera muté en profondeur exige une vraie copie. `structuredClone` et la sérialisation JSON couvrent des types différents."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = [], other = [] }
+
+[[examples]]
+language = "python"
+bad = '''
+for name in names:
+    row = copy.deepcopy(template)
+    row['owner']['name'] = name
+    emit(row)
+'''
+good = '''
+for name in names:
+    row = {**template, 'owner': {**template['owner'], 'name': name}}
+    emit(row)
+'''
+
+[[examples]]
+language = "javascript"
+bad = '''
+const rows = names.map(name => {
+  const row = JSON.parse(JSON.stringify(template));
+  row.owner.name = name;
+  return row;
+});
+'''
+good = '''
+const rows = names.map(name => ({
+  ...template, owner: { ...template.owner, name }
+}));
+'''
+
+[[examples]]
+language = "typescript"
+bad = '''
+function rename(row: Row, name: string): Row {
+  const copy: Row = JSON.parse(JSON.stringify(row));
+  copy.owner.name = name;
+  return copy;
+}
+'''
+good = '''
+const rename = (row: Row, name: string): Row =>
+  ({ ...row, owner: { ...row.owner, name } });
+'''

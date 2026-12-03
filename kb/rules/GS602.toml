@@ -1,0 +1,36 @@
+id = "GS602"
+title = "Import complet d’une dépendance lourde"
+title_en = "Full import of a heavy dependency"
+category = "frontend"
+severity = "major"
+detection = "heuristic"
+languages = ["javascript","typescript"]
+complexity = "De quelques Ko à plusieurs centaines de Ko selon le bundle"
+impact = { cpu = 2, memory = 2, io = 1, network = 3 }
+why = "Un import intégral peut embarquer locales, fonctions ou icônes inutilisées. En plus du transfert compressé, le navigateur doit décompresser, parser et compiler le code."
+fix = "Utiliser l’API native ou un import d’entrée étroit. Vérifier le tree shaking avec le bundle de production et conserver les options de locale ou de précision métier."
+when_not_to_fix = "Un module ESM déjà correctement éliminé aboutit parfois au même bundle. Une bibliothèque complète peut être pertinente pour un ensemble complexe utilisé en grande partie."
+measured = ""
+refs = { creedengo = ["GCI9"], rgesn = ["6.5"], bp115 = ["RWEB_0015"], linters = ["lodash/import-scope","Lighthouse:unused-javascript"], other = [] }
+
+[[examples]]
+language = "javascript"
+framework = "value est un Date valide, même fuseau et format attendu vérifié"
+bad = '''
+import moment from 'moment';
+const label = moment(value).locale('fr').format('L');
+'''
+good = '''
+const dates = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'short' });
+const label = dates.format(value);
+'''
+
+[[examples]]
+language = "typescript"
+bad = '''
+import _ from 'lodash';
+const unique: string[] = _.uniq(tags);
+'''
+good = '''
+const unique: string[] = [...new Set(tags)];
+'''

@@ -1,0 +1,34 @@
+id = "GS603"
+title = "Vidéo ou animation chargée sans action"
+title_en = "Autoplay and eager animation loading"
+category = "frontend"
+severity = "major"
+detection = "heuristic"
+languages = ["css","html"]
+complexity = "Jusqu’à un transfert et décodage complet par visite"
+impact = { cpu = 2, memory = 1, io = 2, network = 3 }
+why = "L’autoplay démarre le chargement et le décodage audio/vidéo même sans intention. Un GIF de 5 Mo téléchargé à chaque visite représente 5 Go pour 1 000 visites sans cache."
+fix = "Afficher une miniature et laisser le lecteur natif démarrer sur action. Utiliser une vidéo compressée à la place d’un GIF lourd et désactiver les animations décoratives pour mouvement réduit."
+when_not_to_fix = "Une borne d’exposition ou une démonstration contrôlée peut nécessiter un lancement automatique. Vérifier le besoin, l’audio et la disponibilité d’un contrôle pause."
+measured = ""
+refs = { creedengo = ["GCI36"], rgesn = ["4.1","5.3","5.4"], bp115 = ["RWEB_0099","RWEB_0106"], linters = [], other = [] }
+
+[[examples]]
+language = "html"
+bad = '''
+<video src="tour.mp4" autoplay muted loop playsinline></video>
+'''
+good = '''
+<video src="tour.mp4" controls preload="none" poster="tour.webp" playsinline></video>
+'''
+
+[[examples]]
+language = "css"
+framework = "Activer is-playing uniquement après action et préférer une vidéo pour une animation lourde"
+bad = '''
+.preview { background-image: url('tour.gif'); }
+'''
+good = '''
+.preview { background-image: url('tour-still.webp'); }
+.preview.is-playing { background-image: url('tour.gif'); }
+'''

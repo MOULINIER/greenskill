@@ -1,0 +1,105 @@
+id = "GS201"
+title = "Lecture complète d’un flux volumineux"
+title_en = "Reading a large stream into memory"
+category = "memory"
+severity = "major"
+detection = "static"
+languages = ["csharp","go","java","javascript","php","python","rust","typescript"]
+complexity = "Mémoire O(fichier) → O(tampon + ligne)"
+impact = { cpu = 2, memory = 3, io = 2, network = 0 }
+why = "Lire puis découper conserve un buffer complet et souvent une copie par ligne. Un fichier de 500 Mo peut donc dépasser le gigaoctet avec le décodage et les objets."
+fix = "Lire par itérateur, lignes ou blocs bornés et traiter au fil de l’eau. Borner la taille d’un enregistrement et fermer le flux même en cas d’erreur."
+when_not_to_fix = "Un petit fichier borné ou un parseur qui exige l’accès aléatoire peut justifier une lecture intégrale. Conserver le décodage et le traitement des fins de ligne."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = ["Ruff:FURB129"], other = [] }
+
+[[examples]]
+language = "python"
+bad = '''
+with open(path, encoding='utf-8') as file:
+    for line in file.readlines(): process(line)
+'''
+good = '''
+with open(path, encoding='utf-8') as file:
+    for line in file: process(line)
+'''
+
+[[examples]]
+language = "javascript"
+framework = "Node.js, lignes non vides"
+bad = '''
+for (const line of (await readFile(path, 'utf8')).split(/\r?\n/).filter(Boolean)) consume(line);
+'''
+good = '''
+const lines = createInterface({ input: createReadStream(path), crlfDelay: Infinity });
+for await (const line of lines) if (line) consume(line);
+'''
+
+[[examples]]
+language = "typescript"
+framework = "Node.js, lignes non vides"
+bad = '''
+const lines: string[] = (await readFile(path, 'utf8')).split(/\r?\n/);
+for (const line of lines) if (line) consume(line);
+'''
+good = '''
+const source = createInterface({ input: createReadStream(path), crlfDelay: Infinity });
+for await (const line of source) if (line) consume(line);
+'''
+
+[[examples]]
+language = "java"
+bad = '''
+for (String line : Files.readAllLines(path)) process(line);
+'''
+good = '''
+try (var lines = Files.lines(path)) { lines.forEachOrdered(App::process); }
+'''
+
+[[examples]]
+language = "csharp"
+bad = '''
+foreach (string line in File.ReadAllLines(path)) Process(line);
+'''
+good = '''
+foreach (string line in File.ReadLines(path)) Process(line);
+'''
+
+[[examples]]
+language = "php"
+bad = '''
+foreach (file($path) as $line) process($line);
+'''
+good = '''
+$file = fopen($path, 'r');
+if ($file === false) throw new RuntimeException('Fichier illisible');
+try {
+    while (($line = fgets($file)) !== false) process($line);
+} finally {
+    fclose($file);
+}
+'''
+
+[[examples]]
+language = "go"
+bad = '''
+data, err := io.ReadAll(source)
+if err != nil { return err }
+_, err = io.Copy(dest, bytes.NewReader(data))
+return err
+'''
+good = '''
+_, err := io.Copy(dest, source)
+return err
+'''
+
+[[examples]]
+language = "rust"
+bad = '''
+let data = std::fs::read(path)?;
+output.write_all(&data)?;
+'''
+good = '''
+let mut source = std::fs::File::open(path)?;
+std::io::copy(&mut source, &mut output)?;
+'''

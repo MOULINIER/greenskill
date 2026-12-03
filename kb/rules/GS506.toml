@@ -1,0 +1,38 @@
+id = "GS506"
+title = "Prédicat non exploitable par un index ordinaire"
+title_en = "Non-sargable SQL predicate"
+category = "db"
+severity = "major"
+detection = "heuristic"
+languages = ["sql"]
+complexity = "Scan O(n) → recherche O(log n + résultats) si sélective"
+impact = { cpu = 3, memory = 0, io = 3, network = 0 }
+why = "Une fonction sur la colonne ou un motif avec joker initial empêche souvent une recherche directe par B-tree. Sur une table volumineuse, le moteur recalcule et examine chaque ligne."
+fix = "Réécrire une date en plage semi-ouverte sur la colonne brute, ou utiliser un index d’expression ou trigramme adapté. Comparer les plans réels avec les paramètres de production."
+when_not_to_fix = "Une table petite ou une condition peu sélective justifie un scan. Une recherche de sous-chaîne exige la même sémantique après correction et ne devient pas une recherche de préfixe."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = ["RWEB_0066"], linters = [], other = [] }
+
+[[examples]]
+language = "sql"
+framework = "start_at de type timestamp sans fuseau"
+bad = '''
+SELECT id FROM events WHERE CAST(start_at AS date) = DATE '2026-12-03';
+'''
+good = '''
+SELECT id FROM events
+WHERE start_at >= TIMESTAMP '2026-12-03 00:00:00'
+  AND start_at <  TIMESTAMP '2026-12-04 00:00:00';
+'''
+
+[[examples]]
+language = "sql"
+framework = "PostgreSQL, mesurer la sélectivité"
+bad = '''
+SELECT id FROM books WHERE title LIKE '%mer%';
+'''
+good = '''
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+CREATE INDEX books_title_trgm ON books USING gin (title gin_trgm_ops);
+SELECT id FROM books WHERE title LIKE '%mer%';
+'''

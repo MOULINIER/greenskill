@@ -1,0 +1,93 @@
+id = "GS511"
+title = "Chargement et suivi ORM disproportionnés"
+title_en = "Excessive ORM loading and tracking"
+category = "db"
+severity = "major"
+detection = "heuristic"
+languages = ["csharp","java","php","python"]
+complexity = "Jusqu’à p × a × b lignes pour deux collections jointes"
+impact = { cpu = 2, memory = 3, io = 3, network = 3 }
+why = "La lecture suivie alloue des entrées de suivi et parfois des snapshots. Les deux collections sœurs de tailles a et b d’un parent peuvent multiplier les lignes jointes, chaque ligne répétant les champs du parent."
+fix = "Projeter les champs lus et filtrer avant matérialisation. En EF, utiliser AsNoTracking pour les entités en lecture et AsSplitQuery pour plusieurs collections. Revoir la cohérence entre requêtes et le coût des allers-retours."
+when_not_to_fix = "Conserver le suivi pour écriture et résolution d’identité si nécessaire. Sur un petit graphe, un JOIN unique peut être plus rapide. L’utilisation d’une transaction peut être nécessaire pour un instantané cohérent."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = [], other = [] }
+
+[[examples]]
+language = "csharp"
+framework = "EF Core, projection DTO sans entité"
+bad = '''
+var books = await db.Books.Include(b => b.Author).ToListAsync(ct);
+return books.Where(b => b.Published)
+    .Select(b => new BookSummary(b.Id, b.Title, b.Author.Name)).ToList();
+'''
+good = '''
+return await db.Books.Where(b => b.Published)
+    .Select(b => new BookSummary(b.Id, b.Title, b.Author.Name))
+    .ToListAsync(ct);
+'''
+
+[[examples]]
+language = "csharp"
+framework = "EF Core, deux collections et lecture seule"
+bad = '''
+return await db.Blogs.Include(b => b.Posts).Include(b => b.Contributors).ToListAsync(ct);
+'''
+good = '''
+return await db.Blogs.AsNoTracking().AsSplitQuery()
+    .Include(b => b.Posts).Include(b => b.Contributors).ToListAsync(ct);
+'''
+
+[[examples]]
+language = "java"
+framework = "Spring Data JPA, projection DTO avec BookSummary défini comme record"
+bad = '''
+return repository.findAll().stream().filter(Book::isPublished)
+    .map(b -> new BookSummary(b.getId(), b.getTitle())).toList();
+'''
+good = '''
+return repository.findByPublishedTrue();
+// Déclaration dans le repository
+// List<BookSummary> findByPublishedTrue();
+'''
+
+[[examples]]
+language = "python"
+framework = "Django, projection avant matérialisation"
+bad = '''
+return [b.title for b in Book.objects.all() if b.published]
+'''
+good = '''
+return list(Book.objects.filter(published=True).values_list('title', flat=True))
+'''
+
+[[examples]]
+language = "python"
+framework = "SQLAlchemy, projection scalaire"
+bad = '''
+return [b.title for b in session.scalars(select(Book)) if b.published]
+'''
+good = '''
+return list(session.scalars(select(Book.title).where(Book.published.is_(True))))
+'''
+
+[[examples]]
+language = "php"
+framework = "Laravel Eloquent"
+bad = '''
+return Book::all()->filter(fn ($b) => $b->published)->pluck('title');
+'''
+good = '''
+return Book::query()->where('published', true)->pluck('title');
+'''
+
+[[examples]]
+language = "php"
+framework = "Doctrine ORM, projection scalaire"
+bad = '''
+$books = $em->getRepository(Book::class)->findAll();
+return array_map(fn ($b) => $b->getTitle(), $books);
+'''
+good = '''
+return $em->createQuery('SELECT b.title FROM App\Entity\Book b')->getSingleColumnResult();
+'''

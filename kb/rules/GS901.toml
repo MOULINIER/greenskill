@@ -1,0 +1,54 @@
+id = "GS901"
+title = "Appels IA multipliés ou budget de génération excessif"
+title_en = "Repeated AI calls or excessive generation budget"
+category = "ai"
+severity = "major"
+detection = "llm"
+languages = ["javascript","python","typescript"]
+complexity = "Dédupliquer n requêtes ramène leur nombre à u entrées distinctes"
+impact = { cpu = 3, memory = 2, io = 3, network = 3 }
+why = "Chaque appel encode le contexte, exécute l’inférence et décode la sortie token par token. Un batch peut réduire le trafic et améliorer l’occupation de l’accélérateur, avec un coût par token toujours dépendant du modèle."
+fix = "Dédupliquer et regrouper les entrées compatibles, choisir le modèle le plus petit atteignant le seuil qualité, limiter entrée et sortie, puis mesurer tokens, latence et taux de succès."
+when_not_to_fix = "Les requêtes interactives à contraintes de latence ou d’isolement peuvent éviter un batch. Un plafond trop faible tronque la réponse. Préserver les tirages indépendants et les erreurs par item."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = [], other = [] }
+
+[[examples]]
+language = "python"
+framework = "Adaptateur applicatif, modèle et plafond évalués"
+bad = '''
+labels = [classify(text, model='large') for text in texts]
+'''
+good = '''
+keys = list(dict.fromkeys(texts))
+by_text = classify_batch(keys, model='small', max_output_tokens=16)
+labels = [by_text[text] for text in texts]
+'''
+
+[[examples]]
+language = "javascript"
+framework = "Adaptateur applicatif, lot borné et sortie par entrée"
+bad = '''
+const labels = [];
+for (const text of texts) labels.push(await classify(text, { model: 'large' }));
+'''
+good = '''
+const unique = [...new Set(texts)];
+const labelsByText = await classifyBatch(unique, { model: 'small', maxOutputTokens: 16 });
+const labels = texts.map(text => labelsByText.get(text));
+'''
+
+[[examples]]
+language = "typescript"
+framework = "Adaptateur applicatif, traiter explicitement les erreurs ou entrées manquantes"
+bad = '''
+const labels: Label[] = [];
+for (const text of texts) labels.push(await classify(text, { model: 'large' }));
+'''
+good = '''
+const unique = [...new Set<string>(texts)];
+const results: Map<string, Label> = await classifyBatch(unique, {
+  model: 'small', maxOutputTokens: 16
+});
+const labels = texts.map(text => results.get(text));
+'''

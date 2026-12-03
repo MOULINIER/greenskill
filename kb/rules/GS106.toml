@@ -1,0 +1,105 @@
+id = "GS106"
+title = "Tri complet pour extraire un extrême"
+title_en = "Sorting to obtain an extremum"
+category = "cpu"
+severity = "major"
+detection = "static"
+languages = ["csharp","go","java","javascript","php","python","rust","sql","typescript"]
+complexity = "O(n log n) → O(n)"
+impact = { cpu = 3, memory = 1, io = 0, network = 0 }
+why = "Un tri ordonne toutes les paires nécessaires et peut allouer une copie alors qu’une seule valeur intéresse le consommateur. Un parcours suffit avec au plus n−1 comparaisons."
+fix = "Utiliser min/max ou une recherche directe. Préserver le comportement sur vide, les égalités, les NaN et les effets de bord. Pour k résultats, envisager un tas borné."
+when_not_to_fix = "Un tri déjà nécessaire pour le rendu ou un index qui fournit le premier résultat a un coût réutilisable. Certains runtimes ont un chemin rapide pour des combinaisons tri/premier."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = ["Ruff:FURB192"], other = [] }
+
+[[examples]]
+language = "python"
+bad = '''
+fastest = sorted(times)[0]
+'''
+good = '''
+fastest = min(times)
+'''
+
+[[examples]]
+language = "javascript"
+framework = "Entrée non vide, nombres finis"
+bad = '''
+const best = [...times].sort((a, b) => a - b)[0];
+'''
+good = '''
+const best = times.reduce((a, b) => Math.min(a, b), Infinity);
+'''
+
+[[examples]]
+language = "typescript"
+bad = '''
+const smallest = (xs: number[]) => xs.slice().sort((a, b) => a - b)[0];
+'''
+good = '''
+const smallest = (xs: number[]) =>
+  xs.length ? xs.reduce((a, b) => Math.min(a, b)) : undefined;
+'''
+
+[[examples]]
+language = "java"
+bad = '''
+int best = scores.stream().sorted().findFirst().orElseThrow();
+'''
+good = '''
+int best = scores.stream().min(Integer::compareTo).orElseThrow();
+'''
+
+[[examples]]
+language = "csharp"
+bad = '''
+var best = scores.OrderBy(x => x).ToArray()[0];
+'''
+good = '''
+var best = scores.Min();
+'''
+
+[[examples]]
+language = "php"
+framework = "Valeurs entières et entrée non vide"
+bad = '''
+sort($scores, SORT_NUMERIC);
+$best = $scores[0];
+'''
+good = '''
+$best = min($scores);
+'''
+
+[[examples]]
+language = "go"
+bad = '''
+ordered := slices.Clone(scores)
+slices.Sort(ordered)
+best := ordered[0]
+'''
+good = '''
+best := slices.Min(scores)
+'''
+
+[[examples]]
+language = "rust"
+bad = '''
+let mut ordered = scores.clone();
+ordered.sort_unstable();
+let best = ordered.first().copied();
+'''
+good = '''
+let best = scores.iter().copied().min();
+'''
+
+[[examples]]
+language = "sql"
+framework = "PostgreSQL, conserver l’absence de ligne sur entrée vide"
+bad = '''
+SELECT score FROM results WHERE score IS NOT NULL ORDER BY score LIMIT 1;
+'''
+good = '''
+SELECT min_score FROM (SELECT MIN(score) AS min_score FROM results) AS summary
+WHERE min_score IS NOT NULL;
+'''
