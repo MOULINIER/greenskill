@@ -12,3 +12,4 @@ bench/.build/
 .DS_Store
 dist/
 .greenskill/
+bench/results/*.log
