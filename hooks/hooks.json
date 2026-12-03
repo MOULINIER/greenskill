@@ -1,0 +1,17 @@
+{
+  "description": "GreenSkill « garde vert » : après chaque Edit/Write/MultiEdit, greenscan --hook signale à Claude les NOUVEAUX problèmes majeurs de haute confiance du fichier modifié. Silencieux sinon, ne bloque jamais (exit 0).",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/.claude/skills/greenskill-analyser/scripts/run.sh\" greenscan.py --hook || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

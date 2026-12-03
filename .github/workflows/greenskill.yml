@@ -1,0 +1,124 @@
+# GreenSkill — revue éco-conception des pull requests.
+# 1. greenscan sur les fichiers modifiés de la PR -> SARIF -> GitHub code scanning (annotations dans la PR)
+# 2. score éco-conception (grade A–G) de la base vs de la PR -> commentaire unique mis à jour à chaque push
+# Ne bloque pas la PR par défaut (mettre GREENSKILL_FAIL_ON: major pour bloquer).
+name: GreenSkill
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  security-events: write   # upload SARIF
+  pull-requests: write     # commentaire de delta
+
+concurrency:
+  group: greenskill-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  GS: .claude/skills/greenskill-analyser/scripts/greenscan.py
+  # Dossiers exclus du score (données de test volontairement « mauvaises », code généré…)
+  GREENSKILL_EXCLUDE: "dataset/**,eval/**,bench/**,dist/**,**/node_modules/**"
+  GREENSKILL_FAIL_ON: ""   # ex. "major" pour faire échouer la PR
+
+jobs:
+  greenscan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Scan de la base de la PR (référence du score)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/base" "$BASE_SHA"
+          # Le scanner de la PR est utilisé des deux côtés : seule la base de code change.
+          python "$GS" "$RUNNER_TEMP/base" --exclude "$GREENSKILL_EXCLUDE" --format json \
+            -o "$RUNNER_TEMP/base.json" || echo '{"score":null,"findings":[]}' > "$RUNNER_TEMP/base.json"
+
+      - name: Scan de la PR
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python "$GS" . --exclude "$GREENSKILL_EXCLUDE" --format json -o "$RUNNER_TEMP/head.json"
+          # SARIF limité aux fichiers modifiés par la PR (annotations ciblées)
+          python "$GS" --changed "$BASE_SHA" --exclude "$GREENSKILL_EXCLUDE" --format sarif -o greenscan.sarif
+          # Nouveaux findings introduits par la PR (empreintes absentes de la base)
+          python "$GS" . --exclude "$GREENSKILL_EXCLUDE" --baseline "$RUNNER_TEMP/base.json" \
+            --format md -o "$RUNNER_TEMP/new.md"
+
+      - name: Envoi SARIF vers GitHub code scanning
+        if: always() && hashFiles('greenscan.sarif') != ''
+        continue-on-error: true   # PR de fork : jeton en lecture seule
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: greenscan.sarif
+          category: greenskill
+
+      - name: Calcul du delta de score
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          tmp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          def load(name):
+              try:
+                  return json.loads((tmp / name).read_text(encoding="utf-8"))
+              except Exception:
+                  return {}
+          base, head = load("base.json"), load("head.json")
+          bs, hs = base.get("score") or {}, head.get("score") or {}
+          def fmt(s):
+              return f"**{s.get('grade', '?')}** ({s.get('value', '?')})" if s else "n/a"
+          delta = ""
+          if isinstance(bs.get("value"), (int, float)) and isinstance(hs.get("value"), (int, float)):
+              d = hs["value"] - bs["value"]
+              delta = f" — {'🟢' if d > 0 else '🔴' if d < 0 else '⚪'} {d:+.1f}"
+          base_fp = {f.get("fingerprint") for f in base.get("findings", [])}
+          head_fp = {f.get("fingerprint") for f in head.get("findings", [])}
+          new_md = tmp / "new.md"
+          new = new_md.read_text(encoding="utf-8").strip() if new_md.exists() else ""
+          body = [
+              "<!-- greenskill-report -->",
+              "## 🌱 GreenSkill — éco-conception",
+              f"Score : {fmt(bs)} → {fmt(hs)}{delta}",
+              f"Findings : {len(head_fp - base_fp)} nouveau(x), {len(base_fp - head_fp)} corrigé(s).",
+              "",
+              "<details><summary>Nouveaux findings introduits par cette PR</summary>\n",
+              new or "_Aucun._",
+              "\n</details>",
+              "",
+              "_Corriger avec Claude Code : `/greenskill-analyser --changed origin/"
+              + os.environ.get("GITHUB_BASE_REF", "main") + "`_",
+          ]
+          (tmp / "comment.md").write_text("\n".join(body)[:60000], encoding="utf-8")
+          print("\n".join(body[:4]))
+          PY
+
+      - name: Commentaire de PR (créé ou mis à jour)
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync(`${process.env.RUNNER_TEMP}/comment.md`, 'utf8');
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const mine = comments.find(c => c.body && c.body.includes('<!-- greenskill-report -->'));
+            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });
+
+      - name: Seuil bloquant (optionnel)
+        if: env.GREENSKILL_FAIL_ON != ''
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python "$GS" . --exclude "$GREENSKILL_EXCLUDE" --baseline "$RUNNER_TEMP/base.json" --fail-on "$GREENSKILL_FAIL_ON" --format brief

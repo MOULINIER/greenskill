@@ -10,3 +10,5 @@ bench/.build/
 *.sqlite
 !dataset/**/fixtures/*.db
 .DS_Store
+dist/
+.greenskill/

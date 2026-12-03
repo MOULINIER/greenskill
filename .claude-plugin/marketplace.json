@@ -1,0 +1,16 @@
+{
+  "name": "greenskill",
+  "owner": { "name": "Équipe GreenSkill — Nuit de l'Info 2026" },
+  "metadata": {
+    "description": "GreenSkill : skill Claude Code d'éco-conception du code (défi Nuit de l'Info 2026)."
+  },
+  "plugins": [
+    {
+      "name": "greenskill",
+      "source": "./",
+      "description": "Détecte, corrige et mesure le code surconsommateur (CPU, mémoire, E/S, réseau, BDD) + hook « garde vert ».",
+      "version": "1.0.0",
+      "category": "development"
+    }
+  ]
+}

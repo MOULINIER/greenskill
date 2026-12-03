@@ -27,8 +27,9 @@ Garder une copie de l'original pour la mesure : `cp <fichier> .greenskill/before
 
 ## 2. Appliquer UNE correction minimale
 
-- Suivre la recette de la fiche `references/rules/<catégorie>.md` et les idiomes de
-  `references/languages/<langage>.md` (ne charger que la fiche utile).
+- Suivre la recette de la fiche de la règle (`greenscan.py --explain GSxxx`, ou son lien dans
+  `references/rules-index.md`) et les idiomes de `references/languages/<langage>.md` (ne charger que
+  le langage utile).
 - Diff minimal : pas de refactorisation opportuniste, pas de renommage, pas de reformatage.
 - Préserver le contrat observable : valeur de retour, **ordre** des éléments, gestion des erreurs et
   exceptions, effets de bord (écritures, logs métier), arrondis, sémantique de concurrence, API publique.
