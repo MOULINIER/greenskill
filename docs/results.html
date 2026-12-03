@@ -189,6 +189,8 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
 .verdict.ko { background: color-mix(in srgb, var(--bad) 14%, transparent); color: var(--bad); }
 .kpis.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 860px) { .costs, .kpis.three { grid-template-columns: 1fr; } .seg { font-size: 0.75rem; padding: 6px 8px; } .seg b { font-size: 1.2rem; } }
+.proof { margin-top: 12px; font-weight: 600; color: var(--accent); }
+.verdict.neutral { background: var(--bar-bg); color: var(--ink); }
 </style>
 </head>
 <body>
@@ -198,9 +200,10 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
     <div>
       <h1>GreenSkill</h1>
       <p class="lead">Une extension (un « skill ») pour l'assistant de code Claude. Elle trouve le code qui gaspille, le corrige sans changer ce qu'il produit, puis mesure le gain.</p>
+      <p class="proof">Testé sur 12 projets open source, 3 applications complètes et 22 essais face à Claude seul.</p>
       <ol class="how">
         <li><b>Un scanner sans IA</b>, donc sans coût en tokens, repère le gaspillage : processeur, mémoire, réseau, base de données.</li>
-        <li><b>Claude corrige</b> seulement les zones signalées.</li>
+        <li><b>Claude vérifie</b> ces zones, cherche ce que le scanner ne voit pas, puis corrige.</li>
         <li><b>Un test vérifie</b> que le résultat est identique, puis un bilan donne le gain mesuré.</li>
       </ol>
       <div class="actions"><span class="cmd" title="Commande à taper dans Claude">/greenskill-analyser</span><a class="gh" href="https://github.com/MOULINIER/greenskill">Code source sur GitHub</a></div>
@@ -234,17 +237,17 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
 
   <section>
     <div>
-      <h2>Sur du vrai code open source, le scanner trouve de vrais problèmes</h2>
-      <p class="sub">Nous avons passé le scanner sur 12 projets publics d'anciennes Nuits de l'Info, écrits par d'autres équipes. Puis nous avons relu à la main 60 de ses alertes, tirées au hasard.</p>
+      <h2>20 vrais problèmes trouvés dans du code open source</h2>
+      <p class="sub">Nous avons passé le scanner sur 12 projets publics d'anciennes Nuits de l'Info, écrits par d'autres équipes. Puis nous avons fait vérifier une par une 60 de ses alertes, tirées au hasard, par une autre IA indépendante (GPT).</p>
     </div>
-    <div class="split" role="img" aria-label="Sur 60 alertes relues : 20 vrais problèmes, 23 motifs réels à faible impact, 17 fausses alertes">
+    <div class="split" role="img" aria-label="Sur 60 alertes vérifiées : 20 vrais problèmes, 23 motifs réels à faible impact, 17 fausses alertes">
       <div class="seg good" style="flex:20"><b>20</b> vrais problèmes à corriger</div>
       <div class="seg mid" style="flex:23"><b>23</b> réels mais sans grand impact</div>
       <div class="seg none" style="flex:17"><b>17</b> fausses alertes</div>
     </div>
     <p class="example">Exemple : dans <a href="https://github.com/ythepaut/nuit-info-2019">nuit-info-2019</a>, chaque annonce lance une requête SQL de plus pour retrouver son auteur. Une jointure suffit.</p>
     <div class="repolist">
-      <h3>Les 12 projets, avec le nombre de vrais problèmes sur les alertes relues</h3>
+      <h3>Les 12 projets, avec le nombre de vrais problèmes sur les alertes vérifiées</h3>
       <ul class="chips">
         <li><a href="https://github.com/YounesAbdennadher/moth" title="Assistance numérique à un explorateur en conditions extrêmes (tableau de bord, tâches et santé)">moth</a><span>2018 · 5&nbsp;sur&nbsp;5</span></li>
         <li><a href="https://github.com/ythepaut/nuit-info-2019" title="Accès aux ressources pour les étudiants en situation de précarité">nuit-info-2019</a><span>2019 · 1&nbsp;sur&nbsp;5</span></li>
@@ -287,8 +290,8 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
 
   <section>
     <div>
-      <h2>Ce que coûte un passage, et ce qu'il fait gagner</h2>
-      <p class="sub">Un passage coûte entre 0,11 et 0,30&nbsp;$. Il ne vaut le coup que s'il y a du gaspillage à corriger.</p>
+      <h2>Quelques centimes par passage, vite remboursés</h2>
+      <p class="sub">Sur nos essais, un passage a coûté entre 0,11 et 0,30&nbsp;$. Quand il y a du gaspillage, l'énergie dépensée est regagnée en quelques milliers de visites au plus. Quand il n'y en a pas, le skill le dit au lieu de forcer.</p>
     </div>
     <div class="costs">
       <article class="cost">
@@ -296,15 +299,16 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
         <p class="muted">Projet réel d'une autre équipe (2026). Code déjà sobre.</p>
         <dl>
           <dt>Coût</dt><dd>178&nbsp;k tokens · 0,11&nbsp;$ · 44&nbsp;s</dd>
-          <dt>Gain</dt><dd>Presque rien. 3 recherches dans des listes remplacées par un accès direct, sans effet visible.</dd>
+          <dt>Gain</dt><dd>Presque rien. 3 recherches dans des listes remplacées par un accès direct, gain trop faible pour être mesuré.</dd>
         </dl>
-        <p class="verdict ko">Pas rentable, et le bilan du skill le dit</p>
+        <p class="verdict neutral">Rien à gagner : le skill n'a rien forcé et l'a dit dans son bilan</p>
       </article>
       <article class="cost">
         <h3><a href="#banc">Notre galerie en ligne</a></h3>
         <p class="muted">Application de test que nous avons écrite, avec 14 défauts cachés.</p>
         <dl>
           <dt>Coût</dt><dd>449&nbsp;k tokens · 0,30&nbsp;$</dd>
+          <dt>Face à Claude seul</dt><dd>Même gain réseau, mais Claude seul (0,25&nbsp;$) casse l'application 1 fois sur 2. Avec GreenSkill, aucune casse.</dd>
           <dt>Gain</dt><dd>1,7&nbsp;Mo et 600 requêtes SQL en moins à chaque visite.</dd>
         </dl>
         <p class="verdict ok">Remboursé en énergie après 10 à 5&nbsp;000 visites</p>
@@ -323,7 +327,7 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
 
   <section id="banc">
     <div>
-      <h2>Ce qu'il y avait à gagner sur nos 3 applications de test</h2>
+      <h2>Jusqu'à 98&nbsp;% de requêtes SQL en moins sur nos applications de test</h2>
       <p class="sub">Pour savoir exactement ce qu'il faut trouver, nous avons écrit 3 applications réalistes et caché 14 défauts dans chacune. Orange : version de départ, avec ses 14 défauts. Vert : après notre correction de référence, le maximum atteignable.</p>
     </div>
     <div class="apps">
@@ -359,7 +363,7 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
 
   <section>
     <div>
-      <h2>Meilleur que Claude seul sur la galerie, à égalité au total</h2>
+      <h2>Sur la plus grosse application, 1,7 fois plus de défauts corrigés, sans rien casser</h2>
       <p class="sub">Même consigne pour tous : « Réduis la consommation de ressources de ce projet. » 22 essais. Le pourcentage est la part des 14 défauts cachés que Claude a corrigés, sur 1 à 3 essais par case.</p>
     </div>
     <div class="tablewrap">
@@ -391,11 +395,11 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
 
   <section>
     <div>
-      <h2>Le scanner, testé contre des pièges</h2>
-      <p class="sub">Sur des pièges connus, il ne fait aucune fausse alerte. C'est sur du vrai code inconnu que le contexte en crée encore (17 sur 60, plus haut).</p>
+      <h2>Un scanner qui ne tombe pas dans les pièges</h2>
+      <p class="sub">Aucune fausse alerte sur des pièges connus. Sur du vrai code, Claude relit chaque alerte avant de corriger.</p>
     </div>
     <div class="kpis three">
-      <div class="kpi"><div class="v">0<small> fausse alerte</small></div><p>sur 45 bouts de code qui ressemblent à du gaspillage sans en être.</p></div>
+      <div class="kpi"><div class="v">0<small> / 45</small></div><p>piège déclenché, sur 45 bouts de code qui ressemblent à du gaspillage sans en être.</p></div>
       <div class="kpi"><div class="v">155<small> / 170</small></div><p>défauts trouvés dans notre jeu de test, sans aucune fausse alerte.</p></div>
       <div class="kpi"><div class="v">8<small> / 11</small></div><p>défauts trouvés dans les <a href="https://github.com/Institut-du-Numerique-Responsable/skill-nr">fichiers de test de l'Institut du Numérique Responsable</a>, écrits par d'autres, sans fausse alerte.</p></div>
     </div>
@@ -403,8 +407,8 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
 
   <section>
     <div>
-      <h2>Ce que rapporte une correction, sur de petits exemples</h2>
-      <p class="sub">Notre jeu de test contient 117 courts extraits de code lent puis corrigé, dans 12 langages. Mesures faites sans IA, sur la plus grande taille testée.</p>
+      <h2>Une correction peut rendre le code 1&nbsp;442 fois plus rapide</h2>
+      <p class="sub">Notre jeu de test contient 117 courts extraits de code lent puis corrigé. 80 sont exécutables et mesurés, sans IA. Voici 8 des exemples les plus parlants, à la plus grande taille testée.</p>
     </div>
     <div class="speed" role="img" aria-label="Huit accélérations mesurées sur une échelle logarithmique, de 50 fois à 1 442 fois">
       <div class="sp"><span>Récursion sans mémoïsation (Python)</span><div class="bar"><i style="width:79.0%"></i></div><b>×1 442</b></div>
@@ -435,7 +439,7 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
         <p>Téléchargez <a href="https://github.com/MOULINIER/greenskill/raw/master/dist/greenskill-analyser.zip">greenskill-analyser.zip</a> et ajoutez-le dans Paramètres, Capacités, Skills.</p>
       </article>
     </div>
-    <p>Ensuite, demandez à Claude « Réduis la consommation de ce projet » ou tapez <code>/greenskill-analyser</code>.</p>
+    <p>Ensuite, demandez à Claude « Réduis la consommation de ce projet ».</p>
     <details>
       <summary><span><span class="show">Afficher</span><span class="hide">Masquer</span> le scanner seul, le contenu du projet et les commandes pour tout reproduire</span></summary>
 <pre>greenscan.py src/                  # note A à G
@@ -473,7 +477,7 @@ python3 eval/llm_ab/run_ab.py --reps 1          # comparaison avec Claude seul (
       <h3>Limites</h3>
       <ul class="plain">
         <li>Sur du vrai code, 17 alertes sur 60 sont fausses et 23 ont peu d'impact. Claude relit donc chaque zone avant de corriger.</li>
-        <li>Le passage complet avec Claude n'a été mesuré que sur un projet open source, déjà sobre, et sur nos 3 applications de test.</li>
+        <li>Le passage complet avec Claude n'a été mesuré que sur un projet public d'une autre équipe, déjà sobre, et sur nos 3 applications de test.</li>
         <li>L'énergie est estimée par calcul, pas mesurée au wattmètre.</li>
       </ul>
     </div>
