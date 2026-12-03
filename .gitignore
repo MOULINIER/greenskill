@@ -1,0 +1,12 @@
+node_modules/
+bin/
+obj/
+__pycache__/
+*.pyc
+eval/heldout/repos/
+eval/llm_ab/runs/
+bench/.build/
+*.db
+*.sqlite
+!dataset/**/fixtures/*.db
+.DS_Store
