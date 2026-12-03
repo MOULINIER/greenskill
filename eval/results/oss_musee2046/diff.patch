@@ -1,0 +1,34 @@
+diff --git a/src/features/passport/PassportBadge.tsx b/src/features/passport/PassportBadge.tsx
+index ebc8178..3c6c11c 100644
+--- a/src/features/passport/PassportBadge.tsx
++++ b/src/features/passport/PassportBadge.tsx
+@@ -10,11 +10,13 @@ const rooms = getRooms();
+ const total = getExhibitions().length;
+ 
+ function countSeen(ids: string[], seen: string[]): number {
+-  return ids.filter((id) => seen.includes(id)).length;
++  const seenSet = new Set(seen);
++  return ids.filter((id) => seenSet.has(id)).length;
+ }
+ 
+ function isRoomComplete(ids: string[], seen: string[]): boolean {
+-  return ids.every((id) => seen.includes(id));
++  const seenSet = new Set(seen);
++  return ids.every((id) => seenSet.has(id));
+ }
+ 
+ export default function PassportBadge() {
+diff --git a/src/features/rooms/useDiscovery.ts b/src/features/rooms/useDiscovery.ts
+index f305de0..bf14f43 100644
+--- a/src/features/rooms/useDiscovery.ts
++++ b/src/features/rooms/useDiscovery.ts
+@@ -24,7 +24,8 @@ export function useDiscovery() {
+ 
+   useEffect(() => {
+     const unsubscribe = usePassport.subscribe((state, previous) => {
+-      const added = state.seen.find((id) => !previous.seen.includes(id));
++      const previousSeen = new Set(previous.seen);
++      const added = state.seen.find((id) => !previousSeen.has(id));
+       if (added) setPendingId(added);
+     });
+     return () => {
