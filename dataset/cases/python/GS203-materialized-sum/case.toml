@@ -1,0 +1,16 @@
+rule = "GS203"
+language = "python"
+title = "Aggregate water-quality measurements"
+description = "Computes the sum of calibrated integer readings for an intertidal sampling window."
+runnable = true
+bench_n = [30000, 700000, 1300000]
+default_n = 700000
+timeout_s = 10
+build = "none"
+myth = false
+note = "The generator avoids creating an intermediate list. It improved elapsed time at the default size, while the list comprehension won at the smallest measured size."
+
+[[expected]]
+file = "bad.py"
+line = 7
+rule = "GS203"

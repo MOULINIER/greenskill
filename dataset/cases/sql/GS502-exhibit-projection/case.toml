@@ -1,0 +1,10 @@
+rule = "GS502"
+language = "sql"
+title = "Read exhibit card fields"
+description = "The gallery catalogue renders titles and opening dates. Descriptions, captions and media metadata are loaded on the detail page."
+runnable = false
+
+[[expected]]
+file = "bad.sql"
+line = 1
+rule = "GS502"

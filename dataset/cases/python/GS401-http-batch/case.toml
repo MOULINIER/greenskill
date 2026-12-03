@@ -1,0 +1,16 @@
+rule = "GS401"
+language = "python"
+title = "Load water-quality reports"
+description = "Retrieves readings for the coastal spots shown on the Surfrider map."
+runnable = true
+bench_n = [8, 24, 48]
+default_n = 24
+timeout_s = 10
+build = "none"
+myth = false
+note = "Both variants use the same persistent HTTP transport. The local service models 2 ms of latency per request, so one batch finishes well below 50 ms."
+
+[[expected]]
+file = "bad.py"
+line = 57
+rule = "GS401"

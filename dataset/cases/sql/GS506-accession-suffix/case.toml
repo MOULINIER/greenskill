@@ -1,0 +1,10 @@
+rule = "GS506"
+language = "sql"
+title = "Find museum accessions by import year"
+description = "MySQL catalogue codes include the import year at the end. The schema provides an indexed reversed key for suffix lookups."
+runnable = false
+
+[[expected]]
+file = "bad.sql"
+line = 13
+rule = "GS506"

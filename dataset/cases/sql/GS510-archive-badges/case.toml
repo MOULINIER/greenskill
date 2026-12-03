@@ -1,0 +1,16 @@
+rule = "GS510"
+language = "sql"
+title = "Apply archive badges to published exhibits"
+description = "A T-SQL museum catalogue job stamps exhibits published during the archive programme."
+runnable = false
+note = "The job applies the same eligibility predicate to a stable input set. SQL Server can inline some scalar UDFs depending on version and database settings; the cursor still issues one update per exhibit."
+
+[[expected]]
+file = "bad.sql"
+line = 21
+rule = "GS510"
+
+[[expected]]
+file = "bad.sql"
+line = 24
+rule = "GS510"

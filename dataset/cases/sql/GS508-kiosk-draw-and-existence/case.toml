@@ -1,0 +1,16 @@
+rule = "GS508"
+language = "sql"
+title = "Choose a kiosk exhibit and check the event schedule"
+description = "MySQL kiosk queries select one random exhibit and test whether a gallery has an upcoming event."
+runnable = false
+note = "The publisher maintains contiguous draw slots, one per eligible exhibit. The kiosk chooses a uniformly random slot from the current snapshot before issuing the query. An empty snapshot has no exhibit."
+
+[[expected]]
+file = "bad.sql"
+line = 16
+rule = "GS508"
+
+[[expected]]
+file = "bad.sql"
+line = 19
+rule = "GS508"

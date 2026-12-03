@@ -1,0 +1,3 @@
+language = "python"
+trap_for = ["GS401"]
+why_ok = "The three fixed probes are independent device interfaces with individual status endpoints."

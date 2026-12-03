@@ -1,0 +1,16 @@
+rule = "GS509"
+language = "sql"
+title = "Read the recent timeline for a probe"
+description = "A cockpit installation joins readings to the probe registry by serial number and displays the newest readings first."
+runnable = false
+note = "The reading index covers serial equality, the timestamp range and display order. The registry index supports the join without changing registry constraints."
+
+[[expected]]
+file = "bad.sql"
+line = 16
+rule = "GS509"
+
+[[expected]]
+file = "bad.sql"
+line = 17
+rule = "GS509"

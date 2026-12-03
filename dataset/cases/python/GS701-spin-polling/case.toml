@@ -1,0 +1,16 @@
+rule = "GS701"
+language = "python"
+title = "Wait for a cockpit instrument snapshot"
+description = "Receives a sensor snapshot after a simulated instrument acquisition window."
+runnable = true
+bench_n = [15, 50, 100]
+default_n = 50
+timeout_s = 10
+build = "none"
+myth = false
+note = "N is the instrument acquisition window in milliseconds. Wall time is dominated by that wait; spinning also occupies a CPU while waiting."
+
+[[expected]]
+file = "bad.py"
+line = 19
+rule = "GS701"

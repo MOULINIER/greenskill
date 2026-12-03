@@ -1,0 +1,3 @@
+language = "python"
+trap_for = ["GS101", "GS114"]
+why_ok = "The accumulator is an integer whose size is bound by the reporting period."

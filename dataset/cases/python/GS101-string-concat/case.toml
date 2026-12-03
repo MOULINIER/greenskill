@@ -1,0 +1,16 @@
+rule = "GS101"
+language = "python"
+title = "Serialize surf sessions"
+description = "Builds CSV text for an export requested by a surf club."
+runnable = true
+bench_n = [15000, 65000, 100000]
+default_n = 65000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.py"
+line = 15
+rule = "GS101"

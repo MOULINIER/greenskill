@@ -1,0 +1,3 @@
+language = "sql"
+trap_for = ["GS506"]
+why_ok = "The MySQL pattern has a fixed prefix, and the ASCII lookup column has a matching index."

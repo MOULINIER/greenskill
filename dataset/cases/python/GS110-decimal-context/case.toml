@@ -1,0 +1,16 @@
+rule = "GS110"
+language = "python"
+title = "Round museum donations"
+description = "Applies the same accounting policy to each online donation before totals are exported."
+runnable = true
+bench_n = [20000, 200000, 350000]
+default_n = 200000
+timeout_s = 10
+build = "none"
+myth = false
+note = "The context is local to the job. Quantize uses exact fixture values or rounds with one policy, and no caller reads the context flags."
+
+[[expected]]
+file = "bad.py"
+line = 10
+rule = "GS110"

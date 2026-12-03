@@ -1,0 +1,16 @@
+rule = "GS301"
+language = "python"
+title = "Calibrate desert temperature readings"
+description = "Reads the deployment's calibration profile to translate raw readings into tenths of a degree."
+runnable = true
+bench_n = [120, 1100, 1450]
+default_n = 1100
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.py"
+line = 17
+rule = "GS301"

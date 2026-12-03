@@ -1,0 +1,16 @@
+rule = "GS404"
+language = "python"
+title = "Reuse a cockpit connection across stations"
+description = "Reads stations from an existing service whose station resource has an individual GET endpoint."
+runnable = true
+bench_n = [8, 24, 48]
+default_n = 24
+timeout_s = 10
+build = "none"
+myth = false
+note = "The fixture uses HTTP/1.1 on loopback. It measures TCP and server connection overhead alongside fixed response latency, with no TLS handshakes."
+
+[[expected]]
+file = "bad.py"
+line = 55
+rule = "GS404"

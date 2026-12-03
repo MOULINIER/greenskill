@@ -1,0 +1,3 @@
+language = "python"
+trap_for = ["GS501"]
+why_ok = "The cursor comes from a single query. Iterating over that cursor does not issue new statements."

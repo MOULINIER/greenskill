@@ -1,0 +1,16 @@
+rule = "GS115"
+language = "python"
+title = "Dispatch cockpit readings"
+description = "Drains a first-in-first-out inbox to prepare telemetry frames for storage."
+runnable = true
+bench_n = [8000, 23000, 42000]
+default_n = 23000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.py"
+line = 11
+rule = "GS115"

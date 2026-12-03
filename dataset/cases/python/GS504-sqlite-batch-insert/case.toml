@@ -1,0 +1,16 @@
+rule = "GS504"
+language = "python"
+title = "Store a cockpit telemetry upload"
+description = "Persists a set of already validated sensor observations to a local checkpoint database."
+runnable = true
+bench_n = [12, 48, 96]
+default_n = 48
+timeout_s = 10
+build = "none"
+myth = false
+note = "Both variants use WAL with synchronous FULL. The fixture clears previous rows outside timing. Batch rollback on a write failure is deliberate; the fixture contains only validated inputs."
+
+[[expected]]
+file = "bad.py"
+line = 33
+rule = "GS504"

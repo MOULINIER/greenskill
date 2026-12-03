@@ -1,0 +1,16 @@
+rule = "GS111"
+language = "python"
+title = "Count routes across a dune grid"
+description = "Counts eastbound and northbound route combinations for a set of cockpit checkpoints."
+runnable = true
+bench_n = [30, 240, 450]
+default_n = 240
+timeout_s = 10
+build = "none"
+myth = false
+note = "The cached variant clears the map at each benchmark iteration."
+
+[[expected]]
+file = "bad.py"
+line = 12
+rule = "GS111"

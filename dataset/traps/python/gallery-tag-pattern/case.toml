@@ -1,0 +1,3 @@
+language = "python"
+trap_for = ["GS103"]
+why_ok = "One compiled expression is shared across all catalogue labels."

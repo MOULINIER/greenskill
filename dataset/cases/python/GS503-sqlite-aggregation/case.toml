@@ -1,0 +1,16 @@
+rule = "GS503"
+language = "python"
+title = "Summarize validated session history"
+description = "Reports the number and total duration of verified surf sessions for a seasonal dashboard."
+runnable = true
+bench_n = [30000, 480000, 680000]
+default_n = 480000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.py"
+line = 26
+rule = "GS503"

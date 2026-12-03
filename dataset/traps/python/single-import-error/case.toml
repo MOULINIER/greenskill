@@ -1,0 +1,3 @@
+language = "python"
+trap_for = ["GS304"]
+why_ok = "This formats a single error after a failed import. It is not a debug message on a hot path."

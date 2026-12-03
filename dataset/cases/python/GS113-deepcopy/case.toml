@@ -1,0 +1,16 @@
+rule = "GS113"
+language = "python"
+title = "Prepare surf reports for publication"
+description = "Creates publication records with account IDs removed while retaining spot details and measured conditions."
+runnable = true
+bench_n = [800, 14000, 24000]
+default_n = 14000
+timeout_s = 10
+build = "none"
+myth = false
+note = "Spot data and measurements are immutable tuples with immutable members."
+
+[[expected]]
+file = "bad.py"
+line = 12
+rule = "GS113"

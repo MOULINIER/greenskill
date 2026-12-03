@@ -1,0 +1,10 @@
+rule = "GS506"
+language = "sql"
+title = "Open a year's telemetry archive"
+description = "MySQL stores UTC timestamps in an indexed DATETIME column for the cockpit's archive view."
+runnable = false
+
+[[expected]]
+file = "bad.sql"
+line = 11
+rule = "GS506"

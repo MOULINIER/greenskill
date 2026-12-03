@@ -1,0 +1,16 @@
+rule = "GS201"
+language = "python"
+title = "Count telemetry archive records"
+description = "Counts newline-delimited observations in a local sensor archive before import."
+runnable = true
+bench_n = [20000, 1100000, 1700000]
+default_n = 1100000
+timeout_s = 10
+build = "none"
+myth = true
+note = "Buffered line iteration bounds peak memory, but it does not improve wall time on this fixture. CPython's bulk read and splitlines can count this archive faster while allocating space for the whole file and its lines."
+
+[[expected]]
+file = "bad.py"
+line = 20
+rule = "GS201"

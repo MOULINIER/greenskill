@@ -1,0 +1,11 @@
+rule = "GS505"
+language = "sql"
+title = "Page through a surfer's session log"
+description = "The mobile history screen appends 50 rows at a time using a stable cursor."
+runnable = false
+note = "The first page uses the same query without the cursor predicate and keeps LIMIT 50. The cursor carries both non-null ordering columns to handle equal timestamps."
+
+[[expected]]
+file = "bad.sql"
+line = 1
+rule = "GS505"

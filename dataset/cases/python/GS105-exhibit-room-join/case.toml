@@ -1,0 +1,16 @@
+rule = "GS105"
+language = "python"
+title = "Attach room names to exhibits"
+description = "Builds a museum visitor index from the exhibit register and the room directory."
+runnable = true
+bench_n = [5000, 250000, 350000]
+default_n = 250000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.py"
+line = 9
+rule = "GS105"

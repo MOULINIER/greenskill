@@ -1,0 +1,16 @@
+rule = "GS114"
+language = "python"
+title = "Collect accession numbers"
+description = "Collects exhibit identifiers published during the museum's archive window."
+runnable = true
+bench_n = [1000, 8500, 15000]
+default_n = 8500
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.py"
+line = 10
+rule = "GS114"

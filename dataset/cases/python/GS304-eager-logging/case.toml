@@ -1,0 +1,16 @@
+rule = "GS304"
+language = "python"
+title = "Summarize cockpit telemetry"
+description = "Totals temperature readings while retaining debug traces for field troubleshooting."
+runnable = true
+bench_n = [25000, 320000, 470000]
+default_n = 320000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.py"
+line = 15
+rule = "GS304"

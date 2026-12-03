@@ -1,0 +1,16 @@
+rule = "GS901"
+language = "python"
+title = "Draft short captions for museum kiosks"
+description = "Generates deterministic draft captions for exhibit entries shared across multiple kiosks."
+runnable = true
+bench_n = [8, 24, 48]
+default_n = 24
+timeout_s = 10
+build = "none"
+myth = false
+note = "A local deterministic completion stub models HTTP round trips only. The prompt cache lives for one kiosk export."
+
+[[expected]]
+file = "bad.py"
+line = 73
+rule = "GS901"

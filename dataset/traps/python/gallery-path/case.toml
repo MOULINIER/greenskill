@@ -1,0 +1,3 @@
+language = "python"
+trap_for = ["GS101"]
+why_ok = "Three literals are combined once. There is no growing string inside a loop."

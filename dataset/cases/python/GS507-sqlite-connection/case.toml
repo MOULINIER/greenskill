@@ -1,0 +1,16 @@
+rule = "GS507"
+language = "python"
+title = "Resolve hourly station calibrations"
+description = "Looks up the current offset for each station ID referenced by an expedition flight log."
+runnable = true
+bench_n = [60, 380, 600]
+default_n = 380
+timeout_s = 10
+build = "none"
+myth = false
+note = "The correction changes connection lifetime only and retains one lookup per station reference."
+
+[[expected]]
+file = "bad.py"
+line = 25
+rule = "GS507"

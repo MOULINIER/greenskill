@@ -1,0 +1,16 @@
+rule = "GS103"
+language = "python"
+title = "Parse exhibit accession labels"
+description = "Validates labels for multiple museum collections using an anchored expression per collection."
+runnable = true
+bench_n = [30000, 105000, 170000]
+default_n = 105000
+timeout_s = 10
+build = "none"
+myth = false
+note = "The 12 expressions fit in CPython 3.14’s regex cache. This comparison measures repeated pattern construction and the cache lookup against reuse of a compiled Pattern."
+
+[[expected]]
+file = "bad.py"
+line = 15
+rule = "GS103"

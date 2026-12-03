@@ -1,0 +1,3 @@
+language = "sql"
+trap_for = ["GS508"]
+why_ok = "The numeric counts are returned to a reporting dashboard. A boolean existence check would lose information."

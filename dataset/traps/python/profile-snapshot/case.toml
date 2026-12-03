@@ -1,0 +1,3 @@
+language = "python"
+trap_for = ["GS113"]
+why_ok = "A single deep copy gives an editor independent ownership of a nested calibration profile."

@@ -1,0 +1,3 @@
+language = "python"
+trap_for = ["GS504"]
+why_ok = "One transaction wraps executemany. The inner iteration prepares parameters and does not commit individual rows."

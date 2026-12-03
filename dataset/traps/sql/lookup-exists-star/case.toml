@@ -1,0 +1,3 @@
+language = "sql"
+trap_for = ["GS502", "GS508"]
+why_ok = "EXISTS needs only a matching row. The projection of this two-column lookup table is never returned."

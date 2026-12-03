@@ -1,0 +1,16 @@
+rule = "GS501"
+language = "python"
+title = "Summarize sessions by surf spot"
+description = "Builds surf-spot activity cards with counts and total session minutes."
+runnable = true
+bench_n = [100, 14500, 22000]
+default_n = 14500
+timeout_s = 10
+build = "none"
+myth = false
+note = "A local SQLite connection has no per-query network latency. The fixture includes spots with zero sessions to verify the outer join."
+
+[[expected]]
+file = "bad.py"
+line = 33
+rule = "GS501"

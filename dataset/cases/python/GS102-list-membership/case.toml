@@ -1,0 +1,16 @@
+rule = "GS102"
+language = "python"
+title = "Select telemetry from registered sensors"
+description = "Filters a telemetry upload against the cockpit's sensor registry."
+runnable = true
+bench_n = [4000, 360000, 500000]
+default_n = 360000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.py"
+line = 9
+rule = "GS102"

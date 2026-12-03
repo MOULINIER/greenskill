@@ -1,0 +1,16 @@
+rule = "GS106"
+language = "python"
+title = "Find the coldest observation"
+description = "Reports the minimum temperature across an expedition's recorded observations."
+runnable = true
+bench_n = [30000, 640000, 1000000]
+default_n = 640000
+timeout_s = 10
+build = "none"
+myth = false
+note = ""
+
+[[expected]]
+file = "bad.py"
+line = 14
+rule = "GS106"
