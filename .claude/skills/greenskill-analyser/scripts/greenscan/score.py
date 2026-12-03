@@ -1,10 +1,10 @@
-"""Eco-design debt score and A–G grade.
+"""Eco-design debt score and A-G grade.
 
 Formula
 -------
 * Each finding weighs ``severity_weight × confidence_weight`` debt points
   (blocker 10, critical 6, major 3, minor 1, info 0.25) × (high 1.0, medium 0.6, low 0.3).
-* ``per_kloc = debt_points / max(kLOC, 1)`` — normalised by non-blank lines of scanned code; the 1 kLOC
+* ``per_kloc = debt_points / max(kLOC, 1)`` - normalised by non-blank lines of scanned code; the 1 kLOC
   floor keeps a single small file from being graded G for one finding.
 * ``value = 100 × exp(-per_kloc / 20)`` (0 debt → 100; 20 points/kLOC → 36.8).
 * Grade: A ≥ 90 > B ≥ 75 > C ≥ 60 > D ≥ 45 > E ≥ 30 > F ≥ 15 > G.

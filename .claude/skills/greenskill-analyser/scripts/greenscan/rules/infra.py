@@ -64,7 +64,7 @@ def dockerfile(ctx: FileContext) -> None:
                     ctx.report("GS801", off, conf="medium", op="apt-get install sans --no-install-recommends")
                 elif "/var/lib/apt/lists" not in args:
                     ctx.report("GS801", off, conf="low", op="cache apt conservé dans la couche")
-        # GS802 — build flags
+        # GS802 - build flags
         if re.search(r"--source-?map\b(?!\s*=\s*false)|GENERATE_SOURCEMAP=true|--devtool[= ]\S*source-map|"
                      r"\bnpm\s+run\s+(?:build:)?dev\b|--mode[= ]development\b|--configuration[= ]Debug\b|"
                      r"-c\s+Debug\b", args):

@@ -93,7 +93,7 @@ def evaluate(root: Path, scanner: Path,
             data["problems"].append({"repo": "manifeste", "error": str(error)})
     repos = sorted(p for p in root.glob("*") if p.is_dir() and not p.name.startswith("."))
     if not repos:
-        data["problems"].append({"repo": "—", "error": f"Aucun dépôt disponible dans {root}"})
+        data["problems"].append({"repo": "-", "error": f"Aucun dépôt disponible dans {root}"})
     for repo in repos:
         try:
             exclude = (*sorted(EXCLUDED_DIRS), *EXCLUDED_FILES, *excludes.get(repo.name, ()))
@@ -123,7 +123,7 @@ def report(data: dict[str, Any]) -> str:
              "|---|---:|---:|---:|---:|"]
     for repo, row in data["repos"].items():
         density = row["findings_per_kloc"]
-        number = "—" if density is None else f"{density:.2f}"
+        number = "-" if density is None else f"{density:.2f}"
         lines.append(f"| {markdown_cell(repo)} | {row['files']} | {row['loc']} | "
                      f"{row['findings']} | {number} |")
     lines += ["", "## Règles les plus signalées", "", "| Règle | Findings |", "|---|---:|"]
@@ -137,7 +137,7 @@ def report(data: dict[str, Any]) -> str:
               f"Graine {SEED}, au plus {RULE_CAP} findings par règle."]
     if data["problems"]:
         lines += ["", "## Dépôts indisponibles ou en échec", ""]
-        lines += [f"- {p['repo']} — {p['error']}" for p in data["problems"]]
+        lines += [f"- {p['repo']} - {p['error']}" for p in data["problems"]]
     return "\n".join(lines) + "\n"
 
 
@@ -165,7 +165,7 @@ def main() -> None:
     data["sample"] = {"seed": SEED, "max_per_rule": RULE_CAP, "count": sample_count}
     write_json(args.output / "heldout_eval.json", data)
     (args.output / "heldout_eval.md").write_text(report(data), encoding="utf-8")
-    print(f"{args.output} — {len(found)} dépôts analysés, {sample_count} findings à étiqueter.")
+    print(f"{args.output} - {len(found)} dépôts analysés, {sample_count} findings à étiqueter.")
 
 
 if __name__ == "__main__":

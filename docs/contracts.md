@@ -1,4 +1,4 @@
-# GreenSkill — Contrats d'interface (source de vérité pour tous les agents)
+# GreenSkill - Contrats d'interface (source de vérité pour tous les agents)
 
 > Tout agent qui travaille sur ce dépôt DOIT respecter ce document. Si un contrat est ambigu, choisir
 > l'interprétation la plus simple et la documenter dans `docs/decisions.md` (append-only).
@@ -12,9 +12,9 @@
   references/                            généré par tools/build_kb.py (WS-B) + docs méthodo (WS-F)
   scripts/greenscan.py                   WS-A  point d'entrée CLI (stdlib only)
   scripts/greenscan/                     WS-A  package du scanner
-  scripts/greenscan/rules.json           généré par tools/build_kb.py (WS-B) — NE PAS éditer à la main
+  scripts/greenscan/rules.json           généré par tools/build_kb.py (WS-B) - NE PAS éditer à la main
   scripts/greenbench.py                  WS-D  mesure avant/après (copie autonome de bench/ pour le skill)
-tools/validate_dataset.py                orchestrateur — TOUT agent C*/E* doit le passer avant de rendre
+tools/validate_dataset.py                orchestrateur - TOUT agent C*/E* doit le passer avant de rendre
 eval/heldout/                            WS-G  corpus réel (repos publics Nuit de l'Info) + étiquetage
 kb/rules/GSxxx.toml                      WS-B  base de connaissances (1 fichier par règle)
 kb/libs/heavy-deps.toml                  WS-B  dépendances lourdes -> alternatives légères
@@ -126,7 +126,7 @@ Les IDs sont **stables** : on peut en ajouter (GS116, GS611…) mais jamais renu
       "refs": {"creedengo": ["GCI…"], "rgesn": ["…"], "bp115": ["…"]},
       "detection": "static",                            // static|heuristic
       "context": {"function": "export_csv", "loop_line": 10, "in_handler": true},
-      "fingerprint": "…"                                // sha1(rule|file|snippet sans espaces) — PAS de n° de ligne
+      "fingerprint": "…"                                // sha1(rule|file|snippet sans espaces) - PAS de n° de ligne
     }
   ]
 }
@@ -161,7 +161,7 @@ bad = '''…'''
 good = '''…'''
 ```
 
-### 3bis. `scripts/greenscan/rules.json` (généré par B, consommé par A — métadonnées SEULEMENT)
+### 3bis. `scripts/greenscan/rules.json` (généré par B, consommé par A - métadonnées SEULEMENT)
 La logique de détection vit dans le code du scanner ; A livre un stub `rules.json` pour ne jamais attendre B.
 ```json
 {"schema":1,"rules":{"GS101":{"title":"…","title_en":"…","category":"cpu","severity":"major",
@@ -182,7 +182,7 @@ La logique de détection vit dans le code du scanner ; A livre un stub `rules.js
     simulée fixe (ex. 2 ms), jamais Internet ;
   - déterministes (graine fixe), durée `good` ≥ ~50 ms pour la valeur de N par défaut de bench.
 - **Interdit** : commentaires-indices dans le code (`BAD`, `GOOD`, `N+1`, `smell`, `anti-pattern`, `slow`,
-  `inefficient`, `optimi`, `fix`, nom de règle `GSxxx`) — le validateur les rejette. Le code doit ressembler
+  `inefficient`, `optimi`, `fix`, nom de règle `GSxxx`) - le validateur les rejette. Le code doit ressembler
   à du vrai code applicatif (noms métier : musée, sessions de surf, capteurs…).
 - Mesure in-process : W=3 itérations d'échauffement puis R=7 itérations mesurées du noyau ; `kernel_ns`
   = médiane des R. Checksum = entier imprimé en hexadécimal, calculé de façon **indépendante de l'ordre**
@@ -210,7 +210,7 @@ rule = "GS101"
 # good.* : aucun finding de `rule` attendu (et idéalement aucun finding du tout)
 ```
 - Pièges `dataset/traps/<lang>/<slug>/` : `code.<ext>` + `case.toml` (sans `[[expected]]`, avec
-  `trap_for = ["GS101"]` et `why_ok = "…"`) — code qui *ressemble* à un anti-pattern mais est correct
+  `trap_for = ["GS101"]` et `why_ok = "…"`) - code qui *ressemble* à un anti-pattern mais est correct
   (concat de 3 constantes, `in` sur un set, regex constante hors boucle, boucle de 3 itérations…).
 
 ## 5. Applis « sujet national » `dataset/apps/<app>/`
@@ -259,7 +259,7 @@ Extensions : .py · .js/.mjs/.cjs/.jsx → javascript · .ts/.mts/.tsx → types
 `<script>` extraits avec décalage de lignes) · .java · .cs · .cshtml/.razor (light) · .go · .rs · .php ·
 .blade.php/.twig (light) · .sql · .html/.htm · .css/.scss · Dockerfile · fichiers binaires assets (GS611 par taille).
 
-## 7. Harnais de bench (WS-D) — sortie `bench/results/<run>.json`
+## 7. Harnais de bench (WS-D) - sortie `bench/results/<run>.json`
 
 Windows : processus enfant placé dans un **Job Object** (ctypes) → temps CPU user+kernel des descendants
 et `PeakProcessMemoryUsed` (pic de mémoire *commit*, nommé honnêtement). Linux/macOS : `getrusage(RUSAGE_CHILDREN)`.

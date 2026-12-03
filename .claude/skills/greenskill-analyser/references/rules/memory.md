@@ -8,13 +8,13 @@
 
 memory · major · static · Mémoire O(fichier) → O(tampon + ligne)
 
-**Pourquoi** — Lire puis découper conserve un buffer complet et souvent une copie par ligne. Un fichier de 500 Mo peut donc dépasser le gigaoctet avec le décodage et les objets.
+**Pourquoi** - Lire puis découper conserve un buffer complet et souvent une copie par ligne. Un fichier de 500 Mo peut donc dépasser le gigaoctet avec le décodage et les objets.
 
-**Correction** — Lire par itérateur, lignes ou blocs bornés et traiter au fil de l’eau. Borner la taille d’un enregistrement et fermer le flux même en cas d’erreur.
+**Correction** - Lire par itérateur, lignes ou blocs bornés et traiter au fil de l’eau. Borner la taille d’un enregistrement et fermer le flux même en cas d’erreur.
 
-**Quand conserver le code** — Un petit fichier borné ou un parseur qui exige l’accès aléatoire peut justifier une lecture intégrale. Conserver le décodage et le traitement des fins de ligne.
+**Quand conserver le code** - Un petit fichier borné ou un parseur qui exige l’accès aléatoire peut justifier une lecture intégrale. Conserver le décodage et le traitement des fins de ligne.
 
-**Références** — Linters `Ruff:FURB129`
+**Références** - Linters `Ruff:FURB129`
 
 **Cas de référence**
 
@@ -156,13 +156,13 @@ for await (const line of source) if (line) consume(line);
 
 memory · major · heuristic · O(log n) réallocations → 0 avec capacité exacte
 
-**Pourquoi** — Une collection à croissance géométrique réalloue de plus en plus gros et recopie O(n) éléments au total. Lors de la croissance, l’ancien et le nouveau buffer peuvent coexister.
+**Pourquoi** - Une collection à croissance géométrique réalloue de plus en plus gros et recopie O(n) éléments au total. Lors de la croissance, l’ancien et le nouveau buffer peuvent coexister.
 
-**Correction** — Réserver la taille connue avec `ArrayList(n)`, `List<T>(n)`, `make(..., 0, n)` ou `Vec::with_capacity(n)`. Utiliser une borne raisonnable quand peu d’éléments passent le filtre.
+**Correction** - Réserver la taille connue avec `ArrayList(n)`, `List<T>(n)`, `make(..., 0, n)` ou `Vec::with_capacity(n)`. Utiliser une borne raisonnable quand peu d’éléments passent le filtre.
 
-**Quand conserver le code** — Ne pas réserver une estimation non bornée fournie par l’utilisateur. Si le résultat est presque toujours vide ou petit, l’allocation immédiate peut coûter plus cher.
+**Quand conserver le code** - Ne pas réserver une estimation non bornée fournie par l’utilisateur. Si le résultat est presque toujours vide ou petit, l’allocation immédiate peut coûter plus cher.
 
-**Références** — creedengo `GCI32` · Linters `PMD:InsufficientStringBufferDeclaration` `golangci-lint:prealloc`
+**Références** - creedengo `GCI32` · Linters `PMD:InsufficientStringBufferDeclaration` `golangci-lint:prealloc`
 
 **Cas de référence**
 
@@ -239,13 +239,13 @@ for row in rows { out.push(row.name); }
 
 memory · major · static · Mémoire auxiliaire O(n) → O(1)
 
-**Pourquoi** — Construire une liste intermédiaire réserve n emplacements, peut retenir n valeurs et impose un second parcours. Un consommateur qui court-circuite peut souvent s’arrêter bien avant.
+**Pourquoi** - Construire une liste intermédiaire réserve n emplacements, peut retenir n valeurs et impose un second parcours. Un consommateur qui court-circuite peut souvent s’arrêter bien avant.
 
-**Correction** — Chaîner un itérateur ou fusionner production et consommation. Utiliser `any`/`some` pour une question d’existence avec un prédicat pur.
+**Correction** - Chaîner un itérateur ou fusionner production et consommation. Utiliser `any`/`some` pour une question d’existence avec un prédicat pur.
 
-**Quand conserver le code** — Matérialiser si plusieurs passes, une frontière d’E/S, le tri ou un instantané l’exigent. Un itérateur garde parfois une ressource ouverte plus longtemps.
+**Quand conserver le code** - Matérialiser si plusieurs passes, une frontière d’E/S, le tri ou un instantané l’exigent. Un itérateur garde parfois une ressource ouverte plus longtemps.
 
-**Références** — creedengo `GCI404` · Linters `Ruff:C419` `Ruff:PERF101` `unicorn/prefer-array-find`
+**Références** - creedengo `GCI404` · Linters `Ruff:C419` `Ruff:PERF101` `unicorn/prefer-array-find`
 
 **Cas de référence**
 
@@ -329,13 +329,13 @@ const first = (items: Item[]): Item | undefined => items.find(isActive);
 
 memory · major · heuristic · Mémoire O(clés ou montages cumulés) → O(borne)
 
-**Pourquoi** — Les références fortes empêchent le GC de libérer les entrées. Après un million de clés de 1 Kio, la charge utile seule approche 1 Gio. Les abonnements orphelins répètent aussi leurs callbacks.
+**Pourquoi** - Les références fortes empêchent le GC de libérer les entrées. Après un million de clés de 1 Kio, la charge utile seule approche 1 Gio. Les abonnements orphelins répètent aussi leurs callbacks.
 
-**Correction** — Borner par nombre ou poids avec éviction et TTL selon fraîcheur. Désabonner à la fin du cycle de vie, annuler les tâches et mesurer le taux de succès du cache.
+**Correction** - Borner par nombre ou poids avec éviction et TTL selon fraîcheur. Désabonner à la fin du cycle de vie, annuler les tâches et mesurer le taux de succès du cache.
 
-**Quand conserver le code** — Un index immuable sur un domaine prouvé petit et fini peut vivre aussi longtemps que le processus. Un TTL seul ne borne pas les rafales.
+**Quand conserver le code** - Un index immuable sur un domaine prouvé petit et fini peut vivre aussi longtemps que le processus. Un TTL seul ne borne pas les rafales.
 
-**Références** — creedengo `GCI89`
+**Références** - creedengo `GCI89`
 
 **csharp · Microsoft.Extensions.Caching.Memory, cache dédié**
 
@@ -467,13 +467,13 @@ function mount(update: () => void): () => void {
 
 memory · major · llm · Stockage brut ≈ débit × durée
 
-**Pourquoi** — À un échantillon de 1 Kio par seconde, une source produit environ 86 Mo/jour avant index et réplication. Les scans, sauvegardes et copies croissent avec l’historique.
+**Pourquoi** - À un échantillon de 1 Kio par seconde, une source produit environ 86 Mo/jour avant index et réplication. Les scans, sauvegardes et copies croissent avec l’historique.
 
-**Correction** — Définir une durée par classe de données et automatiser purge ou archivage. Agréger avant purge si l’historique est utile, puis appliquer le cycle de vie aux sauvegardes et réplicas.
+**Correction** - Définir une durée par classe de données et automatiser purge ou archivage. Agréger avant purge si l’historique est utile, puis appliquer le cycle de vie aux sauvegardes et réplicas.
 
-**Quand conserver le code** — Les obligations de conservation, les incidents en cours et les données de référence peuvent imposer une durée supérieure. Les agrégats doivent préserver les statistiques requises.
+**Quand conserver le code** - Les obligations de conservation, les incidents en cours et les données de référence peuvent imposer une durée supérieure. Les agrégats doivent préserver les statistiques requises.
 
-**Références** — RGESN 2024 `7.2` · 115 BP (RWEB) `RWEB_0023` `RWEB_0079`
+**Références** - RGESN 2024 `7.2` · 115 BP (RWEB) `RWEB_0023` `RWEB_0079`
 
 **csharp · StackExchange.Redis**
 

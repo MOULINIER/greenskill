@@ -4,11 +4,11 @@ Rapport en français, concis (≤ 60 lignes hors tableaux). Pas de gain sans pre
 de `greenbench` ou d'un compteur ; sinon « non mesuré ». Remplacer les `<…>`.
 
 ```markdown
-## Rapport GreenSkill — <portée analysée>
+## Rapport GreenSkill - <portée analysée>
 
 **Score éco-conception** : <grade avant> (<valeur avant>) → <grade après> (<valeur après>)
 · <n> findings scanner, <m> constats revue IA · <k> corrigés · <j> écartés
-· Non-régression : <tests | scénario | snapshot greenbench | relecture> — <OK / détails>
+· Non-régression : <tests | scénario | snapshot greenbench | relecture> - <OK / détails>
 
 ### Corrections appliquées
 | # | Problème | Règle | Emplacement | Correction | Gain mesuré |

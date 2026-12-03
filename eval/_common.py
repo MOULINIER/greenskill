@@ -108,4 +108,4 @@ def markdown_cell(value: object) -> str:
 
 
 def pct(value: float | None) -> str:
-    return "—" if value is None else f"{100 * value:.1f} %"
+    return "-" if value is None else f"{100 * value:.1f} %"

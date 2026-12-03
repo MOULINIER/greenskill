@@ -37,9 +37,9 @@ def _one_line(s: str) -> str:
 
 def _header(result: "ScanResult") -> str:
     sc = result.score
-    s = (f"greenscan {VERSION} — {result.files} fichiers, {result.loc} LOC, {result.duration_ms} ms — "
+    s = (f"greenscan {VERSION} - {result.files} fichiers, {result.loc} LOC, {result.duration_ms} ms - "
          f"score {sc.get('grade', '?')} ({sc.get('value', 0)}/100, {sc.get('debt_points', 0)} pts de dette, "
-         f"{sc.get('per_kloc', 0)}/kLOC) — {len(result.findings)} finding(s)")
+         f"{sc.get('per_kloc', 0)}/kLOC) - {len(result.findings)} finding(s)")
     if result.baseline:
         b = result.baseline
         s += (f"\nbaseline : {b['new']} nouveau(x), {b['fixed']} corrigé(s), {b['unchanged']} inchangé(s), "
@@ -89,8 +89,8 @@ def markdown(result: "ScanResult") -> str:
     sc = result.score
     fs = result.findings
     out = ["# Rapport GreenSkill (greenscan)", "",
-           f"- Racine : `{result.root}` — {result.files} fichiers, {result.loc} lignes de code, {result.duration_ms} ms",
-           f"- **Score : {sc.get('grade')} ({sc.get('value')}/100)** — dette {sc.get('debt_points')} pts "
+           f"- Racine : `{result.root}` - {result.files} fichiers, {result.loc} lignes de code, {result.duration_ms} ms",
+           f"- **Score : {sc.get('grade')} ({sc.get('value')}/100)** - dette {sc.get('debt_points')} pts "
            f"({sc.get('per_kloc')} / kLOC)", f"- Findings : {len(fs)}"]
     if result.baseline:
         b = result.baseline
@@ -113,7 +113,7 @@ def markdown(result: "ScanResult") -> str:
         out.append(f"| `{file}` | {len(lst)} | {sum(x.impact_score() for x in lst):.1f} |")
     out += ["", "## Findings", ""]
     for f in sorted(fs, key=lambda x: -x.impact_score()):
-        out.append(f"### {f.rule} — {f.title}  \n`{f.file}:{f.line}` · {f.severity} · confiance {f.confidence} · "
+        out.append(f"### {f.rule} - {f.title}  \n`{f.file}:{f.line}` · {f.severity} · confiance {f.confidence} · "
                    f"{f.detection}")
         out.append("")
         out.append(f"{f.message}")
@@ -147,7 +147,7 @@ def sarif(result: "ScanResult") -> dict:
     for f in result.findings:
         results.append({
             "ruleId": f.rule, "ruleIndex": index[f.rule], "level": level.get(f.severity, "warning"),
-            "message": {"text": f"{f.message} — {f.fix}"},
+            "message": {"text": f"{f.message} - {f.fix}"},
             "locations": [{"physicalLocation": {
                 "artifactLocation": {"uri": f.file, "uriBaseId": "%SRCROOT%"},
                 "region": {"startLine": f.line, "startColumn": max(1, f.column), "endLine": f.end_line or f.line,
@@ -176,7 +176,7 @@ def explain_rule(rid: str) -> str:
     if rid not in rules and rid not in matrix:
         return f"Règle inconnue : {rid}\n"
     md = meta.get(rid)
-    lines = [f"{rid} — {md['title']} ({md['title_en']})",
+    lines = [f"{rid} - {md['title']} ({md['title_en']})",
              f"catégorie {md['category']} · sévérité {md['severity']} · détection {md['detection']}",
              f"langages (KB) : {', '.join(md['languages']) or '-'}",
              f"langages implémentés par greenscan : {', '.join(matrix.get(rid, [])) or '-'}",

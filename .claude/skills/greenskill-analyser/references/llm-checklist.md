@@ -1,4 +1,4 @@
-# Checklist de revue LLM — ce que le scanner ne voit pas
+# Checklist de revue LLM - ce que le scanner ne voit pas
 
 Le scanner trouve les motifs **locaux** (une boucle, un appel). Cette checklist couvre les défauts
 **d'architecture** qui demandent de comprendre le flux de l'application. Règle d'or : on ne lit pas
@@ -72,4 +72,4 @@ servies, logs en niveau `debug` en production.
 - Code froid (initialisation, script ponctuel, test) sauf coût démesuré.
 - N borné et petit (3 éléments, menu, configuration).
 - Micro-optimisation sans gain mesurable qui dégrade la lisibilité (ex. `+=` sur chaînes en V8 : le
-  moteur l'optimise — vérifier la note « mythe » de la fiche de règle avant d'affirmer un gain).
+  moteur l'optimise - vérifier la note « mythe » de la fiche de règle avant d'affirmer un gain).

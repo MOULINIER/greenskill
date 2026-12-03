@@ -115,7 +115,7 @@ FIXES: dict[str, dict[str, str]] = {
               "*": "Sortir l'instanciation de la boucle"},
     "GS111": {"python": "@functools.cache (ou lru_cache) ou version itérative", "javascript": "Mémoïser avec une Map ou passer en itératif",
               "*": "Mémoïser (cache) ou réécrire en programmation dynamique itérative"},
-    "GS113": {"javascript": "structuredClone(obj) ou copie ciblée ({...obj}) — ou ne pas copier du tout", "typescript": "structuredClone(obj) ou copie ciblée ({...obj}) — ou ne pas copier du tout",
+    "GS113": {"javascript": "structuredClone(obj) ou copie ciblée ({...obj}) - ou ne pas copier du tout", "typescript": "structuredClone(obj) ou copie ciblée ({...obj}) - ou ne pas copier du tout",
               "python": "Copie ciblée (dict(d), list(l), copy.copy) ou structure immuable ; sortir deepcopy de la boucle", "*": "Copie ciblée ou structure immuable"},
     "GS114": {"python": "lst.append(x) / lst.extend(...) (mutation en place) au lieu de lst = lst + [x]",
               "javascript": "arr.push(x) (mutation locale) au lieu de [...arr, x] / concat dans la boucle", "typescript": "arr.push(x) (mutation locale) au lieu de [...arr, x] / concat dans la boucle",

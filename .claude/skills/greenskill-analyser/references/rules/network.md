@@ -8,13 +8,13 @@
 
 network · major · heuristic · n requêtes → ⌈n / taille de lot⌉
 
-**Pourquoi** — Chaque requête a des en-têtes, un passage par le serveur et un aller-retour. Pour 100 objets à 20 ms de latence séquentielle, le plancher passe d’environ 2 s à 20 ms avec un seul lot.
+**Pourquoi** - Chaque requête a des en-têtes, un passage par le serveur et un aller-retour. Pour 100 objets à 20 ms de latence séquentielle, le plancher passe d’environ 2 s à 20 ms avec un seul lot.
 
-**Correction** — Dédupliquer les clés, appeler un endpoint batch par lots bornés, puis réassocier les résultats aux clés en conservant ordre et erreurs individuelles.
+**Correction** - Dédupliquer les clés, appeler un endpoint batch par lots bornés, puis réassocier les résultats aux clés en conservant ordre et erreurs individuelles.
 
-**Quand conserver le code** — Un endpoint peut interdire le batch ou imposer une réponse avant la requête suivante. Éviter les lots qui dépassent les limites serveur ou aggravent des retries partiels.
+**Quand conserver le code** - Un endpoint peut interdire le batch ou imposer une réponse avant la requête suivante. Éviter les lots qui dépassent les limites serveur ou aggravent des retries partiels.
 
-**Références** — 115 BP (RWEB) `RWEB_0021` `RWEB_0047`
+**Références** - 115 BP (RWEB) `RWEB_0021` `RWEB_0047`
 
 **Cas de référence**
 
@@ -159,13 +159,13 @@ const rows = ids.map(id => byId.get(id));
 
 network · major · heuristic · Latence idéale n·L → ⌈n/k⌉·L à concurrence k
 
-**Pourquoi** — Chaque `await` empêche le départ du suivant. La concurrence réduit le temps d’attente total, mais le nombre d’appels et les octets peuvent rester identiques.
+**Pourquoi** - Chaque `await` empêche le départ du suivant. La concurrence réduit le temps d’attente total, mais le nombre d’appels et les octets peuvent rester identiques.
 
-**Correction** — Préférer un batch si disponible. Sinon borner les tâches simultanées, agréger les résultats dans l’ordre requis et gérer annulation, erreurs, délais et limites serveur.
+**Correction** - Préférer un batch si disponible. Sinon borner les tâches simultanées, agréger les résultats dans l’ordre requis et gérer annulation, erreurs, délais et limites serveur.
 
-**Quand conserver le code** — Garder le séquentiel quand les opérations se dépendent ou modifient un état partagé. EF Core interdit les opérations parallèles sur le même DbContext.
+**Quand conserver le code** - Garder le séquentiel quand les opérations se dépendent ou modifient un état partagé. EF Core interdit les opérations parallèles sur le même DbContext.
 
-**Références** — Linters `ESLint:no-await-in-loop`
+**Références** - Linters `ESLint:no-await-in-loop`
 
 **Cas de référence**
 
@@ -248,13 +248,13 @@ for (let i = 0; i < ids.length; i += 8) {
 
 network · major · llm · Appels amont ≈ requêtes × (1 − taux de hit)
 
-**Pourquoi** — Lire toujours la même version répète transferts, décodage et travail serveur. À 95 % de hits, le nombre d’appels amont tombe à environ un vingtième.
+**Pourquoi** - Lire toujours la même version répète transferts, décodage et travail serveur. À 95 % de hits, le nombre d’appels amont tombe à environ un vingtième.
 
-**Correction** — Mettre en cache par ressource, version, paramètres et périmètre d’accès. Borner taille et TTL, coalescer les miss concurrents et invalider sur écriture.
+**Correction** - Mettre en cache par ressource, version, paramètres et périmètre d’accès. Borner taille et TTL, coalescer les miss concurrents et invalider sur écriture.
 
-**Quand conserver le code** — Une réponse temps réel ou privée peut exiger une lecture amont à chaque fois. Un ETag valide la fraîcheur avec un aller-retour et supprime seulement le corps si inchangé.
+**Quand conserver le code** - Une réponse temps réel ou privée peut exiger une lecture amont à chaque fois. Un ETag valide la fraîcheur avec un aller-retour et supprime seulement le corps si inchangé.
 
-**Références** — RGESN 2024 `7.1` · 115 BP (RWEB) `RWEB_0016` `RWEB_0025` `RWEB_0072`
+**Références** - RGESN 2024 `7.1` · 115 BP (RWEB) `RWEB_0016` `RWEB_0025` `RWEB_0072`
 
 **Cas de référence**
 
@@ -399,11 +399,11 @@ async function label(key: string) {
 
 network · major · heuristic · Jusqu’à n handshakes → quelques connexions réutilisées
 
-**Pourquoi** — Un nouveau pool peut rouvrir TCP, TLS et refaire la résolution DNS. À fort débit, sockets en TIME_WAIT et files de connexion augmentent la latence et la mémoire.
+**Pourquoi** - Un nouveau pool peut rouvrir TCP, TLS et refaire la résolution DNS. À fort débit, sockets en TIME_WAIT et files de connexion augmentent la latence et la mémoire.
 
-**Correction** — Partager un client ou un transport long-vivant, lire ou fermer correctement les réponses et borner les délais. En .NET, utiliser IHttpClientFactory ou PooledConnectionLifetime.
+**Correction** - Partager un client ou un transport long-vivant, lire ou fermer correctement les réponses et borner les délais. En .NET, utiliser IHttpClientFactory ou PooledConnectionLifetime.
 
-**Quand conserver le code** — Un transport isolé peut être nécessaire pour des certificats ou des proxies différents. Un http.Client Go neuf avec le transport par défaut partage déjà ses connexions.
+**Quand conserver le code** - Un transport isolé peut être nécessaire pour des certificats ou des proxies différents. Un http.Client Go neuf avec le transport par défaut partage déjà ses connexions.
 
 **Cas de référence**
 
@@ -506,13 +506,13 @@ with requests.Session() as session:
 
 network · major · heuristic · Requêtes périodiques ≈ clients × durée / intervalle
 
-**Pourquoi** — À 1 Hz, un client actif émet 3 600 requêtes par heure même sans changement. Chaque réveil peut activer le CPU du serveur et rallumer ou maintenir la radio mobile.
+**Pourquoi** - À 1 Hz, un client actif émet 3 600 requêtes par heure même sans changement. Chaque réveil peut activer le CPU du serveur et rallumer ou maintenir la radio mobile.
 
-**Correction** — Employer SSE, webhook ou WebSocket si la source publie ses changements. Sinon suspendre hors usage, espacer avec jitter, utiliser ETag et éviter les requêtes simultanées.
+**Correction** - Employer SSE, webhook ou WebSocket si la source publie ses changements. Sinon suspendre hors usage, espacer avec jitter, utiliser ETag et éviter les requêtes simultanées.
 
-**Quand conserver le code** — Une connexion maintenue est coûteuse ou impossible derrière certains proxies ou appareils. Si les mises à jour sont rares et tolèrent un délai, le polling espacé peut être préférable.
+**Quand conserver le code** - Une connexion maintenue est coûteuse ou impossible derrière certains proxies ou appareils. Si les mises à jour sont rares et tolèrent un délai, le polling espacé peut être préférable.
 
-**Références** — creedengo `GCI536` · 115 BP (RWEB) `RWEB_0047`
+**Références** - creedengo `GCI536` · 115 BP (RWEB) `RWEB_0047`
 
 **Cas de référence**
 
@@ -656,13 +656,13 @@ return () => updates.close();
 
 network · major · llm · Transfert O(total × champs) → O(page × projection)
 
-**Pourquoi** — Matérialiser puis envoyer 10 000 objets de 2 Kio coûte environ 20 Mo avant compression. Une page de 50 objets avec 300 octets utiles coûte environ 15 Ko.
+**Pourquoi** - Matérialiser puis envoyer 10 000 objets de 2 Kio coûte environ 20 Mo avant compression. Une page de 50 objets avec 300 octets utiles coûte environ 15 Ko.
 
-**Correction** — Définir un DTO ou une projection, une limite maximale et une pagination stable. Mesurer les octets transférés sur le fil et garder un export distinct si le volume complet est utile.
+**Correction** - Définir un DTO ou une projection, une limite maximale et une pagination stable. Mesurer les octets transférés sur le fil et garder un export distinct si le volume complet est utile.
 
-**Quand conserver le code** — Les clients qui doivent travailler hors ligne peuvent demander un snapshot compressé et versionné. Faire évoluer les contrats des clients avant de retirer des champs.
+**Quand conserver le code** - Les clients qui doivent travailler hors ligne peuvent demander un snapshot compressé et versionné. Faire évoluer les contrats des clients avant de retirer des champs.
 
-**Références** — creedengo `GCI13` · RGESN 2024 `6.1` · 115 BP (RWEB) `RWEB_0017`
+**Références** - creedengo `GCI13` · RGESN 2024 `6.1` · 115 BP (RWEB) `RWEB_0017`
 
 **csharp · EF Core**
 
@@ -788,15 +788,15 @@ const entries = await prisma.entry.findMany({
 
 **Compression HTTP et cache client absents**
 
-network · major · heuristic · Octets texte souvent réduits de 60–80 % selon le corpus
+network · major · heuristic · Octets texte souvent réduits de 60-80 % selon le corpus
 
-**Pourquoi** — Les réponses textuelles répètent des motifs compressibles. Sans cache, chaque visite retransfère le corps et réveille le serveur. Un cache frais sert localement et un 304 évite le corps mais garde l’aller-retour.
+**Pourquoi** - Les réponses textuelles répètent des motifs compressibles. Sans cache, chaque visite retransfère le corps et réveille le serveur. Un cache frais sert localement et un 304 évite le corps mais garde l’aller-retour.
 
-**Correction** — Négocier gzip ou Brotli, ajouter `Vary: Accept-Encoding` et mesurer le coût CPU. Donner un cache long aux assets à nom versionné et des validateurs ou un TTL adapté aux GET stables.
+**Correction** - Négocier gzip ou Brotli, ajouter `Vary: Accept-Encoding` et mesurer le coût CPU. Donner un cache long aux assets à nom versionné et des validateurs ou un TTL adapté aux GET stables.
 
-**Quand conserver le code** — JPEG, vidéos et petits corps peuvent coûter plus à recomprimer. Les réponses privées exigent une politique adaptée et la compression avec des secrets et du texte contrôlé mérite une protection spécifique.
+**Quand conserver le code** - JPEG, vidéos et petits corps peuvent coûter plus à recomprimer. Les réponses privées exigent une politique adaptée et la compression avec des secrets et du texte contrôlé mérite une protection spécifique.
 
-**Références** — RGESN 2024 `6.2` `6.3` · 115 BP (RWEB) `RWEB_0074` `RWEB_0075` `RWEB_0076` · Linters `Lighthouse:uses-text-compression`
+**Références** - RGESN 2024 `6.2` `6.3` · 115 BP (RWEB) `RWEB_0074` `RWEB_0075` `RWEB_0076` · Linters `Lighthouse:uses-text-compression`
 
 **csharp · ASP.NET Core, assets publics avec Cache-Control configuré au proxy**
 
@@ -901,13 +901,13 @@ app.use('/assets', express.static(assetsDir, options));
 
 network · major · llm · n transmissions → ⌈n / taille de lot⌉
 
-**Pourquoi** — Un petit échantillon peut peser moins que ses en-têtes. Sur mobile, les envois rapprochés multiplient les réveils radio et peuvent empêcher le retour en veille.
+**Pourquoi** - Un petit échantillon peut peser moins que ses en-têtes. Sur mobile, les envois rapprochés multiplient les réveils radio et peuvent empêcher le retour en veille.
 
-**Correction** — Tamponner par taille et délai, transmettre sur changement si toléré et inclure timestamp, séquence et reprise idempotente. Borner le buffer et vider selon la politique de perte.
+**Correction** - Tamponner par taille et délai, transmettre sur changement si toléré et inclure timestamp, séquence et reprise idempotente. Borner le buffer et vider selon la politique de perte.
 
-**Quand conserver le code** — Les alertes urgentes ou les données temps réel peuvent exiger un envoi immédiat. Préserver la résolution des signaux utiles et les bornes de latence.
+**Quand conserver le code** - Les alertes urgentes ou les données temps réel peuvent exiger un envoi immédiat. Préserver la résolution des signaux utiles et les bornes de latence.
 
-**Références** — RGESN 2024 `6.6` · 115 BP (RWEB) `RWEB_0021`
+**Références** - RGESN 2024 `6.6` · 115 BP (RWEB) `RWEB_0021`
 
 **csharp**
 

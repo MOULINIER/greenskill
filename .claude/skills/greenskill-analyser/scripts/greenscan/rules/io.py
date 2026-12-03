@@ -10,7 +10,7 @@ from ..registry import FileContext, call_rule, detector
 from .common import ALL_CODE, FILE_READ, JS, args_with_holes, depends_on, local_calls, loop_names, rx
 
 # ---------------------------------------------------------------------------------------------------------
-# GS301 — same file opened/read in every iteration (or every request)
+# GS301 - same file opened/read in every iteration (or every request)
 # ---------------------------------------------------------------------------------------------------------
 _APPEND_OPEN = {
     "python": r"(?<![\w.])open\s*\([^)]*,\s*['\"]a[b+t]?['\"]|\.open\s*\(\s*['\"]a[b+t]?['\"]",
@@ -78,7 +78,7 @@ def gs301(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS302 — unbuffered I/O
+# GS302 - unbuffered I/O
 # ---------------------------------------------------------------------------------------------------------
 @detector("GS302", ("java", "csharp", "go", "rust", "python") + JS)
 def gs302(ctx: FileContext) -> None:
@@ -104,7 +104,8 @@ def gs302(ctx: FileContext) -> None:
                 ctx.report("GS302", m.start(), conf="high", op="writeSync par élément")
         return
     decl = {
-        "java": r"\b(\w+)\s*=\s*new\s+(?:FileOutputStream|FileInputStream|FileWriter|FileReader|RandomAccessFile)\s*\(",
+        "java": r"\b(\w+)\s*=\s*(?:new\s+(?:FileOutputStream|FileInputStream|FileWriter|FileReader|RandomAccessFile)|"
+                r"Files\.new(?:Input|Output)Stream)\s*\(",
         "go": r"\b(\w+)\s*,\s*\w+\s*:?=\s*os\.(?:Create|OpenFile|Open)\s*\(",
         "rust": r"\blet\s+(?:mut\s+)?(\w+)\s*=\s*(?:std::fs::)?(?:File::create|File::open|OpenOptions::new\(\)[^;]*\.open)\s*\(",
     }[lang]
@@ -132,7 +133,7 @@ def gs302(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS303 — blocking synchronous call in async context / request handler
+# GS303 - blocking synchronous call in async context / request handler
 # ---------------------------------------------------------------------------------------------------------
 call_rule("GS303", JS, r"\b(?:fs\.)?(?:readFileSync|writeFileSync|appendFileSync|existsSync|readdirSync|statSync|"
                        r"mkdirSync|copyFileSync|unlinkSync|execSync|spawnSync|execFileSync|pbkdf2Sync|scryptSync|"
@@ -181,7 +182,7 @@ def gs303_python(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS304 — logs/prints in hot loops, eager formatting
+# GS304 - logs/prints in hot loops, eager formatting
 # ---------------------------------------------------------------------------------------------------------
 _LOG_CALL = {
     "python": r"\b(?:logger|logging|log|_log|_logger|LOG|LOGGER)\.(debug|info|warning|warn|error|trace|exception)\s*\(|"
@@ -212,14 +213,66 @@ _GUARD = re.compile(r"(?i)\bif\b.*(?:isEnabledFor|is_?debug_?enabled|debugEnable
                     r"isTraceEnabled|isInfoEnabled|\bDEBUG\b|\bverbose\b)")
 
 
+def _python_cli_prints(ctx: FileContext) -> set[int]:
+    tree = ctx.tree
+    if not isinstance(tree, ast.Module):
+        return set()
+    idx = ctx.index
+    guards: set[ast.stmt] = set()
+    entry_names: set[str] = set()
+    for stmt in tree.body:
+        if not isinstance(stmt, ast.If) or not isinstance(stmt.test, ast.Compare):
+            continue
+        test = stmt.test
+        if len(test.ops) != 1 or not isinstance(test.ops[0], ast.Eq):
+            continue
+        left, right = test.left, test.comparators[0]
+        if isinstance(left, ast.Constant):
+            left, right = right, left
+        if not (isinstance(left, ast.Name) and left.id == "__name__" and
+                isinstance(right, ast.Constant) and right.value == "__main__"):
+            continue
+        guards.update(stmt.body)
+        for action in stmt.body:
+            call = action.value if isinstance(action, ast.Expr) else action.exc if isinstance(action, ast.Raise) else None
+            if not isinstance(call, ast.Call):
+                continue
+            if dotted(call.func) in ("sys.exit", "SystemExit") and len(call.args) == 1:
+                call = call.args[0]
+            if isinstance(call, ast.Call) and isinstance(call.func, ast.Name):
+                entry_names.add(call.func.id)
+
+    entry_points = {stmt for stmt in tree.body if isinstance(stmt, ast.FunctionDef) and stmt.name in entry_names}
+    if not guards:
+        return set()
+    prints: set[int] = set()
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Name) or node.func.id != "print":
+            continue
+        off = idx.off(node)
+        loops = ctx.loops(off)
+        if len(loops) != 1 or not isinstance(loops[0].extra.get("node"), ast.For):
+            continue
+        for parent in idx.enclosing_nodes(node):
+            if parent in guards or parent in entry_points:
+                prints.add(off)
+                break
+            if isinstance(parent, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)):
+                break
+    return prints
+
+
 @detector("GS304", ALL_CODE)
 def gs304(ctx: FileContext) -> None:
     lang = ctx.lang
     pat = re.compile(_LOG_CALL[lang])
     eager = re.compile(_EAGER[lang])
     src = ctx.masked
+    cli_prints = _python_cli_prints(ctx) if lang == "python" else set()
     for m in pat.finditer(src):
         off = m.start()
+        if off in cli_prints:
+            continue
         level = next((g for g in m.groups() if g), "").lower()
         paren = src.find("(", m.end() - 1)
         raw_args = ctx.call_args(paren, masked=False)

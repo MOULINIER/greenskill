@@ -97,13 +97,13 @@ def sql_rules(ctx: FileContext) -> None:
         sm = st.masked
         head = sm.lstrip()
         lead = len(sm) - len(head)
-        # GS502 — SELECT *
+        # GS502 - SELECT *
         for m in re.finditer(r"\bSELECT\s+(?:DISTINCT\s+)?(?:TOP\s*\(?\s*\d+\s*\)?\s+)?((?:[A-Za-z_]\w*\.)?\*)", sm, re.I):
             before = sm[max(0, m.start() - 30):m.start()]
             if re.search(r"\bEXISTS\s*\(\s*$", before, re.I):
                 continue
             _report(ctx, "GS502", st, m.start(1), "high")
-        # GS508 — ORDER BY RAND() / COUNT(*) used as existence test
+        # GS508 - ORDER BY RAND() / COUNT(*) used as existence test
         for m in re.finditer(r"\bORDER\s+BY\s+(?:RAND|RANDOM|NEWID|DBMS_RANDOM\.VALUE)\s*\(\s*\)", sm, re.I):
             _report(ctx, "GS508", st, m.start(), "high",
                     op="ORDER BY RAND() : trie toute la table pour tirer une ligne")
@@ -111,7 +111,7 @@ def sql_rules(ctx: FileContext) -> None:
                              r"\(\s*SELECT\s+COUNT\s*\(\s*(?:\*|1)\s*\)[^()]*\)\s*(?:>|>=|<>|!=|=)\s*[01]\b", sm, re.I):
             _report(ctx, "GS508", st, m.start(), "high",
                     op="COUNT(*) pour tester l'existence : compte toutes les lignes au lieu de s'arrêter à la première")
-        # GS510 — cursors / scalar UDF in predicates
+        # GS510 - cursors / scalar UDF in predicates
         for m in re.finditer(r"\bDECLARE\s+@?\w+\s+(?:INSENSITIVE\s+|SCROLL\s+)?CURSOR\b", sm, re.I):
             _report(ctx, "GS510", st, m.start(), "high", op="curseur ligne à ligne")
         for a, b in _clauses_after_where(sm):
@@ -122,7 +122,7 @@ def sql_rules(ctx: FileContext) -> None:
         if ctx.lang == "sql":
             for m in re.finditer(r"\bFOR\s+\w+\s+IN\s+(?:SELECT|EXECUTE)\b[\s\S]*?\bLOOP\b", sm, re.I):
                 _report(ctx, "GS510", st, m.start(), "medium", op="boucle PL/pgSQL ligne à ligne")
-        # GS506 — non-sargable predicates
+        # GS506 - non-sargable predicates
         for a, b in _clauses_after_where(sm):
             seg = sm[a:b]
             for m in _FUNC_ON_COL.finditer(seg):
@@ -139,7 +139,7 @@ def sql_rules(ctx: FileContext) -> None:
                     _report(ctx, "GS506", st, a + m.start(), "high", op="LIKE '%…' (joker en tête)")
             for m in re.finditer(r"\bLIKE\s+(?:CONCAT\s*\(\s*'%|'%'\s*\|\|)", seg, re.I):
                 _report(ctx, "GS506", st, a + m.start(), "high", op="LIKE '%' || … (joker en tête)")
-        # GS505 — list query without LIMIT
+        # GS505 - list query without LIMIT
         if not st.embedded and re.match(r"(?i)SELECT\b", head) and re.search(r"\bFROM\b", sm, re.I) and \
                 not re.search(r"\b(?:LIMIT|TOP|FETCH\s+(?:FIRST|NEXT)|ROWNUM|OFFSET)\b", sm, re.I) and \
                 not re.search(r"\bINTO\s+[@:]?\w", sm[:sm.upper().find("FROM")], re.I):
@@ -156,7 +156,7 @@ def sql_rules(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS509 — columns filtered/joined without an index (project-wide)
+# GS509 - columns filtered/joined without an index (project-wide)
 # ---------------------------------------------------------------------------------------------------------
 _IDENT = r"[A-Za-z_][\w]*"
 

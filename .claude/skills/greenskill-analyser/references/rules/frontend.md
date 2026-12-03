@@ -8,13 +8,13 @@
 
 frontend · major · heuristic · Rapport de pixels = (largeur source / largeur cible)² à ratio constant
 
-**Pourquoi** — Un carré de 4 000 px décodé pour 400 px contient 100 fois plus de pixels et peut réserver environ 64 Mo en RGBA. Une image hors écran chargée tôt concurrence les ressources visibles.
+**Pourquoi** - Un carré de 4 000 px décodé pour 400 px contient 100 fois plus de pixels et peut réserver environ 64 Mo en RGBA. Une image hors écran chargée tôt concurrence les ressources visibles.
 
-**Correction** — Fournir tailles, `srcset` et `sizes`, utiliser un format compressé adapté et différer les images hors écran. Réserver la taille avec `width` et `height`.
+**Correction** - Fournir tailles, `srcset` et `sizes`, utiliser un format compressé adapté et différer les images hors écran. Réserver la taille avec `width` et `height`.
 
-**Quand conserver le code** — L’image principale au-dessus de la ligne de flottaison doit généralement partir tôt. Les logos SVG, illustrations avec transparence et détails photo ont des contraintes distinctes.
+**Quand conserver le code** - L’image principale au-dessus de la ligne de flottaison doit généralement partir tôt. Les logos SVG, illustrations avec transparence et détails photo ont des contraintes distinctes.
 
-**Références** — creedengo `GCI31` · RGESN 2024 `5.1` `5.2` `6.4` `6.5` · 115 BP (RWEB) `RWEB_0048` `RWEB_0049` `RWEB_0051` · Linters `@next/next/no-img-element` `Lighthouse:offscreen-images` `Lighthouse:uses-responsive-images` · Autres <https://developers.google.com/speed/webp>
+**Références** - creedengo `GCI31` · RGESN 2024 `5.1` `5.2` `6.4` `6.5` · 115 BP (RWEB) `RWEB_0048` `RWEB_0049` `RWEB_0051` · Linters `@next/next/no-img-element` `Lighthouse:offscreen-images` `Lighthouse:uses-responsive-images` · Autres <https://developers.google.com/speed/webp>
 
 **Cas de référence**
 
@@ -80,13 +80,13 @@ export function Reef({ alt }: { alt: string }) {
 
 frontend · major · heuristic · De quelques Ko à plusieurs centaines de Ko selon le bundle
 
-**Pourquoi** — Un import intégral peut embarquer locales, fonctions ou icônes inutilisées. En plus du transfert compressé, le navigateur doit décompresser, parser et compiler le code.
+**Pourquoi** - Un import intégral peut embarquer locales, fonctions ou icônes inutilisées. En plus du transfert compressé, le navigateur doit décompresser, parser et compiler le code.
 
-**Correction** — Utiliser l’API native ou un import d’entrée étroit. Vérifier le tree shaking avec le bundle de production et conserver les options de locale ou de précision métier.
+**Correction** - Utiliser l’API native ou un import d’entrée étroit. Vérifier le tree shaking avec le bundle de production et conserver les options de locale ou de précision métier.
 
-**Quand conserver le code** — Un module ESM déjà correctement éliminé aboutit parfois au même bundle. Une bibliothèque complète peut être pertinente pour un ensemble complexe utilisé en grande partie.
+**Quand conserver le code** - Un module ESM déjà correctement éliminé aboutit parfois au même bundle. Une bibliothèque complète peut être pertinente pour un ensemble complexe utilisé en grande partie.
 
-**Références** — creedengo `GCI9` · RGESN 2024 `6.5` · 115 BP (RWEB) `RWEB_0015` · Linters `Lighthouse:unused-javascript` `lodash/import-scope`
+**Références** - creedengo `GCI9` · RGESN 2024 `6.5` · 115 BP (RWEB) `RWEB_0015` · Linters `Lighthouse:unused-javascript` `lodash/import-scope`
 
 **Cas de référence**
 
@@ -129,13 +129,13 @@ const unique: string[] = [...new Set(tags)];
 
 frontend · major · heuristic · Jusqu’à un transfert et décodage complet par visite
 
-**Pourquoi** — L’autoplay démarre le chargement et le décodage audio/vidéo même sans intention. Un GIF de 5 Mo téléchargé à chaque visite représente 5 Go pour 1 000 visites sans cache.
+**Pourquoi** - L’autoplay démarre le chargement et le décodage audio/vidéo même sans intention. Un GIF de 5 Mo téléchargé à chaque visite représente 5 Go pour 1 000 visites sans cache.
 
-**Correction** — Afficher une miniature et laisser le lecteur natif démarrer sur action. Utiliser une vidéo compressée à la place d’un GIF lourd et désactiver les animations décoratives pour mouvement réduit.
+**Correction** - Afficher une miniature et laisser le lecteur natif démarrer sur action. Utiliser une vidéo compressée à la place d’un GIF lourd et désactiver les animations décoratives pour mouvement réduit.
 
-**Quand conserver le code** — Une borne d’exposition ou une démonstration contrôlée peut nécessiter un lancement automatique. Vérifier le besoin, l’audio et la disponibilité d’un contrôle pause.
+**Quand conserver le code** - Une borne d’exposition ou une démonstration contrôlée peut nécessiter un lancement automatique. Vérifier le besoin, l’audio et la disponibilité d’un contrôle pause.
 
-**Références** — creedengo `GCI36` · RGESN 2024 `4.1` `5.3` `5.4` · 115 BP (RWEB) `RWEB_0099` `RWEB_0106`
+**Références** - creedengo `GCI36` · RGESN 2024 `4.1` `5.3` `5.4` · 115 BP (RWEB) `RWEB_0099` `RWEB_0106`
 
 **Cas de référence**
 
@@ -176,13 +176,13 @@ Après
 
 frontend · major · heuristic · Jusqu’à n recalculs synchrones → un par phase
 
-**Pourquoi** — Écrire une propriété de géométrie invalide le layout puis lire `offsetWidth` peut forcer le navigateur à recalculer immédiatement. `innerHTML +=` reparcourt aussi le fragment croissant et peut recréer les nœuds.
+**Pourquoi** - Écrire une propriété de géométrie invalide le layout puis lire `offsetWidth` peut forcer le navigateur à recalculer immédiatement. `innerHTML +=` reparcourt aussi le fragment croissant et peut recréer les nœuds.
 
-**Correction** — Lire les dimensions en bloc puis appliquer les écritures. Lorsque le résultat dépend d’une écriture précédente, regrouper toutes ces écritures avant toutes les lectures. Insérer les nouveaux nœuds par lot.
+**Correction** - Lire les dimensions en bloc puis appliquer les écritures. Lorsque le résultat dépend d’une écriture précédente, regrouper toutes ces écritures avant toutes les lectures. Insérer les nouveaux nœuds par lot.
 
-**Quand conserver le code** — La dernière dimension peut dépendre de l’écriture précédente, ou les éléments peuvent être imbriqués. Vérifier la géométrie et les effets de rendu avant de réordonner.
+**Quand conserver le code** - La dernière dimension peut dépendre de l’écriture précédente, ou les éléments peuvent être imbriqués. Vérifier la géométrie et les effets de rendu avant de réordonner.
 
-**Références** — creedengo `GCI11` `GCI12` · 115 BP (RWEB) `RWEB_0044` `RWEB_0052` `RWEB_0057`
+**Références** - creedengo `GCI11` `GCI12` · 115 BP (RWEB) `RWEB_0044` `RWEB_0052` `RWEB_0057`
 
 **Cas de référence**
 
@@ -233,11 +233,11 @@ list.append(children);
 
 frontend · major · heuristic · Rendu → effet → état → nouveau rendu
 
-**Pourquoi** — Sans tableau de dépendances, React rejoue l’effet après chaque rendu validé. Si chaque réponse crée un nouvel état, une requête supplémentaire peut partir à chaque cycle.
+**Pourquoi** - Sans tableau de dépendances, React rejoue l’effet après chaque rendu validé. Si chaque réponse crée un nouvel état, une requête supplémentaire peut partir à chaque cycle.
 
-**Correction** — Déclarer les valeurs réactives réellement utilisées et annuler les requêtes obsolètes. Calculer les valeurs dérivées pendant le rendu et mémoriser un calcul réellement coûteux si ses dépendances sont stables.
+**Correction** - Déclarer les valeurs réactives réellement utilisées et annuler les requêtes obsolètes. Calculer les valeurs dérivées pendant le rendu et mémoriser un calcul réellement coûteux si ses dépendances sont stables.
 
-**Quand conserver le code** — Un effet qui doit synchroniser un système externe après chaque rendu est valide s’il ne relance pas le cycle. Strict Mode peut rejouer les effets en développement pour vérifier le nettoyage.
+**Quand conserver le code** - Un effet qui doit synchroniser un système externe après chaque rendu est valide s’il ne relance pas le cycle. Strict Mode peut rejouer les effets en développement pour vérifier le nettoyage.
 
 **Cas de référence**
 
@@ -286,13 +286,13 @@ const visible = useMemo(() => expensiveFilter(books, filter), [books, filter]);
 
 frontend · major · heuristic · Dizaines de Ko par fichier, multipliées par variantes
 
-**Pourquoi** — Chaque graisse et jeu de glyphes peut ajouter un transfert et du décodage. Une police bloquante retarde le texte ou entraîne un changement de métriques au swap.
+**Pourquoi** - Chaque graisse et jeu de glyphes peut ajouter un transfert et du décodage. Une police bloquante retarde le texte ou entraîne un changement de métriques au swap.
 
-**Correction** — Préférer une pile système ou servir quelques variantes WOFF2 et sous-ensembles réellement utiles. Prévoir des glyphes de repli et choisir `font-display` selon le rendu cible.
+**Correction** - Préférer une pile système ou servir quelques variantes WOFF2 et sous-ensembles réellement utiles. Prévoir des glyphes de repli et choisir `font-display` selon le rendu cible.
 
-**Quand conserver le code** — Une police spécialisée peut être requise pour la lisibilité ou la couverture d’une langue. Un fichier variable peut dépasser la somme de deux variantes statiques utilisées.
+**Quand conserver le code** - Une police spécialisée peut être requise pour la lisibilité ou la couverture d’une langue. Un fichier variable peut dépasser la somme de deux variantes statiques utilisées.
 
-**Références** — RGESN 2024 `4.8` · 115 BP (RWEB) `RWEB_0032` · Linters `@next/next/no-page-custom-font`
+**Références** - RGESN 2024 `4.8` · 115 BP (RWEB) `RWEB_0032` · Linters `@next/next/no-page-custom-font`
 
 **Cas de référence**
 
@@ -339,13 +339,13 @@ Après
 
 frontend · major · heuristic · Une action par événement → une action par rafale ou créneau
 
-**Pourquoi** — Le scroll et la saisie peuvent produire des dizaines d’événements par seconde. Lancer une recherche à chaque frappe consomme réseau, CPU serveur et rendus, même si les résultats sont déjà périmés.
+**Pourquoi** - Le scroll et la saisie peuvent produire des dizaines d’événements par seconde. Lancer une recherche à chaque frappe consomme réseau, CPU serveur et rendus, même si les résultats sont déjà périmés.
 
-**Correction** — Débouncer les recherches, annuler les anciennes demandes et ignorer les réponses obsolètes. Limiter les mises à jour visuelles à une par frame et utiliser `passive` pour les événements annulables non bloqués.
+**Correction** - Débouncer les recherches, annuler les anciennes demandes et ignorer les réponses obsolètes. Limiter les mises à jour visuelles à une par frame et utiliser `passive` pour les événements annulables non bloqués.
 
-**Quand conserver le code** — Un clavier instrument, un jeu ou une validation locale accessible peut demander chaque entrée. `passive` est inadapté quand le handler doit appeler `preventDefault`.
+**Quand conserver le code** - Un clavier instrument, un jeu ou une validation locale accessible peut demander chaque entrée. `passive` est inadapté quand le handler doit appeler `preventDefault`.
 
-**Références** — RGESN 2024 `4.9` · 115 BP (RWEB) `RWEB_0014`
+**Références** - RGESN 2024 `4.9` · 115 BP (RWEB) `RWEB_0014`
 
 **Cas de référence**
 
@@ -397,13 +397,13 @@ window.addEventListener('wheel', () => {
 
 frontend · major · heuristic · Plusieurs origines, téléchargements et tâches longues par visite
 
-**Pourquoi** — Chaque fournisseur peut ajouter DNS/TLS, scripts, cookies, requêtes secondaires et tâches du thread principal. Trois bundles de 100 Ko font déjà 300 Ko avant leurs sous-requêtes.
+**Pourquoi** - Chaque fournisseur peut ajouter DNS/TLS, scripts, cookies, requêtes secondaires et tâches du thread principal. Trois bundles de 100 Ko font déjà 300 Ko avant leurs sous-requêtes.
 
-**Correction** — Inventorier usage et coût, retirer les doublons, charger les intégrations facultatives quand l’utilisateur les active et utiliser une alternative de mesure minimale si suffisante.
+**Correction** - Inventorier usage et coût, retirer les doublons, charger les intégrations facultatives quand l’utilisateur les active et utiliser une alternative de mesure minimale si suffisante.
 
-**Quand conserver le code** — Un service tiers indispensable au paiement ou à l’accessibilité peut être requis sur l’écran concerné. Mesurer sa chaîne de dépendances et préserver l’action de l’utilisateur.
+**Quand conserver le code** - Un service tiers indispensable au paiement ou à l’accessibilité peut être requis sur l’écran concerné. Mesurer sa chaîne de dépendances et préserver l’action de l’utilisateur.
 
-**Références** — RGESN 2024 `6.1` `6.5` · 115 BP (RWEB) `RWEB_0111` · Linters `Lighthouse:third-party-summary`
+**Références** - RGESN 2024 `6.1` `6.5` · 115 BP (RWEB) `RWEB_0111` · Linters `Lighthouse:third-party-summary`
 
 **Cas de référence**
 
@@ -430,13 +430,13 @@ Après
 
 frontend · major · heuristic · Jusqu’à 60 recalculs de layout par seconde sur écran 60 Hz
 
-**Pourquoi** — Animer `left`, `width` ou `top` peut déclencher layout et peinture à chaque image. Une boucle décorative continue alors même que la page n’a plus de mise à jour utile.
+**Pourquoi** - Animer `left`, `width` ou `top` peut déclencher layout et peinture à chaque image. Une boucle décorative continue alors même que la page n’a plus de mise à jour utile.
 
-**Correction** — Préférer `transform` ou `opacity`, déclencher sur une action et limiter la durée. Prévoir `prefers-reduced-motion` et mesurer peinture, calques et batterie.
+**Correction** - Préférer `transform` ou `opacity`, déclencher sur une action et limiter la durée. Prévoir `prefers-reduced-motion` et mesurer peinture, calques et batterie.
 
-**Quand conserver le code** — Une animation qui modifie la géométrie réelle du document peut nécessiter le layout. Même une animation compositée utilise GPU et mémoire, donc borner la boucle.
+**Quand conserver le code** - Une animation qui modifie la géométrie réelle du document peut nécessiter le layout. Même une animation compositée utilise GPU et mémoire, donc borner la boucle.
 
-**Références** — creedengo `GCI29` · RGESN 2024 `4.1` · 115 BP (RWEB) `RWEB_0009` `RWEB_0052`
+**Références** - creedengo `GCI29` · RGESN 2024 `4.1` · 115 BP (RWEB) `RWEB_0009` `RWEB_0052`
 
 **Cas de référence**
 
@@ -467,13 +467,13 @@ Après
 
 frontend · major · heuristic · Un asset de 2 Mo remplacé par 200 Ko économise environ 1,8 Mo par transfert froid
 
-**Pourquoi** — Les originaux peuvent gonfler clone, artefact et réseau même s’ils sont rarement demandés. Une grande dimension peut dominer le coût de décodage malgré une compression correcte.
+**Pourquoi** - Les originaux peuvent gonfler clone, artefact et réseau même s’ils sont rarement demandés. Une grande dimension peut dominer le coût de décodage malgré une compression correcte.
 
-**Correction** — Définir un budget par usage, générer des tailles adaptées en WebP/AVIF et convertir les polices web en WOFF2. Garder les originaux hors du build déployé et vérifier qualité et licences.
+**Correction** - Définir un budget par usage, générer des tailles adaptées en WebP/AVIF et convertir les polices web en WOFF2. Garder les originaux hors du build déployé et vérifier qualité et licences.
 
-**Quand conserver le code** — Le seuil de 200 Ko est heuristique. L’impression, un zoom ou des images d’archive peuvent nécessiter un original, exposé par une action dédiée.
+**Quand conserver le code** - Le seuil de 200 Ko est heuristique. L’impression, un zoom ou des images d’archive peuvent nécessiter un original, exposé par une action dédiée.
 
-**Références** — creedengo `GCI31` · RGESN 2024 `5.1` `5.2` `6.1` · 115 BP (RWEB) `RWEB_0032` `RWEB_0049` · Linters `Lighthouse:modern-image-formats` · Autres <https://developers.google.com/speed/webp>
+**Références** - creedengo `GCI31` · RGESN 2024 `5.1` `5.2` `6.1` · 115 BP (RWEB) `RWEB_0032` `RWEB_0049` · Linters `Lighthouse:modern-image-formats` · Autres <https://developers.google.com/speed/webp>
 
 **css**
 
@@ -515,13 +515,13 @@ Après
 
 frontend · major · heuristic · Le transfert et l’exécution du script synchrone bloquent le parseur
 
-**Pourquoi** — Un script classique dans le head suspend le parseur jusqu’au téléchargement et à l’exécution. Un pack d’icônes ou de styles complet augmente le transfert et le travail d’analyse CSS.
+**Pourquoi** - Un script classique dans le head suspend le parseur jusqu’au téléchargement et à l’exécution. Un pack d’icônes ou de styles complet augmente le transfert et le travail d’analyse CSS.
 
-**Correction** — Utiliser `defer` pour les scripts ordonnés et `async` pour les scripts indépendants. Inclure les styles utiles ou quelques SVG et contrôler l’ordre d’initialisation.
+**Correction** - Utiliser `defer` pour les scripts ordonnés et `async` pour les scripts indépendants. Inclure les styles utiles ou quelques SVG et contrôler l’ordre d’initialisation.
 
-**Quand conserver le code** — Un script inline très court qui prépare le thème avant affichage peut éviter un flash. Les modules sont différés par défaut et `async` ne conserve pas l’ordre.
+**Quand conserver le code** - Un script inline très court qui prépare le thème avant affichage peut éviter un flash. Les modules sont différés par défaut et `async` ne conserve pas l’ordre.
 
-**Références** — creedengo `GCI9` · RGESN 2024 `6.5` · 115 BP (RWEB) `RWEB_0015` `RWEB_0035` `RWEB_0053` · Linters `@next/next/no-sync-scripts` `Lighthouse:unused-css-rules`
+**Références** - creedengo `GCI9` · RGESN 2024 `6.5` · 115 BP (RWEB) `RWEB_0015` `RWEB_0035` `RWEB_0053` · Linters `@next/next/no-sync-scripts` `Lighthouse:unused-css-rules`
 
 **Cas de référence**
 

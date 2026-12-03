@@ -244,7 +244,7 @@ def discover(args: argparse.Namespace) -> Iterator[tuple[Path, dict[str, Any]]]:
 
 
 def md_value(value: float | None, divisor: float = 1, suffix: str = "") -> str:
-    return "—" if value is None else f"{value / divisor:.4g}{suffix}"
+    return "-" if value is None else f"{value / divisor:.4g}{suffix}"
 
 
 def markdown(records: list[dict[str, Any]], timestamp: str) -> str:
@@ -260,12 +260,12 @@ def markdown(records: list[dict[str, Any]], timestamp: str) -> str:
     errors = []
     for record in records:
         case = record["case"].replace("|", "\\|")
-        n = record.get("n") if record.get("n") is not None else "—"
+        n = record.get("n") if record.get("n") is not None else "-"
         myth = "oui" if record.get("myth") else "non"
         if "error" in record:
-            lines.append(f"| {case} | {n} | — | — | — | — | — | erreur | {myth} |")
+            lines.append(f"| {case} | {n} | - | - | - | - | - | erreur | {myth} |")
             detail = " ".join(record["error"].split())
-            errors.append(f"- {case} (N={n}) — {detail}")
+            errors.append(f"- {case} (N={n}) - {detail}")
             continue
         bad = md_value(record["bad"]["kernel_ns_med"], 1e6)
         good = md_value(record["good"]["kernel_ns_med"], 1e6)

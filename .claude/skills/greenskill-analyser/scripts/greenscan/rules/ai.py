@@ -61,7 +61,7 @@ def gs901(ctx: FileContext) -> None:
                 seen.add(line)
                 ctx.report("GS901", off, conf="medium", op=f"{label} sans max_tokens (génération non bornée)")
                 continue
-        # GS902 — deterministic call without cache
+        # GS902 - deterministic call without cache
         if re.search(r"(?i)lru_cache|@cache\b|\bcache\b|memo|redis|Map\(\)", ctx.text):
             continue
         if paren >= 0:

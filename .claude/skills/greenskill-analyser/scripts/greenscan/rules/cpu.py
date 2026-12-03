@@ -1,4 +1,4 @@
-"""CPU / algorithmic rules: GS101–GS115."""
+"""CPU / algorithmic rules: GS101-GS115."""
 from __future__ import annotations
 
 import ast
@@ -32,7 +32,7 @@ def _small_literal(ctx: FileContext, name: str, before: int) -> bool:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS101 — string concatenation in a loop
+# GS101 - string concatenation in a loop
 # ---------------------------------------------------------------------------------------------------------
 @detector("GS101", BRACE)
 def gs101_brace(ctx: FileContext) -> None:
@@ -43,12 +43,19 @@ def gs101_brace(ctx: FileContext) -> None:
             loops = ctx.loops(m.start())
             if loops and _decl_offset(ctx, m.group(1), m.start()) < loops[0].start:
                 ctx.report("GS101", m.start(), conf="medium")  # PHP .= is amortised in place
+        for m in re.finditer(r"\$(\w+)\s*=\s*\$\1\b\s*\.(?!=)", src):
+            loops = ctx.loops(m.start())
+            if loops and _decl_offset(ctx, m.group(1), m.start()) < loops[0].start:
+                ctx.report("GS101", m.start(), conf="high")
         return
     if lang == "rust":
-        for m in re.finditer(r"\b(\w+)\s*=\s*(?:format!\s*\(\s*\"[^\"]*\"\s*,\s*(\w+)\b|(\w+)(?:\.clone\(\))?\s*\+\s*&)",
+        for m in re.finditer(r"\b(\w+)\s*=\s*(?:format!\s*\(\s*(\")|(\w+)(?:\.clone\(\))?\s*\+\s*&)",
                              src):
-            other = m.group(2) or m.group(3)
-            if other == m.group(1) and ctx.in_loop(m.start()):
+            target = m.group(1)
+            lit = ctx.literal_at(m.start(2)) if m.group(2) else None
+            captures = lit is not None and re.search(r"(?<!\{)\{" + re.escape(target) + r"(?=[:}])", lit.value)
+            explicit = lit is not None and re.match(r"\s*,\s*" + re.escape(target) + r"\b", src[lit.end:])
+            if (m.group(3) == target or captures or explicit) and ctx.in_loop(m.start()):
                 ctx.report("GS101", m.start(), conf="high")
         return
     for m in re.finditer(r"(?<![\w$.])((?:this\.|self\.)?[A-Za-z_$][\w$]*)\s*(\+=|=\s*\1\s*\+)\s*([^;\n]*)", src):
@@ -111,7 +118,7 @@ def gs101_python(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS102 — linear search inside a loop
+# GS102 - linear search inside a loop
 # ---------------------------------------------------------------------------------------------------------
 @detector("GS102", BRACE)
 def gs102_brace(ctx: FileContext) -> None:
@@ -165,9 +172,15 @@ def gs102_brace(ctx: FileContext) -> None:
         kind = var_kind(ctx, name, off)
         if kind in ("set", "map", "string", "number", "builder"):
             continue
+        if lang in JS and recv == name:
+            decl = _decl_offset(ctx, name, off)
+            if decl > loops[0].start and re.search(r"\bconst\s*$", src[max(0, decl - 12):decl]) and \
+                    re.match(r"\s*=\s*[\w$.]+\.split\s*\(", src[decl + len(name):]) and \
+                    all(any(region is outer for outer in ctx.index.chain(off)) for region in ctx.index.chain(decl)):
+                continue  # Searching a fresh split is linear in this iteration's input, like splitting it.
         if _small_literal(ctx, name, off):
             continue
-        if re.search(r"(?i)(?:set|map|dict|index|lookup|byid|by[A-Z]\w*|keys|text|str|name|title|label|line|"
+        if re.search(r"(?i)(?:set|map|dict|index|lookup|byid|by[A-Z]\w*|text|str|name|title|label|line|"
                      r"path|url|message|query|code|word)$", name) and kind != "list":
             continue
         if lang == "csharp" and re.search(r"\b(?:context|_context|db|_db|ctx)\.", recv + ctx.statement(off)):
@@ -200,7 +213,10 @@ def gs102_python(ctx: FileContext) -> None:
         loops = idx.loops(off)
         if not loops:
             continue
-        if isinstance(hay, (ast.Tuple, ast.List, ast.Set, ast.Dict, ast.Constant, ast.JoinedStr)):
+        if isinstance(hay, (ast.Set, ast.Dict, ast.Constant, ast.JoinedStr)) or idx.small_iter(hay):
+            continue
+        if isinstance(hay, (ast.Tuple, ast.List)):
+            ctx.report("GS102", off, conf="high", op=op)
             continue
         if isinstance(hay, ast.Call):
             fname = dotted(hay.func)
@@ -216,18 +232,9 @@ def gs102_python(ctx: FileContext) -> None:
                    for n in ast.walk(fn or tree)):
                 continue
             if real and real <= {"list", "tuple"}:
-                # small literal list/tuple → bounded
-                conf = "high"
-                small = False
-                for n in ast.walk(fn or tree):
-                    if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == hay.id for t in n.targets) \
-                            and isinstance(n.value, (ast.List, ast.Tuple)) and len(n.value.elts) <= 8:
-                        small = True
-                if small:
-                    continue
-                ctx.report("GS102", off, conf=conf, op=op)
+                ctx.report("GS102", off, conf="high", op=op)
             elif not real and op == "in":
-                if re.search(r"(?i)(set|dict|map|index|lookup|by_\w+|keys|text|name|line|path|string|word)s?$", hay.id):
+                if re.search(r"(?i)(set|dict|map|index|lookup|by_\w+|text|name|line|path|string|word)s?$", hay.id):
                     continue
                 ctx.report("GS102", off, conf="medium", op=op)
         elif isinstance(hay, ast.Attribute) and op == "in":
@@ -238,7 +245,7 @@ def gs102_python(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS103 — regex compiled in a loop
+# GS103 - regex compiled in a loop
 # ---------------------------------------------------------------------------------------------------------
 def _js_regexp_guard(ctx: FileContext, m: re.Match[str]) -> str | bool:
     args = ctx.call_args(m.end() - 1)
@@ -297,7 +304,7 @@ def gs103_python(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS104 — expensive call in the loop condition
+# GS104 - expensive call in the loop condition
 # ---------------------------------------------------------------------------------------------------------
 _COND_EXPENSIVE = {
     "php": r"\b(count|sizeof|strlen|mb_strlen|iterator_count)\s*\(",
@@ -339,7 +346,7 @@ def gs104(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS105 — nested loops used as a join
+# GS105 - nested loops used as a join
 # ---------------------------------------------------------------------------------------------------------
 def _join_compare(body: str, outer: tuple[str, ...], inner: tuple[str, ...]) -> bool:
     o = "|".join(re.escape(v) for v in outer if v)
@@ -384,8 +391,15 @@ def gs105_brace(ctx: FileContext) -> None:
         if not outer or not outer[0].loop_vars:
             continue
         stmt = ctx.statement(m.start())
-        if ctx.lang == "csharp" and re.search(r"\b(?:context|_context|db|_db|ctx|dbContext)\.", stmt):
-            continue
+        if ctx.lang == "csharp":
+            recv = receiver_before(ctx.masked, m.start()).lstrip("!").removeprefix("this.")
+            cls = idx.in_kind(m.start(), {"class"})
+            declaration_scope = idx.body(cls) if cls else ctx.masked
+            if re.search(r"\b(?:context|_context|db|_db|ctx|dbContext)\.", stmt) or (
+                re.fullmatch(r"\w+", recv) and
+                re.search(r"\bDbSet\s*<[^>]+>\s+" + re.escape(recv) + r"\b", declaration_scope)
+            ):
+                continue  # The LINQ predicate is a database query.
         if _join_compare(idx.body(reg), outer[0].loop_vars, reg.loop_vars):
             ctx.report("GS105", m.start(), conf="medium")
 
@@ -397,43 +411,42 @@ def gs105_python(ctx: FileContext) -> None:
         return
     idx = ctx.index
     for node in ast.walk(tree):
-        if not isinstance(node, (ast.For, ast.comprehension)):
+        if not isinstance(node, ast.Compare) or len(node.ops) != 1 or not isinstance(node.ops[0], ast.Eq):
             continue
-        outer_vars = {n.id for n in ast.walk(node.target) if isinstance(n, ast.Name)}
-        inner_nodes: list[ast.AST] = []
-        if isinstance(node, ast.For):
-            for n in ast.walk(ast.Module(body=node.body, type_ignores=[])):
-                if isinstance(n, ast.For) and not (isinstance(n.iter, (ast.Tuple, ast.List)) or
-                                                   (isinstance(n.iter, ast.Call) and dotted(n.iter.func) == "range")):
-                    inner_nodes.append(n)
-                elif isinstance(n, (ast.ListComp, ast.SetComp, ast.GeneratorExp, ast.DictComp)):
-                    inner_nodes.extend(n.generators)
-        for inner in inner_nodes:
-            inner_vars = {n.id for n in ast.walk(inner.target) if isinstance(n, ast.Name)}  # type: ignore[attr-defined]
-            if not inner_vars or inner_vars & outer_vars:
+        off = idx.off(node)
+        loops = idx.loops(off, include_small=True)
+        if len(loops) < 2:
+            continue
+        inner, outer = loops[:2]
+        if inner.small or outer.small:
+            continue
+        inner_node = inner.extra.get("node")
+        if isinstance(inner_node, (ast.For, ast.AsyncFor)):
+            iterable, target = inner_node.iter, inner_node.target
+        elif isinstance(inner_node, (ast.ListComp, ast.SetComp, ast.GeneratorExp, ast.DictComp)):
+            parents = {node, *idx.enclosing_nodes(node)}
+            gen = next((g for g in inner_node.generators if parents.intersection(g.ifs)), None)
+            if gen is None or idx.small_iter(gen.iter):
                 continue
-            body = inner.body if isinstance(inner, ast.For) else inner.ifs  # type: ignore[attr-defined]
-            found = False
-            for b in body:
-                for c in ast.walk(b):
-                    if isinstance(c, ast.Compare) and len(c.ops) == 1 and isinstance(c.ops[0], ast.Eq):
-                        ln = {n.id for n in ast.walk(c.left) if isinstance(n, ast.Name)}
-                        rn = {n.id for n in ast.walk(c.comparators[0]) if isinstance(n, ast.Name)}
-                        if (ln & outer_vars and rn & inner_vars) or (ln & inner_vars and rn & outer_vars):
-                            found = True
-                            break
-                if found:
-                    break
-            if found:
-                tgt = inner if isinstance(inner, ast.For) else inner.target  # type: ignore[attr-defined]
-                off = idx.off(tgt)  # type: ignore[attr-defined]
-                if isinstance(inner, ast.comprehension):
-                    off = idx.off(inner.target)  # type: ignore[attr-defined]
-                ctx.report("GS105", off, conf="high", ctx_off=off + 1)
+            iterable, target = gen.iter, gen.target
+        else:
+            continue
+        outer_vars = set(outer.loop_vars)
+        inner_vars = {n.id for n in ast.walk(target) if isinstance(n, ast.Name)}
+        if not outer_vars or not inner_vars or outer_vars & inner_vars:
+            continue
+        if any(isinstance(n, ast.Name) and n.id in outer_vars for n in ast.walk(iterable)):
+            continue  # An inner collection supplied by the outer element is not a join.
+        left, right = ({n.id for n in ast.walk(side) if isinstance(n, ast.Name)}
+                       for side in (node.left, node.comparators[0]))
+        for lhs, rhs in ((left, right), (right, left)):
+            if lhs & outer_vars and rhs & inner_vars and not (lhs & inner_vars or rhs & outer_vars):
+                ctx.report("GS105", inner.head_start, conf="high", ctx_off=off)
+                break
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS106 — full sort to get min/max/first
+# GS106 - full sort to get min/max/first
 # ---------------------------------------------------------------------------------------------------------
 @detector("GS106", BRACE)
 def gs106_brace(ctx: FileContext) -> None:
@@ -460,7 +473,8 @@ def gs106_brace(ctx: FileContext) -> None:
         for m in re.finditer(r"\.\s*(OrderBy|OrderByDescending)\s*\(", src):
             args = ctx.call_args(m.end() - 1)
             after = src[m.end() + len(args):m.end() + len(args) + 60]
-            if not re.match(r"\s*\)\s*\.\s*(?:First|FirstOrDefault|Last|LastOrDefault)\s*\(|\s*\)\s*\.\s*Take\s*\(\s*1\s*\)",
+            if not re.match(r"\s*\)\s*\.\s*(?:(?:First|FirstOrDefault|Last|LastOrDefault)\s*\(|"
+                            r"Take\s*\(\s*1\s*\)|To(?:Array|List)\s*\(\s*\)\s*\[\s*0\s*\])",
                             after):
                 continue
             stmt_start = max(src.rfind(";", 0, m.start()), src.rfind("{", 0, m.start()), src.rfind("}", 0, m.start()))
@@ -555,7 +569,7 @@ def gs106_python(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS107 — useless enumeration / materialisation (C#, Java)
+# GS107 - useless enumeration / materialisation (C#, Java)
 # ---------------------------------------------------------------------------------------------------------
 @detector("GS107", ("csharp", "java"))
 def gs107(ctx: FileContext) -> None:
@@ -629,7 +643,7 @@ def _cs_multiple_enumeration(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS108 — exceptions as control flow in a loop
+# GS108 - exceptions as control flow in a loop
 # ---------------------------------------------------------------------------------------------------------
 _PARSE = {
     "java": r"\b(?:Integer\.parseInt|Integer\.valueOf|Long\.parseLong|Long\.valueOf|Double\.parseDouble|"
@@ -690,7 +704,7 @@ def gs108_python(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS109 — boxing in hot loops
+# GS109 - boxing in hot loops
 # ---------------------------------------------------------------------------------------------------------
 @detector("GS109", ("java", "csharp"))
 def gs109(ctx: FileContext) -> None:
@@ -714,7 +728,7 @@ def gs109(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS110 — expensive object instantiated in a loop
+# GS110 - expensive object instantiated in a loop
 # ---------------------------------------------------------------------------------------------------------
 call_rule("GS110", ("java",),
           r"\bnew\s+(?:java\.text\.)?(?:SimpleDateFormat|DecimalFormat|ObjectMapper|Gson|GsonBuilder|Random|"
@@ -744,7 +758,7 @@ call_rule("GS110", ("php",), r"\bnew\s+\\?(?:NumberFormatter|IntlDateFormatter|D
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS111 — redundant recursion without memoisation
+# GS111 - redundant recursion without memoisation
 # ---------------------------------------------------------------------------------------------------------
 @detector("GS111", ("python",))
 def gs111_python(ctx: FileContext) -> None:
@@ -794,7 +808,7 @@ def gs111_brace(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS113 — deep copy by serialisation
+# GS113 - deep copy by serialisation
 # ---------------------------------------------------------------------------------------------------------
 call_rule("GS113", JS, r"\bJSON\.parse\s*\(\s*JSON\.stringify\s*\(", where="any", needles=("JSON.parse",),
           guard=lambda ctx, m: "high" if ctx.in_loop(m.start()) else "medium",
@@ -807,8 +821,33 @@ call_rule("GS113", ("python",), r"(?<![\w])(?:copy\.)?deepcopy\s*\(", where="loo
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS114 — accumulation by copy
+# GS114 - accumulation by copy
 # ---------------------------------------------------------------------------------------------------------
+def _fixed_object_keys(ctx: FileContext, name: str) -> bool:
+    # A variable initialized to {} and only reset or extended with literal keys has bounded size.
+    # Decline complex writes so computed keys and additional spreads still get checked.
+    ref = r"(?<![\w$.])" + re.escape(name) + r"(?![\w$])"
+    writes = list(re.finditer(ref + r"\s*(?::\s*[\w.]+)?\s*=(?!=|>)\s*", ctx.masked))
+    if not writes or not re.search(r"\b(?:let|var)\s+$", ctx.masked[max(0, writes[0].start() - 12):writes[0].start()]):
+        return False
+    if re.search(ref + r"\s*(?:\[|\.[\w$]+\s*[+\-*/?]*=(?!=)|\+=|\+\+|--)", ctx.masked):
+        return False
+    if re.search(r"(?:(?<![=!<>])=(?!=|>)|\b[\w$.]+\s*\()\s*" + ref, ctx.masked):
+        return False  # The object may be aliased or passed to a mutator.
+    for pos, write in enumerate(writes):
+        if ctx.masked[write.end():write.end() + 1] != "{":
+            return False
+        props = ctx.call_args(write.end())
+        tail = ctx.masked[write.end() + len(props) + 1:]
+        if not re.match(r"\}[ \t]*(?:[;}\n]|$)", tail):
+            return False
+        if props.strip() and (pos == 0 or not re.fullmatch(
+            r"\s*\.\.\.\s*" + re.escape(name) + r"\s*,\s*[A-Za-z_$][\w$]*\s*:\s*[^,]+,?\s*", props
+        )):
+            return False
+    return True
+
+
 @detector("GS114", JS + ("php",))
 def gs114_brace(ctx: FileContext) -> None:
     src = ctx.masked
@@ -821,6 +860,8 @@ def gs114_brace(ctx: FileContext) -> None:
                          r"([\w$]+)\s*\.\s*concat\s*\()", src):
         name = m.group(1)
         if name in (m.group(2), m.group(3), m.group(4)) and ctx.in_loop(m.start()):
+            if m.group(3) and _fixed_object_keys(ctx, name):
+                continue
             ctx.report("GS114", m.start(), conf="high", op="spread/concat")
     # reduce((acc, x) => [...acc, x]) / ({...acc, k: v}) / acc.concat(x)
     for r in ctx.index.iter_regions(("iter",)):
@@ -871,7 +912,7 @@ def gs114_python(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS115 — removing/inserting at the head of a list in a loop
+# GS115 - removing/inserting at the head of a list in a loop
 # ---------------------------------------------------------------------------------------------------------
 def _not_deque(ctx: FileContext, m: re.Match[str]) -> str | bool:
     recv = receiver_before(ctx.masked, m.start())

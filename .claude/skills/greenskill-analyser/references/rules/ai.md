@@ -8,11 +8,11 @@
 
 ai · major · llm · Dédupliquer n requêtes ramène leur nombre à u entrées distinctes
 
-**Pourquoi** — Chaque appel encode le contexte, exécute l’inférence et décode la sortie token par token. Un batch peut réduire le trafic et améliorer l’occupation de l’accélérateur, avec un coût par token toujours dépendant du modèle.
+**Pourquoi** - Chaque appel encode le contexte, exécute l’inférence et décode la sortie token par token. Un batch peut réduire le trafic et améliorer l’occupation de l’accélérateur, avec un coût par token toujours dépendant du modèle.
 
-**Correction** — Dédupliquer et regrouper les entrées compatibles, choisir le modèle le plus petit atteignant le seuil qualité, limiter entrée et sortie, puis mesurer tokens, latence et taux de succès.
+**Correction** - Dédupliquer et regrouper les entrées compatibles, choisir le modèle le plus petit atteignant le seuil qualité, limiter entrée et sortie, puis mesurer tokens, latence et taux de succès.
 
-**Quand conserver le code** — Les requêtes interactives à contraintes de latence ou d’isolement peuvent éviter un batch. Un plafond trop faible tronque la réponse. Préserver les tirages indépendants et les erreurs par item.
+**Quand conserver le code** - Les requêtes interactives à contraintes de latence ou d’isolement peuvent éviter un batch. Un plafond trop faible tronque la réponse. Préserver les tirages indépendants et les erreurs par item.
 
 **Cas de référence**
 
@@ -77,11 +77,11 @@ const labels = texts.map(text => results.get(text));
 
 ai · major · llm · Calculs ≈ requêtes × (1 − taux de hit)
 
-**Pourquoi** — Une requête identique fait à nouveau préremplissage, décodage et transferts. À 90 % de hits, environ 9 appels sur 10 sont évités si le résultat est réutilisable.
+**Pourquoi** - Une requête identique fait à nouveau préremplissage, décodage et transferts. À 90 % de hits, environ 9 appels sur 10 sont évités si le résultat est réutilisable.
 
-**Correction** — Mettre en cache par périmètre, révision du modèle, prompt, paramètres, version des sources et entrée normalisée. Définir TTL, taille, invalidation et politique de données sensibles.
+**Correction** - Mettre en cache par périmètre, révision du modèle, prompt, paramètres, version des sources et entrée normalisée. Définir TTL, taille, invalidation et politique de données sensibles.
 
-**Quand conserver le code** — Éviter le cache si la réponse dépend d’une autorisation variable, d’un outil en temps réel ou d’échantillons stochastiques indépendants. Une température nulle ne garantit pas la reproductibilité entre versions.
+**Quand conserver le code** - Éviter le cache si la réponse dépend d’une autorisation variable, d’un outil en temps réel ou d’échantillons stochastiques indépendants. Une température nulle ne garantit pas la reproductibilité entre versions.
 
 **javascript · lru-cache, coalescer les miss sur service fortement concurrent**
 

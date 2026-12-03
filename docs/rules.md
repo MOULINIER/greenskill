@@ -168,21 +168,21 @@ Les correspondances indiquent des recouvrements thématiques ou techniques. La l
 
 cpu · major · static · O(n²) → O(n)
 
-**Pourquoi** — Recopier un préfixe croissant à chaque ajout de fragment de taille fixe touche n(n−1)/2 fragments et crée des chaînes temporaires que le GC finit par traiter.
+**Pourquoi** - Recopier un préfixe croissant à chaque ajout de fragment de taille fixe touche n(n−1)/2 fragments et crée des chaînes temporaires que le GC finit par traiter.
 
-**Correction** — Accumuler les fragments pour joindre une fois ou utiliser un builder. Écrire directement dans un flux si le résultat peut être consommé progressivement.
+**Correction** - Accumuler les fragments pour joindre une fois ou utiliser un builder. Écrire directement dans un flux si le résultat peut être consommé progressivement.
 
-**Quand conserver le code** — Conserver le code sur une courte séquence. Les ropes de V8, certaines concaténations uniques CPython et l’ajout PHP `.=` sur une chaîne non partagée peuvent déjà éviter la copie systématique.
+**Quand conserver le code** - Conserver le code sur une courte séquence. Les ropes de V8, certaines concaténations uniques CPython et l’ajout PHP `.=` sur une chaîne non partagée peuvent déjà éviter la copie systématique.
 
-**Références** — creedengo `GCI105` `GCI75` · Linters `PMD:UseStringBufferForStringAppends` `SpotBugs:SBSC_USE_STRINGBUFFER_CONCATENATION`
+**Références** - creedengo `GCI105` `GCI75` · Linters `PMD:UseStringBufferForStringAppends` `SpotBugs:SBSC_USE_STRINGBUFFER_CONCATENATION`
 
 **Cas de référence**
 
 - [csharp/GS101-rent-receipt-csv](../dataset/cases/csharp/GS101-rent-receipt-csv)
-- [go/GS101-gallery-html](../dataset/cases/go/GS101-gallery-html) — N=15000 2,59× · N=55000 2,07×
+- [go/GS101-gallery-html](../dataset/cases/go/GS101-gallery-html) - N=15000 2,59× · N=55000 2,07×
 - [java/GS101-session-csv](../dataset/cases/java/GS101-session-csv)
-- [javascript/GS101-catalog-concat](../dataset/cases/javascript/GS101-catalog-concat) — N=40000 1,73× · N=160000 1,46× · N=320000 1,45×
-  - Note du harnais — When all fragments already exist, join can be faster even for a length-only consumer. The generated-row preflight case shows a workload where ropes win.
+- [javascript/GS101-catalog-concat](../dataset/cases/javascript/GS101-catalog-concat) - N=40000 1,73× · N=160000 1,46× · N=320000 1,45×
+  - Note du harnais - When all fragments already exist, join can be faster even for a length-only consumer. The generated-row preflight case shows a workload where ropes win.
 - [javascript/GS101-catalog-indexing](../dataset/cases/javascript/GS101-catalog-indexing)
 - [javascript/GS101-catalog-length-preflight](../dataset/cases/javascript/GS101-catalog-length-preflight)
 - [php/GS101-exhibit-list-html](../dataset/cases/php/GS101-exhibit-list-html)
@@ -323,23 +323,23 @@ const join = (parts: string[]): string => parts.join('');
 
 cpu · major · static · O(n·m) → O(n+m) en moyenne
 
-**Pourquoi** — Pour n recherches et m clés, une liste sans correspondance coûte n·m comparaisons. Une table de hachage paie la construction une fois puis une recherche amortie constante.
+**Pourquoi** - Pour n recherches et m clés, une liste sans correspondance coûte n·m comparaisons. Une table de hachage paie la construction une fois puis une recherche amortie constante.
 
-**Correction** — Construire un set hors boucle avec la même égalité. Parcourir la liste initiale si l’ordre ou les doublons en sortie comptent.
+**Correction** - Construire un set hors boucle avec la même égalité. Parcourir la liste initiale si l’ordre ou les doublons en sortie comptent.
 
-**Quand conserver le code** — Sur quelques éléments, avec une seule recherche ou si les premiers éléments répondent presque toujours, la construction et la mémoire du set peuvent dominer.
+**Quand conserver le code** - Sur quelques éléments, avec une seule recherche ou si les premiers éléments répondent presque toujours, la construction et la mémoire du set peuvent dominer.
 
-**Références** — Linters `Ruff:PLR6201` `unicorn/prefer-set-has`
+**Références** - Linters `Ruff:PLR6201` `unicorn/prefer-set-has`
 
 **Cas de référence**
 
 - [csharp/GS102-licensed-surf-spots](../dataset/cases/csharp/GS102-licensed-surf-spots)
 - [go/GS102-enrolled-sensors](../dataset/cases/go/GS102-enrolled-sensors)
-- [java/GS102-licensed-surf-spots](../dataset/cases/java/GS102-licensed-surf-spots) — N=1000 2,06× · N=12000 83,4× · N=22000 224×
+- [java/GS102-licensed-surf-spots](../dataset/cases/java/GS102-licensed-surf-spots) - N=1000 2,06× · N=12000 83,4× · N=22000 224×
 - [javascript/GS102-session-spot-membership](../dataset/cases/javascript/GS102-session-spot-membership)
 - [php/GS102-authorized-probes](../dataset/cases/php/GS102-authorized-probes)
 - [python/GS102-list-membership](../dataset/cases/python/GS102-list-membership)
-- [typescript/GS102-reef-membership](../dataset/cases/typescript/GS102-reef-membership) — N=3000 33,5× · N=6500 42× · N=11000 91,3×
+- [typescript/GS102-reef-membership](../dataset/cases/typescript/GS102-reef-membership) - N=3000 33,5× · N=6500 42× · N=11000 91,3×
 
 Ratio mesuré du temps médian du noyau avant/après, sur paires à checksum égal. [Résultats du harnais](../bench/results/latest.json)
 
@@ -481,13 +481,13 @@ function hasAll(tags: string[], keys: string[]) {
 
 cpu · major · static · n constructions → 1
 
-**Pourquoi** — La compilation analyse le motif et alloue les structures de l’automate. Répéter un motif invariant répète ce travail jusqu’à n fois selon le moteur et son cache.
+**Pourquoi** - La compilation analyse le motif et alloue les structures de l’automate. Répéter un motif invariant répète ce travail jusqu’à n fois selon le moteur et son cache.
 
-**Correction** — Compiler ou construire une fois hors boucle. Réinitialiser `lastIndex` ou éviter le flag `g`/`y` pour un test indépendant en JS. Réserver un cache borné aux motifs dynamiques récurrents.
+**Correction** - Compiler ou construire une fois hors boucle. Réinitialiser `lastIndex` ou éviter le flag `g`/`y` pour un test indépendant en JS. Réserver un cache borné aux motifs dynamiques récurrents.
 
-**Quand conserver le code** — CPython et PHP mettent des motifs récents en cache. Un motif par entrée, ou un état de matcher propre à chaque entrée, interdit de remonter sans vérifier la sémantique.
+**Quand conserver le code** - CPython et PHP mettent des motifs récents en cache. Un motif par entrée, ou un état de matcher propre à chaque entrée, interdit de remonter sans vérifier la sémantique.
 
-**Références** — creedengo `GCI77` · Linters `SpotBugs:IIL_PATTERN_COMPILE_IN_LOOP` `staticcheck:SA6000`
+**Références** - creedengo `GCI77` · Linters `SpotBugs:IIL_PATTERN_COMPILE_IN_LOOP` `staticcheck:SA6000`
 
 **Cas de référence**
 
@@ -633,13 +633,13 @@ function matching(codes: string[], expr: string) {
 
 cpu · major · heuristic · (n+1) évaluations → 1
 
-**Pourquoi** — Une condition de `for` est réévaluée avant chaque tour. Si elle relance un parcours, une requête DOM ou un `count()` ORM, l’opération entière peut être répétée n+1 fois.
+**Pourquoi** - Une condition de `for` est réévaluée avant chaque tour. Si elle relance un parcours, une requête DOM ou un `count()` ORM, l’opération entière peut être répétée n+1 fois.
 
-**Correction** — Sortir uniquement le calcul pur qui dépend de données stables. Utiliser une propriété de taille constante quand elle existe et préférer l’itération directe lorsque l’indice est inutile.
+**Correction** - Sortir uniquement le calcul pur qui dépend de données stables. Utiliser une propriété de taille constante quand elle existe et préférer l’itération directe lorsque l’indice est inutile.
 
-**Quand conserver le code** — `strlen` sur une chaîne et `count` sur un tableau PHP sont constants. Conserver une condition dynamique si le corps modifie le DOM ou la collection à observer.
+**Quand conserver le code** - `strlen` sur une chaîne et `count` sur un tableau PHP sont constants. Conserver une condition dynamique si le corps modifie le DOM ou la collection à observer.
 
-**Références** — creedengo `GCI3` `GCI69`
+**Références** - creedengo `GCI3` `GCI69`
 
 **Cas de référence**
 
@@ -757,11 +757,11 @@ for (let i = 0; i < total; i++) emit(i);
 
 cpu · major · static · O(n·m) → O(n+m+k) en moyenne
 
-**Pourquoi** — Pour n lignes et m clés de référence, tester chaque paire multiplie le travail. Un index hash évite les paires incompatibles et ne parcourt que les k correspondances produites.
+**Pourquoi** - Pour n lignes et m clés de référence, tester chaque paire multiplie le travail. Un index hash évite les paires incompatibles et ne parcourt que les k correspondances produites.
 
-**Correction** — Indexer par clé une fois. Si la clé de droite se répète, indexer par groupe et garder l’ordre du groupe. Les exemples supposent des clés de droite uniques.
+**Correction** - Indexer par clé une fois. Si la clé de droite se répète, indexer par groupe et garder l’ordre du groupe. Les exemples supposent des clés de droite uniques.
 
-**Quand conserver le code** — Petites tables, faible taux de réutilisation, jointure non équi ou table trop grande pour la mémoire. Des données triées permettent aussi une jointure par fusion.
+**Quand conserver le code** - Petites tables, faible taux de réutilisation, jointure non équi ou table trop grande pour la mémoire. Des données triées permettent aussi une jointure par fusion.
 
 **Cas de référence**
 
@@ -936,18 +936,18 @@ for (const order of orders) {
 
 cpu · major · static · O(n log n) → O(n)
 
-**Pourquoi** — Un tri ordonne toutes les paires nécessaires et peut allouer une copie alors qu’une seule valeur intéresse le consommateur. Un parcours suffit avec au plus n−1 comparaisons.
+**Pourquoi** - Un tri ordonne toutes les paires nécessaires et peut allouer une copie alors qu’une seule valeur intéresse le consommateur. Un parcours suffit avec au plus n−1 comparaisons.
 
-**Correction** — Utiliser min/max ou une recherche directe. Préserver le comportement sur vide, les égalités, les NaN et les effets de bord. Pour k résultats, envisager un tas borné.
+**Correction** - Utiliser min/max ou une recherche directe. Préserver le comportement sur vide, les égalités, les NaN et les effets de bord. Pour k résultats, envisager un tas borné.
 
-**Quand conserver le code** — Un tri déjà nécessaire pour le rendu ou un index qui fournit le premier résultat a un coût réutilisable. Certains runtimes ont un chemin rapide pour des combinaisons tri/premier.
+**Quand conserver le code** - Un tri déjà nécessaire pour le rendu ou un index qui fournit le premier résultat a un coût réutilisable. Certains runtimes ont un chemin rapide pour des combinaisons tri/premier.
 
-**Références** — Linters `Ruff:FURB192`
+**Références** - Linters `Ruff:FURB192`
 
 **Cas de référence**
 
-- [csharp/GS106-coolest-sensor-reading](../dataset/cases/csharp/GS106-coolest-sensor-reading) — N=50000 1,36× · N=500000 1,59× · N=2000000 1,58×
-  - Note du harnais — The .NET 10 LINQ iterator handles OrderBy(...).First() with a single scan; this comparison does not imply a full sort.
+- [csharp/GS106-coolest-sensor-reading](../dataset/cases/csharp/GS106-coolest-sensor-reading) - N=50000 1,36× · N=500000 1,59× · N=2000000 1,58×
+  - Note du harnais - The .NET 10 LINQ iterator handles OrderBy(...).First() with a single scan; this comparison does not imply a full sort.
 - [javascript/GS106-peak-gust](../dataset/cases/javascript/GS106-peak-gust)
 - [python/GS106-sort-for-minimum](../dataset/cases/python/GS106-sort-for-minimum)
 
@@ -1092,13 +1092,13 @@ const smallest = (xs: number[]) =>
 
 cpu · major · static · n éléments → au plus 1 pour l’existence
 
-**Pourquoi** — `Count` sur une source différée peut consommer toute la séquence. `ToList` alloue et copie l’ensemble, et régénérer la séquence peut répéter l’E/S ou une projection coûteuse.
+**Pourquoi** - `Count` sur une source différée peut consommer toute la séquence. `ToList` alloue et copie l’ensemble, et régénérer la séquence peut répéter l’E/S ou une projection coûteuse.
 
-**Correction** — Utiliser `Any`/`anyMatch` pour un test et une propriété `Count` sur une collection. Matérialiser une fois uniquement si un instantané réutilisé est voulu.
+**Correction** - Utiliser `Any`/`anyMatch` pour un test et une propriété `Count` sur une collection. Matérialiser une fois uniquement si un instantané réutilisé est voulu.
 
-**Quand conserver le code** — Conserver une liste si l’appelant a besoin d’indexation ou d’une vue stable. `Count()` sait reconnaître certaines collections de taille connue.
+**Quand conserver le code** - Conserver une liste si l’appelant a besoin d’indexation ou d’une vue stable. `Count()` sait reconnaître certaines collections de taille connue.
 
-**Références** — Linters `Roslyn:CA1827` `Roslyn:CA1829` `Roslyn:CA1851`
+**Références** - Linters `Roslyn:CA1827` `Roslyn:CA1829` `Roslyn:CA1851`
 
 **Cas de référence**
 
@@ -1139,13 +1139,13 @@ if (rows.stream().anyMatch(Row::active)) notifyUsers();
 
 cpu · major · heuristic · Coût proportionnel au taux d’échec
 
-**Pourquoi** — Créer une exception capture souvent une pile, alloue des objets et déroule des cadres. Dix mille valeurs invalides peuvent donc produire dix mille captures de pile.
+**Pourquoi** - Créer une exception capture souvent une pile, alloue des objets et déroule des cadres. Dix mille valeurs invalides peuvent donc produire dix mille captures de pile.
 
-**Correction** — Préférer une API de conversion sans exception ou reconnaître le format attendu et les bornes avant conversion. Garder la gestion des échecs rares réels.
+**Correction** - Préférer une API de conversion sans exception ou reconnaître le format attendu et les bornes avant conversion. Garder la gestion des échecs rares réels.
 
-**Quand conserver le code** — Si la réussite domine, essayer puis gérer l’exception peut être pertinent, en particulier en Python. Une validation redondante peut faire deux parcours ou rejeter des formats valides.
+**Quand conserver le code** - Si la réussite domine, essayer puis gérer l’exception peut être pertinent, en particulier en Python. Une validation redondante peut faire deux parcours ou rejeter des formats valides.
 
-**Références** — creedengo `GCI109` · Linters `Ruff:PERF203`
+**Références** - creedengo `GCI109` · Linters `Ruff:PERF203`
 
 **Cas de référence**
 
@@ -1224,11 +1224,11 @@ for field in fields:
 
 cpu · major · heuristic · Jusqu’à n objets enveloppes évitables
 
-**Pourquoi** — Boxer un nombre stocke une valeur primitive dans un objet ou une représentation d’interface. Les objets qui échappent à la boucle ajoutent allocations, indirections et trafic GC.
+**Pourquoi** - Boxer un nombre stocke une valeur primitive dans un objet ou une représentation d’interface. Les objets qui échappent à la boucle ajoutent allocations, indirections et trafic GC.
 
-**Correction** — Conserver un tableau de primitives, une collection générique .NET ou les streams primitifs Java. Convertir seulement à la frontière qui exige des objets.
+**Correction** - Conserver un tableau de primitives, une collection générique .NET ou les streams primitifs Java. Convertir seulement à la frontière qui exige des objets.
 
-**Quand conserver le code** — Les petites valeurs peuvent utiliser un cache de wrappers Java. Le compilateur JIT peut éliminer un objet local et certains contrats exigent l’identité, `null` ou des objets.
+**Quand conserver le code** - Les petites valeurs peuvent utiliser un cache de wrappers Java. Le compilateur JIT peut éliminer un objet local et certains contrats exigent l’identité, `null` ou des objets.
 
 **Cas de référence**
 
@@ -1272,13 +1272,13 @@ int[] counts = values.clone();
 
 cpu · major · heuristic · n initialisations → 1
 
-**Pourquoi** — Construire un formateur localisé ou un sérialiseur peut charger des tables, peupler des caches et multiplier les allocations. Avec des réglages stables, n appels refont une partie de l’initialisation.
+**Pourquoi** - Construire un formateur localisé ou un sérialiseur peut charger des tables, peupler des caches et multiplier les allocations. Avec des réglages stables, n appels refont une partie de l’initialisation.
 
-**Correction** — Réutiliser par configuration stable, avec une durée de vie compatible avec le thread et les mutations. Préférer une fonction stateless ou un objet immutable.
+**Correction** - Réutiliser par configuration stable, avec une durée de vie compatible avec le thread et les mutations. Préférer une fonction stateless ou un objet immutable.
 
-**Quand conserver le code** — Un générateur aléatoire peut porter une graine ou un état propre à l’appel. `SimpleDateFormat` n’est pas thread-safe et un pool d’objets bon marché peut coûter plus cher.
+**Quand conserver le code** - Un générateur aléatoire peut porter une graine ou un état propre à l’appel. `SimpleDateFormat` n’est pas thread-safe et un pool d’objets bon marché peut coûter plus cher.
 
-**Références** — Linters `PMD:AvoidInstantiatingObjectsInLoops` `Roslyn:CA1869`
+**Références** - Linters `PMD:AvoidInstantiatingObjectsInLoops` `Roslyn:CA1869`
 
 **Cas de référence**
 
@@ -1426,16 +1426,16 @@ const out = prices.map((p: number) => format.format(p));
 
 cpu · major · heuristic · Fibonacci naïf O(φⁿ) → O(n)
 
-**Pourquoi** — Les sous-problèmes identiques forment un graphe mais la récursion naïve reconstruit un arbre d’appels. Fibonacci recalcule chaque branche de taille n−2 et croît exponentiellement.
+**Pourquoi** - Les sous-problèmes identiques forment un graphe mais la récursion naïve reconstruit un arbre d’appels. Fibonacci recalcule chaque branche de taille n−2 et croît exponentiellement.
 
-**Correction** — Mémoriser par état stable ou calculer dans l’ordre des dépendances. Pour Fibonacci, une itération avec deux accumulateurs suffit.
+**Correction** - Mémoriser par état stable ou calculer dans l’ordre des dépendances. Pour Fibonacci, une itération avec deux accumulateurs suffit.
 
-**Quand conserver le code** — Si les sous-problèmes sont disjoints ou modifiés par des effets de bord, un cache ne se justifie pas. Les exemples supposent un entier n positif ou nul. Contrôler le dépassement sur les entiers de taille fixe.
+**Quand conserver le code** - Si les sous-problèmes sont disjoints ou modifiés par des effets de bord, un cache ne se justifie pas. Les exemples supposent un entier n positif ou nul. Contrôler le dépassement sur les entiers de taille fixe.
 
 **Cas de référence**
 
-- [python/GS111-route-count](../dataset/cases/python/GS111-route-count) — N=30 186× · N=240 881× · N=450 1,16e+03×
-  - Note du harnais — The cached variant clears the map at each benchmark iteration.
+- [python/GS111-route-count](../dataset/cases/python/GS111-route-count) - N=30 186× · N=240 881× · N=450 1,16e+03×
+  - Note du harnais - The cached variant clears the map at each benchmark iteration.
 
 Ratio mesuré du temps médian du noyau avant/après, sur paires à checksum égal. [Résultats du harnais](../bench/results/latest.json)
 
@@ -1598,11 +1598,11 @@ function fib(n: number): number {
 
 cpu · major · heuristic · O(taille du graphe) → O(taille du chemin modifié)
 
-**Pourquoi** — Sérialiser puis relire parcourt deux fois les données et réserve un tampon texte. En boucle, copier tout le graphe multiplie son coût et peut modifier types, valeurs ou identité.
+**Pourquoi** - Sérialiser puis relire parcourt deux fois les données et réserve un tampon texte. En boucle, copier tout le graphe multiplie son coût et peut modifier types, valeurs ou identité.
 
-**Correction** — Projeter les champs nécessaires ou copier seulement le chemin modifié si les branches partagées restent immuables. Si le graphe doit être isolé, choisir une primitive de copie adaptée.
+**Correction** - Projeter les champs nécessaires ou copier seulement le chemin modifié si les branches partagées restent immuables. Si le graphe doit être isolé, choisir une primitive de copie adaptée.
 
-**Quand conserver le code** — Un instantané indépendant qui sera muté en profondeur exige une vraie copie. `structuredClone` et la sérialisation JSON couvrent des types différents.
+**Quand conserver le code** - Un instantané indépendant qui sera muté en profondeur exige une vraie copie. `structuredClone` et la sérialisation JSON couvrent des types différents.
 
 **Cas de référence**
 
@@ -1674,13 +1674,13 @@ const rename = (row: Row, name: string): Row =>
 
 cpu · major · static · O(n²) → O(n) amorti
 
-**Pourquoi** — Spread, `concat` et `+` construisent un nouveau tableau. Chaque étape recopie le préfixe, soit environ n²/2 emplacements pour n ajouts unitaires.
+**Pourquoi** - Spread, `concat` et `+` construisent un nouveau tableau. Chaque étape recopie le préfixe, soit environ n²/2 emplacements pour n ajouts unitaires.
 
-**Correction** — Muter un accumulateur local avec `append`/`push` ou produire directement une collection avec `map`/compréhension. Publier l’instantané une fois en sortie.
+**Correction** - Muter un accumulateur local avec `append`/`push` ou produire directement une collection avec `map`/compréhension. Publier l’instantané une fois en sortie.
 
-**Quand conserver le code** — Une mise à jour immutable isolée pour React ou un historique des versions exige de conserver les anciennes valeurs. Pour un historique long, utiliser une structure persistante.
+**Quand conserver le code** - Une mise à jour immutable isolée pour React ou un historique des versions exige de conserver les anciennes valeurs. Pour un historique long, utiliser une structure persistante.
 
-**Références** — Linters `Ruff:RUF017`
+**Références** - Linters `Ruff:RUF017`
 
 **Cas de référence**
 
@@ -1738,13 +1738,13 @@ const out: number[] = values.map(v => v * 2);
 
 cpu · major · static · O(n²) → O(n)
 
-**Pourquoi** — Une liste ou un tableau contigu déplace les références après le premier emplacement. Vider par la tête peut déplacer jusqu’à n(n−1)/2 emplacements.
+**Pourquoi** - Une liste ou un tableau contigu déplace les références après le premier emplacement. Vider par la tête peut déplacer jusqu’à n(n−1)/2 emplacements.
 
-**Correction** — Utiliser `deque`/`ArrayDeque` ou un indice de lecture. Pour une file JS longue, libérer les références consommées et compacter ou utiliser un tampon circulaire.
+**Correction** - Utiliser `deque`/`ArrayDeque` ou un indice de lecture. Pour une file JS longue, libérer les références consommées et compacter ou utiliser un tampon circulaire.
 
-**Quand conserver le code** — Une file de taille bornée à quelques éléments ou des runtimes avec une optimisation de `shift` peuvent rendre le coût négligeable.
+**Quand conserver le code** - Une file de taille bornée à quelques éléments ou des runtimes avec une optimisation de `shift` peuvent rendre le coût négligeable.
 
-**Références** — creedengo `GCI108`
+**Références** - creedengo `GCI108`
 
 **Cas de référence**
 
@@ -1827,13 +1827,13 @@ function drain(events: Event[]) {
 
 memory · major · static · Mémoire O(fichier) → O(tampon + ligne)
 
-**Pourquoi** — Lire puis découper conserve un buffer complet et souvent une copie par ligne. Un fichier de 500 Mo peut donc dépasser le gigaoctet avec le décodage et les objets.
+**Pourquoi** - Lire puis découper conserve un buffer complet et souvent une copie par ligne. Un fichier de 500 Mo peut donc dépasser le gigaoctet avec le décodage et les objets.
 
-**Correction** — Lire par itérateur, lignes ou blocs bornés et traiter au fil de l’eau. Borner la taille d’un enregistrement et fermer le flux même en cas d’erreur.
+**Correction** - Lire par itérateur, lignes ou blocs bornés et traiter au fil de l’eau. Borner la taille d’un enregistrement et fermer le flux même en cas d’erreur.
 
-**Quand conserver le code** — Un petit fichier borné ou un parseur qui exige l’accès aléatoire peut justifier une lecture intégrale. Conserver le décodage et le traitement des fins de ligne.
+**Quand conserver le code** - Un petit fichier borné ou un parseur qui exige l’accès aléatoire peut justifier une lecture intégrale. Conserver le décodage et le traitement des fins de ligne.
 
-**Références** — Linters `Ruff:FURB129`
+**Références** - Linters `Ruff:FURB129`
 
 **Cas de référence**
 
@@ -1975,13 +1975,13 @@ for await (const line of source) if (line) consume(line);
 
 memory · major · heuristic · O(log n) réallocations → 0 avec capacité exacte
 
-**Pourquoi** — Une collection à croissance géométrique réalloue de plus en plus gros et recopie O(n) éléments au total. Lors de la croissance, l’ancien et le nouveau buffer peuvent coexister.
+**Pourquoi** - Une collection à croissance géométrique réalloue de plus en plus gros et recopie O(n) éléments au total. Lors de la croissance, l’ancien et le nouveau buffer peuvent coexister.
 
-**Correction** — Réserver la taille connue avec `ArrayList(n)`, `List<T>(n)`, `make(..., 0, n)` ou `Vec::with_capacity(n)`. Utiliser une borne raisonnable quand peu d’éléments passent le filtre.
+**Correction** - Réserver la taille connue avec `ArrayList(n)`, `List<T>(n)`, `make(..., 0, n)` ou `Vec::with_capacity(n)`. Utiliser une borne raisonnable quand peu d’éléments passent le filtre.
 
-**Quand conserver le code** — Ne pas réserver une estimation non bornée fournie par l’utilisateur. Si le résultat est presque toujours vide ou petit, l’allocation immédiate peut coûter plus cher.
+**Quand conserver le code** - Ne pas réserver une estimation non bornée fournie par l’utilisateur. Si le résultat est presque toujours vide ou petit, l’allocation immédiate peut coûter plus cher.
 
-**Références** — creedengo `GCI32` · Linters `PMD:InsufficientStringBufferDeclaration` `golangci-lint:prealloc`
+**Références** - creedengo `GCI32` · Linters `PMD:InsufficientStringBufferDeclaration` `golangci-lint:prealloc`
 
 **Cas de référence**
 
@@ -2058,13 +2058,13 @@ for row in rows { out.push(row.name); }
 
 memory · major · static · Mémoire auxiliaire O(n) → O(1)
 
-**Pourquoi** — Construire une liste intermédiaire réserve n emplacements, peut retenir n valeurs et impose un second parcours. Un consommateur qui court-circuite peut souvent s’arrêter bien avant.
+**Pourquoi** - Construire une liste intermédiaire réserve n emplacements, peut retenir n valeurs et impose un second parcours. Un consommateur qui court-circuite peut souvent s’arrêter bien avant.
 
-**Correction** — Chaîner un itérateur ou fusionner production et consommation. Utiliser `any`/`some` pour une question d’existence avec un prédicat pur.
+**Correction** - Chaîner un itérateur ou fusionner production et consommation. Utiliser `any`/`some` pour une question d’existence avec un prédicat pur.
 
-**Quand conserver le code** — Matérialiser si plusieurs passes, une frontière d’E/S, le tri ou un instantané l’exigent. Un itérateur garde parfois une ressource ouverte plus longtemps.
+**Quand conserver le code** - Matérialiser si plusieurs passes, une frontière d’E/S, le tri ou un instantané l’exigent. Un itérateur garde parfois une ressource ouverte plus longtemps.
 
-**Références** — creedengo `GCI404` · Linters `Ruff:C419` `Ruff:PERF101` `unicorn/prefer-array-find`
+**Références** - creedengo `GCI404` · Linters `Ruff:C419` `Ruff:PERF101` `unicorn/prefer-array-find`
 
 **Cas de référence**
 
@@ -2148,13 +2148,13 @@ const first = (items: Item[]): Item | undefined => items.find(isActive);
 
 memory · major · heuristic · Mémoire O(clés ou montages cumulés) → O(borne)
 
-**Pourquoi** — Les références fortes empêchent le GC de libérer les entrées. Après un million de clés de 1 Kio, la charge utile seule approche 1 Gio. Les abonnements orphelins répètent aussi leurs callbacks.
+**Pourquoi** - Les références fortes empêchent le GC de libérer les entrées. Après un million de clés de 1 Kio, la charge utile seule approche 1 Gio. Les abonnements orphelins répètent aussi leurs callbacks.
 
-**Correction** — Borner par nombre ou poids avec éviction et TTL selon fraîcheur. Désabonner à la fin du cycle de vie, annuler les tâches et mesurer le taux de succès du cache.
+**Correction** - Borner par nombre ou poids avec éviction et TTL selon fraîcheur. Désabonner à la fin du cycle de vie, annuler les tâches et mesurer le taux de succès du cache.
 
-**Quand conserver le code** — Un index immuable sur un domaine prouvé petit et fini peut vivre aussi longtemps que le processus. Un TTL seul ne borne pas les rafales.
+**Quand conserver le code** - Un index immuable sur un domaine prouvé petit et fini peut vivre aussi longtemps que le processus. Un TTL seul ne borne pas les rafales.
 
-**Références** — creedengo `GCI89`
+**Références** - creedengo `GCI89`
 
 **csharp · Microsoft.Extensions.Caching.Memory, cache dédié**
 
@@ -2286,13 +2286,13 @@ function mount(update: () => void): () => void {
 
 memory · major · llm · Stockage brut ≈ débit × durée
 
-**Pourquoi** — À un échantillon de 1 Kio par seconde, une source produit environ 86 Mo/jour avant index et réplication. Les scans, sauvegardes et copies croissent avec l’historique.
+**Pourquoi** - À un échantillon de 1 Kio par seconde, une source produit environ 86 Mo/jour avant index et réplication. Les scans, sauvegardes et copies croissent avec l’historique.
 
-**Correction** — Définir une durée par classe de données et automatiser purge ou archivage. Agréger avant purge si l’historique est utile, puis appliquer le cycle de vie aux sauvegardes et réplicas.
+**Correction** - Définir une durée par classe de données et automatiser purge ou archivage. Agréger avant purge si l’historique est utile, puis appliquer le cycle de vie aux sauvegardes et réplicas.
 
-**Quand conserver le code** — Les obligations de conservation, les incidents en cours et les données de référence peuvent imposer une durée supérieure. Les agrégats doivent préserver les statistiques requises.
+**Quand conserver le code** - Les obligations de conservation, les incidents en cours et les données de référence peuvent imposer une durée supérieure. Les agrégats doivent préserver les statistiques requises.
 
-**Références** — RGESN 2024 `7.2` · 115 BP (RWEB) `RWEB_0023` `RWEB_0079`
+**Références** - RGESN 2024 `7.2` · 115 BP (RWEB) `RWEB_0023` `RWEB_0079`
 
 **csharp · StackExchange.Redis**
 
@@ -2431,11 +2431,11 @@ const store = (key: string, event: Sample) =>
 
 io · major · heuristic · n ouvertures et parsings → 1 par version
 
-**Pourquoi** — Même avec le cache de pages OS, reprendre un chemin, ouvrir, lire, décoder et parser implique des syscalls et des allocations. Une configuration lue par requête répète ce coût au débit du service.
+**Pourquoi** - Même avec le cache de pages OS, reprendre un chemin, ouvrir, lire, décoder et parser implique des syscalls et des allocations. Une configuration lue par requête répète ce coût au débit du service.
 
-**Correction** — Charger un instantané au démarrage ou hors boucle et le passer au consommateur. Prévoir un rechargement atomique par version si le fichier peut changer.
+**Correction** - Charger un instantané au démarrage ou hors boucle et le passer au consommateur. Prévoir un rechargement atomique par version si le fichier peut changer.
 
-**Quand conserver le code** — Un fichier modifié à chaque requête, des droits dépendant de l’utilisateur ou un outil CLI ponctuel peuvent rendre la relecture nécessaire.
+**Quand conserver le code** - Un fichier modifié à chaque requête, des droits dépendant de l’utilisateur ou un outil CLI ponctuel peuvent rendre la relecture nécessaire.
 
 **Cas de référence**
 
@@ -2575,11 +2575,11 @@ for (const row of rows) process(row, settings);
 
 io · major · static · n appels → environ n / taille du tampon
 
-**Pourquoi** — Lire ou écrire chaque octet directement multiplie les transitions noyau et les copies. Un tampon de 8 Kio peut agréger jusqu’à 8 192 appels unitaires en un seul.
+**Pourquoi** - Lire ou écrire chaque octet directement multiplie les transitions noyau et les copies. Un tampon de 8 Kio peut agréger jusqu’à 8 192 appels unitaires en un seul.
 
-**Correction** — Utiliser les flux bufferisés ou écrire un bloc complet. Vider explicitement aux frontières de protocole et vérifier les erreurs de flush ou fermeture.
+**Correction** - Utiliser les flux bufferisés ou écrire un bloc complet. Vider explicitement aux frontières de protocole et vérifier les erreurs de flush ou fermeture.
 
-**Quand conserver le code** — Un dialogue interactif ou un accusé de réception doit sortir immédiatement. Vérifier si le flux sous-jacent est déjà bufferisé et distinguer flush et durabilité.
+**Quand conserver le code** - Un dialogue interactif ou un accusé de réception doit sortir immédiatement. Vérifier si le flux sous-jacent est déjà bufferisé et distinguer flush et durabilité.
 
 **Cas de référence**
 
@@ -2676,13 +2676,13 @@ out.flush()?;
 
 io · major · heuristic · Blocage par opération → attente non bloquante ou déportée
 
-**Pourquoi** — Un appel synchrone monopolise le thread de la boucle ou un worker pendant une E/S. En Node, 50 ms de lecture bloquante retardent pendant 50 ms tous les callbacks de la boucle.
+**Pourquoi** - Un appel synchrone monopolise le thread de la boucle ou un worker pendant une E/S. En Node, 50 ms de lecture bloquante retardent pendant 50 ms tous les callbacks de la boucle.
 
-**Correction** — Employer une API async et propager l’annulation. Déporter une bibliothèque synchrone dans un pool borné si aucune API async n’existe. Mesurer la saturation et les latences p95.
+**Correction** - Employer une API async et propager l’annulation. Déporter une bibliothèque synchrone dans un pool borné si aucune API async n’existe. Mesurer la saturation et les latences p95.
 
-**Quand conserver le code** — La lecture d’initialisation avant le service est rarement critique. Une opération CPU coûteuse peut toujours bloquer une boucle même derrière une signature async.
+**Quand conserver le code** - La lecture d’initialisation avant le service est rarement critique. Une opération CPU coûteuse peut toujours bloquer une boucle même derrière une signature async.
 
-**Références** — 115 BP (RWEB) `RWEB_0086` · Linters `Roslyn:CA1849`
+**Références** - 115 BP (RWEB) `RWEB_0086` · Linters `Roslyn:CA1849`
 
 **Cas de référence**
 
@@ -2761,13 +2761,13 @@ const report = async (path: string) => readFile(path, 'utf8');
 
 io · major · heuristic · n lignes → un résumé ou un échantillon
 
-**Pourquoi** — Une ligne formatée crée des chaînes même si le niveau est filtré. Un niveau actif ajoute verrou, E/S et stockage. À 1 000 lignes/s de 200 octets, la charge brute dépasse 17 Go/jour.
+**Pourquoi** - Une ligne formatée crée des chaînes même si le niveau est filtré. Un niveau actif ajoute verrou, E/S et stockage. À 1 000 lignes/s de 200 octets, la charge brute dépasse 17 Go/jour.
 
-**Correction** — Utiliser le formatage différé ou `LoggerMessage`, garder les calculs coûteux derrière un test du niveau, puis échantillonner ou agréger les événements répétitifs.
+**Correction** - Utiliser le formatage différé ou `LoggerMessage`, garder les calculs coûteux derrière un test du niveau, puis échantillonner ou agréger les événements répétitifs.
 
-**Quand conserver le code** — Les événements d’audit, d’erreur et de sécurité peuvent exiger une ligne individuelle et fiable. Préserver les champs qui servent à corréler et expliquer les incidents.
+**Quand conserver le code** - Les événements d’audit, d’erreur et de sécurité peuvent exiger une ligne individuelle et fiable. Préserver les champs qui servent à corréler et expliquer les incidents.
 
-**Références** — creedengo `GCI111` · 115 BP (RWEB) `RWEB_0087` · Linters `Roslyn:CA1848` `Roslyn:CA1873`
+**Références** - creedengo `GCI111` · 115 BP (RWEB) `RWEB_0087` · Linters `Roslyn:CA1848` `Roslyn:CA1873`
 
 **Cas de référence**
 
@@ -2904,13 +2904,13 @@ logger.debug({ count: rows.length }, 'Entrées traitées');
 
 network · major · heuristic · n requêtes → ⌈n / taille de lot⌉
 
-**Pourquoi** — Chaque requête a des en-têtes, un passage par le serveur et un aller-retour. Pour 100 objets à 20 ms de latence séquentielle, le plancher passe d’environ 2 s à 20 ms avec un seul lot.
+**Pourquoi** - Chaque requête a des en-têtes, un passage par le serveur et un aller-retour. Pour 100 objets à 20 ms de latence séquentielle, le plancher passe d’environ 2 s à 20 ms avec un seul lot.
 
-**Correction** — Dédupliquer les clés, appeler un endpoint batch par lots bornés, puis réassocier les résultats aux clés en conservant ordre et erreurs individuelles.
+**Correction** - Dédupliquer les clés, appeler un endpoint batch par lots bornés, puis réassocier les résultats aux clés en conservant ordre et erreurs individuelles.
 
-**Quand conserver le code** — Un endpoint peut interdire le batch ou imposer une réponse avant la requête suivante. Éviter les lots qui dépassent les limites serveur ou aggravent des retries partiels.
+**Quand conserver le code** - Un endpoint peut interdire le batch ou imposer une réponse avant la requête suivante. Éviter les lots qui dépassent les limites serveur ou aggravent des retries partiels.
 
-**Références** — 115 BP (RWEB) `RWEB_0021` `RWEB_0047`
+**Références** - 115 BP (RWEB) `RWEB_0021` `RWEB_0047`
 
 **Cas de référence**
 
@@ -3055,13 +3055,13 @@ const rows = ids.map(id => byId.get(id));
 
 network · major · heuristic · Latence idéale n·L → ⌈n/k⌉·L à concurrence k
 
-**Pourquoi** — Chaque `await` empêche le départ du suivant. La concurrence réduit le temps d’attente total, mais le nombre d’appels et les octets peuvent rester identiques.
+**Pourquoi** - Chaque `await` empêche le départ du suivant. La concurrence réduit le temps d’attente total, mais le nombre d’appels et les octets peuvent rester identiques.
 
-**Correction** — Préférer un batch si disponible. Sinon borner les tâches simultanées, agréger les résultats dans l’ordre requis et gérer annulation, erreurs, délais et limites serveur.
+**Correction** - Préférer un batch si disponible. Sinon borner les tâches simultanées, agréger les résultats dans l’ordre requis et gérer annulation, erreurs, délais et limites serveur.
 
-**Quand conserver le code** — Garder le séquentiel quand les opérations se dépendent ou modifient un état partagé. EF Core interdit les opérations parallèles sur le même DbContext.
+**Quand conserver le code** - Garder le séquentiel quand les opérations se dépendent ou modifient un état partagé. EF Core interdit les opérations parallèles sur le même DbContext.
 
-**Références** — Linters `ESLint:no-await-in-loop`
+**Références** - Linters `ESLint:no-await-in-loop`
 
 **Cas de référence**
 
@@ -3144,13 +3144,13 @@ for (let i = 0; i < ids.length; i += 8) {
 
 network · major · llm · Appels amont ≈ requêtes × (1 − taux de hit)
 
-**Pourquoi** — Lire toujours la même version répète transferts, décodage et travail serveur. À 95 % de hits, le nombre d’appels amont tombe à environ un vingtième.
+**Pourquoi** - Lire toujours la même version répète transferts, décodage et travail serveur. À 95 % de hits, le nombre d’appels amont tombe à environ un vingtième.
 
-**Correction** — Mettre en cache par ressource, version, paramètres et périmètre d’accès. Borner taille et TTL, coalescer les miss concurrents et invalider sur écriture.
+**Correction** - Mettre en cache par ressource, version, paramètres et périmètre d’accès. Borner taille et TTL, coalescer les miss concurrents et invalider sur écriture.
 
-**Quand conserver le code** — Une réponse temps réel ou privée peut exiger une lecture amont à chaque fois. Un ETag valide la fraîcheur avec un aller-retour et supprime seulement le corps si inchangé.
+**Quand conserver le code** - Une réponse temps réel ou privée peut exiger une lecture amont à chaque fois. Un ETag valide la fraîcheur avec un aller-retour et supprime seulement le corps si inchangé.
 
-**Références** — RGESN 2024 `7.1` · 115 BP (RWEB) `RWEB_0016` `RWEB_0025` `RWEB_0072`
+**Références** - RGESN 2024 `7.1` · 115 BP (RWEB) `RWEB_0016` `RWEB_0025` `RWEB_0072`
 
 **Cas de référence**
 
@@ -3295,11 +3295,11 @@ async function label(key: string) {
 
 network · major · heuristic · Jusqu’à n handshakes → quelques connexions réutilisées
 
-**Pourquoi** — Un nouveau pool peut rouvrir TCP, TLS et refaire la résolution DNS. À fort débit, sockets en TIME_WAIT et files de connexion augmentent la latence et la mémoire.
+**Pourquoi** - Un nouveau pool peut rouvrir TCP, TLS et refaire la résolution DNS. À fort débit, sockets en TIME_WAIT et files de connexion augmentent la latence et la mémoire.
 
-**Correction** — Partager un client ou un transport long-vivant, lire ou fermer correctement les réponses et borner les délais. En .NET, utiliser IHttpClientFactory ou PooledConnectionLifetime.
+**Correction** - Partager un client ou un transport long-vivant, lire ou fermer correctement les réponses et borner les délais. En .NET, utiliser IHttpClientFactory ou PooledConnectionLifetime.
 
-**Quand conserver le code** — Un transport isolé peut être nécessaire pour des certificats ou des proxies différents. Un http.Client Go neuf avec le transport par défaut partage déjà ses connexions.
+**Quand conserver le code** - Un transport isolé peut être nécessaire pour des certificats ou des proxies différents. Un http.Client Go neuf avec le transport par défaut partage déjà ses connexions.
 
 **Cas de référence**
 
@@ -3402,13 +3402,13 @@ with requests.Session() as session:
 
 network · major · heuristic · Requêtes périodiques ≈ clients × durée / intervalle
 
-**Pourquoi** — À 1 Hz, un client actif émet 3 600 requêtes par heure même sans changement. Chaque réveil peut activer le CPU du serveur et rallumer ou maintenir la radio mobile.
+**Pourquoi** - À 1 Hz, un client actif émet 3 600 requêtes par heure même sans changement. Chaque réveil peut activer le CPU du serveur et rallumer ou maintenir la radio mobile.
 
-**Correction** — Employer SSE, webhook ou WebSocket si la source publie ses changements. Sinon suspendre hors usage, espacer avec jitter, utiliser ETag et éviter les requêtes simultanées.
+**Correction** - Employer SSE, webhook ou WebSocket si la source publie ses changements. Sinon suspendre hors usage, espacer avec jitter, utiliser ETag et éviter les requêtes simultanées.
 
-**Quand conserver le code** — Une connexion maintenue est coûteuse ou impossible derrière certains proxies ou appareils. Si les mises à jour sont rares et tolèrent un délai, le polling espacé peut être préférable.
+**Quand conserver le code** - Une connexion maintenue est coûteuse ou impossible derrière certains proxies ou appareils. Si les mises à jour sont rares et tolèrent un délai, le polling espacé peut être préférable.
 
-**Références** — creedengo `GCI536` · 115 BP (RWEB) `RWEB_0047`
+**Références** - creedengo `GCI536` · 115 BP (RWEB) `RWEB_0047`
 
 **Cas de référence**
 
@@ -3552,13 +3552,13 @@ return () => updates.close();
 
 network · major · llm · Transfert O(total × champs) → O(page × projection)
 
-**Pourquoi** — Matérialiser puis envoyer 10 000 objets de 2 Kio coûte environ 20 Mo avant compression. Une page de 50 objets avec 300 octets utiles coûte environ 15 Ko.
+**Pourquoi** - Matérialiser puis envoyer 10 000 objets de 2 Kio coûte environ 20 Mo avant compression. Une page de 50 objets avec 300 octets utiles coûte environ 15 Ko.
 
-**Correction** — Définir un DTO ou une projection, une limite maximale et une pagination stable. Mesurer les octets transférés sur le fil et garder un export distinct si le volume complet est utile.
+**Correction** - Définir un DTO ou une projection, une limite maximale et une pagination stable. Mesurer les octets transférés sur le fil et garder un export distinct si le volume complet est utile.
 
-**Quand conserver le code** — Les clients qui doivent travailler hors ligne peuvent demander un snapshot compressé et versionné. Faire évoluer les contrats des clients avant de retirer des champs.
+**Quand conserver le code** - Les clients qui doivent travailler hors ligne peuvent demander un snapshot compressé et versionné. Faire évoluer les contrats des clients avant de retirer des champs.
 
-**Références** — creedengo `GCI13` · RGESN 2024 `6.1` · 115 BP (RWEB) `RWEB_0017`
+**Références** - creedengo `GCI13` · RGESN 2024 `6.1` · 115 BP (RWEB) `RWEB_0017`
 
 **csharp · EF Core**
 
@@ -3684,15 +3684,15 @@ const entries = await prisma.entry.findMany({
 
 **Compression HTTP et cache client absents**
 
-network · major · heuristic · Octets texte souvent réduits de 60–80 % selon le corpus
+network · major · heuristic · Octets texte souvent réduits de 60-80 % selon le corpus
 
-**Pourquoi** — Les réponses textuelles répètent des motifs compressibles. Sans cache, chaque visite retransfère le corps et réveille le serveur. Un cache frais sert localement et un 304 évite le corps mais garde l’aller-retour.
+**Pourquoi** - Les réponses textuelles répètent des motifs compressibles. Sans cache, chaque visite retransfère le corps et réveille le serveur. Un cache frais sert localement et un 304 évite le corps mais garde l’aller-retour.
 
-**Correction** — Négocier gzip ou Brotli, ajouter `Vary: Accept-Encoding` et mesurer le coût CPU. Donner un cache long aux assets à nom versionné et des validateurs ou un TTL adapté aux GET stables.
+**Correction** - Négocier gzip ou Brotli, ajouter `Vary: Accept-Encoding` et mesurer le coût CPU. Donner un cache long aux assets à nom versionné et des validateurs ou un TTL adapté aux GET stables.
 
-**Quand conserver le code** — JPEG, vidéos et petits corps peuvent coûter plus à recomprimer. Les réponses privées exigent une politique adaptée et la compression avec des secrets et du texte contrôlé mérite une protection spécifique.
+**Quand conserver le code** - JPEG, vidéos et petits corps peuvent coûter plus à recomprimer. Les réponses privées exigent une politique adaptée et la compression avec des secrets et du texte contrôlé mérite une protection spécifique.
 
-**Références** — RGESN 2024 `6.2` `6.3` · 115 BP (RWEB) `RWEB_0074` `RWEB_0075` `RWEB_0076` · Linters `Lighthouse:uses-text-compression`
+**Références** - RGESN 2024 `6.2` `6.3` · 115 BP (RWEB) `RWEB_0074` `RWEB_0075` `RWEB_0076` · Linters `Lighthouse:uses-text-compression`
 
 **csharp · ASP.NET Core, assets publics avec Cache-Control configuré au proxy**
 
@@ -3797,13 +3797,13 @@ app.use('/assets', express.static(assetsDir, options));
 
 network · major · llm · n transmissions → ⌈n / taille de lot⌉
 
-**Pourquoi** — Un petit échantillon peut peser moins que ses en-têtes. Sur mobile, les envois rapprochés multiplient les réveils radio et peuvent empêcher le retour en veille.
+**Pourquoi** - Un petit échantillon peut peser moins que ses en-têtes. Sur mobile, les envois rapprochés multiplient les réveils radio et peuvent empêcher le retour en veille.
 
-**Correction** — Tamponner par taille et délai, transmettre sur changement si toléré et inclure timestamp, séquence et reprise idempotente. Borner le buffer et vider selon la politique de perte.
+**Correction** - Tamponner par taille et délai, transmettre sur changement si toléré et inclure timestamp, séquence et reprise idempotente. Borner le buffer et vider selon la politique de perte.
 
-**Quand conserver le code** — Les alertes urgentes ou les données temps réel peuvent exiger un envoi immédiat. Préserver la résolution des signaux utiles et les bornes de latence.
+**Quand conserver le code** - Les alertes urgentes ou les données temps réel peuvent exiger un envoi immédiat. Préserver la résolution des signaux utiles et les bornes de latence.
 
-**Références** — RGESN 2024 `6.6` · 115 BP (RWEB) `RWEB_0021`
+**Références** - RGESN 2024 `6.6` · 115 BP (RWEB) `RWEB_0021`
 
 **csharp**
 
@@ -3935,13 +3935,13 @@ async function upload(samples: Sample[]) {
 
 db · major · heuristic · 1+n requêtes → 1 ou 2 par page
 
-**Pourquoi** — Une requête charge les parents puis chaque accès ou lookup envoie une requête supplémentaire. Les allers-retours, exécutions et parsings se multiplient même sur une relation indexée.
+**Pourquoi** - Une requête charge les parents puis chaque accès ou lookup envoie une requête supplémentaire. Les allers-retours, exécutions et parsings se multiplient même sur une relation indexée.
 
-**Correction** — Charger les relations et projections par page avec un JOIN ou des lots IN. Vérifier le nombre de requêtes et la cardinalité, car joindre plusieurs collections multiplie les lignes.
+**Correction** - Charger les relations et projections par page avec un JOIN ou des lots IN. Vérifier le nombre de requêtes et la cardinalité, car joindre plusieurs collections multiplie les lignes.
 
-**Quand conserver le code** — En pagination très petite, des relations rarement accédées peuvent justifier le lazy. Pour plusieurs grandes collections, charger par requêtes séparées et borner les paramètres IN.
+**Quand conserver le code** - En pagination très petite, des relations rarement accédées peuvent justifier le lazy. Pour plusieurs grandes collections, charger par requêtes séparées et borner les paramètres IN.
 
-**Références** — creedengo `GCI1` `GCI72` · 115 BP (RWEB) `RWEB_0065` · Linters `Semgrep:python.django.performance.access-foreign-keys`
+**Références** - creedengo `GCI1` `GCI72` · 115 BP (RWEB) `RWEB_0065` · Linters `Semgrep:python.django.performance.access-foreign-keys`
 
 **Cas de référence**
 
@@ -4154,13 +4154,13 @@ for (const { author } of books) emit(author);
 
 db · major · static · Gain proportionnel aux colonnes écartées
 
-**Pourquoi** — `SELECT *` force le serveur à lire et encoder les champs inutiles, augmente les copies client et peut exclure un plan couvert par un index. Une colonne BLOB peut dominer le coût.
+**Pourquoi** - `SELECT *` force le serveur à lire et encoder les champs inutiles, augmente les copies client et peut exclure un plan couvert par un index. Une colonne BLOB peut dominer le coût.
 
-**Correction** — Lister les colonnes attendues avec alias explicites. Garder la projection cohérente avec le décodeur et le contrat du client.
+**Correction** - Lister les colonnes attendues avec alias explicites. Garder la projection cohérente avec le décodeur et le contrat du client.
 
-**Quand conserver le code** — `COUNT(*)` ne lit pas toutes les colonnes et `EXISTS (SELECT *)` ignore en général la projection. Une exportation complète peut exiger tous les champs.
+**Quand conserver le code** - `COUNT(*)` ne lit pas toutes les colonnes et `EXISTS (SELECT *)` ignore en général la projection. Une exportation complète peut exiger tous les champs.
 
-**Références** — creedengo `GCI74` · 115 BP (RWEB) `RWEB_0017` · Linters `SQLFluff:AM04`
+**Références** - creedengo `GCI74` · 115 BP (RWEB) `RWEB_0017` · Linters `SQLFluff:AM04`
 
 **Cas de référence**
 
@@ -4299,13 +4299,13 @@ const { rows } = await pool.query<Pick<Book, 'id' | 'title'>>('SELECT id, title 
 
 db · major · heuristic · Un agrégat fait passer le transfert de n lignes à une seule
 
-**Pourquoi** — Matérialiser les lignes pour compter ou filtrer impose réseau, décodage et allocations avant de jeter la plupart des données. Le SGBD peut exploiter index et agrégations natives.
+**Pourquoi** - Matérialiser les lignes pour compter ou filtrer impose réseau, décodage et allocations avant de jeter la plupart des données. Le SGBD peut exploiter index et agrégations natives.
 
-**Correction** — Appliquer `Where`, `Count`, `Exists` ou `GROUP BY` avant la matérialisation. Vérifier le SQL émis, la sémantique de NULL, le fuseau et la collation.
+**Correction** - Appliquer `Where`, `Count`, `Exists` ou `GROUP BY` avant la matérialisation. Vérifier le SQL émis, la sémantique de NULL, le fuseau et la collation.
 
-**Quand conserver le code** — Conserver le calcul client si le prédicat est impossible à traduire ou si la collection est déjà nécessaire en mémoire. Réduire alors le transfert avec un préfiltre équivalent.
+**Quand conserver le code** - Conserver le calcul client si le prédicat est impossible à traduire ou si la collection est déjà nécessaire en mémoire. Réduire alors le transfert avec un préfiltre équivalent.
 
-**Références** — 115 BP (RWEB) `RWEB_0017` `RWEB_0066` · Linters `Semgrep:upsell-count`
+**Références** - 115 BP (RWEB) `RWEB_0017` `RWEB_0066` · Linters `Semgrep:upsell-count`
 
 **Cas de référence**
 
@@ -4452,13 +4452,13 @@ const count = await prisma.book.count({ where: { published: true } });
 
 db · major · heuristic · n commits → 1 par lot
 
-**Pourquoi** — En autocommit, chaque INSERT peut déclencher son aller-retour et sa synchronisation du journal. Un lot de 100 réduit jusqu’à 100 validations séparées à une validation.
+**Pourquoi** - En autocommit, chaque INSERT peut déclencher son aller-retour et sa synchronisation du journal. Un lot de 100 réduit jusqu’à 100 validations séparées à une validation.
 
-**Correction** — Utiliser batch du driver, insert multi-valeurs, COPY ou BulkCopy selon le moteur. Borner le lot par paramètres et bytes, puis définir l’atomicité et le traitement des erreurs.
+**Correction** - Utiliser batch du driver, insert multi-valeurs, COPY ou BulkCopy selon le moteur. Borner le lot par paramètres et bytes, puis définir l’atomicité et le traitement des erreurs.
 
-**Quand conserver le code** — Une transaction géante allonge les verrous et le journal. Préserver les événements, valeurs par défaut et identifiants générés si le chemin bulk les traite différemment.
+**Quand conserver le code** - Une transaction géante allonge les verrous et le journal. Préserver les événements, valeurs par défaut et identifiants générés si le chemin bulk les traite différemment.
 
-**Références** — 115 BP (RWEB) `RWEB_0065`
+**Références** - 115 BP (RWEB) `RWEB_0065`
 
 **Cas de référence**
 
@@ -4629,13 +4629,13 @@ for (let i = 0; i < rows.length; i += 100) {
 
 db · major · heuristic · Lignes en mémoire O(total) → O(taille de page)
 
-**Pourquoi** — Une liste non bornée expose coût et mémoire à la taille de table. Un OFFSET profond peut toujours faire parcourir les N lignes précédentes même si la page ne contient que 50 objets.
+**Pourquoi** - Une liste non bornée expose coût et mémoire à la taille de table. Un OFFSET profond peut toujours faire parcourir les N lignes précédentes même si la page ne contient que 50 objets.
 
-**Correction** — Borner la taille de page, imposer un ordre unique et retourner un curseur. Indexer l’ordre de pagination, par exemple `(date, id)` pour départager les égalités.
+**Correction** - Borner la taille de page, imposer un ordre unique et retourner un curseur. Indexer l’ordre de pagination, par exemple `(date, id)` pour départager les égalités.
 
-**Quand conserver le code** — Un export complet peut utiliser un curseur serveur ou un flux en tâche dédiée. Définir les garanties quand les données changent durant la pagination.
+**Quand conserver le code** - Un export complet peut utiliser un curseur serveur ou un flux en tâche dédiée. Définir les garanties quand les données changent durant la pagination.
 
-**Références** — creedengo `GCI24` · 115 BP (RWEB) `RWEB_0017`
+**Références** - creedengo `GCI24` · 115 BP (RWEB) `RWEB_0017`
 
 **Cas de référence**
 
@@ -4780,13 +4780,13 @@ const list = (afterId: number) => prisma.book.findMany({
 
 db · major · heuristic · Scan O(n) → recherche O(log n + résultats) si sélective
 
-**Pourquoi** — Une fonction sur la colonne ou un motif avec joker initial empêche souvent une recherche directe par B-tree. Sur une table volumineuse, le moteur recalcule et examine chaque ligne.
+**Pourquoi** - Une fonction sur la colonne ou un motif avec joker initial empêche souvent une recherche directe par B-tree. Sur une table volumineuse, le moteur recalcule et examine chaque ligne.
 
-**Correction** — Réécrire une date en plage semi-ouverte sur la colonne brute, ou utiliser un index d’expression ou trigramme adapté. Comparer les plans réels avec les paramètres de production.
+**Correction** - Réécrire une date en plage semi-ouverte sur la colonne brute, ou utiliser un index d’expression ou trigramme adapté. Comparer les plans réels avec les paramètres de production.
 
-**Quand conserver le code** — Une table petite ou une condition peu sélective justifie un scan. Une recherche de sous-chaîne exige la même sémantique après correction et ne devient pas une recherche de préfixe.
+**Quand conserver le code** - Une table petite ou une condition peu sélective justifie un scan. Une recherche de sous-chaîne exige la même sémantique après correction et ne devient pas une recherche de préfixe.
 
-**Références** — 115 BP (RWEB) `RWEB_0066`
+**Références** - 115 BP (RWEB) `RWEB_0066`
 
 **Cas de référence**
 
@@ -4831,13 +4831,13 @@ WHERE start_at >= TIMESTAMP '2026-12-03 00:00:00'
 
 db · major · heuristic · Jusqu’à n connexions physiques → quelques connexions durables
 
-**Pourquoi** — Une connexion physique initie TCP, parfois TLS puis authentification et état de session. Les ouvertures répétées consomment des files, des sockets et des ressources SGBD.
+**Pourquoi** - Une connexion physique initie TCP, parfois TLS puis authentification et état de session. Les ouvertures répétées consomment des files, des sockets et des ressources SGBD.
 
-**Correction** — Créer un pool borné au démarrage par périmètre de connexion et emprunter pour la durée de la transaction. Fermer le handle logique, remettre l’état de session à zéro et borner l’attente.
+**Correction** - Créer un pool borné au démarrage par périmètre de connexion et emprunter pour la durée de la transaction. Fermer le handle logique, remettre l’état de session à zéro et borner l’attente.
 
-**Quand conserver le code** — ADO.NET et certains pilotes mutualisent déjà les connexions par chaîne. L’ouverture et la fermeture logique par requête sont alors souhaitables. SQLite local a d’autres coûts et règles de concurrence.
+**Quand conserver le code** - ADO.NET et certains pilotes mutualisent déjà les connexions par chaîne. L’ouverture et la fermeture logique par requête sont alors souhaitables. SQLite local a d’autres coûts et règles de concurrence.
 
-**Références** — 115 BP (RWEB) `RWEB_0024`
+**Références** - 115 BP (RWEB) `RWEB_0024`
 
 **Cas de référence**
 
@@ -4980,13 +4980,13 @@ return pool.query<Book>(sql);
 
 db · major · heuristic · Un test d’existence passe de n correspondances à au plus une
 
-**Pourquoi** — `ORDER BY RAND()` attribue une valeur aléatoire à chaque candidat et inspecte tous les candidats, même si le moteur utilise un tri top-N. `COUNT(*)` parcourt toutes les correspondances logiques pour donner leur nombre.
+**Pourquoi** - `ORDER BY RAND()` attribue une valeur aléatoire à chaque candidat et inspecte tous les candidats, même si le moteur utilise un tri top-N. `COUNT(*)` parcourt toutes les correspondances logiques pour donner leur nombre.
 
-**Correction** — Utiliser EXISTS pour un booléen. Pour la sélection aléatoire, préciser si l’uniformité et la taille sont requises, puis choisir un échantillonnage adapté ou un index auxiliaire.
+**Correction** - Utiliser EXISTS pour un booléen. Pour la sélection aléatoire, préciser si l’uniformité et la taille sont requises, puis choisir un échantillonnage adapté ou un index auxiliaire.
 
-**Quand conserver le code** — Un échantillon de pages peut être déséquilibré et vide. Un `ORDER BY RANDOM()` sur un petit ensemble filtré peut rester le bon choix pour tirer uniformément.
+**Quand conserver le code** - Un échantillon de pages peut être déséquilibré et vide. Un `ORDER BY RANDOM()` sur un petit ensemble filtré peut rester le bon choix pour tirer uniformément.
 
-**Références** — 115 BP (RWEB) `RWEB_0066`
+**Références** - 115 BP (RWEB) `RWEB_0066`
 
 **Cas de référence**
 
@@ -5026,13 +5026,13 @@ SELECT id FROM labels TABLESAMPLE SYSTEM (1) LIMIT 20;
 
 db · major · heuristic · Recherche sélective O(n) → O(log n + k)
 
-**Pourquoi** — Sans index utilisable, un filtre peut parcourir toute la table et un tri demande mémoire ou disque. L’index accélère la lecture sélective mais augmente le volume disque et le coût de chaque écriture.
+**Pourquoi** - Sans index utilisable, un filtre peut parcourir toute la table et un tri demande mémoire ou disque. L’index accélère la lecture sélective mais augmente le volume disque et le coût de chaque écriture.
 
-**Correction** — Vérifier le plan réel et la sélectivité. Indexer dans l’ordre des colonnes d’égalité puis plage ou tri, en tenant compte des index existants et du coût de migration.
+**Correction** - Vérifier le plan réel et la sélectivité. Indexer dans l’ordre des colonnes d’égalité puis plage ou tri, en tenant compte des index existants et du coût de migration.
 
-**Quand conserver le code** — Une petite table, un filtre non sélectif ou des écritures dominantes favorisent parfois le scan. Le schéma analysé peut omettre les index du déploiement.
+**Quand conserver le code** - Une petite table, un filtre non sélectif ou des écritures dominantes favorisent parfois le scan. Le schéma analysé peut omettre les index du déploiement.
 
-**Références** — 115 BP (RWEB) `RWEB_0066`
+**Références** - 115 BP (RWEB) `RWEB_0066`
 
 **Cas de référence**
 
@@ -5061,13 +5061,13 @@ WHERE venue_id = 42 ORDER BY start_at LIMIT 50;
 
 db · major · heuristic · n recherches et écritures → une opération ensembliste
 
-**Pourquoi** — Le curseur répète interprétation et accès pour chaque ligne. Une UDF scalaire peut empêcher une optimisation globale, rendre le prédicat opaque et bloquer la parallélisation si elle n’est pas inlinée.
+**Pourquoi** - Le curseur répète interprétation et accès pour chaque ligne. Une UDF scalaire peut empêcher une optimisation globale, rendre le prédicat opaque et bloquer la parallélisation si elle n’est pas inlinée.
 
-**Correction** — Écrire `UPDATE` avec JOIN, `INSERT SELECT` ou une agrégation. Dédupliquer la source par clé, conserver la logique d’erreurs et vérifier le plan avec et sans inlining.
+**Correction** - Écrire `UPDATE` avec JOIN, `INSERT SELECT` ou une agrégation. Dédupliquer la source par clé, conserver la logique d’erreurs et vérifier le plan avec et sans inlining.
 
-**Quand conserver le code** — Certaines actions ont un ordre ou un effet externe par ligne. Traiter alors par lots et documenter les verrous et reprises. Un moteur peut déjà inliner une UDF simple.
+**Quand conserver le code** - Certaines actions ont un ordre ou un effet externe par ligne. Traiter alors par lots et documenter les verrous et reprises. Un moteur peut déjà inliner une UDF simple.
 
-**Références** — 115 BP (RWEB) `RWEB_0066`
+**Références** - 115 BP (RWEB) `RWEB_0066`
 
 **Cas de référence**
 
@@ -5118,11 +5118,11 @@ UPDATE labels SET active = 0 WHERE expired = 1;
 
 db · major · heuristic · Jusqu’à p × a × b lignes pour deux collections jointes
 
-**Pourquoi** — La lecture suivie alloue des entrées de suivi et parfois des snapshots. Les deux collections sœurs de tailles a et b d’un parent peuvent multiplier les lignes jointes, chaque ligne répétant les champs du parent.
+**Pourquoi** - La lecture suivie alloue des entrées de suivi et parfois des snapshots. Les deux collections sœurs de tailles a et b d’un parent peuvent multiplier les lignes jointes, chaque ligne répétant les champs du parent.
 
-**Correction** — Projeter les champs lus et filtrer avant matérialisation. En EF, utiliser AsNoTracking pour les entités en lecture et AsSplitQuery pour plusieurs collections. Revoir la cohérence entre requêtes et le coût des allers-retours.
+**Correction** - Projeter les champs lus et filtrer avant matérialisation. En EF, utiliser AsNoTracking pour les entités en lecture et AsSplitQuery pour plusieurs collections. Revoir la cohérence entre requêtes et le coût des allers-retours.
 
-**Quand conserver le code** — Conserver le suivi pour écriture et résolution d’identité si nécessaire. Sur un petit graphe, un JOIN unique peut être plus rapide. L’utilisation d’une transaction peut être nécessaire pour un instantané cohérent.
+**Quand conserver le code** - Conserver le suivi pour écriture et résolution d’identité si nécessaire. Sur un petit graphe, un JOIN unique peut être plus rapide. L’utilisation d’une transaction peut être nécessaire pour un instantané cohérent.
 
 **Cas de référence**
 
@@ -5246,13 +5246,13 @@ return list(session.scalars(select(Book.title).where(Book.published.is_(True))))
 
 frontend · major · heuristic · Rapport de pixels = (largeur source / largeur cible)² à ratio constant
 
-**Pourquoi** — Un carré de 4 000 px décodé pour 400 px contient 100 fois plus de pixels et peut réserver environ 64 Mo en RGBA. Une image hors écran chargée tôt concurrence les ressources visibles.
+**Pourquoi** - Un carré de 4 000 px décodé pour 400 px contient 100 fois plus de pixels et peut réserver environ 64 Mo en RGBA. Une image hors écran chargée tôt concurrence les ressources visibles.
 
-**Correction** — Fournir tailles, `srcset` et `sizes`, utiliser un format compressé adapté et différer les images hors écran. Réserver la taille avec `width` et `height`.
+**Correction** - Fournir tailles, `srcset` et `sizes`, utiliser un format compressé adapté et différer les images hors écran. Réserver la taille avec `width` et `height`.
 
-**Quand conserver le code** — L’image principale au-dessus de la ligne de flottaison doit généralement partir tôt. Les logos SVG, illustrations avec transparence et détails photo ont des contraintes distinctes.
+**Quand conserver le code** - L’image principale au-dessus de la ligne de flottaison doit généralement partir tôt. Les logos SVG, illustrations avec transparence et détails photo ont des contraintes distinctes.
 
-**Références** — creedengo `GCI31` · RGESN 2024 `5.1` `5.2` `6.4` `6.5` · 115 BP (RWEB) `RWEB_0048` `RWEB_0049` `RWEB_0051` · Linters `@next/next/no-img-element` `Lighthouse:offscreen-images` `Lighthouse:uses-responsive-images` · Autres <https://developers.google.com/speed/webp>
+**Références** - creedengo `GCI31` · RGESN 2024 `5.1` `5.2` `6.4` `6.5` · 115 BP (RWEB) `RWEB_0048` `RWEB_0049` `RWEB_0051` · Linters `@next/next/no-img-element` `Lighthouse:offscreen-images` `Lighthouse:uses-responsive-images` · Autres <https://developers.google.com/speed/webp>
 
 **Cas de référence**
 
@@ -5318,13 +5318,13 @@ export function Reef({ alt }: { alt: string }) {
 
 frontend · major · heuristic · De quelques Ko à plusieurs centaines de Ko selon le bundle
 
-**Pourquoi** — Un import intégral peut embarquer locales, fonctions ou icônes inutilisées. En plus du transfert compressé, le navigateur doit décompresser, parser et compiler le code.
+**Pourquoi** - Un import intégral peut embarquer locales, fonctions ou icônes inutilisées. En plus du transfert compressé, le navigateur doit décompresser, parser et compiler le code.
 
-**Correction** — Utiliser l’API native ou un import d’entrée étroit. Vérifier le tree shaking avec le bundle de production et conserver les options de locale ou de précision métier.
+**Correction** - Utiliser l’API native ou un import d’entrée étroit. Vérifier le tree shaking avec le bundle de production et conserver les options de locale ou de précision métier.
 
-**Quand conserver le code** — Un module ESM déjà correctement éliminé aboutit parfois au même bundle. Une bibliothèque complète peut être pertinente pour un ensemble complexe utilisé en grande partie.
+**Quand conserver le code** - Un module ESM déjà correctement éliminé aboutit parfois au même bundle. Une bibliothèque complète peut être pertinente pour un ensemble complexe utilisé en grande partie.
 
-**Références** — creedengo `GCI9` · RGESN 2024 `6.5` · 115 BP (RWEB) `RWEB_0015` · Linters `Lighthouse:unused-javascript` `lodash/import-scope`
+**Références** - creedengo `GCI9` · RGESN 2024 `6.5` · 115 BP (RWEB) `RWEB_0015` · Linters `Lighthouse:unused-javascript` `lodash/import-scope`
 
 **Cas de référence**
 
@@ -5367,13 +5367,13 @@ const unique: string[] = [...new Set(tags)];
 
 frontend · major · heuristic · Jusqu’à un transfert et décodage complet par visite
 
-**Pourquoi** — L’autoplay démarre le chargement et le décodage audio/vidéo même sans intention. Un GIF de 5 Mo téléchargé à chaque visite représente 5 Go pour 1 000 visites sans cache.
+**Pourquoi** - L’autoplay démarre le chargement et le décodage audio/vidéo même sans intention. Un GIF de 5 Mo téléchargé à chaque visite représente 5 Go pour 1 000 visites sans cache.
 
-**Correction** — Afficher une miniature et laisser le lecteur natif démarrer sur action. Utiliser une vidéo compressée à la place d’un GIF lourd et désactiver les animations décoratives pour mouvement réduit.
+**Correction** - Afficher une miniature et laisser le lecteur natif démarrer sur action. Utiliser une vidéo compressée à la place d’un GIF lourd et désactiver les animations décoratives pour mouvement réduit.
 
-**Quand conserver le code** — Une borne d’exposition ou une démonstration contrôlée peut nécessiter un lancement automatique. Vérifier le besoin, l’audio et la disponibilité d’un contrôle pause.
+**Quand conserver le code** - Une borne d’exposition ou une démonstration contrôlée peut nécessiter un lancement automatique. Vérifier le besoin, l’audio et la disponibilité d’un contrôle pause.
 
-**Références** — creedengo `GCI36` · RGESN 2024 `4.1` `5.3` `5.4` · 115 BP (RWEB) `RWEB_0099` `RWEB_0106`
+**Références** - creedengo `GCI36` · RGESN 2024 `4.1` `5.3` `5.4` · 115 BP (RWEB) `RWEB_0099` `RWEB_0106`
 
 **Cas de référence**
 
@@ -5414,13 +5414,13 @@ Après
 
 frontend · major · heuristic · Jusqu’à n recalculs synchrones → un par phase
 
-**Pourquoi** — Écrire une propriété de géométrie invalide le layout puis lire `offsetWidth` peut forcer le navigateur à recalculer immédiatement. `innerHTML +=` reparcourt aussi le fragment croissant et peut recréer les nœuds.
+**Pourquoi** - Écrire une propriété de géométrie invalide le layout puis lire `offsetWidth` peut forcer le navigateur à recalculer immédiatement. `innerHTML +=` reparcourt aussi le fragment croissant et peut recréer les nœuds.
 
-**Correction** — Lire les dimensions en bloc puis appliquer les écritures. Lorsque le résultat dépend d’une écriture précédente, regrouper toutes ces écritures avant toutes les lectures. Insérer les nouveaux nœuds par lot.
+**Correction** - Lire les dimensions en bloc puis appliquer les écritures. Lorsque le résultat dépend d’une écriture précédente, regrouper toutes ces écritures avant toutes les lectures. Insérer les nouveaux nœuds par lot.
 
-**Quand conserver le code** — La dernière dimension peut dépendre de l’écriture précédente, ou les éléments peuvent être imbriqués. Vérifier la géométrie et les effets de rendu avant de réordonner.
+**Quand conserver le code** - La dernière dimension peut dépendre de l’écriture précédente, ou les éléments peuvent être imbriqués. Vérifier la géométrie et les effets de rendu avant de réordonner.
 
-**Références** — creedengo `GCI11` `GCI12` · 115 BP (RWEB) `RWEB_0044` `RWEB_0052` `RWEB_0057`
+**Références** - creedengo `GCI11` `GCI12` · 115 BP (RWEB) `RWEB_0044` `RWEB_0052` `RWEB_0057`
 
 **Cas de référence**
 
@@ -5471,11 +5471,11 @@ list.append(children);
 
 frontend · major · heuristic · Rendu → effet → état → nouveau rendu
 
-**Pourquoi** — Sans tableau de dépendances, React rejoue l’effet après chaque rendu validé. Si chaque réponse crée un nouvel état, une requête supplémentaire peut partir à chaque cycle.
+**Pourquoi** - Sans tableau de dépendances, React rejoue l’effet après chaque rendu validé. Si chaque réponse crée un nouvel état, une requête supplémentaire peut partir à chaque cycle.
 
-**Correction** — Déclarer les valeurs réactives réellement utilisées et annuler les requêtes obsolètes. Calculer les valeurs dérivées pendant le rendu et mémoriser un calcul réellement coûteux si ses dépendances sont stables.
+**Correction** - Déclarer les valeurs réactives réellement utilisées et annuler les requêtes obsolètes. Calculer les valeurs dérivées pendant le rendu et mémoriser un calcul réellement coûteux si ses dépendances sont stables.
 
-**Quand conserver le code** — Un effet qui doit synchroniser un système externe après chaque rendu est valide s’il ne relance pas le cycle. Strict Mode peut rejouer les effets en développement pour vérifier le nettoyage.
+**Quand conserver le code** - Un effet qui doit synchroniser un système externe après chaque rendu est valide s’il ne relance pas le cycle. Strict Mode peut rejouer les effets en développement pour vérifier le nettoyage.
 
 **Cas de référence**
 
@@ -5524,13 +5524,13 @@ const visible = useMemo(() => expensiveFilter(books, filter), [books, filter]);
 
 frontend · major · heuristic · Dizaines de Ko par fichier, multipliées par variantes
 
-**Pourquoi** — Chaque graisse et jeu de glyphes peut ajouter un transfert et du décodage. Une police bloquante retarde le texte ou entraîne un changement de métriques au swap.
+**Pourquoi** - Chaque graisse et jeu de glyphes peut ajouter un transfert et du décodage. Une police bloquante retarde le texte ou entraîne un changement de métriques au swap.
 
-**Correction** — Préférer une pile système ou servir quelques variantes WOFF2 et sous-ensembles réellement utiles. Prévoir des glyphes de repli et choisir `font-display` selon le rendu cible.
+**Correction** - Préférer une pile système ou servir quelques variantes WOFF2 et sous-ensembles réellement utiles. Prévoir des glyphes de repli et choisir `font-display` selon le rendu cible.
 
-**Quand conserver le code** — Une police spécialisée peut être requise pour la lisibilité ou la couverture d’une langue. Un fichier variable peut dépasser la somme de deux variantes statiques utilisées.
+**Quand conserver le code** - Une police spécialisée peut être requise pour la lisibilité ou la couverture d’une langue. Un fichier variable peut dépasser la somme de deux variantes statiques utilisées.
 
-**Références** — RGESN 2024 `4.8` · 115 BP (RWEB) `RWEB_0032` · Linters `@next/next/no-page-custom-font`
+**Références** - RGESN 2024 `4.8` · 115 BP (RWEB) `RWEB_0032` · Linters `@next/next/no-page-custom-font`
 
 **Cas de référence**
 
@@ -5577,13 +5577,13 @@ Après
 
 frontend · major · heuristic · Une action par événement → une action par rafale ou créneau
 
-**Pourquoi** — Le scroll et la saisie peuvent produire des dizaines d’événements par seconde. Lancer une recherche à chaque frappe consomme réseau, CPU serveur et rendus, même si les résultats sont déjà périmés.
+**Pourquoi** - Le scroll et la saisie peuvent produire des dizaines d’événements par seconde. Lancer une recherche à chaque frappe consomme réseau, CPU serveur et rendus, même si les résultats sont déjà périmés.
 
-**Correction** — Débouncer les recherches, annuler les anciennes demandes et ignorer les réponses obsolètes. Limiter les mises à jour visuelles à une par frame et utiliser `passive` pour les événements annulables non bloqués.
+**Correction** - Débouncer les recherches, annuler les anciennes demandes et ignorer les réponses obsolètes. Limiter les mises à jour visuelles à une par frame et utiliser `passive` pour les événements annulables non bloqués.
 
-**Quand conserver le code** — Un clavier instrument, un jeu ou une validation locale accessible peut demander chaque entrée. `passive` est inadapté quand le handler doit appeler `preventDefault`.
+**Quand conserver le code** - Un clavier instrument, un jeu ou une validation locale accessible peut demander chaque entrée. `passive` est inadapté quand le handler doit appeler `preventDefault`.
 
-**Références** — RGESN 2024 `4.9` · 115 BP (RWEB) `RWEB_0014`
+**Références** - RGESN 2024 `4.9` · 115 BP (RWEB) `RWEB_0014`
 
 **Cas de référence**
 
@@ -5635,13 +5635,13 @@ window.addEventListener('wheel', () => {
 
 frontend · major · heuristic · Plusieurs origines, téléchargements et tâches longues par visite
 
-**Pourquoi** — Chaque fournisseur peut ajouter DNS/TLS, scripts, cookies, requêtes secondaires et tâches du thread principal. Trois bundles de 100 Ko font déjà 300 Ko avant leurs sous-requêtes.
+**Pourquoi** - Chaque fournisseur peut ajouter DNS/TLS, scripts, cookies, requêtes secondaires et tâches du thread principal. Trois bundles de 100 Ko font déjà 300 Ko avant leurs sous-requêtes.
 
-**Correction** — Inventorier usage et coût, retirer les doublons, charger les intégrations facultatives quand l’utilisateur les active et utiliser une alternative de mesure minimale si suffisante.
+**Correction** - Inventorier usage et coût, retirer les doublons, charger les intégrations facultatives quand l’utilisateur les active et utiliser une alternative de mesure minimale si suffisante.
 
-**Quand conserver le code** — Un service tiers indispensable au paiement ou à l’accessibilité peut être requis sur l’écran concerné. Mesurer sa chaîne de dépendances et préserver l’action de l’utilisateur.
+**Quand conserver le code** - Un service tiers indispensable au paiement ou à l’accessibilité peut être requis sur l’écran concerné. Mesurer sa chaîne de dépendances et préserver l’action de l’utilisateur.
 
-**Références** — RGESN 2024 `6.1` `6.5` · 115 BP (RWEB) `RWEB_0111` · Linters `Lighthouse:third-party-summary`
+**Références** - RGESN 2024 `6.1` `6.5` · 115 BP (RWEB) `RWEB_0111` · Linters `Lighthouse:third-party-summary`
 
 **Cas de référence**
 
@@ -5668,13 +5668,13 @@ Après
 
 frontend · major · heuristic · Jusqu’à 60 recalculs de layout par seconde sur écran 60 Hz
 
-**Pourquoi** — Animer `left`, `width` ou `top` peut déclencher layout et peinture à chaque image. Une boucle décorative continue alors même que la page n’a plus de mise à jour utile.
+**Pourquoi** - Animer `left`, `width` ou `top` peut déclencher layout et peinture à chaque image. Une boucle décorative continue alors même que la page n’a plus de mise à jour utile.
 
-**Correction** — Préférer `transform` ou `opacity`, déclencher sur une action et limiter la durée. Prévoir `prefers-reduced-motion` et mesurer peinture, calques et batterie.
+**Correction** - Préférer `transform` ou `opacity`, déclencher sur une action et limiter la durée. Prévoir `prefers-reduced-motion` et mesurer peinture, calques et batterie.
 
-**Quand conserver le code** — Une animation qui modifie la géométrie réelle du document peut nécessiter le layout. Même une animation compositée utilise GPU et mémoire, donc borner la boucle.
+**Quand conserver le code** - Une animation qui modifie la géométrie réelle du document peut nécessiter le layout. Même une animation compositée utilise GPU et mémoire, donc borner la boucle.
 
-**Références** — creedengo `GCI29` · RGESN 2024 `4.1` · 115 BP (RWEB) `RWEB_0009` `RWEB_0052`
+**Références** - creedengo `GCI29` · RGESN 2024 `4.1` · 115 BP (RWEB) `RWEB_0009` `RWEB_0052`
 
 **Cas de référence**
 
@@ -5705,13 +5705,13 @@ Après
 
 frontend · major · heuristic · Un asset de 2 Mo remplacé par 200 Ko économise environ 1,8 Mo par transfert froid
 
-**Pourquoi** — Les originaux peuvent gonfler clone, artefact et réseau même s’ils sont rarement demandés. Une grande dimension peut dominer le coût de décodage malgré une compression correcte.
+**Pourquoi** - Les originaux peuvent gonfler clone, artefact et réseau même s’ils sont rarement demandés. Une grande dimension peut dominer le coût de décodage malgré une compression correcte.
 
-**Correction** — Définir un budget par usage, générer des tailles adaptées en WebP/AVIF et convertir les polices web en WOFF2. Garder les originaux hors du build déployé et vérifier qualité et licences.
+**Correction** - Définir un budget par usage, générer des tailles adaptées en WebP/AVIF et convertir les polices web en WOFF2. Garder les originaux hors du build déployé et vérifier qualité et licences.
 
-**Quand conserver le code** — Le seuil de 200 Ko est heuristique. L’impression, un zoom ou des images d’archive peuvent nécessiter un original, exposé par une action dédiée.
+**Quand conserver le code** - Le seuil de 200 Ko est heuristique. L’impression, un zoom ou des images d’archive peuvent nécessiter un original, exposé par une action dédiée.
 
-**Références** — creedengo `GCI31` · RGESN 2024 `5.1` `5.2` `6.1` · 115 BP (RWEB) `RWEB_0032` `RWEB_0049` · Linters `Lighthouse:modern-image-formats` · Autres <https://developers.google.com/speed/webp>
+**Références** - creedengo `GCI31` · RGESN 2024 `5.1` `5.2` `6.1` · 115 BP (RWEB) `RWEB_0032` `RWEB_0049` · Linters `Lighthouse:modern-image-formats` · Autres <https://developers.google.com/speed/webp>
 
 **css**
 
@@ -5753,13 +5753,13 @@ Après
 
 frontend · major · heuristic · Le transfert et l’exécution du script synchrone bloquent le parseur
 
-**Pourquoi** — Un script classique dans le head suspend le parseur jusqu’au téléchargement et à l’exécution. Un pack d’icônes ou de styles complet augmente le transfert et le travail d’analyse CSS.
+**Pourquoi** - Un script classique dans le head suspend le parseur jusqu’au téléchargement et à l’exécution. Un pack d’icônes ou de styles complet augmente le transfert et le travail d’analyse CSS.
 
-**Correction** — Utiliser `defer` pour les scripts ordonnés et `async` pour les scripts indépendants. Inclure les styles utiles ou quelques SVG et contrôler l’ordre d’initialisation.
+**Correction** - Utiliser `defer` pour les scripts ordonnés et `async` pour les scripts indépendants. Inclure les styles utiles ou quelques SVG et contrôler l’ordre d’initialisation.
 
-**Quand conserver le code** — Un script inline très court qui prépare le thème avant affichage peut éviter un flash. Les modules sont différés par défaut et `async` ne conserve pas l’ordre.
+**Quand conserver le code** - Un script inline très court qui prépare le thème avant affichage peut éviter un flash. Les modules sont différés par défaut et `async` ne conserve pas l’ordre.
 
-**Références** — creedengo `GCI9` · RGESN 2024 `6.5` · 115 BP (RWEB) `RWEB_0015` `RWEB_0035` `RWEB_0053` · Linters `@next/next/no-sync-scripts` `Lighthouse:unused-css-rules`
+**Références** - creedengo `GCI9` · RGESN 2024 `6.5` · 115 BP (RWEB) `RWEB_0015` `RWEB_0035` `RWEB_0053` · Linters `@next/next/no-sync-scripts` `Lighthouse:unused-css-rules`
 
 **Cas de référence**
 
@@ -5789,11 +5789,11 @@ Après
 
 idle · major · static · Un cœur potentiellement saturé pendant l’attente
 
-**Pourquoi** — Une boucle qui vérifie sans bloquer empêche le cœur de rester inactif et concurrence du travail utile. Une attente de 5 s peut consommer 5 s de CPU sur un cœur.
+**Pourquoi** - Une boucle qui vérifie sans bloquer empêche le cœur de rester inactif et concurrence du travail utile. Une attente de 5 s peut consommer 5 s de CPU sur un cœur.
 
-**Correction** — Attendre un événement, une condition, un canal ou une promesse et conserver timeout et annulation. Sous verrou de condition, revérifier le prédicat après un réveil.
+**Correction** - Attendre un événement, une condition, un canal ou une promesse et conserver timeout et annulation. Sous verrou de condition, revérifier le prédicat après un réveil.
 
-**Quand conserver le code** — Un spin borné de quelques cycles dans une primitive de synchronisation bas niveau peut éviter un changement de contexte. Le coût dépend de la contention.
+**Quand conserver le code** - Un spin borné de quelques cycles dans une primitive de synchronisation bas niveau peut éviter un changement de contexte. Le coût dépend de la contention.
 
 **Cas de référence**
 
@@ -5919,13 +5919,13 @@ const result: Result = await readyPromise;
 
 idle · major · heuristic · À 1 Hz, 3 600 réveils supprimables par heure masquée
 
-**Pourquoi** — Un timer retient son callback et peut réveiller CPU et réseau. Plusieurs montages SPA sans nettoyage multiplient les timers et leurs effets.
+**Pourquoi** - Un timer retient son callback et peut réveiller CPU et réseau. Plusieurs montages SPA sans nettoyage multiplient les timers et leurs effets.
 
-**Correction** — Démarrer sur visibilité ou montage, arrêter sur masquage et démontage et annuler l’E/S en cours si elle n’est plus utile. Préférer un événement si la donnée change rarement.
+**Correction** - Démarrer sur visibilité ou montage, arrêter sur masquage et démontage et annuler l’E/S en cours si elle n’est plus utile. Préférer un événement si la donnée change rarement.
 
-**Quand conserver le code** — Une tâche de fond explicite peut rester requise. Les navigateurs brident certains timers masqués, avec des règles variables et un effet incomplet.
+**Quand conserver le code** - Une tâche de fond explicite peut rester requise. Les navigateurs brident certains timers masqués, avec des règles variables et un effet incomplet.
 
-**Références** — creedengo `GCI536` · 115 BP (RWEB) `RWEB_0047`
+**Références** - creedengo `GCI536` · 115 BP (RWEB) `RWEB_0047`
 
 **Cas de référence**
 
@@ -5978,11 +5978,11 @@ useEffect(() => {
 
 idle · major · heuristic · Threads simultanés O(tâches) → O(workers)
 
-**Pourquoi** — Un thread système réserve une pile et ajoute ordonnancement et changements de contexte. Une rafale de 1 000 tâches peut créer 1 000 piles et saturer la machine.
+**Pourquoi** - Un thread système réserve une pile et ajoute ordonnancement et changements de contexte. Une rafale de 1 000 tâches peut créer 1 000 piles et saturer la machine.
 
-**Correction** — Choisir un pool et une file bornés, fixer la capacité selon CPU ou dépendance aval, propager les erreurs et définir la stratégie de saturation.
+**Correction** - Choisir un pool et une file bornés, fixer la capacité selon CPU ou dépendance aval, propager les erreurs et définir la stratégie de saturation.
 
-**Quand conserver le code** — Les threads virtuels Java et tâches async sont plus légers, mais l’accès aux ressources aval doit rester borné. Une tâche isolée qui doit vivre longtemps peut avoir un thread dédié.
+**Quand conserver le code** - Les threads virtuels Java et tâches async sont plus légers, mais l’accès aux ressources aval doit rester borné. Une tâche isolée qui doit vivre longtemps peut avoir un thread dédié.
 
 **csharp · Tâches CPU, utiliser Parallel.ForEachAsync pour les E/S**
 
@@ -6039,13 +6039,13 @@ with ThreadPoolExecutor(max_workers=8) as pool:
 
 idle · major · heuristic · Durée active continue → durée des actions utiles
 
-**Pourquoi** — La haute précision peut activer GNSS et d’autres capteurs, réveiller le SoC et consommer même quand aucun nouvel affichage ne dépend d’une position.
+**Pourquoi** - La haute précision peut activer GNSS et d’autres capteurs, réveiller le SoC et consommer même quand aucun nouvel affichage ne dépend d’une position.
 
-**Correction** — Demander une mesure ponctuelle ou réutiliser une mesure assez récente. En suivi, limiter précision et durée et arrêter via `clearWatch` ou nettoyage d’événements.
+**Correction** - Demander une mesure ponctuelle ou réutiliser une mesure assez récente. En suivi, limiter précision et durée et arrêter via `clearWatch` ou nettoyage d’événements.
 
-**Quand conserver le code** — Une navigation active ou une mesure terrain demandant la précision peut nécessiter un suivi continu. Donner un contrôle d’arrêt et préciser la durée utile.
+**Quand conserver le code** - Une navigation active ou une mesure terrain demandant la précision peut nécessiter un suivi continu. Donner un contrôle d’arrêt et préciser la durée utile.
 
-**Références** — RGESN 2024 `6.6`
+**Références** - RGESN 2024 `6.6`
 
 **Cas de référence**
 
@@ -6092,13 +6092,13 @@ return () => navigator.geolocation.clearWatch(watch);
 
 infra · major · heuristic · De dizaines à centaines de Mo par image selon les couches
 
-**Pourquoi** — Le SDK, la compilation et les caches de paquets voyagent avec chaque pull froid et gonflent stockage et analyse. Une couche ancienne reste distribuée même si elle est effacée dans une couche ultérieure.
+**Pourquoi** - Le SDK, la compilation et les caches de paquets voyagent avec chaque pull froid et gonflent stockage et analyse. Une couche ancienne reste distribuée même si elle est effacée dans une couche ultérieure.
 
-**Correction** — Compiler en multi-stage, copier seulement l’artefact et utiliser une base d’exécution compatible. Nettoyer les caches dans le `RUN` qui les crée et limiter le contexte de build.
+**Correction** - Compiler en multi-stage, copier seulement l’artefact et utiliser une base d’exécution compatible. Nettoyer les caches dans le `RUN` qui les crée et limiter le contexte de build.
 
-**Quand conserver le code** — Une image de diagnostic peut nécessiter outils et symboles. Une image minimaliste restrictive peut manquer d’ICU, de certificats ou de composants natifs de l’application.
+**Quand conserver le code** - Une image de diagnostic peut nécessiter outils et symboles. Une image minimaliste restrictive peut manquer d’ICU, de certificats ou de composants natifs de l’application.
 
-**Références** — RGESN 2024 `3.1`
+**Références** - RGESN 2024 `3.1`
 
 **Cas de référence**
 
@@ -6135,13 +6135,13 @@ ENTRYPOINT ["dotnet", "Museum.dll"]
 
 infra · major · heuristic · Surcoût dépendant du bundle, du logging et de la charge
 
-**Pourquoi** — Watchers, diagnostics, symboles téléchargés et logs peuvent accroître CPU, fichiers observés et octets envoyés. Les builds de développement JS désactivent souvent des optimisations de bundle.
+**Pourquoi** - Watchers, diagnostics, symboles téléchargés et logs peuvent accroître CPU, fichiers observés et octets envoyés. Les builds de développement JS désactivent souvent des optimisations de bundle.
 
-**Correction** — Activer la configuration de production au build et au runtime. Garder les symboles et sourcemaps hors des assets publics si réservés à l’observabilité et vérifier la configuration effective déployée.
+**Correction** - Activer la configuration de production au build et au runtime. Garder les symboles et sourcemaps hors des assets publics si réservés à l’observabilité et vérifier la configuration effective déployée.
 
-**Quand conserver le code** — Un diagnostic temporaire et ciblé peut nécessiter davantage de journaux. Les symboles stockés séparément ne rendent pas forcément le runtime plus lent.
+**Quand conserver le code** - Un diagnostic temporaire et ciblé peut nécessiter davantage de journaux. Les symboles stockés séparément ne rendent pas forcément le runtime plus lent.
 
-**Références** — 115 BP (RWEB) `RWEB_0077` `RWEB_0087`
+**Références** - 115 BP (RWEB) `RWEB_0077` `RWEB_0087`
 
 **Cas de référence**
 
@@ -6285,11 +6285,11 @@ export default defineConfig({ build: { sourcemap: false } });
 
 ai · major · llm · Dédupliquer n requêtes ramène leur nombre à u entrées distinctes
 
-**Pourquoi** — Chaque appel encode le contexte, exécute l’inférence et décode la sortie token par token. Un batch peut réduire le trafic et améliorer l’occupation de l’accélérateur, avec un coût par token toujours dépendant du modèle.
+**Pourquoi** - Chaque appel encode le contexte, exécute l’inférence et décode la sortie token par token. Un batch peut réduire le trafic et améliorer l’occupation de l’accélérateur, avec un coût par token toujours dépendant du modèle.
 
-**Correction** — Dédupliquer et regrouper les entrées compatibles, choisir le modèle le plus petit atteignant le seuil qualité, limiter entrée et sortie, puis mesurer tokens, latence et taux de succès.
+**Correction** - Dédupliquer et regrouper les entrées compatibles, choisir le modèle le plus petit atteignant le seuil qualité, limiter entrée et sortie, puis mesurer tokens, latence et taux de succès.
 
-**Quand conserver le code** — Les requêtes interactives à contraintes de latence ou d’isolement peuvent éviter un batch. Un plafond trop faible tronque la réponse. Préserver les tirages indépendants et les erreurs par item.
+**Quand conserver le code** - Les requêtes interactives à contraintes de latence ou d’isolement peuvent éviter un batch. Un plafond trop faible tronque la réponse. Préserver les tirages indépendants et les erreurs par item.
 
 **Cas de référence**
 
@@ -6354,11 +6354,11 @@ const labels = texts.map(text => results.get(text));
 
 ai · major · llm · Calculs ≈ requêtes × (1 − taux de hit)
 
-**Pourquoi** — Une requête identique fait à nouveau préremplissage, décodage et transferts. À 90 % de hits, environ 9 appels sur 10 sont évités si le résultat est réutilisable.
+**Pourquoi** - Une requête identique fait à nouveau préremplissage, décodage et transferts. À 90 % de hits, environ 9 appels sur 10 sont évités si le résultat est réutilisable.
 
-**Correction** — Mettre en cache par périmètre, révision du modèle, prompt, paramètres, version des sources et entrée normalisée. Définir TTL, taille, invalidation et politique de données sensibles.
+**Correction** - Mettre en cache par périmètre, révision du modèle, prompt, paramètres, version des sources et entrée normalisée. Définir TTL, taille, invalidation et politique de données sensibles.
 
-**Quand conserver le code** — Éviter le cache si la réponse dépend d’une autorisation variable, d’un outil en temps réel ou d’échantillons stochastiques indépendants. Une température nulle ne garantit pas la reproductibilité entre versions.
+**Quand conserver le code** - Éviter le cache si la réponse dépend d’une autorisation variable, d’un outil en temps réel ou d’échantillons stochastiques indépendants. Une température nulle ne garantit pas la reproductibilité entre versions.
 
 **javascript · lru-cache, coalescer les miss sur service fortement concurrent**
 

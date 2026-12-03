@@ -2,7 +2,7 @@
 
 Embedded blocks (``<script>`` / ``<style>`` in .html/.vue/.svelte/.astro, the Astro front-matter) are
 returned as *full-length* texts where everything outside the block is blanked with spaces (newlines
-kept). Offsets and line numbers therefore stay identical to the original file — no remapping needed.
+kept). Offsets and line numbers therefore stay identical to the original file - no remapping needed.
 """
 from __future__ import annotations
 
@@ -280,7 +280,7 @@ def blank_php_html(text: str) -> str:
 
 
 def php_html_part(text: str) -> str:
-    """Inverse of :func:`blank_php_html` — keep only the HTML outside PHP islands."""
+    """Inverse of :func:`blank_php_html` - keep only the HTML outside PHP islands."""
     if "<?" not in text:
         return ""
     out: list[str] = []

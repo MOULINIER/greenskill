@@ -8,13 +8,13 @@
 
 infra · major · heuristic · De dizaines à centaines de Mo par image selon les couches
 
-**Pourquoi** — Le SDK, la compilation et les caches de paquets voyagent avec chaque pull froid et gonflent stockage et analyse. Une couche ancienne reste distribuée même si elle est effacée dans une couche ultérieure.
+**Pourquoi** - Le SDK, la compilation et les caches de paquets voyagent avec chaque pull froid et gonflent stockage et analyse. Une couche ancienne reste distribuée même si elle est effacée dans une couche ultérieure.
 
-**Correction** — Compiler en multi-stage, copier seulement l’artefact et utiliser une base d’exécution compatible. Nettoyer les caches dans le `RUN` qui les crée et limiter le contexte de build.
+**Correction** - Compiler en multi-stage, copier seulement l’artefact et utiliser une base d’exécution compatible. Nettoyer les caches dans le `RUN` qui les crée et limiter le contexte de build.
 
-**Quand conserver le code** — Une image de diagnostic peut nécessiter outils et symboles. Une image minimaliste restrictive peut manquer d’ICU, de certificats ou de composants natifs de l’application.
+**Quand conserver le code** - Une image de diagnostic peut nécessiter outils et symboles. Une image minimaliste restrictive peut manquer d’ICU, de certificats ou de composants natifs de l’application.
 
-**Références** — RGESN 2024 `3.1`
+**Références** - RGESN 2024 `3.1`
 
 **Cas de référence**
 
@@ -51,13 +51,13 @@ ENTRYPOINT ["dotnet", "Museum.dll"]
 
 infra · major · heuristic · Surcoût dépendant du bundle, du logging et de la charge
 
-**Pourquoi** — Watchers, diagnostics, symboles téléchargés et logs peuvent accroître CPU, fichiers observés et octets envoyés. Les builds de développement JS désactivent souvent des optimisations de bundle.
+**Pourquoi** - Watchers, diagnostics, symboles téléchargés et logs peuvent accroître CPU, fichiers observés et octets envoyés. Les builds de développement JS désactivent souvent des optimisations de bundle.
 
-**Correction** — Activer la configuration de production au build et au runtime. Garder les symboles et sourcemaps hors des assets publics si réservés à l’observabilité et vérifier la configuration effective déployée.
+**Correction** - Activer la configuration de production au build et au runtime. Garder les symboles et sourcemaps hors des assets publics si réservés à l’observabilité et vérifier la configuration effective déployée.
 
-**Quand conserver le code** — Un diagnostic temporaire et ciblé peut nécessiter davantage de journaux. Les symboles stockés séparément ne rendent pas forcément le runtime plus lent.
+**Quand conserver le code** - Un diagnostic temporaire et ciblé peut nécessiter davantage de journaux. Les symboles stockés séparément ne rendent pas forcément le runtime plus lent.
 
-**Références** — 115 BP (RWEB) `RWEB_0077` `RWEB_0087`
+**Références** - 115 BP (RWEB) `RWEB_0077` `RWEB_0087`
 
 **Cas de référence**
 

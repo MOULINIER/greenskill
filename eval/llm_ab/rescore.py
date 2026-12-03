@@ -82,7 +82,7 @@ def main() -> None:
         rows.append(row)
         with journal.open("a", encoding="utf-8") as fh:
             print(json.dumps(row, ensure_ascii=False), file=fh, flush=True)
-        print(f"{sandbox.name} — {row['status']}", flush=True)
+        print(f"{sandbox.name} - {row['status']}", flush=True)
     rows.sort(key=lambda r: (r["app"], r["condition"], r["rep"]))
     data = {"model": "sonnet", "max_turns": 40, "prompt": run_ab.PROMPT, "reps": 1,
             "baseline_commit": run_ab.BASELINE_COMMIT,

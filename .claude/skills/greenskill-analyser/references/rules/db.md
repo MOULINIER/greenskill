@@ -8,13 +8,13 @@
 
 db · major · heuristic · 1+n requêtes → 1 ou 2 par page
 
-**Pourquoi** — Une requête charge les parents puis chaque accès ou lookup envoie une requête supplémentaire. Les allers-retours, exécutions et parsings se multiplient même sur une relation indexée.
+**Pourquoi** - Une requête charge les parents puis chaque accès ou lookup envoie une requête supplémentaire. Les allers-retours, exécutions et parsings se multiplient même sur une relation indexée.
 
-**Correction** — Charger les relations et projections par page avec un JOIN ou des lots IN. Vérifier le nombre de requêtes et la cardinalité, car joindre plusieurs collections multiplie les lignes.
+**Correction** - Charger les relations et projections par page avec un JOIN ou des lots IN. Vérifier le nombre de requêtes et la cardinalité, car joindre plusieurs collections multiplie les lignes.
 
-**Quand conserver le code** — En pagination très petite, des relations rarement accédées peuvent justifier le lazy. Pour plusieurs grandes collections, charger par requêtes séparées et borner les paramètres IN.
+**Quand conserver le code** - En pagination très petite, des relations rarement accédées peuvent justifier le lazy. Pour plusieurs grandes collections, charger par requêtes séparées et borner les paramètres IN.
 
-**Références** — creedengo `GCI1` `GCI72` · 115 BP (RWEB) `RWEB_0065` · Linters `Semgrep:python.django.performance.access-foreign-keys`
+**Références** - creedengo `GCI1` `GCI72` · 115 BP (RWEB) `RWEB_0065` · Linters `Semgrep:python.django.performance.access-foreign-keys`
 
 **Cas de référence**
 
@@ -227,13 +227,13 @@ for (const { author } of books) emit(author);
 
 db · major · static · Gain proportionnel aux colonnes écartées
 
-**Pourquoi** — `SELECT *` force le serveur à lire et encoder les champs inutiles, augmente les copies client et peut exclure un plan couvert par un index. Une colonne BLOB peut dominer le coût.
+**Pourquoi** - `SELECT *` force le serveur à lire et encoder les champs inutiles, augmente les copies client et peut exclure un plan couvert par un index. Une colonne BLOB peut dominer le coût.
 
-**Correction** — Lister les colonnes attendues avec alias explicites. Garder la projection cohérente avec le décodeur et le contrat du client.
+**Correction** - Lister les colonnes attendues avec alias explicites. Garder la projection cohérente avec le décodeur et le contrat du client.
 
-**Quand conserver le code** — `COUNT(*)` ne lit pas toutes les colonnes et `EXISTS (SELECT *)` ignore en général la projection. Une exportation complète peut exiger tous les champs.
+**Quand conserver le code** - `COUNT(*)` ne lit pas toutes les colonnes et `EXISTS (SELECT *)` ignore en général la projection. Une exportation complète peut exiger tous les champs.
 
-**Références** — creedengo `GCI74` · 115 BP (RWEB) `RWEB_0017` · Linters `SQLFluff:AM04`
+**Références** - creedengo `GCI74` · 115 BP (RWEB) `RWEB_0017` · Linters `SQLFluff:AM04`
 
 **Cas de référence**
 
@@ -372,13 +372,13 @@ const { rows } = await pool.query<Pick<Book, 'id' | 'title'>>('SELECT id, title 
 
 db · major · heuristic · Un agrégat fait passer le transfert de n lignes à une seule
 
-**Pourquoi** — Matérialiser les lignes pour compter ou filtrer impose réseau, décodage et allocations avant de jeter la plupart des données. Le SGBD peut exploiter index et agrégations natives.
+**Pourquoi** - Matérialiser les lignes pour compter ou filtrer impose réseau, décodage et allocations avant de jeter la plupart des données. Le SGBD peut exploiter index et agrégations natives.
 
-**Correction** — Appliquer `Where`, `Count`, `Exists` ou `GROUP BY` avant la matérialisation. Vérifier le SQL émis, la sémantique de NULL, le fuseau et la collation.
+**Correction** - Appliquer `Where`, `Count`, `Exists` ou `GROUP BY` avant la matérialisation. Vérifier le SQL émis, la sémantique de NULL, le fuseau et la collation.
 
-**Quand conserver le code** — Conserver le calcul client si le prédicat est impossible à traduire ou si la collection est déjà nécessaire en mémoire. Réduire alors le transfert avec un préfiltre équivalent.
+**Quand conserver le code** - Conserver le calcul client si le prédicat est impossible à traduire ou si la collection est déjà nécessaire en mémoire. Réduire alors le transfert avec un préfiltre équivalent.
 
-**Références** — 115 BP (RWEB) `RWEB_0017` `RWEB_0066` · Linters `Semgrep:upsell-count`
+**Références** - 115 BP (RWEB) `RWEB_0017` `RWEB_0066` · Linters `Semgrep:upsell-count`
 
 **Cas de référence**
 
@@ -525,13 +525,13 @@ const count = await prisma.book.count({ where: { published: true } });
 
 db · major · heuristic · n commits → 1 par lot
 
-**Pourquoi** — En autocommit, chaque INSERT peut déclencher son aller-retour et sa synchronisation du journal. Un lot de 100 réduit jusqu’à 100 validations séparées à une validation.
+**Pourquoi** - En autocommit, chaque INSERT peut déclencher son aller-retour et sa synchronisation du journal. Un lot de 100 réduit jusqu’à 100 validations séparées à une validation.
 
-**Correction** — Utiliser batch du driver, insert multi-valeurs, COPY ou BulkCopy selon le moteur. Borner le lot par paramètres et bytes, puis définir l’atomicité et le traitement des erreurs.
+**Correction** - Utiliser batch du driver, insert multi-valeurs, COPY ou BulkCopy selon le moteur. Borner le lot par paramètres et bytes, puis définir l’atomicité et le traitement des erreurs.
 
-**Quand conserver le code** — Une transaction géante allonge les verrous et le journal. Préserver les événements, valeurs par défaut et identifiants générés si le chemin bulk les traite différemment.
+**Quand conserver le code** - Une transaction géante allonge les verrous et le journal. Préserver les événements, valeurs par défaut et identifiants générés si le chemin bulk les traite différemment.
 
-**Références** — 115 BP (RWEB) `RWEB_0065`
+**Références** - 115 BP (RWEB) `RWEB_0065`
 
 **Cas de référence**
 
@@ -702,13 +702,13 @@ for (let i = 0; i < rows.length; i += 100) {
 
 db · major · heuristic · Lignes en mémoire O(total) → O(taille de page)
 
-**Pourquoi** — Une liste non bornée expose coût et mémoire à la taille de table. Un OFFSET profond peut toujours faire parcourir les N lignes précédentes même si la page ne contient que 50 objets.
+**Pourquoi** - Une liste non bornée expose coût et mémoire à la taille de table. Un OFFSET profond peut toujours faire parcourir les N lignes précédentes même si la page ne contient que 50 objets.
 
-**Correction** — Borner la taille de page, imposer un ordre unique et retourner un curseur. Indexer l’ordre de pagination, par exemple `(date, id)` pour départager les égalités.
+**Correction** - Borner la taille de page, imposer un ordre unique et retourner un curseur. Indexer l’ordre de pagination, par exemple `(date, id)` pour départager les égalités.
 
-**Quand conserver le code** — Un export complet peut utiliser un curseur serveur ou un flux en tâche dédiée. Définir les garanties quand les données changent durant la pagination.
+**Quand conserver le code** - Un export complet peut utiliser un curseur serveur ou un flux en tâche dédiée. Définir les garanties quand les données changent durant la pagination.
 
-**Références** — creedengo `GCI24` · 115 BP (RWEB) `RWEB_0017`
+**Références** - creedengo `GCI24` · 115 BP (RWEB) `RWEB_0017`
 
 **Cas de référence**
 
@@ -853,13 +853,13 @@ const list = (afterId: number) => prisma.book.findMany({
 
 db · major · heuristic · Scan O(n) → recherche O(log n + résultats) si sélective
 
-**Pourquoi** — Une fonction sur la colonne ou un motif avec joker initial empêche souvent une recherche directe par B-tree. Sur une table volumineuse, le moteur recalcule et examine chaque ligne.
+**Pourquoi** - Une fonction sur la colonne ou un motif avec joker initial empêche souvent une recherche directe par B-tree. Sur une table volumineuse, le moteur recalcule et examine chaque ligne.
 
-**Correction** — Réécrire une date en plage semi-ouverte sur la colonne brute, ou utiliser un index d’expression ou trigramme adapté. Comparer les plans réels avec les paramètres de production.
+**Correction** - Réécrire une date en plage semi-ouverte sur la colonne brute, ou utiliser un index d’expression ou trigramme adapté. Comparer les plans réels avec les paramètres de production.
 
-**Quand conserver le code** — Une table petite ou une condition peu sélective justifie un scan. Une recherche de sous-chaîne exige la même sémantique après correction et ne devient pas une recherche de préfixe.
+**Quand conserver le code** - Une table petite ou une condition peu sélective justifie un scan. Une recherche de sous-chaîne exige la même sémantique après correction et ne devient pas une recherche de préfixe.
 
-**Références** — 115 BP (RWEB) `RWEB_0066`
+**Références** - 115 BP (RWEB) `RWEB_0066`
 
 **Cas de référence**
 
@@ -904,13 +904,13 @@ WHERE start_at >= TIMESTAMP '2026-12-03 00:00:00'
 
 db · major · heuristic · Jusqu’à n connexions physiques → quelques connexions durables
 
-**Pourquoi** — Une connexion physique initie TCP, parfois TLS puis authentification et état de session. Les ouvertures répétées consomment des files, des sockets et des ressources SGBD.
+**Pourquoi** - Une connexion physique initie TCP, parfois TLS puis authentification et état de session. Les ouvertures répétées consomment des files, des sockets et des ressources SGBD.
 
-**Correction** — Créer un pool borné au démarrage par périmètre de connexion et emprunter pour la durée de la transaction. Fermer le handle logique, remettre l’état de session à zéro et borner l’attente.
+**Correction** - Créer un pool borné au démarrage par périmètre de connexion et emprunter pour la durée de la transaction. Fermer le handle logique, remettre l’état de session à zéro et borner l’attente.
 
-**Quand conserver le code** — ADO.NET et certains pilotes mutualisent déjà les connexions par chaîne. L’ouverture et la fermeture logique par requête sont alors souhaitables. SQLite local a d’autres coûts et règles de concurrence.
+**Quand conserver le code** - ADO.NET et certains pilotes mutualisent déjà les connexions par chaîne. L’ouverture et la fermeture logique par requête sont alors souhaitables. SQLite local a d’autres coûts et règles de concurrence.
 
-**Références** — 115 BP (RWEB) `RWEB_0024`
+**Références** - 115 BP (RWEB) `RWEB_0024`
 
 **Cas de référence**
 
@@ -1053,13 +1053,13 @@ return pool.query<Book>(sql);
 
 db · major · heuristic · Un test d’existence passe de n correspondances à au plus une
 
-**Pourquoi** — `ORDER BY RAND()` attribue une valeur aléatoire à chaque candidat et inspecte tous les candidats, même si le moteur utilise un tri top-N. `COUNT(*)` parcourt toutes les correspondances logiques pour donner leur nombre.
+**Pourquoi** - `ORDER BY RAND()` attribue une valeur aléatoire à chaque candidat et inspecte tous les candidats, même si le moteur utilise un tri top-N. `COUNT(*)` parcourt toutes les correspondances logiques pour donner leur nombre.
 
-**Correction** — Utiliser EXISTS pour un booléen. Pour la sélection aléatoire, préciser si l’uniformité et la taille sont requises, puis choisir un échantillonnage adapté ou un index auxiliaire.
+**Correction** - Utiliser EXISTS pour un booléen. Pour la sélection aléatoire, préciser si l’uniformité et la taille sont requises, puis choisir un échantillonnage adapté ou un index auxiliaire.
 
-**Quand conserver le code** — Un échantillon de pages peut être déséquilibré et vide. Un `ORDER BY RANDOM()` sur un petit ensemble filtré peut rester le bon choix pour tirer uniformément.
+**Quand conserver le code** - Un échantillon de pages peut être déséquilibré et vide. Un `ORDER BY RANDOM()` sur un petit ensemble filtré peut rester le bon choix pour tirer uniformément.
 
-**Références** — 115 BP (RWEB) `RWEB_0066`
+**Références** - 115 BP (RWEB) `RWEB_0066`
 
 **Cas de référence**
 
@@ -1099,13 +1099,13 @@ SELECT id FROM labels TABLESAMPLE SYSTEM (1) LIMIT 20;
 
 db · major · heuristic · Recherche sélective O(n) → O(log n + k)
 
-**Pourquoi** — Sans index utilisable, un filtre peut parcourir toute la table et un tri demande mémoire ou disque. L’index accélère la lecture sélective mais augmente le volume disque et le coût de chaque écriture.
+**Pourquoi** - Sans index utilisable, un filtre peut parcourir toute la table et un tri demande mémoire ou disque. L’index accélère la lecture sélective mais augmente le volume disque et le coût de chaque écriture.
 
-**Correction** — Vérifier le plan réel et la sélectivité. Indexer dans l’ordre des colonnes d’égalité puis plage ou tri, en tenant compte des index existants et du coût de migration.
+**Correction** - Vérifier le plan réel et la sélectivité. Indexer dans l’ordre des colonnes d’égalité puis plage ou tri, en tenant compte des index existants et du coût de migration.
 
-**Quand conserver le code** — Une petite table, un filtre non sélectif ou des écritures dominantes favorisent parfois le scan. Le schéma analysé peut omettre les index du déploiement.
+**Quand conserver le code** - Une petite table, un filtre non sélectif ou des écritures dominantes favorisent parfois le scan. Le schéma analysé peut omettre les index du déploiement.
 
-**Références** — 115 BP (RWEB) `RWEB_0066`
+**Références** - 115 BP (RWEB) `RWEB_0066`
 
 **Cas de référence**
 
@@ -1134,13 +1134,13 @@ WHERE venue_id = 42 ORDER BY start_at LIMIT 50;
 
 db · major · heuristic · n recherches et écritures → une opération ensembliste
 
-**Pourquoi** — Le curseur répète interprétation et accès pour chaque ligne. Une UDF scalaire peut empêcher une optimisation globale, rendre le prédicat opaque et bloquer la parallélisation si elle n’est pas inlinée.
+**Pourquoi** - Le curseur répète interprétation et accès pour chaque ligne. Une UDF scalaire peut empêcher une optimisation globale, rendre le prédicat opaque et bloquer la parallélisation si elle n’est pas inlinée.
 
-**Correction** — Écrire `UPDATE` avec JOIN, `INSERT SELECT` ou une agrégation. Dédupliquer la source par clé, conserver la logique d’erreurs et vérifier le plan avec et sans inlining.
+**Correction** - Écrire `UPDATE` avec JOIN, `INSERT SELECT` ou une agrégation. Dédupliquer la source par clé, conserver la logique d’erreurs et vérifier le plan avec et sans inlining.
 
-**Quand conserver le code** — Certaines actions ont un ordre ou un effet externe par ligne. Traiter alors par lots et documenter les verrous et reprises. Un moteur peut déjà inliner une UDF simple.
+**Quand conserver le code** - Certaines actions ont un ordre ou un effet externe par ligne. Traiter alors par lots et documenter les verrous et reprises. Un moteur peut déjà inliner une UDF simple.
 
-**Références** — 115 BP (RWEB) `RWEB_0066`
+**Références** - 115 BP (RWEB) `RWEB_0066`
 
 **Cas de référence**
 
@@ -1191,11 +1191,11 @@ UPDATE labels SET active = 0 WHERE expired = 1;
 
 db · major · heuristic · Jusqu’à p × a × b lignes pour deux collections jointes
 
-**Pourquoi** — La lecture suivie alloue des entrées de suivi et parfois des snapshots. Les deux collections sœurs de tailles a et b d’un parent peuvent multiplier les lignes jointes, chaque ligne répétant les champs du parent.
+**Pourquoi** - La lecture suivie alloue des entrées de suivi et parfois des snapshots. Les deux collections sœurs de tailles a et b d’un parent peuvent multiplier les lignes jointes, chaque ligne répétant les champs du parent.
 
-**Correction** — Projeter les champs lus et filtrer avant matérialisation. En EF, utiliser AsNoTracking pour les entités en lecture et AsSplitQuery pour plusieurs collections. Revoir la cohérence entre requêtes et le coût des allers-retours.
+**Correction** - Projeter les champs lus et filtrer avant matérialisation. En EF, utiliser AsNoTracking pour les entités en lecture et AsSplitQuery pour plusieurs collections. Revoir la cohérence entre requêtes et le coût des allers-retours.
 
-**Quand conserver le code** — Conserver le suivi pour écriture et résolution d’identité si nécessaire. Sur un petit graphe, un JOIN unique peut être plus rapide. L’utilisation d’une transaction peut être nécessaire pour un instantané cohérent.
+**Quand conserver le code** - Conserver le suivi pour écriture et résolution d’identité si nécessaire. Sur un petit graphe, un JOIN unique peut être plus rapide. L’utilisation d’une transaction peut être nécessaire pour un instantané cohérent.
 
 **Cas de référence**
 

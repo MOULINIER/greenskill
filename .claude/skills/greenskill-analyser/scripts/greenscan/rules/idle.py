@@ -13,11 +13,11 @@ from .common import BRACE, JS
 _PURE_CALL = re.compile(r"(?i)^(?:now|time|monotonic|perf_counter\w*|currentTimeMillis|nanoTime|is_set|isSet|isDone|"
                         r"is_done|done|ready|is_alive|isAlive|IsAlive|get|load|Load|Elapsed\w*|elapsed\w*|"
                         r"isCancelled|is_cancelled|IsCompleted|isEmpty|is_empty|empty|size|len|count|Count|"
-                        r"TickCount\w*|getTime|valueOf|peek)$")
+                        r"TickCount\w*|getCount|getTime|valueOf|peek)$")
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS701 — busy waiting
+# GS701 - busy waiting
 # ---------------------------------------------------------------------------------------------------------
 @detector("GS701", ("python",))
 def gs701_python(ctx: FileContext) -> None:
@@ -50,6 +50,7 @@ def gs701_python(ctx: FileContext) -> None:
 
 
 _SPIN_BRACE = re.compile(r"\bwhile\s*\(")
+_THREAD_SPIN = re.compile(r"\s*Thread\.(?:onSpinWait|SpinWait|Yield)\s*\([^)]*\)\s*;")
 
 
 @detector("GS701", BRACE)
@@ -63,6 +64,8 @@ def gs701_brace(ctx: FileContext) -> None:
         after = src[after_i:after_i + 200]
         em = re.match(r"\s*(?:;|\{\s*\}|\{\s*(?:continue\s*;|Thread\.(?:onSpinWait|SpinWait|Yield)\s*\([^)]*\)\s*;|"
                       r"std::hint::spin_loop\s*\(\s*\)\s*;|runtime\.Gosched\s*\(\s*\)\s*;?)\s*\})", after)
+        if not em and lang in ("java", "csharp"):
+            em = _THREAD_SPIN.match(after)
         if not em:
             sm = re.match(r"\s*\{\s*(?:Thread\.sleep|Thread\.Sleep|usleep|time\.Sleep|std::thread::sleep)\s*\(\s*(\d+)"
                           r"\s*\)\s*;?\s*\}", after)
@@ -85,6 +88,13 @@ def gs701_brace(ctx: FileContext) -> None:
                 continue
             if _pure_cond(cond):
                 ctx.report("GS701", m.start(), conf="high", op="boucle for vide qui teste une condition")
+    elif lang == "rust":
+        for loop in ctx.index.iter_regions(("loop",)):
+            if loop.head.startswith("while ") and re.fullmatch(
+                r"\s*\{?\s*(?:std|core)::hint::spin_loop\s*\(\s*\)\s*;?\s*\}?",
+                ctx.index.body(loop)
+            ) and _pure_cond(loop.head[6:]):
+                ctx.report("GS701", loop.head_start, conf="high", op="spin_loop()")
 
 
 def _pure_cond(cond: str) -> bool:
@@ -98,7 +108,7 @@ def _pure_cond(cond: str) -> bool:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS703 — one thread per task
+# GS703 - one thread per task
 # ---------------------------------------------------------------------------------------------------------
 _WORKERS = re.compile(r"(?i)worker|thread|pool|cpu|core|concurren|parallel|n_jobs|jobs")
 
@@ -144,7 +154,7 @@ def gs703_brace(ctx: FileContext) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# GS704 — sensors kept on / high accuracy
+# GS704 - sensors kept on / high accuracy
 # ---------------------------------------------------------------------------------------------------------
 @detector("GS704", JS)
 def gs704(ctx: FileContext) -> None:

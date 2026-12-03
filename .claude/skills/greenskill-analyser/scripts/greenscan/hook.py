@@ -1,7 +1,7 @@
 """Claude Code ``PostToolUse`` hook mode (``--hook``).
 
-Reads the hook JSON on stdin, scans only ``tool_input.file_path`` and reports — through
-``hookSpecificOutput.additionalContext`` — the findings that are *new* for this session, with confidence
+Reads the hook JSON on stdin, scans only ``tool_input.file_path`` and reports - through
+``hookSpecificOutput.additionalContext`` - the findings that are *new* for this session, with confidence
 ``high`` and severity ≥ ``major``. A per-session cache (temp dir, keyed by ``session_id``) stores the
 fingerprints already shown. Always exits 0 and prints nothing when there is nothing new.
 """

@@ -37,7 +37,7 @@
 | GS404 | 4 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
 | GS405 | 1 | 0 | 1 | 100.0 % | 50.0 % | 66.7 % |
 | GS407 | 1 | 0 | 1 | 100.0 % | 50.0 % | 66.7 % |
-| GS408 | 0 | 0 | 1 | — | 0.0 % | 0.0 % |
+| GS408 | 0 | 0 | 1 | - | 0.0 % | 0.0 % |
 | GS501 | 9 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
 | GS502 | 3 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
 | GS503 | 2 | 0 | 1 | 100.0 % | 66.7 % | 80.0 % |
@@ -66,7 +66,7 @@
 | GS801 | 2 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
 | GS802 | 2 | 0 | 0 | 100.0 % | 100.0 % | 100.0 % |
 | GS901 | 2 | 0 | 1 | 100.0 % | 66.7 % | 80.0 % |
-| GS902 | 0 | 0 | 1 | — | 0.0 % | 0.0 % |
+| GS902 | 0 | 0 | 1 | - | 0.0 % | 0.0 % |
 
 ## Par langage
 
@@ -91,7 +91,7 @@
 |---:|---:|---:|---:|---:|
 | 45 | 0 | 0.0 % | 0 | 2 |
 
-Autres findings dans good et applications, respectivement 6 et 24.
+Autres findings dans good et applications, respectivement 6 et 22.
 
 ## Applications
 
@@ -115,9 +115,10 @@ Autres findings dans good et applications, respectivement 6 et 24.
 | GS406 | python | 1 |
 | GS601 | javascript | 1 |
 
-## Débit
+## Volume
 
-| Mesure | Fichiers/s | LOC/s |
-|---|---:|---:|
-| Scanner | 34.4 | 1198.0 |
-| Processus complet | 7.2 | 251.7 |
+| Analyses | Cas | Fichiers | LOC |
+|---:|---:|---:|---:|
+| 165 | 117 | 316 | 11020 |
+
+Le débit local (dépendant de la machine) est écrit dans `throughput.local.json` (non suivi par Git).

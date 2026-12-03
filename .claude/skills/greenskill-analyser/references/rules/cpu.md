@@ -8,21 +8,21 @@
 
 cpu · major · static · O(n²) → O(n)
 
-**Pourquoi** — Recopier un préfixe croissant à chaque ajout de fragment de taille fixe touche n(n−1)/2 fragments et crée des chaînes temporaires que le GC finit par traiter.
+**Pourquoi** - Recopier un préfixe croissant à chaque ajout de fragment de taille fixe touche n(n−1)/2 fragments et crée des chaînes temporaires que le GC finit par traiter.
 
-**Correction** — Accumuler les fragments pour joindre une fois ou utiliser un builder. Écrire directement dans un flux si le résultat peut être consommé progressivement.
+**Correction** - Accumuler les fragments pour joindre une fois ou utiliser un builder. Écrire directement dans un flux si le résultat peut être consommé progressivement.
 
-**Quand conserver le code** — Conserver le code sur une courte séquence. Les ropes de V8, certaines concaténations uniques CPython et l’ajout PHP `.=` sur une chaîne non partagée peuvent déjà éviter la copie systématique.
+**Quand conserver le code** - Conserver le code sur une courte séquence. Les ropes de V8, certaines concaténations uniques CPython et l’ajout PHP `.=` sur une chaîne non partagée peuvent déjà éviter la copie systématique.
 
-**Références** — creedengo `GCI105` `GCI75` · Linters `PMD:UseStringBufferForStringAppends` `SpotBugs:SBSC_USE_STRINGBUFFER_CONCATENATION`
+**Références** - creedengo `GCI105` `GCI75` · Linters `PMD:UseStringBufferForStringAppends` `SpotBugs:SBSC_USE_STRINGBUFFER_CONCATENATION`
 
 **Cas de référence**
 
 - [csharp/GS101-rent-receipt-csv](../../../../../dataset/cases/csharp/GS101-rent-receipt-csv)
-- [go/GS101-gallery-html](../../../../../dataset/cases/go/GS101-gallery-html) — N=15000 2,59× · N=55000 2,07×
+- [go/GS101-gallery-html](../../../../../dataset/cases/go/GS101-gallery-html) - N=15000 2,59× · N=55000 2,07×
 - [java/GS101-session-csv](../../../../../dataset/cases/java/GS101-session-csv)
-- [javascript/GS101-catalog-concat](../../../../../dataset/cases/javascript/GS101-catalog-concat) — N=40000 1,73× · N=160000 1,46× · N=320000 1,45×
-  - Note du harnais — When all fragments already exist, join can be faster even for a length-only consumer. The generated-row preflight case shows a workload where ropes win.
+- [javascript/GS101-catalog-concat](../../../../../dataset/cases/javascript/GS101-catalog-concat) - N=40000 1,73× · N=160000 1,46× · N=320000 1,45×
+  - Note du harnais - When all fragments already exist, join can be faster even for a length-only consumer. The generated-row preflight case shows a workload where ropes win.
 - [javascript/GS101-catalog-indexing](../../../../../dataset/cases/javascript/GS101-catalog-indexing)
 - [javascript/GS101-catalog-length-preflight](../../../../../dataset/cases/javascript/GS101-catalog-length-preflight)
 - [php/GS101-exhibit-list-html](../../../../../dataset/cases/php/GS101-exhibit-list-html)
@@ -163,23 +163,23 @@ const join = (parts: string[]): string => parts.join('');
 
 cpu · major · static · O(n·m) → O(n+m) en moyenne
 
-**Pourquoi** — Pour n recherches et m clés, une liste sans correspondance coûte n·m comparaisons. Une table de hachage paie la construction une fois puis une recherche amortie constante.
+**Pourquoi** - Pour n recherches et m clés, une liste sans correspondance coûte n·m comparaisons. Une table de hachage paie la construction une fois puis une recherche amortie constante.
 
-**Correction** — Construire un set hors boucle avec la même égalité. Parcourir la liste initiale si l’ordre ou les doublons en sortie comptent.
+**Correction** - Construire un set hors boucle avec la même égalité. Parcourir la liste initiale si l’ordre ou les doublons en sortie comptent.
 
-**Quand conserver le code** — Sur quelques éléments, avec une seule recherche ou si les premiers éléments répondent presque toujours, la construction et la mémoire du set peuvent dominer.
+**Quand conserver le code** - Sur quelques éléments, avec une seule recherche ou si les premiers éléments répondent presque toujours, la construction et la mémoire du set peuvent dominer.
 
-**Références** — Linters `Ruff:PLR6201` `unicorn/prefer-set-has`
+**Références** - Linters `Ruff:PLR6201` `unicorn/prefer-set-has`
 
 **Cas de référence**
 
 - [csharp/GS102-licensed-surf-spots](../../../../../dataset/cases/csharp/GS102-licensed-surf-spots)
 - [go/GS102-enrolled-sensors](../../../../../dataset/cases/go/GS102-enrolled-sensors)
-- [java/GS102-licensed-surf-spots](../../../../../dataset/cases/java/GS102-licensed-surf-spots) — N=1000 2,06× · N=12000 83,4× · N=22000 224×
+- [java/GS102-licensed-surf-spots](../../../../../dataset/cases/java/GS102-licensed-surf-spots) - N=1000 2,06× · N=12000 83,4× · N=22000 224×
 - [javascript/GS102-session-spot-membership](../../../../../dataset/cases/javascript/GS102-session-spot-membership)
 - [php/GS102-authorized-probes](../../../../../dataset/cases/php/GS102-authorized-probes)
 - [python/GS102-list-membership](../../../../../dataset/cases/python/GS102-list-membership)
-- [typescript/GS102-reef-membership](../../../../../dataset/cases/typescript/GS102-reef-membership) — N=3000 33,5× · N=6500 42× · N=11000 91,3×
+- [typescript/GS102-reef-membership](../../../../../dataset/cases/typescript/GS102-reef-membership) - N=3000 33,5× · N=6500 42× · N=11000 91,3×
 
 Ratio mesuré du temps médian du noyau avant/après, sur paires à checksum égal. [Résultats du harnais](../../../../../bench/results/latest.json)
 
@@ -321,13 +321,13 @@ function hasAll(tags: string[], keys: string[]) {
 
 cpu · major · static · n constructions → 1
 
-**Pourquoi** — La compilation analyse le motif et alloue les structures de l’automate. Répéter un motif invariant répète ce travail jusqu’à n fois selon le moteur et son cache.
+**Pourquoi** - La compilation analyse le motif et alloue les structures de l’automate. Répéter un motif invariant répète ce travail jusqu’à n fois selon le moteur et son cache.
 
-**Correction** — Compiler ou construire une fois hors boucle. Réinitialiser `lastIndex` ou éviter le flag `g`/`y` pour un test indépendant en JS. Réserver un cache borné aux motifs dynamiques récurrents.
+**Correction** - Compiler ou construire une fois hors boucle. Réinitialiser `lastIndex` ou éviter le flag `g`/`y` pour un test indépendant en JS. Réserver un cache borné aux motifs dynamiques récurrents.
 
-**Quand conserver le code** — CPython et PHP mettent des motifs récents en cache. Un motif par entrée, ou un état de matcher propre à chaque entrée, interdit de remonter sans vérifier la sémantique.
+**Quand conserver le code** - CPython et PHP mettent des motifs récents en cache. Un motif par entrée, ou un état de matcher propre à chaque entrée, interdit de remonter sans vérifier la sémantique.
 
-**Références** — creedengo `GCI77` · Linters `SpotBugs:IIL_PATTERN_COMPILE_IN_LOOP` `staticcheck:SA6000`
+**Références** - creedengo `GCI77` · Linters `SpotBugs:IIL_PATTERN_COMPILE_IN_LOOP` `staticcheck:SA6000`
 
 **Cas de référence**
 
@@ -473,13 +473,13 @@ function matching(codes: string[], expr: string) {
 
 cpu · major · heuristic · (n+1) évaluations → 1
 
-**Pourquoi** — Une condition de `for` est réévaluée avant chaque tour. Si elle relance un parcours, une requête DOM ou un `count()` ORM, l’opération entière peut être répétée n+1 fois.
+**Pourquoi** - Une condition de `for` est réévaluée avant chaque tour. Si elle relance un parcours, une requête DOM ou un `count()` ORM, l’opération entière peut être répétée n+1 fois.
 
-**Correction** — Sortir uniquement le calcul pur qui dépend de données stables. Utiliser une propriété de taille constante quand elle existe et préférer l’itération directe lorsque l’indice est inutile.
+**Correction** - Sortir uniquement le calcul pur qui dépend de données stables. Utiliser une propriété de taille constante quand elle existe et préférer l’itération directe lorsque l’indice est inutile.
 
-**Quand conserver le code** — `strlen` sur une chaîne et `count` sur un tableau PHP sont constants. Conserver une condition dynamique si le corps modifie le DOM ou la collection à observer.
+**Quand conserver le code** - `strlen` sur une chaîne et `count` sur un tableau PHP sont constants. Conserver une condition dynamique si le corps modifie le DOM ou la collection à observer.
 
-**Références** — creedengo `GCI3` `GCI69`
+**Références** - creedengo `GCI3` `GCI69`
 
 **Cas de référence**
 
@@ -597,11 +597,11 @@ for (let i = 0; i < total; i++) emit(i);
 
 cpu · major · static · O(n·m) → O(n+m+k) en moyenne
 
-**Pourquoi** — Pour n lignes et m clés de référence, tester chaque paire multiplie le travail. Un index hash évite les paires incompatibles et ne parcourt que les k correspondances produites.
+**Pourquoi** - Pour n lignes et m clés de référence, tester chaque paire multiplie le travail. Un index hash évite les paires incompatibles et ne parcourt que les k correspondances produites.
 
-**Correction** — Indexer par clé une fois. Si la clé de droite se répète, indexer par groupe et garder l’ordre du groupe. Les exemples supposent des clés de droite uniques.
+**Correction** - Indexer par clé une fois. Si la clé de droite se répète, indexer par groupe et garder l’ordre du groupe. Les exemples supposent des clés de droite uniques.
 
-**Quand conserver le code** — Petites tables, faible taux de réutilisation, jointure non équi ou table trop grande pour la mémoire. Des données triées permettent aussi une jointure par fusion.
+**Quand conserver le code** - Petites tables, faible taux de réutilisation, jointure non équi ou table trop grande pour la mémoire. Des données triées permettent aussi une jointure par fusion.
 
 **Cas de référence**
 
@@ -776,18 +776,18 @@ for (const order of orders) {
 
 cpu · major · static · O(n log n) → O(n)
 
-**Pourquoi** — Un tri ordonne toutes les paires nécessaires et peut allouer une copie alors qu’une seule valeur intéresse le consommateur. Un parcours suffit avec au plus n−1 comparaisons.
+**Pourquoi** - Un tri ordonne toutes les paires nécessaires et peut allouer une copie alors qu’une seule valeur intéresse le consommateur. Un parcours suffit avec au plus n−1 comparaisons.
 
-**Correction** — Utiliser min/max ou une recherche directe. Préserver le comportement sur vide, les égalités, les NaN et les effets de bord. Pour k résultats, envisager un tas borné.
+**Correction** - Utiliser min/max ou une recherche directe. Préserver le comportement sur vide, les égalités, les NaN et les effets de bord. Pour k résultats, envisager un tas borné.
 
-**Quand conserver le code** — Un tri déjà nécessaire pour le rendu ou un index qui fournit le premier résultat a un coût réutilisable. Certains runtimes ont un chemin rapide pour des combinaisons tri/premier.
+**Quand conserver le code** - Un tri déjà nécessaire pour le rendu ou un index qui fournit le premier résultat a un coût réutilisable. Certains runtimes ont un chemin rapide pour des combinaisons tri/premier.
 
-**Références** — Linters `Ruff:FURB192`
+**Références** - Linters `Ruff:FURB192`
 
 **Cas de référence**
 
-- [csharp/GS106-coolest-sensor-reading](../../../../../dataset/cases/csharp/GS106-coolest-sensor-reading) — N=50000 1,36× · N=500000 1,59× · N=2000000 1,58×
-  - Note du harnais — The .NET 10 LINQ iterator handles OrderBy(...).First() with a single scan; this comparison does not imply a full sort.
+- [csharp/GS106-coolest-sensor-reading](../../../../../dataset/cases/csharp/GS106-coolest-sensor-reading) - N=50000 1,36× · N=500000 1,59× · N=2000000 1,58×
+  - Note du harnais - The .NET 10 LINQ iterator handles OrderBy(...).First() with a single scan; this comparison does not imply a full sort.
 - [javascript/GS106-peak-gust](../../../../../dataset/cases/javascript/GS106-peak-gust)
 - [python/GS106-sort-for-minimum](../../../../../dataset/cases/python/GS106-sort-for-minimum)
 
@@ -932,13 +932,13 @@ const smallest = (xs: number[]) =>
 
 cpu · major · static · n éléments → au plus 1 pour l’existence
 
-**Pourquoi** — `Count` sur une source différée peut consommer toute la séquence. `ToList` alloue et copie l’ensemble, et régénérer la séquence peut répéter l’E/S ou une projection coûteuse.
+**Pourquoi** - `Count` sur une source différée peut consommer toute la séquence. `ToList` alloue et copie l’ensemble, et régénérer la séquence peut répéter l’E/S ou une projection coûteuse.
 
-**Correction** — Utiliser `Any`/`anyMatch` pour un test et une propriété `Count` sur une collection. Matérialiser une fois uniquement si un instantané réutilisé est voulu.
+**Correction** - Utiliser `Any`/`anyMatch` pour un test et une propriété `Count` sur une collection. Matérialiser une fois uniquement si un instantané réutilisé est voulu.
 
-**Quand conserver le code** — Conserver une liste si l’appelant a besoin d’indexation ou d’une vue stable. `Count()` sait reconnaître certaines collections de taille connue.
+**Quand conserver le code** - Conserver une liste si l’appelant a besoin d’indexation ou d’une vue stable. `Count()` sait reconnaître certaines collections de taille connue.
 
-**Références** — Linters `Roslyn:CA1827` `Roslyn:CA1829` `Roslyn:CA1851`
+**Références** - Linters `Roslyn:CA1827` `Roslyn:CA1829` `Roslyn:CA1851`
 
 **Cas de référence**
 
@@ -979,13 +979,13 @@ if (rows.stream().anyMatch(Row::active)) notifyUsers();
 
 cpu · major · heuristic · Coût proportionnel au taux d’échec
 
-**Pourquoi** — Créer une exception capture souvent une pile, alloue des objets et déroule des cadres. Dix mille valeurs invalides peuvent donc produire dix mille captures de pile.
+**Pourquoi** - Créer une exception capture souvent une pile, alloue des objets et déroule des cadres. Dix mille valeurs invalides peuvent donc produire dix mille captures de pile.
 
-**Correction** — Préférer une API de conversion sans exception ou reconnaître le format attendu et les bornes avant conversion. Garder la gestion des échecs rares réels.
+**Correction** - Préférer une API de conversion sans exception ou reconnaître le format attendu et les bornes avant conversion. Garder la gestion des échecs rares réels.
 
-**Quand conserver le code** — Si la réussite domine, essayer puis gérer l’exception peut être pertinent, en particulier en Python. Une validation redondante peut faire deux parcours ou rejeter des formats valides.
+**Quand conserver le code** - Si la réussite domine, essayer puis gérer l’exception peut être pertinent, en particulier en Python. Une validation redondante peut faire deux parcours ou rejeter des formats valides.
 
-**Références** — creedengo `GCI109` · Linters `Ruff:PERF203`
+**Références** - creedengo `GCI109` · Linters `Ruff:PERF203`
 
 **Cas de référence**
 
@@ -1064,11 +1064,11 @@ for field in fields:
 
 cpu · major · heuristic · Jusqu’à n objets enveloppes évitables
 
-**Pourquoi** — Boxer un nombre stocke une valeur primitive dans un objet ou une représentation d’interface. Les objets qui échappent à la boucle ajoutent allocations, indirections et trafic GC.
+**Pourquoi** - Boxer un nombre stocke une valeur primitive dans un objet ou une représentation d’interface. Les objets qui échappent à la boucle ajoutent allocations, indirections et trafic GC.
 
-**Correction** — Conserver un tableau de primitives, une collection générique .NET ou les streams primitifs Java. Convertir seulement à la frontière qui exige des objets.
+**Correction** - Conserver un tableau de primitives, une collection générique .NET ou les streams primitifs Java. Convertir seulement à la frontière qui exige des objets.
 
-**Quand conserver le code** — Les petites valeurs peuvent utiliser un cache de wrappers Java. Le compilateur JIT peut éliminer un objet local et certains contrats exigent l’identité, `null` ou des objets.
+**Quand conserver le code** - Les petites valeurs peuvent utiliser un cache de wrappers Java. Le compilateur JIT peut éliminer un objet local et certains contrats exigent l’identité, `null` ou des objets.
 
 **Cas de référence**
 
@@ -1112,13 +1112,13 @@ int[] counts = values.clone();
 
 cpu · major · heuristic · n initialisations → 1
 
-**Pourquoi** — Construire un formateur localisé ou un sérialiseur peut charger des tables, peupler des caches et multiplier les allocations. Avec des réglages stables, n appels refont une partie de l’initialisation.
+**Pourquoi** - Construire un formateur localisé ou un sérialiseur peut charger des tables, peupler des caches et multiplier les allocations. Avec des réglages stables, n appels refont une partie de l’initialisation.
 
-**Correction** — Réutiliser par configuration stable, avec une durée de vie compatible avec le thread et les mutations. Préférer une fonction stateless ou un objet immutable.
+**Correction** - Réutiliser par configuration stable, avec une durée de vie compatible avec le thread et les mutations. Préférer une fonction stateless ou un objet immutable.
 
-**Quand conserver le code** — Un générateur aléatoire peut porter une graine ou un état propre à l’appel. `SimpleDateFormat` n’est pas thread-safe et un pool d’objets bon marché peut coûter plus cher.
+**Quand conserver le code** - Un générateur aléatoire peut porter une graine ou un état propre à l’appel. `SimpleDateFormat` n’est pas thread-safe et un pool d’objets bon marché peut coûter plus cher.
 
-**Références** — Linters `PMD:AvoidInstantiatingObjectsInLoops` `Roslyn:CA1869`
+**Références** - Linters `PMD:AvoidInstantiatingObjectsInLoops` `Roslyn:CA1869`
 
 **Cas de référence**
 
@@ -1266,16 +1266,16 @@ const out = prices.map((p: number) => format.format(p));
 
 cpu · major · heuristic · Fibonacci naïf O(φⁿ) → O(n)
 
-**Pourquoi** — Les sous-problèmes identiques forment un graphe mais la récursion naïve reconstruit un arbre d’appels. Fibonacci recalcule chaque branche de taille n−2 et croît exponentiellement.
+**Pourquoi** - Les sous-problèmes identiques forment un graphe mais la récursion naïve reconstruit un arbre d’appels. Fibonacci recalcule chaque branche de taille n−2 et croît exponentiellement.
 
-**Correction** — Mémoriser par état stable ou calculer dans l’ordre des dépendances. Pour Fibonacci, une itération avec deux accumulateurs suffit.
+**Correction** - Mémoriser par état stable ou calculer dans l’ordre des dépendances. Pour Fibonacci, une itération avec deux accumulateurs suffit.
 
-**Quand conserver le code** — Si les sous-problèmes sont disjoints ou modifiés par des effets de bord, un cache ne se justifie pas. Les exemples supposent un entier n positif ou nul. Contrôler le dépassement sur les entiers de taille fixe.
+**Quand conserver le code** - Si les sous-problèmes sont disjoints ou modifiés par des effets de bord, un cache ne se justifie pas. Les exemples supposent un entier n positif ou nul. Contrôler le dépassement sur les entiers de taille fixe.
 
 **Cas de référence**
 
-- [python/GS111-route-count](../../../../../dataset/cases/python/GS111-route-count) — N=30 186× · N=240 881× · N=450 1,16e+03×
-  - Note du harnais — The cached variant clears the map at each benchmark iteration.
+- [python/GS111-route-count](../../../../../dataset/cases/python/GS111-route-count) - N=30 186× · N=240 881× · N=450 1,16e+03×
+  - Note du harnais - The cached variant clears the map at each benchmark iteration.
 
 Ratio mesuré du temps médian du noyau avant/après, sur paires à checksum égal. [Résultats du harnais](../../../../../bench/results/latest.json)
 
@@ -1438,11 +1438,11 @@ function fib(n: number): number {
 
 cpu · major · heuristic · O(taille du graphe) → O(taille du chemin modifié)
 
-**Pourquoi** — Sérialiser puis relire parcourt deux fois les données et réserve un tampon texte. En boucle, copier tout le graphe multiplie son coût et peut modifier types, valeurs ou identité.
+**Pourquoi** - Sérialiser puis relire parcourt deux fois les données et réserve un tampon texte. En boucle, copier tout le graphe multiplie son coût et peut modifier types, valeurs ou identité.
 
-**Correction** — Projeter les champs nécessaires ou copier seulement le chemin modifié si les branches partagées restent immuables. Si le graphe doit être isolé, choisir une primitive de copie adaptée.
+**Correction** - Projeter les champs nécessaires ou copier seulement le chemin modifié si les branches partagées restent immuables. Si le graphe doit être isolé, choisir une primitive de copie adaptée.
 
-**Quand conserver le code** — Un instantané indépendant qui sera muté en profondeur exige une vraie copie. `structuredClone` et la sérialisation JSON couvrent des types différents.
+**Quand conserver le code** - Un instantané indépendant qui sera muté en profondeur exige une vraie copie. `structuredClone` et la sérialisation JSON couvrent des types différents.
 
 **Cas de référence**
 
@@ -1514,13 +1514,13 @@ const rename = (row: Row, name: string): Row =>
 
 cpu · major · static · O(n²) → O(n) amorti
 
-**Pourquoi** — Spread, `concat` et `+` construisent un nouveau tableau. Chaque étape recopie le préfixe, soit environ n²/2 emplacements pour n ajouts unitaires.
+**Pourquoi** - Spread, `concat` et `+` construisent un nouveau tableau. Chaque étape recopie le préfixe, soit environ n²/2 emplacements pour n ajouts unitaires.
 
-**Correction** — Muter un accumulateur local avec `append`/`push` ou produire directement une collection avec `map`/compréhension. Publier l’instantané une fois en sortie.
+**Correction** - Muter un accumulateur local avec `append`/`push` ou produire directement une collection avec `map`/compréhension. Publier l’instantané une fois en sortie.
 
-**Quand conserver le code** — Une mise à jour immutable isolée pour React ou un historique des versions exige de conserver les anciennes valeurs. Pour un historique long, utiliser une structure persistante.
+**Quand conserver le code** - Une mise à jour immutable isolée pour React ou un historique des versions exige de conserver les anciennes valeurs. Pour un historique long, utiliser une structure persistante.
 
-**Références** — Linters `Ruff:RUF017`
+**Références** - Linters `Ruff:RUF017`
 
 **Cas de référence**
 
@@ -1578,13 +1578,13 @@ const out: number[] = values.map(v => v * 2);
 
 cpu · major · static · O(n²) → O(n)
 
-**Pourquoi** — Une liste ou un tableau contigu déplace les références après le premier emplacement. Vider par la tête peut déplacer jusqu’à n(n−1)/2 emplacements.
+**Pourquoi** - Une liste ou un tableau contigu déplace les références après le premier emplacement. Vider par la tête peut déplacer jusqu’à n(n−1)/2 emplacements.
 
-**Correction** — Utiliser `deque`/`ArrayDeque` ou un indice de lecture. Pour une file JS longue, libérer les références consommées et compacter ou utiliser un tampon circulaire.
+**Correction** - Utiliser `deque`/`ArrayDeque` ou un indice de lecture. Pour une file JS longue, libérer les références consommées et compacter ou utiliser un tampon circulaire.
 
-**Quand conserver le code** — Une file de taille bornée à quelques éléments ou des runtimes avec une optimisation de `shift` peuvent rendre le coût négligeable.
+**Quand conserver le code** - Une file de taille bornée à quelques éléments ou des runtimes avec une optimisation de `shift` peuvent rendre le coût négligeable.
 
-**Références** — creedengo `GCI108`
+**Références** - creedengo `GCI108`
 
 **Cas de référence**
 

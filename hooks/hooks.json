@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/.claude/skills/greenskill-analyser/scripts/run.sh\" greenscan.py --hook || true",
+            "command": "[ -n \"${CLAUDE_PLUGIN_ROOT}\" ] && [ -f \"${CLAUDE_PLUGIN_ROOT}/.claude/skills/greenskill-analyser/scripts/run.sh\" ] && sh \"${CLAUDE_PLUGIN_ROOT}/.claude/skills/greenskill-analyser/scripts/run.sh\" greenscan.py --hook; exit 0",
             "timeout": 10
           }
         ]

@@ -54,7 +54,7 @@ correction = correction à revoir.
 
 ## 5. Mesurer (pour les corrections importantes)
 
-Voir `references/measure.md`. Sans mesure, écrire « non mesuré » dans le rapport — jamais un gain inventé.
+Voir `references/measure.md`. Sans mesure, écrire « non mesuré » dans le rapport - jamais un gain inventé.
 
 ## Quand NE PAS corriger (le dire dans le rapport)
 

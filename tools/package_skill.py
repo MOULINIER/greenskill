@@ -9,10 +9,10 @@ Outputs (in dist/):
   greenskill-plugin/        (--plugin) slim Claude Code plugin: manifest + skill + hooks only,
                             without the datasets/evals of this repository.
 
-Usage:
-  py -3 tools/package_skill.py            # build the zip
-  py -3 tools/package_skill.py --plugin   # also build dist/greenskill-plugin/
-  py -3 tools/package_skill.py --check    # validate only
+Usage (Python 3.10+, replace python3 with py -3 on Windows PowerShell):
+  python3 tools/package_skill.py            # build the zip
+  python3 tools/package_skill.py --plugin   # also build dist/greenskill-plugin/
+  python3 tools/package_skill.py --check    # validate only
 """
 from __future__ import annotations
 
@@ -168,7 +168,7 @@ def main() -> int:
     target = build_zip(SKILL_DIR, blocks, body)
     size = target.stat().st_size
     print(f"zip : {target.relative_to(ROOT)} ({size / 1024:.0f} Ko)"
-          + (f" — clés Claude Code retirées pour l'upload : {', '.join(stripped)}" if stripped else ""))
+          + (f" - clés Claude Code retirées pour l'upload : {', '.join(stripped)}" if stripped else ""))
     if size > MAX_ZIP_BYTES:
         print(f"ATTENTION : zip > {MAX_ZIP_BYTES // (1024 * 1024)} Mo", file=sys.stderr)
     if args.plugin:

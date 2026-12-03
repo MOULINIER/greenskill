@@ -3,7 +3,7 @@
   "version": "1.1.0",
   "description": "Éco-conception du code : détecte, corrige et mesure les structures qui surconsomment CPU, mémoire, E/S, réseau et base de données (scanner déterministe multi-langages, correction vérifiée, gain mesuré, hook « garde vert »).",
   "author": {
-    "name": "Équipe GreenSkill — Nuit de l'Info 2026"
+    "name": "Équipe GreenSkill - Nuit de l'Info 2026"
   },
   "keywords": [
     "eco-design",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""greenscan — GreenSkill eco-design static scanner (entry point, stdlib only).
+"""greenscan - GreenSkill eco-design static scanner (entry point, stdlib only).
 
 Usage: py greenscan.py [PATHS…] --format text|brief|json|sarif|md  (see ``--help``).
 """

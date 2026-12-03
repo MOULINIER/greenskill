@@ -9,7 +9,7 @@ Mémoire peak_commit_mb en Mio. Le drapeau mythe provient du manifeste.
 | csharp/GS106-coolest-sensor-reading | 500000 | 5.843 | 3.683 | 1.586× | 1.004× | -0.01417 | OK | non |
 | csharp/GS106-coolest-sensor-reading | 2000000 | 20.85 | 13.2 | 1.58× | 1.004× | 0.06133 | OK | non |
 | go/GS101-gallery-html | 15000 | 308.1 | 118.9 | 2.591× | 1.214× | 0.6819 | OK | non |
-| go/GS101-gallery-html | 45000 | — | — | — | — | — | erreur | non |
+| go/GS101-gallery-html | 45000 | - | - | - | - | - | erreur | non |
 | go/GS101-gallery-html | 55000 | 254.7 | 123.3 | 2.066× | 1.231× | 1.71 | OK | non |
 | java/GS102-licensed-surf-spots | 1000 | 0.8754 | 0.4252 | 2.059× | 0.9953× | -0.05245 | OK | non |
 | java/GS102-licensed-surf-spots | 12000 | 120.7 | 1.448 | 83.37× | 0.995× | 1.261 | OK | non |
@@ -26,4 +26,4 @@ Mémoire peak_commit_mb en Mio. Le drapeau mythe provient du manifeste.
 
 ## Erreurs
 
-- go/GS101-gallery-html (N=45000) — bad run 1: timed out after 10 s
+- go/GS101-gallery-html (N=45000) - bad run 1: timed out after 10 s

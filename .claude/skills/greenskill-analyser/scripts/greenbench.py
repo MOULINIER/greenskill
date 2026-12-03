@@ -468,7 +468,7 @@ def comparison(args: argparse.Namespace) -> int:
         }
         for metric, stat in before.items():
             a, b = stat["median"], after[metric]["median"]
-            ratio = f"{a / b:.3g}x" if b > 0 else "—"
+            ratio = f"{a / b:.3g}x" if b > 0 else "-"
             print(f"| {labels[metric]} | {a:.4g} | {b:.4g} | {ratio} |")
     return int(equal is False)
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import re
+from functools import cached_property
 from typing import Iterator
 
 from .lexer import CodeIndex, Literal, Region, build_indent_index, mask
@@ -16,7 +17,72 @@ _HANDLER_METHOD = re.compile(r"^do_(?:GET|POST|PUT|DELETE|PATCH|HEAD)$")
 class PyIndex(CodeIndex):
     """CodeIndex whose regions come from the AST. Exposes ``tree`` and ``off(node)``."""
 
-    tree: ast.AST | None = None
+    tree: ast.Module
+
+    @cached_property
+    def parents(self) -> dict[ast.AST, ast.AST]:
+        return {child: parent for parent in ast.walk(self.tree) for child in ast.iter_child_nodes(parent)}
+
+    @cached_property
+    def names(self) -> dict[str, list[ast.Name]]:
+        names: dict[str, list[ast.Name]] = {}
+        for node in self.parents:
+            if isinstance(node, ast.Name):
+                names.setdefault(node.id, []).append(node)
+        return names
+
+    @cached_property
+    def other_bindings(self) -> set[str]:
+        names: set[str] = set()
+        for node in self.parents:
+            if isinstance(node, ast.arg):
+                names.add(node.arg)
+            elif isinstance(node, ast.alias):
+                names.add(node.asname or node.name.split(".")[0])
+            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                names.add(node.name)
+            elif isinstance(node, (ast.ExceptHandler, ast.MatchAs, ast.MatchStar, ast.MatchMapping)):
+                name = node.rest if isinstance(node, ast.MatchMapping) else node.name
+                if name:
+                    names.add(name)
+        return names
+
+    def enclosing_nodes(self, node: ast.AST) -> Iterator[ast.AST]:
+        while node in self.parents:
+            node = self.parents[node]
+            yield node
+
+    def small_iter(self, node: ast.AST) -> bool:
+        """Recognize bounded literals and names that are initialized once and used read-only."""
+        if isinstance(node, ast.Call) and not node.keywords:
+            if isinstance(node.func, ast.Name) and node.func.id in ("enumerate", "sorted", "range"):
+                name = node.func.id
+                if name in self.other_bindings or any(isinstance(n.ctx, ast.Store) for n in self.names[name]):
+                    return False
+                if name != "range" and node.args:
+                    return self.small_iter(node.args[0])
+            if isinstance(node.func, ast.Attribute) and node.func.attr in ("keys", "items", "values") and not node.args:
+                return self.small_iter(node.func.value)
+        if not isinstance(node, ast.Name):
+            return _small_iter(node)
+        if node.id in self.other_bindings:
+            return False
+        references = self.names[node.id]
+        writes = [ref for ref in references if not isinstance(ref.ctx, ast.Load)]
+        if len(writes) != 1 or self.off(writes[0]) >= self.off(node):
+            return False
+        assignment = self.parents[writes[0]]
+        if not isinstance(assignment, (ast.Assign, ast.AnnAssign)) or (
+            isinstance(assignment, ast.Assign) and len(assignment.targets) != 1
+        ):
+            return False
+        if self.parents[assignment] not in self.enclosing_nodes(node) or not isinstance(
+            assignment.value, (ast.Tuple, ast.List, ast.Set, ast.Dict)
+        ) or not _small_iter(assignment.value):
+            return False
+        return isinstance(assignment.value, ast.Tuple) or all(
+            _read_only(ref, self.parents[ref]) for ref in references if ref is not writes[0]
+        )
 
     def off(self, node: ast.AST, end: bool = False) -> int:
         """Character offset of an AST node start (or end)."""
@@ -33,17 +99,37 @@ class PyIndex(CodeIndex):
         return start + len(line.encode("utf-8")[:col].decode("utf-8", "replace"))
 
 
-def _small_iter(it: ast.AST) -> bool:
+def _read_only(ref: ast.Name, parent: ast.AST) -> bool:
+    if isinstance(parent, (ast.For, ast.comprehension)):
+        return parent.iter is ref
+    if isinstance(parent, ast.Compare):
+        return any(rhs is ref and isinstance(op, (ast.In, ast.NotIn))
+                   for op, rhs in zip(parent.ops, parent.comparators))
+    if isinstance(parent, ast.Attribute):
+        return parent.attr in ("count", "index", "items", "keys", "values")
+    return isinstance(parent, ast.Call) and isinstance(parent.func, ast.Name) and (
+        parent.func.id in ("len", "enumerate", "sorted")
+    )
+
+
+def _small_iter(it: ast.AST | None) -> bool:
     if isinstance(it, (ast.Tuple, ast.List, ast.Set)):
-        return len(it.elts) <= 6 and not any(isinstance(e, ast.Starred) for e in it.elts)
-    if isinstance(it, ast.Call) and isinstance(it.func, ast.Name) and it.func.id == "range":
-        consts = [a for a in it.args if isinstance(a, ast.Constant) and isinstance(a.value, int)]
-        if len(consts) == len(it.args) and consts:
-            lo = consts[0].value if len(consts) > 1 else 0
-            hi = consts[1].value if len(consts) > 1 else consts[0].value
-            return hi - lo <= 16
-    if isinstance(it, ast.Call) and isinstance(it.func, ast.Name) and it.func.id == "enumerate" and it.args:
-        return _small_iter(it.args[0])
+        return len(it.elts) <= 8 and not any(isinstance(e, ast.Starred) for e in it.elts)
+    if isinstance(it, ast.Dict):
+        return len(it.keys) <= 8 and None not in it.keys
+    if isinstance(it, ast.Call) and isinstance(it.func, ast.Name) and it.func.id == "range" and not it.keywords:
+        values = []
+        for arg in it.args:
+            negative = isinstance(arg, ast.UnaryOp) and isinstance(arg.op, ast.USub)
+            literal = arg.operand if negative else arg
+            if not isinstance(literal, ast.Constant) or type(literal.value) is not int:
+                return False
+            values.append(-literal.value if negative else literal.value)
+        if 1 <= len(values) <= 3:
+            try:
+                return len(range(*values)) <= 16
+            except (ValueError, OverflowError):
+                pass
     return False
 
 
@@ -109,7 +195,7 @@ def build_py_index(text: str) -> PyIndex | CodeIndex:
                 r.head = f"for {_unparse(node.target)} in {_unparse(node.iter)}"
                 r.loop_vars = _target_names(node.target)
                 r.iterable = _unparse(node.iter)
-                r.small = _small_iter(node.iter)
+                r.small = isinstance(node, ast.For) and idx.small_iter(node.iter)
                 r.extra["async_for"] = isinstance(node, ast.AsyncFor)
             r.extra["node"] = node
             regions.append(r)
@@ -119,7 +205,7 @@ def build_py_index(text: str) -> PyIndex | CodeIndex:
             r.skip = (idx.off(g0.iter), idx.off(g0.iter, end=True))
             r.loop_vars = tuple(v for g in node.generators for v in _target_names(g.target))
             r.iterable = _unparse(g0.iter)
-            r.small = _small_iter(g0.iter) and len(node.generators) == 1
+            r.small = len(node.generators) == 1 and not g0.is_async and idx.small_iter(g0.iter)
             r.head = f"for {_unparse(g0.target)} in {r.iterable}"
             r.extra["node"] = node
             regions.append(r)
