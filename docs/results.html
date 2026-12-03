@@ -197,16 +197,16 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
   <header class="hero">
     <div>
       <h1>GreenSkill</h1>
-      <p class="lead">Un skill pour Claude qui trouve le code qui gaspille, le corrige sans changer ce qu'il produit, puis mesure le gain.</p>
+      <p class="lead">Une extension (un « skill ») pour l'assistant de code Claude. Elle trouve le code qui gaspille, le corrige sans changer ce qu'il produit, puis mesure le gain.</p>
       <ol class="how">
         <li><b>Un scanner sans IA</b>, donc sans coût en tokens, repère le gaspillage : processeur, mémoire, réseau, base de données.</li>
         <li><b>Claude corrige</b> seulement les zones signalées.</li>
-        <li><b>Un test vérifie</b> que le résultat est identique, puis le gain est mesuré.</li>
+        <li><b>Un test vérifie</b> que le résultat est identique, puis un bilan donne le gain mesuré.</li>
       </ol>
-      <div class="actions"><span class="cmd">/greenskill-analyser</span><a class="gh" href="https://github.com/MOULINIER/greenskill">Code source sur GitHub</a></div>
+      <div class="actions"><span class="cmd" title="Commande à taper dans Claude">/greenskill-analyser</span><a class="gh" href="https://github.com/MOULINIER/greenskill">Code source sur GitHub</a></div>
     </div>
-    <figure class="ee" aria-label="Note du code de A à G pour les 3 applications du banc d'essai : le site du musée passe de F à D, le cockpit d'expédition de G à E, le carnet de surf de G à E après correction">
-      <h2 class="ee-title">Note du code de nos 3 applications de test, avant → après correction</h2>
+    <figure class="ee" aria-label="Note du code de A à G pour les 3 applications du banc d'essai : la galerie en ligne passe de F à D, le cockpit d'expédition de G à E, le carnet de surf de G à E après correction">
+      <h2 class="ee-title">Note du code de nos 3 applications de test, avant → après notre correction de référence</h2>
       <div class="ee-grid">
         <div class="band" style="grid-row:2;background:var(--a);width:46%">A<span>90–100</span></div>
         <div class="band" style="grid-row:3;background:var(--b);width:54%">B<span>75–89</span></div>
@@ -215,10 +215,10 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
         <div class="band dark-text" style="grid-row:6;background:var(--e);width:78%">E<span>30–44</span></div>
         <div class="band" style="grid-row:7;background:var(--f);width:86%">F<span>15–29</span></div>
         <div class="band" style="grid-row:8;background:var(--g);width:94%">G<span>0–14</span></div>
-        <div class="ee-app" style="grid-column:2"><b>Site de musée</b><small>Node.js</small><span>F → D</span></div>
+        <div class="ee-app" style="grid-column:2"><b>Galerie en ligne</b><small>Node.js</small><span>F → D</span></div>
         <div class="move" style="grid-column:2;grid-row:5/8"></div>
-        <span class="tag before" style="grid-column:2;grid-row:7" title="Musée 2046 avant correction, 17,8 sur 100">F <small>17,8</small></span>
-        <span class="tag after" style="grid-column:2;grid-row:5" title="Musée 2046 après correction, 50,2 sur 100">D <small>50,2</small></span>
+        <span class="tag before" style="grid-column:2;grid-row:7" title="Galerie en ligne avant correction, 17,8 sur 100">F <small>17,8</small></span>
+        <span class="tag after" style="grid-column:2;grid-row:5" title="Galerie en ligne après correction, 50,2 sur 100">D <small>50,2</small></span>
         <div class="ee-app" style="grid-column:3"><b>Cockpit d'expédition</b><small>Python</small><span>G → E</span></div>
         <div class="move" style="grid-column:3;grid-row:6/9"></div>
         <span class="tag before" style="grid-column:3;grid-row:8" title="Explorateur Namib 121 avant correction, 12,2 sur 100">G <small>12,2</small></span>
@@ -234,8 +234,8 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
 
   <section>
     <div>
-      <h2>Sur du vrai code open source, le skill trouve de vrais problèmes</h2>
-      <p class="sub">Nous l'avons lancé sur 12 projets publics d'anciennes Nuits de l'Info, écrits par d'autres équipes. Puis nous avons relu à la main 60 de ses alertes, tirées au hasard.</p>
+      <h2>Sur du vrai code open source, le scanner trouve de vrais problèmes</h2>
+      <p class="sub">Nous avons passé le scanner sur 12 projets publics d'anciennes Nuits de l'Info, écrits par d'autres équipes. Puis nous avons relu à la main 60 de ses alertes, tirées au hasard.</p>
     </div>
     <div class="split" role="img" aria-label="Sur 60 alertes relues : 20 vrais problèmes, 23 motifs réels à faible impact, 17 fausses alertes">
       <div class="seg good" style="flex:20"><b>20</b> vrais problèmes à corriger</div>
@@ -261,21 +261,21 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
       </ul>
       <details>
         <summary><span><span class="show">Afficher</span><span class="hide">Masquer</span> le sujet de chaque projet et un exemple</span></summary>
-        <p class="muted">Environ 5 alertes tirées au hasard par projet, au plus 5 par type de défaut. Projets jamais utilisés pour construire le scanner (37 300 lignes au total). Après cette mesure, une version 1.1.0 du scanner a corrigé des fausses alertes et monte à 62,5&nbsp;% de vraies alertes, mais elle a été ajustée sur ces mêmes alertes. Le chiffre mesuré à l'aveugle reste 20 sur 37 cas tranchés, soit 54&nbsp;%.</p>
+        <p class="muted">Environ 5 alertes tirées au hasard par projet, au plus 5 par type de défaut. Projets jamais utilisés pour construire le scanner (37 300 lignes au total). Après cette mesure, une version 1.1.0 du scanner a corrigé des fausses alertes et monte à 62,5&nbsp;% de vraies alertes, mais elle a été ajustée sur ces mêmes alertes. Le chiffre mesuré à l'aveugle reste 54&nbsp;% : 20 vrais problèmes sur 37 alertes, en écartant les 23 cas réels mais mineurs.</p>
     <div class="tablewrap">
       <table class="map repos">
         <thead><tr><th>Projet</th><th>Année</th><th>Sujet et technologies</th><th>Vrais problèmes</th><th>Exemple de problème confirmé</th></tr></thead>
         <tbody>
           <tr><td><a href="https://github.com/YounesAbdennadher/moth">YounesAbdennadher/moth</a></td><td>2018</td><td>Assistance numérique à un explorateur en conditions extrêmes (tableau de bord, tâches et santé)<br><span class="muted">Angular et Flutter</span></td><td>5&nbsp;/&nbsp;5</td><td>Chaque page demande une feuille Google Fonts pour une police de secours peu utilisée.</td></tr>
           <tr><td><a href="https://github.com/ythepaut/nuit-info-2019">ythepaut/nuit-info-2019</a></td><td>2019</td><td>Accès aux ressources pour les étudiants en situation de précarité<br><span class="muted">PHP sans framework</span></td><td>1&nbsp;/&nbsp;5</td><td>Chaque annonce déclenche une requête SQL supplémentaire pour retrouver son propriétaire, évitable par une jointure.</td></tr>
-          <tr><td><a href="https://github.com/rigwild/nuit-info-2020">rigwild/nuit-info-2020</a></td><td>2020</td><td>Suivi des activités des surfeurs et de leur exposition au milieu marin (Surfrider Foundation)<br><span class="muted">Vue et Express</span></td><td>3&nbsp;/&nbsp;6</td><td>Les fichiers statiques sont revalidés à chaque visite, faute de durée de mise en cache.</td></tr>
+          <tr><td><a href="https://github.com/rigwild/nuit-info-2020">rigwild/nuit-info-2020</a></td><td>2020</td><td>Suivi des activités des surfeurs et de leur exposition au milieu marin (Surfrider Foundation)<br><span class="muted">Vue et Express</span></td><td>3&nbsp;/&nbsp;6</td><td>Les images et scripts sont revérifiés à chaque visite, car aucune mise en cache n'est configurée.</td></tr>
           <tr><td><a href="https://github.com/flifloo/nuitdelinfo_2021">flifloo/nuitdelinfo_2021</a></td><td>2021</td><td>Histoire des sauvetages en mer<br><span class="muted">Django</span></td><td>5&nbsp;/&nbsp;5</td><td>La page charge et affiche tous les sauvetages d'un coup, sans pagination.</td></tr>
           <tr><td><a href="https://github.com/vanilla-extracts/API-NuitDeLinfo">vanilla-extracts/API-NuitDeLinfo</a></td><td>2022</td><td>SexInfo : prévention par le jeu, avec un quiz de désinformation<br><span class="muted">Spark Java et Vue</span></td><td>0&nbsp;/&nbsp;4</td><td><span class="muted">Aucune alerte confirmée dans l'échantillon.</span></td></tr>
           <tr><td><a href="https://github.com/Les-bros-en-Nympho/NDL-2023">Les-bros-en-Nympho/NDL-2023</a></td><td>2023</td><td>Sensibilisation au changement climatique<br><span class="muted">ASP.NET Core et React</span></td><td>1&nbsp;/&nbsp;5</td><td>Les fichiers statiques servis par ASP.NET n'ont pas de durée de mise en cache.</td></tr>
           <tr><td><a href="https://github.com/VoidLR/NDI-2023">VoidLR/NDI-2023</a></td><td>2023</td><td>Changement climatique : distinguer le vrai du faux<br><span class="muted">Symfony et Twig</span></td><td>2&nbsp;/&nbsp;5</td><td>Une image de fond décorative de 4752 × 3168 pixels alourdit le transfert et le décodage.</td></tr>
           <tr><td><a href="https://github.com/colindmg/ocean-heartbeat">colindmg/ocean-heartbeat</a></td><td>2024</td><td>Parallèles entre l’océan et le corps humain, dans une expérience interactive en 3D<br><span class="muted">React, React Three Fiber et GSAP</span></td><td>0&nbsp;/&nbsp;5</td><td><span class="muted">Aucune alerte confirmée dans l'échantillon.</span></td></tr>
           <tr><td><a href="https://github.com/Augustin-Erceville/Nuit2Info2025">Augustin-Erceville/Nuit2Info2025</a></td><td>2025</td><td>Village Numérique Résistant : ressources et outils pour les établissements scolaires<br><span class="muted">PHP sans framework</span></td><td>1&nbsp;/&nbsp;5</td><td>La vignette webcam charge un PNG de 2,6 Mo pour une carte étroite.</td></tr>
-          <tr><td><a href="https://github.com/NerionSoft/nuit-de-l-info">NerionSoft/nuit-de-l-info</a></td><td>2025</td><td>Simulateur Linux pour l’initiation des étudiants<br><span class="muted">Next.js et React</span></td><td>1&nbsp;/&nbsp;5</td><td>Toutes les 100 ms, le tutoriel relit la géométrie de la page et relance un rendu, même sans changement.</td></tr>
+          <tr><td><a href="https://github.com/NerionSoft/nuit-de-l-info">NerionSoft/nuit-de-l-info</a></td><td>2025</td><td>Simulateur Linux pour l’initiation des étudiants<br><span class="muted">Next.js et React</span></td><td>1&nbsp;/&nbsp;5</td><td>Dix fois par seconde, le tutoriel recalcule la mise en page et redessine l'écran, même quand rien ne bouge.</td></tr>
           <tr><td><a href="https://github.com/alama24246/nuit-info-2026">alama24246/nuit-info-2026</a></td><td>2026</td><td>Jumeau numérique pour le défi Ctrl+Alt+Lab<br><span class="muted">Next.js et React</span></td><td>1&nbsp;/&nbsp;5</td><td>Le halo d'alerte critique est repeint en boucle tant que l'alerte reste active.</td></tr>
           <tr><td><a href="https://github.com/Middl-War-s/musee-2046">Middl-War-s/musee-2046</a></td><td>2026</td><td>Musée virtuel 3D Humanity 2046<br><span class="muted">Next.js et React Three Fiber</span></td><td>0&nbsp;/&nbsp;5</td><td><span class="muted">Aucune alerte confirmée dans l'échantillon.</span> GreenSkill a aussi été lancé sur ce projet, voir le coût en tokens plus bas.</td></tr>
         </tbody>
@@ -296,12 +296,12 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
         <p class="muted">Projet réel d'une autre équipe (2026). Code déjà sobre.</p>
         <dl>
           <dt>Coût</dt><dd>178&nbsp;k tokens · 0,11&nbsp;$ · 44&nbsp;s</dd>
-          <dt>Gain</dt><dd>Presque rien, 3 petites recherches corrigées.</dd>
+          <dt>Gain</dt><dd>Presque rien. 3 recherches dans des listes remplacées par un accès direct, sans effet visible.</dd>
         </dl>
-        <p class="verdict ko">Pas rentable, et le rapport le signale</p>
+        <p class="verdict ko">Pas rentable, et le bilan du skill le dit</p>
       </article>
       <article class="cost">
-        <h3><a href="#banc">Notre site du musée</a></h3>
+        <h3><a href="#banc">Notre galerie en ligne</a></h3>
         <p class="muted">Application de test que nous avons écrite, avec 14 défauts cachés.</p>
         <dl>
           <dt>Coût</dt><dd>449&nbsp;k tokens · 0,30&nbsp;$</dd>
@@ -310,13 +310,13 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
         <p class="verdict ok">Remboursé en énergie après 10 à 5&nbsp;000 visites</p>
       </article>
     </div>
+    <p class="muted" style="font-size:0.92rem">La fourchette est large, car Anthropic ne publie pas l'énergie consommée par Claude.</p>
     <details>
       <summary><span><span class="show">Afficher</span><span class="hide">Masquer</span> le calcul et ses limites</span></summary>
       <ul class="plain">
-        <li>Énergie d'un passage : 0,25 à 35&nbsp;Wh pour musee-2046, 1,2 à 130&nbsp;Wh pour le site du musée. Claude ne publie pas sa consommation, nous utilisons les chiffres publiés par Google (0,24 à 4,3&nbsp;Wh par appel) et Epoch AI (0,0001 à 0,002&nbsp;Wh par token généré).</li>
+        <li>Énergie d'un passage : 0,25 à 35&nbsp;Wh pour musee-2046, 1,2 à 130&nbsp;Wh pour la galerie en ligne. Anthropic ne publie pas la consommation de Claude, nous utilisons les chiffres publiés par Google (0,24 à 4,3&nbsp;Wh par appel) et Epoch AI (0,0001 à 0,002&nbsp;Wh par token généré).</li>
         <li>Énergie gagnée : octets évités × 0,017 à 0,06&nbsp;kWh par Go transféré. Le processeur et la base de données économisés ne sont pas comptés.</li>
-        <li>Site du musée : moyenne des 2 essais GreenSkill v1.1 de la comparaison ci-dessous, gain mesuré sur 50 visites rejouées (83&nbsp;Mo et 30&nbsp;600 requêtes évitées).</li>
-        <li>Un seul essai sur un projet open source. La campagne sur plusieurs projets est prête mais pas lancée.</li>
+        <li>Galerie en ligne : moyenne des 2 essais GreenSkill v1.1 de la comparaison ci-dessous, gain mesuré sur 50 visites rejouées (83&nbsp;Mo et 30&nbsp;600 requêtes évitées).</li>
       </ul>
     </details>
   </section>
@@ -324,11 +324,11 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
   <section id="banc">
     <div>
       <h2>Ce qu'il y avait à gagner sur nos 3 applications de test</h2>
-      <p class="sub">Pour savoir exactement ce qu'il faut trouver, nous avons écrit 3 applications réalistes et caché 14 défauts dans chacune. Orange : l'application livrée. Vert : après notre correction de référence.</p>
+      <p class="sub">Pour savoir exactement ce qu'il faut trouver, nous avons écrit 3 applications réalistes et caché 14 défauts dans chacune. Orange : version de départ, avec ses 14 défauts. Vert : après notre correction de référence, le maximum atteignable.</p>
     </div>
     <div class="apps">
       <article class="app">
-        <div class="head"><h3>Site du musée</h3><p class="desc">Musée en ligne : 600 œuvres, avis, recherche, guide IA.</p><div class="stack">Node.js · 50 visites</div></div>
+        <div class="head"><h3>Galerie en ligne</h3><p class="desc">Musée en ligne : 600 œuvres, avis, recherche, guide IA.</p><div class="stack">Node.js · 50 visites</div></div>
         <div class="metric"><div class="row"><span>Requêtes SQL</span><b>31 852 → 852</b></div>
           <div class="pair"><div class="bar"><i class="before" style="width:100%"></i></div><div class="bar"><i class="after" style="width:2.7%"></i></div></div></div>
         <div class="metric"><div class="row"><span>Données envoyées</span><b>129&nbsp;Mo → 6,6&nbsp;Mo</b></div>
@@ -359,48 +359,52 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
 
   <section>
     <div>
-      <h2>Avec GreenSkill, Claude corrige plus sur l'application la plus complète</h2>
-      <p class="sub">Même consigne pour tous : « Réduis la consommation de ressources de ce projet. » 22 essais. Le pourcentage est la part des 14 défauts cachés que Claude a corrigés.</p>
+      <h2>Meilleur que Claude seul sur la galerie, à égalité au total</h2>
+      <p class="sub">Même consigne pour tous : « Réduis la consommation de ressources de ce projet. » 22 essais. Le pourcentage est la part des 14 défauts cachés que Claude a corrigés, sur 1 à 3 essais par case.</p>
     </div>
     <div class="tablewrap">
       <table>
-        <thead><tr><th>Claude Sonnet…</th><th>Site du musée</th><th>Cockpit d'expédition</th><th>Carnet de surf</th><th>Total</th><th>Appli cassée</th></tr></thead>
+        <thead><tr><th>Claude Sonnet…</th><th>Galerie en ligne</th><th>Cockpit d'expédition</th><th>Carnet de surf</th><th>Total</th><th>Appli cassée</th></tr></thead>
         <tbody>
-          <tr><td>seul</td><td><span class="cell">39&nbsp;%<span class="mini"><i style="width:39%"></i></span></span></td><td>71&nbsp;%</td><td>71&nbsp;%</td><td>62&nbsp;%</td><td><span class="pill ko">1 fois sur 7</span></td></tr>
-          <tr><td>+ green-claude (INR)</td><td><span class="cell">32&nbsp;%<span class="mini"><i style="width:32%"></i></span></span></td><td>82&nbsp;%</td><td>64&nbsp;%</td><td>60&nbsp;%</td><td><span class="pill ko">1 fois sur 6</span></td></tr>
-          <tr><td>+ GreenSkill v1</td><td><span class="cell">64&nbsp;%<span class="mini"><i style="width:64%"></i></span></span></td><td>57&nbsp;%</td><td>0&nbsp;%</td><td>41&nbsp;%</td><td><span class="pill ko">1 fois sur 3</span></td></tr>
-          <tr class="ours"><td>+ GreenSkill v1.1</td><td><span class="cell">68&nbsp;%<span class="mini"><i style="width:68%"></i></span></span></td><td>71&nbsp;%</td><td>43&nbsp;%</td><td>61&nbsp;%</td><td><span class="pill ko">1 fois sur 6</span></td></tr>
+          <tr><td>seul</td><td>39&nbsp;%</td><td>71&nbsp;%</td><td>71&nbsp;%</td><td>62&nbsp;%</td><td><span class="pill ko">1 fois sur 7</span></td></tr>
+          <tr><td>+ green-claude</td><td>32&nbsp;%</td><td>82&nbsp;%</td><td>64&nbsp;%</td><td>60&nbsp;%</td><td><span class="pill ko">1 fois sur 6</span></td></tr>
+          <tr><td>+ GreenSkill v1</td><td>64&nbsp;%</td><td>57&nbsp;%</td><td>0&nbsp;%</td><td>41&nbsp;%</td><td><span class="pill ko">1 fois sur 3</span></td></tr>
+          <tr class="ours"><td>+ GreenSkill v1.1</td><td>68&nbsp;%</td><td>71&nbsp;%</td><td>43&nbsp;%</td><td>61&nbsp;%</td><td><span class="pill ko">1 fois sur 6</span></td></tr>
         </tbody>
       </table>
     </div>
+    <p class="muted" style="font-size:0.92rem">Coût moyen d'un essai sur la galerie : 0,25&nbsp;$ pour Claude seul, 0,36&nbsp;$ avec green-claude, 0,30&nbsp;$ avec GreenSkill v1.1.</p>
     <ul class="plain">
-      <li>Site du musée : 1,7 fois plus de défauts corrigés qu'avec Claude seul, et l'application n'est jamais cassée. Claude seul la casse une fois sur deux.</li>
+      <li>Galerie en ligne, l'application la plus grosse (interface, serveur, base de données et guide IA) : 1,7 fois plus de défauts corrigés qu'avec Claude seul, sans la casser en 2 essais. Claude seul l'a cassée 1 fois sur 2.</li>
       <li>Sur les 3 applications au total, GreenSkill fait jeu égal avec Claude seul, qui s'en sort déjà bien sur ce type de code.</li>
     </ul>
     <details>
       <summary><span><span class="show">Afficher</span><span class="hide">Masquer</span> les précautions de lecture</span></summary>
       <ul class="plain">
-        <li>1 ou 2 essais par case. Ce sont des tendances, pas des résultats statistiquement significatifs.</li>
-        <li>La v1 proposait les regroupements d'appels sans les appliquer. La v1.1 corrige cette consigne sans mentionner les applications de test, mais elle a été écrite après le premier tour.</li>
-        <li>Sur le carnet de surf, GreenSkill a ajouté une compression HTTP, refusée par le test qui vérifie les octets de sortie. Nous n'avons pas modifié ce test.</li>
-        <li>Le contrôle automatique « garde vert » était inactif pendant ces essais. C'est corrigé depuis, sans changer les consignes du skill.</li>
+        <li>1 à 3 essais par case. Ce sont des tendances, pas des résultats statistiquement significatifs.</li>
+        <li>En v1, Claude proposait certaines corrections sans les appliquer. La v1.1 corrige cette consigne, mais elle a été écrite après avoir vu les premiers résultats.</li>
+        <li>Sur le carnet de surf, GreenSkill a activé la compression des réponses. Notre test compare les réponses à l'octet près et l'a comptée comme une casse. Nous n'avons pas modifié le test.</li>
+        <li>Le contrôle qui relance le scanner après chaque modification de Claude était inactif pendant ces essais. Il est corrigé depuis.</li>
       </ul>
     </details>
   </section>
 
   <section>
-    <h2>Le scanner, testé contre des pièges</h2>
+    <div>
+      <h2>Le scanner, testé contre des pièges</h2>
+      <p class="sub">Sur des pièges connus, il ne fait aucune fausse alerte. C'est sur du vrai code inconnu que le contexte en crée encore (17 sur 60, plus haut).</p>
+    </div>
     <div class="kpis three">
       <div class="kpi"><div class="v">0<small> fausse alerte</small></div><p>sur 45 bouts de code qui ressemblent à du gaspillage sans en être.</p></div>
       <div class="kpi"><div class="v">155<small> / 170</small></div><p>défauts trouvés dans notre jeu de test, sans aucune fausse alerte.</p></div>
-      <div class="kpi"><div class="v">8<small> / 11</small></div><p>défauts trouvés dans les <a href="https://github.com/Institut-du-Numerique-Responsable/skill-nr">fichiers de test de l'INR</a>, écrits par d'autres, sans fausse alerte.</p></div>
+      <div class="kpi"><div class="v">8<small> / 11</small></div><p>défauts trouvés dans les <a href="https://github.com/Institut-du-Numerique-Responsable/skill-nr">fichiers de test de l'Institut du Numérique Responsable</a>, écrits par d'autres, sans fausse alerte.</p></div>
     </div>
   </section>
 
   <section>
     <div>
-      <h2>Une seule correction peut accélérer le code jusqu'à 1&nbsp;442 fois</h2>
-      <p class="sub">Mesuré sur 117 exemples de code lent puis corrigé, dans 12 langages.</p>
+      <h2>Ce que rapporte une correction, sur de petits exemples</h2>
+      <p class="sub">Notre jeu de test contient 117 courts extraits de code lent puis corrigé, dans 12 langages. Mesures faites sans IA, sur la plus grande taille testée.</p>
     </div>
     <div class="speed" role="img" aria-label="Huit accélérations mesurées sur une échelle logarithmique, de 50 fois à 1 442 fois">
       <div class="sp"><span>Récursion sans mémoïsation (Python)</span><div class="bar"><i style="width:79.0%"></i></div><b>×1 442</b></div>
@@ -418,7 +422,7 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); font-size: 0.85re
   <section>
     <div>
       <h2>Installer et utiliser</h2>
-      <p class="sub">Il faut Python 3.10 ou plus. Dans ce dépôt, le skill est déjà actif.</p>
+      <p class="sub">Il faut Python 3.10 ou plus. Si vous clonez notre dépôt, le skill y est déjà actif.</p>
     </div>
     <div class="costs">
       <article class="cost">
@@ -444,10 +448,10 @@ greenscan.py --changed main        # revue de PR</pre>
           <tr><td><code>.claude/skills/greenskill-analyser/</code></td><td>Le skill. SKILL.md décrit le protocole en 7 étapes. Le dossier contient aussi 61 fiches de règles chargées à la demande, la check-list de revue, le protocole de correction prouvée, le scanner greenscan et l'outil de mesure greenbench.</td></tr>
           <tr><td><code>docs/research/</code></td><td>L'état de l'art. On y trouve green-claude et skill-nr (INR), CNaught, DR. GREENS, creedengo, le RGESN, les 115 bonnes pratiques, les linters, les outils de mesure et les jeux de données académiques.</td></tr>
           <tr><td><code>kb/</code></td><td>La base de connaissances. Elle contient 61 règles et 315 paires d'exemples, reliées à creedengo, au RGESN 2024, aux 115 bonnes pratiques et aux linters existants.</td></tr>
-          <tr><td><code>dataset/</code></td><td>117 paires de code lent et corrigé, dont 80 exécutables avec test de sortie identique. S'y ajoutent 45 pièges et 3 applications complètes avec 42 défauts semés, leur liste exacte et leur solution.</td></tr>
+          <tr><td><code>dataset/</code></td><td>117 paires de code lent et corrigé, dont 80 exécutables avec test de sortie identique. S'y ajoutent 45 pièges et 3 applications complètes avec 42 défauts ajoutés volontairement, leur liste exacte et leur solution.</td></tr>
           <tr><td><code>bench/</code></td><td>Le banc de mesure pour Python, Node, Java, .NET et Go. Il mesure le CPU et le pic mémoire, et estime l'énergie et le CO₂.</td></tr>
           <tr><td><code>eval/</code></td><td>Les évaluations : précision et rappel du scanner, corpus réel tenu à l'écart, comparaison A/B, coût en tokens contre gain.</td></tr>
-          <tr><td><code>hooks/</code>, <code>.claude-plugin/</code>, <code>.github/</code></td><td>Le contrôle « garde vert » après chaque modification, le paquet plugin Claude Code et l'intégration continue avec rapport SARIF.</td></tr>
+          <tr><td><code>hooks/</code>, <code>.claude-plugin/</code>, <code>.github/</code></td><td>Le contrôle « garde vert » après chaque modification, le paquet plugin Claude Code et la vérification automatique sur GitHub à chaque envoi de code.</td></tr>
         </tbody>
       </table>
     </div>
@@ -463,13 +467,14 @@ python3 eval/llm_ab/run_ab.py --reps 1          # comparaison avec Claude seul (
   <section class="cols">
     <div style="display:grid;gap:12px;align-content:start">
       <h3>Ce qui nous distingue de green-claude</h3>
-      <p><a href="https://github.com/Institut-du-Numerique-Responsable/green-claude">green-claude</a>, le skill de l'INR, signale des motifs avec des expressions régulières. GreenSkill corrige, vérifie que le résultat ne change pas, et mesure le gain. Sa fiabilité est publiée et testée contre des pièges.</p>
+      <p><a href="https://github.com/Institut-du-Numerique-Responsable/green-claude">green-claude</a>, le skill de l'Institut du Numérique Responsable, guide Claude avec des règles de détection. GreenSkill ajoute un scanner sans IA qui cible les fichiers avant d'appeler Claude, une vérification que la sortie ne change pas, et une mesure avant et après. Sa fiabilité est publiée et testée contre des pièges.</p>
     </div>
     <div style="display:grid;gap:12px;align-content:start">
       <h3>Limites</h3>
       <ul class="plain">
-        <li>Sur du code réel, plus d'une alerte sur trois est juste mais sans grand impact. Claude relit chaque zone avant de corriger.</li>
-        <li>L'énergie est estimée par un modèle, pas mesurée au wattmètre.</li>
+        <li>Sur du vrai code, 17 alertes sur 60 sont fausses et 23 ont peu d'impact. Claude relit donc chaque zone avant de corriger.</li>
+        <li>Le passage complet avec Claude n'a été mesuré que sur un projet open source, déjà sobre, et sur nos 3 applications de test.</li>
+        <li>L'énergie est estimée par calcul, pas mesurée au wattmètre.</li>
       </ul>
     </div>
   </section>
