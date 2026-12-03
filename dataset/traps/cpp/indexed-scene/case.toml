@@ -1,0 +1,3 @@
+language = "cpp"
+trap_for = ["GS101", "GS102", "GS103", "GS202"]
+why_ok = "La chaîne est modifiée sur place, les clés sont indexées, le motif est statique et la capacité est réservée."

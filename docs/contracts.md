@@ -28,10 +28,11 @@ docs/                                    orchestrateur (+ docs/research par l'ag
 ```
 
 Langages cibles (codes utilisés partout) : `python`, `javascript`, `typescript`, `java`, `csharp`,
-`go`, `rust`, `php`, `sql`, `html`, `css`, `dockerfile`.
+`go`, `c`, `cpp`, `rust`, `php`, `sql`, `html`, `css`, `dockerfile`.
 Runtimes disponibles sur la machine de dev (Windows 11) : Python 3.14 (`py`), Node 26 (exécute le
 TypeScript nativement par type-stripping), Java 21 (`java Fichier.java` source-launch), .NET 10
-(`dotnet run fichier.cs` file-based apps), Go 1.27, Rust 1.98. **Pas de PHP, pas de gcc** → cas PHP = statiques uniquement.
+(`dotnet run fichier.cs` file-based apps), Go 1.27, Rust 1.98. Les cas C et C++ utilisent GCC ou Clang.
+Le validateur signale par un avertissement les compilateurs manquants. Les cas PHP restent statiques.
 
 ## 1. Identifiants de règles (concepts transverses aux langages)
 
@@ -172,7 +173,7 @@ La logique de détection vit dans le code du scanner ; A livre un stub `rules.js
 ## 4. Dataset micro-cas `dataset/cases/<lang>/<GSxxx>-<slug>/`
 
 - `bad.<ext>` et `good.<ext>` (Java : `Bad.java` / `Good.java`, une classe publique du même nom).
-- **Programmes autonomes et exécutables** (sauf PHP/SQL/HTML/CSS/Dockerfile = statiques) :
+- **Programmes autonomes et exécutables**. Les cas PHP/SQL/HTML/CSS/Dockerfile et certains motifs d'API natives sont statiques.
   - argument CLI unique : taille de travail `N` (entier) ; défaut raisonnable si absent ;
   - affichent sur stdout exactement deux lignes : `checksum=<valeur déterministe>` et
     `kernel_ns=<durée en ns du noyau mesuré, hors démarrage>` ;
@@ -198,7 +199,7 @@ runnable = true
 bench_n = [1000, 10000, 100000]   # tailles pour la courbe de passage à l'échelle
 default_n = 10000                 # utilisé par le validateur (petit) et le bench
 timeout_s = 10
-build = "none"                    # none|javac|go|dotnet  (le harnais compile HORS mesure)
+build = "none"                    # none|javac|go|dotnet|gcc|g++|rustc  (compilation hors mesure)
 myth = false                 # true si la mesure montre que le « mauvais » code n'est PAS plus lent sur ce
                              # runtime (ex. += sur chaînes en V8) : on garde le cas, on documente honnêtement
                              # dans `note`, et la KB nuance la règle. L'honnêteté des chiffres prime.
@@ -258,6 +259,9 @@ Python ≥ 3.10, **stdlib uniquement** (tree-sitter optionnel si importable, jam
 Extensions : .py · .js/.mjs/.cjs/.jsx → javascript · .ts/.mts/.tsx → typescript · .vue/.svelte/.astro (blocs
 `<script>` extraits avec décalage de lignes) · .java · .cs · .cshtml/.razor (light) · .go · .rs · .php ·
 .blade.php/.twig (light) · .sql · .html/.htm · .css/.scss · Dockerfile · fichiers binaires assets (GS611 par taille).
+Sources natives : .c → C, .cpp/.cc/.cxx/.c++/.hpp/.hh/.hxx/.h++/.ipp/.inl/.tpp → C++.
+Un fichier .h est analysé en C++ si ses 64 premiers Kio contiennent un marqueur C++ hors commentaires,
+directives et chaînes. Le scanner utilise le C dans les autres cas.
 
 ## 7. Harnais de bench (WS-D) - sortie `bench/results/<run>.json`
 

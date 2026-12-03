@@ -28,11 +28,11 @@ DETECTIONS = {"static", "heuristic", "llm"}
 LANGUAGES = {
     "python": "py", "javascript": "js", "typescript": "ts", "java": "java",
     "csharp": "cs", "php": "php", "go": "go", "rust": "rs", "sql": "sql",
-    "html": "html", "css": "css", "dockerfile": "docker",
+    "html": "html", "css": "css", "dockerfile": "docker", "c": "c", "cpp": "cpp",
 }
 PLAYBOOKS = (
     "python", "javascript", "typescript", "java", "csharp", "php",
-    "go", "sql", "html-css",
+    "go", "rust", "sql", "html-css",
 )
 IMPACT_KEYS = {"cpu", "memory", "io", "network"}
 SCANNER_REFS = ("creedengo", "rgesn", "bp115")

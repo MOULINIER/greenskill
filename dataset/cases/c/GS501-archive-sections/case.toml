@@ -1,0 +1,10 @@
+rule = "GS501"
+language = "c"
+title = "Interroger les sections d'une archive"
+description = "Regrouper les recherches de notices par section avec SQLite."
+runnable = false
+
+[[expected]]
+file = "bad.c"
+line = 7
+rule = "GS501"

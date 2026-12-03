@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import Iterable
 
-from ..lexer import Region
+from ..lexer import C_FAMILY, Region
 from ..registry import FileContext
 
 BRACE = ("javascript", "typescript", "java", "csharp", "go", "rust", "php")
@@ -33,6 +33,9 @@ HTTP_CALL: dict[str, str] = {
            r"\bHttp::(?:get|post|put|delete)\s*\(",
 }
 HTTP_CALL["typescript"] = HTTP_CALL["javascript"]
+HTTP_CALL["c"] = r"\bcurl_easy_perform\s*\("
+HTTP_CALL["cpp"] = (HTTP_CALL["c"] + r"|\bcpr\s*::\s*(?:Get|Post|Put|Delete|Patch|Head|Options)\s*\("
+                    r"|(?<![\w.:>])(?P<client>\w+)\s*\.\s*(?:Get|Post|Put|Delete|Patch|Head|Options)\s*\(")
 
 LLM_HINT = re.compile(r"/v1/(?:chat/)?completions|/v1/messages|/v1/embeddings|/v1/responses|api\.openai\.com|"
                       r"api\.anthropic\.com|generativelanguage\.googleapis|/api/(?:generate|chat)\b|"
@@ -61,6 +64,9 @@ DB_CALL: dict[str, str] = {
            r"\b[A-Z]\w*::(?:find|findOrFail|where|firstWhere|first|create|count|whereIn)\s*\(|\bDB::\w+\s*\(",
 }
 DB_CALL["typescript"] = DB_CALL["javascript"]
+DB_CALL["c"] = DB_CALL["cpp"] = (
+    r"\b(sqlite3_(?:exec|step|prepare(?:16)?(?:_v[23])?)|PQexec(?:Params|Prepared)?|mysql_query)\s*\("
+)
 
 FILE_READ: dict[str, str] = {
     "python": r"(?<![\w.])open\s*\(|\.open\s*\(|\.read_text\s*\(|\.read_bytes\s*\(|\bjson\.load\s*\(\s*open",
@@ -72,6 +78,23 @@ FILE_READ: dict[str, str] = {
     "php": r"\b(?:file_get_contents|file|fopen|parse_ini_file|simplexml_load_file)\s*\(",
 }
 FILE_READ["typescript"] = FILE_READ["javascript"]
+FILE_READ["c"] = r"\bfopen\s*\("
+FILE_READ["cpp"] = (FILE_READ["c"] + r"|\bstd\s*::\s*(?:if|of)stream(?:\s+\w+)?\s*(?=[({])[({]")
+
+
+def native_declaration(ctx: FileContext, name: str, type_pattern: str, before: int) -> re.Match[str] | None:
+    """Find a typed local or parameter in a visible brace scope."""
+    fn = ctx.index.named_function(before)
+    if fn is None:
+        return None
+    pattern = (type_pattern + r"\s*[*&]*\s*\b" + re.escape(name) + r"\s*(?=[=;({),\[])")
+    visible = ctx.index.chain(before)
+    pattern = re.compile(pattern)
+    found = None
+    for m in pattern.finditer(ctx.masked, fn.head_start, before):
+        if all(r in visible for r in ctx.index.chain(m.start())):
+            found = m
+    return found
 
 _compiled: dict[tuple[str, str], re.Pattern[str]] = {}
 

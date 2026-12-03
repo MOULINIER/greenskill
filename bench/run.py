@@ -7,6 +7,7 @@ import fnmatch
 import json
 import os
 import platform
+import shutil
 import subprocess
 import sys
 import tomllib
@@ -28,8 +29,9 @@ CASES = BENCH.parent / "dataset" / "cases"
 EXTENSIONS = {
     "python": ("py",), "javascript": ("js", "mjs", "cjs"),
     "typescript": ("ts", "mts", "cts"), "java": ("java",), "csharp": ("cs",),
-    "go": ("go",), "rust": ("rs",),
+    "go": ("go",), "rust": ("rs",), "c": ("c",), "cpp": ("cpp",),
 }
+C_COMPILERS = {"c": (("gcc", "clang"), "-std=c17"), "cpp": (("g++", "clang++"), "-std=c++20")}
 RUNTIME_VERSION = {
     "python": [sys.executable, "--version"], "javascript": ["node", "--version"],
     "typescript": ["node", "--version"], "java": ["java", "--version"],
@@ -43,6 +45,8 @@ STARTUP_SOURCE = {
     "csharp": ("empty.cs", "return;\n"),
     "go": ("empty.go", "package main\nfunc main() {}\n"),
     "rust": ("empty.rs", "fn main() {}\n"),
+    "c": ("empty.c", "int main(void) { return 0; }\n"),
+    "cpp": ("empty.cpp", "int main() { return 0; }\n"),
 }
 MEASUREMENT_ERRORS = (OSError, RuntimeError, subprocess.SubprocessError, ValueError)
 
@@ -55,6 +59,14 @@ def build_command(command: list[str], cwd: Path) -> str:
     if result.returncode:
         raise RuntimeError(f"{command[0]} exited {result.returncode}: {output[-1800:]}")
     return output
+
+
+def c_compiler(lang: str) -> str:
+    candidates, _ = C_COMPILERS[lang]
+    for candidate in candidates:
+        if compiler := shutil.which(candidate):
+            return compiler
+    raise FileNotFoundError(" or ".join(candidates))
 
 
 def net_command(source: Path, out: Path, exclude: Path | None) -> list[str]:
@@ -102,8 +114,10 @@ def launch_command(lang: str, source: Path, out: Path, exclude: Path | None = No
     executable = out / ("case.exe" if os.name == "nt" else "case")
     if lang == "go":
         command = ["go", "build", "-o", str(executable), str(source)]
+    elif lang in C_COMPILERS:
+        command = [c_compiler(lang), "-O2", C_COMPILERS[lang][1], "-o", str(executable), str(source)]
     else:
-        command = ["rustc", "-O", "-o", str(executable), str(source)]
+        command = ["rustc", "-O", "--edition=2021", "-o", str(executable), str(source)]
     build_command(command, source.parent)
     return [str(executable)]
 
@@ -140,7 +154,8 @@ def startup_baseline(lang: str, out: Path, runs: int) -> dict[str, Any]:
     source = out / name
     source.write_text(contents, encoding="utf-8")
     command = launch_command(lang, source, out / "compiled")
-    version = build_command(RUNTIME_VERSION[lang], out).partition("\n")[0] or lang
+    version_cmd = [c_compiler(lang), "--version"] if lang in C_COMPILERS else RUNTIME_VERSION[lang]
+    version = build_command(version_cmd, out).partition("\n")[0] or lang
     samples = [measure_process(command, out, 10) for _ in range(runs)]
     metrics = {
         "cpu_ms": [sample.cpu_ms for sample in samples],

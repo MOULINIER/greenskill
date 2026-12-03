@@ -1,0 +1,10 @@
+rule = "GS405"
+language = "c"
+title = "Suivre un relevé à distance"
+description = "Vérifier périodiquement la fin d'un relevé à distance via libcurl."
+runnable = false
+
+[[expected]]
+file = "bad.c"
+line = 6
+rule = "GS405"

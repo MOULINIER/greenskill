@@ -18,6 +18,7 @@ cpu · major · static · O(n²) → O(n)
 
 **Cas de référence**
 
+- [cpp/GS101-scene-export](../../../../../dataset/cases/cpp/GS101-scene-export)
 - [csharp/GS101-rent-receipt-csv](../../../../../dataset/cases/csharp/GS101-rent-receipt-csv)
 - [go/GS101-gallery-html](../../../../../dataset/cases/go/GS101-gallery-html) - N=15000 2,59× · N=55000 2,07×
 - [java/GS101-session-csv](../../../../../dataset/cases/java/GS101-session-csv)
@@ -27,6 +28,7 @@ cpu · major · static · O(n²) → O(n)
 - [javascript/GS101-catalog-length-preflight](../../../../../dataset/cases/javascript/GS101-catalog-length-preflight)
 - [php/GS101-exhibit-list-html](../../../../../dataset/cases/php/GS101-exhibit-list-html)
 - [python/GS101-string-concat](../../../../../dataset/cases/python/GS101-string-concat)
+- [rust/GS101-catalog-labels](../../../../../dataset/cases/rust/GS101-catalog-labels)
 
 Ratio mesuré du temps médian du noyau avant/après, sur paires à checksum égal. [Résultats du harnais](../../../../../bench/results/latest.json)
 
@@ -173,6 +175,8 @@ cpu · major · static · O(n·m) → O(n+m) en moyenne
 
 **Cas de référence**
 
+- [c/GS102-archive-watermarks](../../../../../dataset/cases/c/GS102-archive-watermarks)
+- [cpp/GS102-visible-meshes](../../../../../dataset/cases/cpp/GS102-visible-meshes)
 - [csharp/GS102-licensed-surf-spots](../../../../../dataset/cases/csharp/GS102-licensed-surf-spots)
 - [go/GS102-enrolled-sensors](../../../../../dataset/cases/go/GS102-enrolled-sensors)
 - [java/GS102-licensed-surf-spots](../../../../../dataset/cases/java/GS102-licensed-surf-spots) - N=1000 2,06× · N=12000 83,4× · N=22000 224×
@@ -331,6 +335,7 @@ cpu · major · static · n constructions → 1
 
 **Cas de référence**
 
+- [cpp/GS103-object-names](../../../../../dataset/cases/cpp/GS103-object-names)
 - [csharp/GS103-exhibit-code-regex](../../../../../dataset/cases/csharp/GS103-exhibit-code-regex)
 - [go/GS103-telemetry-frame-regexp](../../../../../dataset/cases/go/GS103-telemetry-frame-regexp)
 - [java/GS103-exhibit-code-regex](../../../../../dataset/cases/java/GS103-exhibit-code-regex)

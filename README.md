@@ -3,7 +3,7 @@
 # GreenSkill - `/greenskill-analyser`
 
 **Défi GreenSkill, Nuit de l'Info 2026 (hub IUT de Villetaneuse / USPN).** Un skill Claude qui détecte,
-corrige **et mesure** le code qui surconsomme CPU, mémoire, E/S, réseau ou base de données, dans 12 langages.
+corrige **et mesure** le code qui surconsomme CPU, mémoire, E/S, réseau ou base de données, avec 15 types de sources évalués.
 Il se déclenche sur « réduis la consommation de … », « éco-conception », « audit énergétique »… ou via
 `/greenskill-analyser`.
 
@@ -17,8 +17,8 @@ Il se déclenche sur « réduis la consommation de … », « éco-conception »
 
 | | Résultat |
 |---|---|
-| Scanner `greenscan` sur le dataset (170 défauts attendus, 12 langages) | **précision 100 %, rappel 91,2 %, F1 95,4 %** |
-| Pièges à faux positifs (code qui *ressemble* à un défaut mais n'en est pas un) | **0 / 45 déclenchés** |
+| Scanner `greenscan` sur le dataset (187 défauts attendus sur les paires règle/langage implémentées) | **précision 100 %, rappel 92,0 %, F1 95,8 %** |
+| Pièges à faux positifs (code qui *ressemble* à un défaut mais n'en est pas un) | **0 / 48 déclenchés** |
 | Validation externe : fichiers pièges de l'INR (`skill-nr`), jamais vus | **8/11 défauts « ressources » détectés, 0 faux positif**, en 111 ms ([détail](eval/results/external_skillnr.md)) |
 | Corpus réel jamais vu : 12 dépôts Nuit de l'Info 2018-2026 (37 300 LOC, 278 findings) | v1.0, mesure à l'aveugle : précision stricte **54 %** (IC95 38-69 %), motif réel présent **72 %** sur 60 findings étiquetés. v1.1 : **62,5 %** (20 VP, 12 FP, 271 findings) sur les mêmes étiquettes, mais ces étiquettes ont guidé les corrections : ce n'est plus une mesure à l'aveugle ([détail](eval/results/heldout_precision.md)) |
 | Défauts semés dans les 3 applis « sujet national » | 18/20 statiques trouvés par le scanner, le reste relève de la revue LLM guidée |
@@ -97,16 +97,20 @@ Ce que nous en retenons, sans enjoliver :
 | [`.claude/skills/greenskill-analyser/`](.claude/skills/greenskill-analyser/SKILL.md) | **Le livrable** : `SKILL.md` (protocole en 7 étapes), `references/` (61 fiches règles chargées à la demande, check-list LLM, protocole de correction prouvée, mesure, rapport), `scripts/greenscan` (scanner), `scripts/greenbench.py` (preuve avant/après) |
 | [`docs/research/state-of-the-art.md`](docs/research/state-of-the-art.md) | État de l'art : green-claude et skill-nr (INR), CNaught, DR. GREENS, creedengo, RGESN, 115 bonnes pratiques, linters, outils de mesure, datasets académiques |
 | [`kb/`](kb/README.md) | Base de connaissances : 61 règles, 315 paires d'exemples, chacune mappée sur creedengo, RGESN 2024, les 115 bonnes pratiques et les linters existants (Ruff, ESLint, Roslyn CA18xx…) |
-| [`dataset/`](dataset) | 117 paires bad/good (dont 80 exécutables avec test différentiel), 45 pièges, 3 applis complètes avec 42 défauts semés + vérité terrain + solution |
-| [`bench/`](bench) | Harnais multi-runtime (Python, Node, Java, .NET, Go), CPU et mémoire (pic commit via Job Object sous Windows, pic RSS via `getrusage` sous Linux/macOS), modèle énergie/CO2 |
+| [`dataset/`](dataset) | 134 paires bad/good (dont 88 exécutables avec test différentiel), 48 pièges, 3 applis complètes avec 42 défauts semés + vérité terrain + solution |
+| [`bench/`](bench) | Harnais multi-runtime (Python, Node, Java, .NET, Go, C, C++, Rust), CPU et mémoire (pic commit via Job Object sous Windows, pic RSS via `getrusage` sous Linux/macOS), modèle énergie/CO2 |
 | [`eval/`](eval) | Précision/rappel du scanner, corpus réel tenu à l'écart, A/B headless sans skill / green-claude / GreenSkill |
 | `hooks/`, `.claude-plugin/`, `.github/workflows/` | Hook « garde vert » (scan après chaque édition), packaging plugin, CI avec rapport SARIF |
 
 ## Le scanner `greenscan`
 
-Python 3.10+, **bibliothèque standard uniquement**, 12 langages (Python, JS, TS, Java, C#, Go, PHP, SQL, HTML,
-CSS, Dockerfile, assets), lexer qui ignore commentaires et chaînes, analyse de portée (boucles, types
-inférés) et niveaux de confiance.
+Python 3.10+, **bibliothèque standard uniquement**. Le scanner traite le Python, JS, TS, Java, C#, Go, C,
+C++, Rust, PHP, SQL, HTML, CSS, Dockerfile et les assets. Le lexer ignore commentaires et chaînes, puis
+le scanner utilise la portée (boucles, types inférés) pour déterminer le niveau de confiance.
+
+Les fichiers `.h` sont analysés en C++ si le début du fichier contient un marqueur C++ hors commentaires
+et chaînes. Les dossiers de compilation CMake usuels sont ignorés lors du parcours. Les sources tierces
+dans `third_party` et `external` peuvent être filtrées avec `--exclude`.
 
 ```sh
 # Via le lanceur multiplateforme (Linux, macOS, Git Bash Windows) :
@@ -133,7 +137,7 @@ Les scripts du dépôt (`tools/`, `eval/`, `bench/`) requièrent **Python 3.11+*
 uniquement). Sous Windows PowerShell, remplacer `python3` par `py -3`.
 
 ```sh
-python3 tools/validate_dataset.py                       # 165 éléments, 0 erreur
+python3 tools/validate_dataset.py                       # 185 éléments, 0 erreur
 python3 -m unittest discover -s tests/scanner           # tests du scanner
 python3 eval/scanner_eval.py                            # précision / rappel -> eval/results/scanner_eval.md
 python3 bench/run.py --runs 5                           # micro-cas -> bench/results/latest.md

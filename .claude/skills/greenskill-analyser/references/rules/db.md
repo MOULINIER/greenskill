@@ -18,6 +18,8 @@ db · major · heuristic · 1+n requêtes → 1 ou 2 par page
 
 **Cas de référence**
 
+- [c/GS501-archive-sections](../../../../../dataset/cases/c/GS501-archive-sections)
+- [cpp/GS501-asset-index](../../../../../dataset/cases/cpp/GS501-asset-index)
 - [csharp/GS501-lease-receipt-join](../../../../../dataset/cases/csharp/GS501-lease-receipt-join)
 - [javascript/GS501-room-attendance](../../../../../dataset/cases/javascript/GS501-room-attendance)
 - [php/GS501-exhibit-room-query](../../../../../dataset/cases/php/GS501-exhibit-room-query)

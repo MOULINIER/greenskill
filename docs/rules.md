@@ -178,6 +178,7 @@ cpu · major · static · O(n²) → O(n)
 
 **Cas de référence**
 
+- [cpp/GS101-scene-export](../dataset/cases/cpp/GS101-scene-export)
 - [csharp/GS101-rent-receipt-csv](../dataset/cases/csharp/GS101-rent-receipt-csv)
 - [go/GS101-gallery-html](../dataset/cases/go/GS101-gallery-html) - N=15000 2,59× · N=55000 2,07×
 - [java/GS101-session-csv](../dataset/cases/java/GS101-session-csv)
@@ -187,6 +188,7 @@ cpu · major · static · O(n²) → O(n)
 - [javascript/GS101-catalog-length-preflight](../dataset/cases/javascript/GS101-catalog-length-preflight)
 - [php/GS101-exhibit-list-html](../dataset/cases/php/GS101-exhibit-list-html)
 - [python/GS101-string-concat](../dataset/cases/python/GS101-string-concat)
+- [rust/GS101-catalog-labels](../dataset/cases/rust/GS101-catalog-labels)
 
 Ratio mesuré du temps médian du noyau avant/après, sur paires à checksum égal. [Résultats du harnais](../bench/results/latest.json)
 
@@ -333,6 +335,8 @@ cpu · major · static · O(n·m) → O(n+m) en moyenne
 
 **Cas de référence**
 
+- [c/GS102-archive-watermarks](../dataset/cases/c/GS102-archive-watermarks)
+- [cpp/GS102-visible-meshes](../dataset/cases/cpp/GS102-visible-meshes)
 - [csharp/GS102-licensed-surf-spots](../dataset/cases/csharp/GS102-licensed-surf-spots)
 - [go/GS102-enrolled-sensors](../dataset/cases/go/GS102-enrolled-sensors)
 - [java/GS102-licensed-surf-spots](../dataset/cases/java/GS102-licensed-surf-spots) - N=1000 2,06× · N=12000 83,4× · N=22000 224×
@@ -491,6 +495,7 @@ cpu · major · static · n constructions → 1
 
 **Cas de référence**
 
+- [cpp/GS103-object-names](../dataset/cases/cpp/GS103-object-names)
 - [csharp/GS103-exhibit-code-regex](../dataset/cases/csharp/GS103-exhibit-code-regex)
 - [go/GS103-telemetry-frame-regexp](../dataset/cases/go/GS103-telemetry-frame-regexp)
 - [java/GS103-exhibit-code-regex](../dataset/cases/java/GS103-exhibit-code-regex)
@@ -1837,6 +1842,8 @@ memory · major · static · Mémoire O(fichier) → O(tampon + ligne)
 
 **Cas de référence**
 
+- [c/GS201-sample-records](../dataset/cases/c/GS201-sample-records)
+- [cpp/GS201-scene-records](../dataset/cases/cpp/GS201-scene-records)
 - [javascript/GS201-telemetry-file-stream](../dataset/cases/javascript/GS201-telemetry-file-stream)
 - [python/GS201-file-stream](../dataset/cases/python/GS201-file-stream)
 
@@ -1985,8 +1992,10 @@ memory · major · heuristic · O(log n) réallocations → 0 avec capacité exa
 
 **Cas de référence**
 
+- [cpp/GS202-render-vertices](../dataset/cases/cpp/GS202-render-vertices)
 - [csharp/GS202-receivable-list-capacity](../dataset/cases/csharp/GS202-receivable-list-capacity)
 - [go/GS202-swell-export-capacity](../dataset/cases/go/GS202-swell-export-capacity)
+- [rust/GS202-depth-samples](../dataset/cases/rust/GS202-depth-samples)
 
 **csharp**
 
@@ -2439,6 +2448,8 @@ io · major · heuristic · n ouvertures et parsings → 1 par version
 
 **Cas de référence**
 
+- [c/GS301-survey-calibration](../dataset/cases/c/GS301-survey-calibration)
+- [cpp/GS301-camera-calibration](../dataset/cases/cpp/GS301-camera-calibration)
 - [php/GS301-probe-calibration-file](../dataset/cases/php/GS301-probe-calibration-file)
 - [python/GS301-reopen-config](../dataset/cases/python/GS301-reopen-config)
 
@@ -2914,6 +2925,8 @@ network · major · heuristic · n requêtes → ⌈n / taille de lot⌉
 
 **Cas de référence**
 
+- [c/GS401-exhibit-endpoints](../dataset/cases/c/GS401-exhibit-endpoints)
+- [cpp/GS401-texture-metadata](../dataset/cases/cpp/GS401-texture-metadata)
 - [csharp/GS401-batch-surf-spots](../dataset/cases/csharp/GS401-batch-surf-spots)
 - [javascript/GS401-exhibit-batch](../dataset/cases/javascript/GS401-exhibit-batch)
 - [php/GS401-swell-forecast-batch](../dataset/cases/php/GS401-swell-forecast-batch)
@@ -3412,6 +3425,8 @@ network · major · heuristic · Requêtes périodiques ≈ clients × durée / 
 
 **Cas de référence**
 
+- [c/GS405-survey-status](../dataset/cases/c/GS405-survey-status)
+- [cpp/GS405-render-farm-status](../dataset/cases/cpp/GS405-render-farm-status)
 - [javascript/GS405-live-swell-feed](../dataset/cases/javascript/GS405-live-swell-feed)
 
 **csharp**
@@ -3945,6 +3960,8 @@ db · major · heuristic · 1+n requêtes → 1 ou 2 par page
 
 **Cas de référence**
 
+- [c/GS501-archive-sections](../dataset/cases/c/GS501-archive-sections)
+- [cpp/GS501-asset-index](../dataset/cases/cpp/GS501-asset-index)
 - [csharp/GS501-lease-receipt-join](../dataset/cases/csharp/GS501-lease-receipt-join)
 - [javascript/GS501-room-attendance](../dataset/cases/javascript/GS501-room-attendance)
 - [php/GS501-exhibit-room-query](../dataset/cases/php/GS501-exhibit-room-query)

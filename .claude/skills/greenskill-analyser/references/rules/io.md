@@ -16,6 +16,8 @@ io · major · heuristic · n ouvertures et parsings → 1 par version
 
 **Cas de référence**
 
+- [c/GS301-survey-calibration](../../../../../dataset/cases/c/GS301-survey-calibration)
+- [cpp/GS301-camera-calibration](../../../../../dataset/cases/cpp/GS301-camera-calibration)
 - [php/GS301-probe-calibration-file](../../../../../dataset/cases/php/GS301-probe-calibration-file)
 - [python/GS301-reopen-config](../../../../../dataset/cases/python/GS301-reopen-config)
 
