@@ -16,7 +16,50 @@ idle · major · static · Un cœur potentiellement saturé pendant l’attente
 
 **Cas de référence**
 
+- [cpp/GS701-instrument-ready](../../../../../dataset/cases/cpp/GS701-instrument-ready)
 - [python/GS701-spin-polling](../../../../../dataset/cases/python/GS701-spin-polling)
+
+**c · Threads C11, start_worker lance le producteur qui écrit ready et, dans la variante corrigée, signale cv sous verrou**
+
+Avant
+
+```c
+void wait_ready(void) {
+    atomic_bool ready = false;
+    start_worker(&ready);
+    while (!atomic_load(&ready)) {}
+}
+```
+
+Après
+
+```c
+void wait_ready(void) {
+    atomic_bool ready = false;
+    start_worker_with_event(&ready, &lock, &cv);
+    mtx_lock(&lock);
+    while (!atomic_load(&ready)) cnd_wait(&cv, &lock);
+    mtx_unlock(&lock);
+}
+```
+
+**cpp · C++20, le producteur écrit true dans ready puis appelle ready.notify_one()**
+
+Avant
+
+```cpp
+void wait_ready(std::atomic<bool>& ready) {
+    while (!ready.load(std::memory_order_acquire)) {}
+}
+```
+
+Après
+
+```cpp
+void wait_ready(std::atomic<bool>& ready) {
+    ready.wait(false, std::memory_order_acquire);
+}
+```
 
 **csharp · ManualResetEventSlim, attente bloquante**
 
@@ -301,4 +344,68 @@ const watch: number = navigator.geolocation.watchPosition(update, onError, {
   enableHighAccuracy: false, maximumAge: 30_000
 });
 return () => navigator.geolocation.clearWatch(watch);
+```
+
+## GS705
+
+**Attente GPU synchrone dans le rendu répété**
+
+idle · major · heuristic · Attente globale ou immédiate à chaque tour → attente ciblée lors de la réutilisation
+
+**Pourquoi** - Attendre que le GPU termine tout son travail, ou attendre immédiatement une fence fraîchement soumise, peut empêcher le chevauchement entre préparation CPU et exécution GPU.
+
+**Correction** - Conserver plusieurs jeux de ressources en vol et attendre seulement la fence du jeu à réutiliser. Garder les dépendances, la synchronisation de présentation et la gestion des erreurs.
+
+**Quand conserver le code** - Une attente globale peut être nécessaire au démontage ou à la recréation de ressources hors du chemin normal. Vérifier les contraintes de latence et de mémoire et mesurer les chronologies CPU et GPU à cadence comparable.
+
+**Références** - Autres <https://docs.vulkan.org/samples/latest/samples/performance/wait_idle/README.html>
+
+**Cas de référence**
+
+- [cpp/GS705-frame-queue](../../../../../dataset/cases/cpp/GS705-frame-queue)
+
+**c · Vulkan, slots de ressources et fences déjà initialisés**
+
+Avant
+
+```c
+while (keep_running()) {
+    record_frame(slot);
+    submit_frame(slot);
+    vkQueueWaitIdle(queue);
+}
+```
+
+Après
+
+```c
+while (keep_running()) {
+    wait_and_reset_slot(slot);
+    record_frame(slot);
+    submit_frame(slot);
+    slot = (slot + 1) % frame_slots;
+}
+```
+
+**cpp · Vulkan, slots de ressources et fences déjà initialisés**
+
+Avant
+
+```cpp
+void drawFrame() {
+    record_frame(slot);
+    submit_frame(slot);
+    vkDeviceWaitIdle(device);
+}
+```
+
+Après
+
+```cpp
+void drawFrame() {
+    wait_and_reset_slot(slot);
+    record_frame(slot);
+    submit_frame(slot);
+    slot = (slot + 1) % frame_slots;
+}
 ```

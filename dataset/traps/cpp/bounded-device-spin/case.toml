@@ -1,0 +1,3 @@
+language = "cpp"
+trap_for = ["GS701"]
+why_ok = "La boucle est bornée et vérifie aussi un budget d'attente très court."

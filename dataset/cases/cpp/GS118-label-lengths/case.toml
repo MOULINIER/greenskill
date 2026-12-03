@@ -1,0 +1,16 @@
+rule = "GS118"
+language = "cpp"
+title = "Compter les caractères des libellés de scène"
+description = "Calculer la longueur totale de libellés assez longs pour allouer."
+runnable = true
+bench_n = [2500, 48000, 250000]
+default_n = 48000
+timeout_s = 10
+build = "g++"
+myth = false
+note = "Libellés de 168 à 228 caractères, au-delà de la SSO sur la bibliothèque mesurée. Mesure GCC 16.2.1, -O2, 5 exécutions par variante : noyau ×35.80 à N=48000, ×27.34 à N=250000."
+
+[[expected]]
+file = "bad.cpp"
+line = 12
+rule = "GS118"

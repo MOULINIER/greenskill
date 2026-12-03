@@ -2,7 +2,7 @@
 
 <!-- Généré par tools/build_kb.py depuis kb/rules/. -->
 
-65 règles · 319 paires d’exemples · 33 dépendances comparées.
+70 règles · 329 paires d’exemples · 33 dépendances comparées.
 
 Les correspondances indiquent des recouvrements thématiques ou techniques. La liste des détections implémentées est fournie par `greenscan --list-rules`. [État de l’art et sources](research/state-of-the-art.md)
 
@@ -10,14 +10,16 @@ Les correspondances indiquent des recouvrements thématiques ou techniques. La l
 
 | Référentiel | Règles associées |
 |---|---:|
-| creedengo | 22/65 |
-| RGESN 2024 | 16/65 |
-| 115 BP (RWEB) | 31/65 |
-| Linters | 24/65 |
-| Autres | 6/65 |
+| creedengo | 22/70 |
+| RGESN 2024 | 16/70 |
+| 115 BP (RWEB) | 31/70 |
+| Linters | 27/70 |
+| Autres | 11/70 |
 
 | Langage | Paires |
 |---|---:|
+| c | 4 |
+| cpp | 6 |
 | csharp | 39 |
 | css | 4 |
 | dockerfile | 2 |
@@ -154,6 +156,9 @@ Les correspondances indiquent des recouvrements thématiques ou techniques. La l
 | `Semgrep:upsell-count` | [GS503](#gs503) |
 | `SpotBugs:IIL_PATTERN_COMPILE_IN_LOOP` | [GS103](#gs103) |
 | `SpotBugs:SBSC_USE_STRINGBUFFER_CONCATENATION` | [GS101](#gs101) |
+| `clang-tidy:performance-avoid-endl` | [GS305](#gs305) |
+| `clang-tidy:performance-for-range-copy` | [GS118](#gs118) |
+| `clang-tidy:performance-unnecessary-value-param` | [GS117](#gs117) |
 | `golangci-lint:prealloc` | [GS202](#gs202) |
 | `lodash/import-scope` | [GS602](#gs602) |
 | `staticcheck:SA6000` | [GS103](#gs103) |
@@ -642,17 +647,56 @@ function matching(codes: string[], expr: string) {
 
 cpu · major · heuristic · (n+1) évaluations → 1
 
-**Pourquoi** - Une condition de `for` est réévaluée avant chaque tour. Si elle relance un parcours, une requête DOM ou un `count()` ORM, l’opération entière peut être répétée n+1 fois.
+**Pourquoi** - Une condition de `for` est réévaluée avant chaque tour. Si elle relance un parcours, une requête DOM un `strlen` C ou un `count()` ORM, l’opération entière peut être répétée n+1 fois.
 
 **Correction** - Sortir uniquement le calcul pur qui dépend de données stables. Utiliser une propriété de taille constante quand elle existe et préférer l’itération directe lorsque l’indice est inutile.
 
-**Quand conserver le code** - `strlen` sur une chaîne et `count` sur un tableau PHP sont constants. Conserver une condition dynamique si le corps modifie le DOM ou la collection à observer.
+**Quand conserver le code** - `strlen` sur une chaîne et `count` sur un tableau PHP sont constants. Conserver une condition dynamique si la chaîne, le DOM ou la collection peut changer. En C et C++, le compilateur peut déjà sortir le calcul de la boucle en mode optimisé si la chaîne est prouvée invariante.
 
 **Références** - creedengo `GCI3` `GCI69`
 
 **Cas de référence**
 
+- [c/GS104-copy-transcript](../dataset/cases/c/GS104-copy-transcript)
 - [php/GS104-reading-count](../dataset/cases/php/GS104-reading-count)
+
+**c**
+
+Avant
+
+```c
+for (size_t i = 0; i < strlen(text); ++i) {
+    fputc(text[i], stream);
+}
+```
+
+Après
+
+```c
+const size_t length = strlen(text);
+for (size_t i = 0; i < length; ++i) {
+    fputc(text[i], stream);
+}
+```
+
+**cpp**
+
+Avant
+
+```cpp
+for (std::size_t i = 0; i < std::wcslen(text); ++i) {
+    write_character(text[i]);
+}
+```
+
+Après
+
+```cpp
+const auto length = std::wcslen(text);
+for (std::size_t i = 0; i < length; ++i) {
+    write_character(text[i]);
+}
+```
 
 **csharp**
 
@@ -1828,6 +1872,80 @@ function drain(events: Event[]) {
 }
 ```
 
+### GS117
+
+**Copie d'un conteneur en paramètre de lecture**
+
+cpu · major · heuristic · Copie d'une lvalue en O(n) → emprunt en O(1)
+
+**Pourquoi** - Un paramètre conteneur par valeur peut recopier tous ses éléments à l'appel. Le scanner cible des paramètres const dont le corps lit uniquement des propriétés scalaires.
+
+**Correction** - Passer le paramètre par référence constante si sa copie indépendante est inutile. Adapter les déclarations, les types de fonction et les appels concernés.
+
+**Quand conserver le code** - Conserver la valeur si la fonction prend possession de l'objet ou a besoin d'un instantané. Une prvalue peut être construite directement dans le paramètre en C++17. Une chaîne courte peut être copiée sans allocation grâce à la SSO. Vérifier les contraintes d'ABI et les interfaces virtuelles.
+
+**Références** - Linters `clang-tidy:performance-unnecessary-value-param` · Autres <https://clang.llvm.org/extra/clang-tidy/checks/performance/unnecessary-value-param.html> <https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#f16-for-in-parameters-pass-cheaply-copied-types-by-value-and-others-by-reference-to-const>
+
+**Cas de référence**
+
+- [cpp/GS117-mesh-size](../dataset/cases/cpp/GS117-mesh-size)
+
+**cpp**
+
+Avant
+
+```cpp
+bool has_entries(const std::vector<Entry> entries) {
+    return !entries.empty();
+}
+```
+
+Après
+
+```cpp
+bool has_entries(const std::vector<Entry>& entries) {
+    return !entries.empty();
+}
+```
+
+### GS118
+
+**Copie d'éléments non triviaux dans un range-for**
+
+cpu · major · heuristic · Une copie par élément → une référence par élément
+
+**Pourquoi** - Une variable par valeur construite à partir d'un élément de conteneur recopie celui-ci à chaque tour. Les chaînes et conteneurs possédant de la mémoire peuvent allouer pendant cette copie.
+
+**Correction** - Utiliser const auto& si le corps lit seulement les éléments et n'a pas besoin d'un instantané. Vérifier la durée de vie de l'emprunt et les opérations susceptibles d'invalider la référence.
+
+**Quand conserver le code** - Garder la valeur pour un type trivial ou une copie locale destinée à être modifiée. Les chaînes courtes peuvent éviter l'allocation grâce à la SSO. L'élision des prvalues ne supprime pas en général la copie d'un élément lvalue. Mesurer en release.
+
+**Références** - Linters `clang-tidy:performance-for-range-copy` · Autres <https://clang.llvm.org/extra/clang-tidy/checks/performance/for-range-copy.html>
+
+**Cas de référence**
+
+- [cpp/GS118-label-lengths](../dataset/cases/cpp/GS118-label-lengths)
+
+**cpp · labels est un std::vector<std::string>**
+
+Avant
+
+```cpp
+std::size_t total = 0;
+for (auto label : labels) {
+    total += label.size();
+}
+```
+
+Après
+
+```cpp
+std::size_t total = 0;
+for (const auto& label : labels) {
+    total += label.size();
+}
+```
+
 ### GS120
 
 **Copie d'une valeur stable pour un simple emprunt en boucle**
@@ -2605,6 +2723,52 @@ const store = (key: string, event: Sample) =>
   redis.set(key, JSON.stringify(event), { EX: 30 * 86400 });
 ```
 
+### GS206
+
+**Tampon agrandi par pas constant dans une boucle**
+
+memory · major · heuristic · O(n) redimensionnements et jusqu'à O(n²) octets copiés → O(log n) redimensionnements et O(n) octets copiés
+
+**Pourquoi** - Demander régulièrement quelques éléments supplémentaires multiplie les appels à l'allocateur. Si le bloc ne peut pas grandir sur place, realloc doit le déplacer et recopier son contenu.
+
+**Correction** - Allouer la taille finale si elle est connue. Sinon maintenir taille et capacité séparément, agrandir géométriquement à saturation, vérifier les débordements et tester le pointeur temporaire avant de remplacer le tampon.
+
+**Quand conserver le code** - Une limite stricte de mémoire peut exclure la capacité excédentaire. Selon l'allocateur et la disposition du tas, une croissance sur place peut éviter les copies. Mesurer la mémoire et le temps en release.
+
+**Références** - Autres <https://www.gnu.org/software/libc/manual/html_node/Changing-Block-Size.html>
+
+**Cas de référence**
+
+- [c/GS206-sample-buffer](../dataset/cases/c/GS206-sample-buffer)
+
+**c · capacité initiale positive, entrées bornées pour exclure les débordements**
+
+Avant
+
+```c
+for (size_t n = 0; next(&entry); ++n) {
+    int *p = realloc(entries, (n + 1) * sizeof *entries);
+    if (!p) { free(entries); return 0; }
+    entries = p;
+    entries[n] = entry;
+}
+```
+
+Après
+
+```c
+for (size_t n = 0; next(&entry); ++n) {
+    if (n == capacity) {
+        size_t next_capacity = 2 * capacity;
+        int *p = realloc(entries, next_capacity * sizeof *entries);
+        if (!p) { free(entries); return 0; }
+        entries = p;
+        capacity = next_capacity;
+    }
+    entries[n] = entry;
+}
+```
+
 ## io
 
 ### GS301
@@ -3082,6 +3246,43 @@ Après
 
 ```typescript
 logger.debug({ count: rows.length }, 'Entrées traitées');
+```
+
+### GS305
+
+**Vidage explicite d'un flux après chaque ligne**
+
+io · minor · heuristic · Un flush par ligne → écritures groupées par le tampon
+
+**Pourquoi** - std::endl insère un saut de ligne et vide le tampon. Sur un flux normalement tamponné, l'utiliser par enregistrement peut transformer une écriture groupée en de nombreux petits appels.
+
+**Correction** - Insérer un caractère de fin de ligne et laisser le tampon agir. Vider le flux à la frontière requise, par exemple à la fin de l'export, et conserver la gestion des erreurs.
+
+**Quand conserver le code** - Conserver le flush pour un protocole interactif, une échéance de visibilité par ligne ou un diagnostic qui doit survivre à un arrêt brutal. Un flux déjà non tamponné ne bénéficiera pas du regroupement.
+
+**Références** - Linters `clang-tidy:performance-avoid-endl` · Autres <https://clang.llvm.org/extra/clang-tidy/checks/performance/avoid-endl.html>
+
+**Cas de référence**
+
+- [cpp/GS305-session-export](../dataset/cases/cpp/GS305-session-export)
+
+**cpp · out est un std::ofstream**
+
+Avant
+
+```cpp
+for (const auto& row : rows) {
+    out << row << std::endl;
+}
+```
+
+Après
+
+```cpp
+for (const auto& row : rows) {
+    out << row << '\n';
+}
+out.flush();
 ```
 
 ## network
@@ -6001,7 +6202,50 @@ idle · major · static · Un cœur potentiellement saturé pendant l’attente
 
 **Cas de référence**
 
+- [cpp/GS701-instrument-ready](../dataset/cases/cpp/GS701-instrument-ready)
 - [python/GS701-spin-polling](../dataset/cases/python/GS701-spin-polling)
+
+**c · Threads C11, start_worker lance le producteur qui écrit ready et, dans la variante corrigée, signale cv sous verrou**
+
+Avant
+
+```c
+void wait_ready(void) {
+    atomic_bool ready = false;
+    start_worker(&ready);
+    while (!atomic_load(&ready)) {}
+}
+```
+
+Après
+
+```c
+void wait_ready(void) {
+    atomic_bool ready = false;
+    start_worker_with_event(&ready, &lock, &cv);
+    mtx_lock(&lock);
+    while (!atomic_load(&ready)) cnd_wait(&cv, &lock);
+    mtx_unlock(&lock);
+}
+```
+
+**cpp · C++20, le producteur écrit true dans ready puis appelle ready.notify_one()**
+
+Avant
+
+```cpp
+void wait_ready(std::atomic<bool>& ready) {
+    while (!ready.load(std::memory_order_acquire)) {}
+}
+```
+
+Après
+
+```cpp
+void wait_ready(std::atomic<bool>& ready) {
+    ready.wait(false, std::memory_order_acquire);
+}
+```
 
 **csharp · ManualResetEventSlim, attente bloquante**
 
@@ -6286,6 +6530,70 @@ const watch: number = navigator.geolocation.watchPosition(update, onError, {
   enableHighAccuracy: false, maximumAge: 30_000
 });
 return () => navigator.geolocation.clearWatch(watch);
+```
+
+### GS705
+
+**Attente GPU synchrone dans le rendu répété**
+
+idle · major · heuristic · Attente globale ou immédiate à chaque tour → attente ciblée lors de la réutilisation
+
+**Pourquoi** - Attendre que le GPU termine tout son travail, ou attendre immédiatement une fence fraîchement soumise, peut empêcher le chevauchement entre préparation CPU et exécution GPU.
+
+**Correction** - Conserver plusieurs jeux de ressources en vol et attendre seulement la fence du jeu à réutiliser. Garder les dépendances, la synchronisation de présentation et la gestion des erreurs.
+
+**Quand conserver le code** - Une attente globale peut être nécessaire au démontage ou à la recréation de ressources hors du chemin normal. Vérifier les contraintes de latence et de mémoire et mesurer les chronologies CPU et GPU à cadence comparable.
+
+**Références** - Autres <https://docs.vulkan.org/samples/latest/samples/performance/wait_idle/README.html>
+
+**Cas de référence**
+
+- [cpp/GS705-frame-queue](../dataset/cases/cpp/GS705-frame-queue)
+
+**c · Vulkan, slots de ressources et fences déjà initialisés**
+
+Avant
+
+```c
+while (keep_running()) {
+    record_frame(slot);
+    submit_frame(slot);
+    vkQueueWaitIdle(queue);
+}
+```
+
+Après
+
+```c
+while (keep_running()) {
+    wait_and_reset_slot(slot);
+    record_frame(slot);
+    submit_frame(slot);
+    slot = (slot + 1) % frame_slots;
+}
+```
+
+**cpp · Vulkan, slots de ressources et fences déjà initialisés**
+
+Avant
+
+```cpp
+void drawFrame() {
+    record_frame(slot);
+    submit_frame(slot);
+    vkDeviceWaitIdle(device);
+}
+```
+
+Après
+
+```cpp
+void drawFrame() {
+    wait_and_reset_slot(slot);
+    record_frame(slot);
+    submit_frame(slot);
+    slot = (slot + 1) % frame_slots;
+}
 ```
 
 ## infra

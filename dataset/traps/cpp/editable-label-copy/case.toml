@@ -1,0 +1,3 @@
+language = "cpp"
+trap_for = ["GS118"]
+why_ok = "Chaque libellé est modifié dans sa copie locale, la collection reste intacte."

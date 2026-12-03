@@ -4,12 +4,12 @@ title_en = "Expensive loop condition invariant"
 category = "cpu"
 severity = "major"
 detection = "heuristic"
-languages = ["csharp","go","java","javascript","php","rust","typescript"]
+languages = ["c","cpp","csharp","go","java","javascript","php","rust","typescript"]
 complexity = "(n+1) évaluations → 1"
 impact = { cpu = 3, memory = 0, io = 0, network = 0 }
-why = "Une condition de `for` est réévaluée avant chaque tour. Si elle relance un parcours, une requête DOM ou un `count()` ORM, l’opération entière peut être répétée n+1 fois."
+why = "Une condition de `for` est réévaluée avant chaque tour. Si elle relance un parcours, une requête DOM un `strlen` C ou un `count()` ORM, l’opération entière peut être répétée n+1 fois."
 fix = "Sortir uniquement le calcul pur qui dépend de données stables. Utiliser une propriété de taille constante quand elle existe et préférer l’itération directe lorsque l’indice est inutile."
-when_not_to_fix = "`strlen` sur une chaîne et `count` sur un tableau PHP sont constants. Conserver une condition dynamique si le corps modifie le DOM ou la collection à observer."
+when_not_to_fix = "`strlen` sur une chaîne et `count` sur un tableau PHP sont constants. Conserver une condition dynamique si la chaîne, le DOM ou la collection peut changer. En C et C++, le compilateur peut déjà sortir le calcul de la boucle en mode optimisé si la chaîne est prouvée invariante."
 measured = ""
 refs = { creedengo = ["GCI3","GCI69"], rgesn = [], bp115 = [], linters = [], other = [] }
 
@@ -83,4 +83,32 @@ while i < rows.iter().filter(|row| row.active).count() { emit(i); i += 1; }
 good = '''
 let total = rows.iter().filter(|row| row.active).count();
 for i in 0..total { emit(i); }
+'''
+
+[[examples]]
+language = "c"
+bad = '''
+for (size_t i = 0; i < strlen(text); ++i) {
+    fputc(text[i], stream);
+}
+'''
+good = '''
+const size_t length = strlen(text);
+for (size_t i = 0; i < length; ++i) {
+    fputc(text[i], stream);
+}
+'''
+
+[[examples]]
+language = "cpp"
+bad = '''
+for (std::size_t i = 0; i < std::wcslen(text); ++i) {
+    write_character(text[i]);
+}
+'''
+good = '''
+const auto length = std::wcslen(text);
+for (std::size_t i = 0; i < length; ++i) {
+    write_character(text[i]);
+}
 '''

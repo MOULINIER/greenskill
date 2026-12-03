@@ -478,3 +478,40 @@ Après
 ```typescript
 logger.debug({ count: rows.length }, 'Entrées traitées');
 ```
+
+## GS305
+
+**Vidage explicite d'un flux après chaque ligne**
+
+io · minor · heuristic · Un flush par ligne → écritures groupées par le tampon
+
+**Pourquoi** - std::endl insère un saut de ligne et vide le tampon. Sur un flux normalement tamponné, l'utiliser par enregistrement peut transformer une écriture groupée en de nombreux petits appels.
+
+**Correction** - Insérer un caractère de fin de ligne et laisser le tampon agir. Vider le flux à la frontière requise, par exemple à la fin de l'export, et conserver la gestion des erreurs.
+
+**Quand conserver le code** - Conserver le flush pour un protocole interactif, une échéance de visibilité par ligne ou un diagnostic qui doit survivre à un arrêt brutal. Un flux déjà non tamponné ne bénéficiera pas du regroupement.
+
+**Références** - Linters `clang-tidy:performance-avoid-endl` · Autres <https://clang.llvm.org/extra/clang-tidy/checks/performance/avoid-endl.html>
+
+**Cas de référence**
+
+- [cpp/GS305-session-export](../../../../../dataset/cases/cpp/GS305-session-export)
+
+**cpp · out est un std::ofstream**
+
+Avant
+
+```cpp
+for (const auto& row : rows) {
+    out << row << std::endl;
+}
+```
+
+Après
+
+```cpp
+for (const auto& row : rows) {
+    out << row << '\n';
+}
+out.flush();
+```

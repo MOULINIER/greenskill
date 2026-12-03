@@ -1,0 +1,52 @@
+id = "GS705"
+title = "Attente GPU synchrone dans le rendu répété"
+title_en = "Synchronous GPU waits in repeated rendering"
+category = "idle"
+severity = "major"
+detection = "heuristic"
+languages = ["c","cpp"]
+complexity = "Attente globale ou immédiate à chaque tour → attente ciblée lors de la réutilisation"
+impact = { cpu = 2, memory = 0, io = 0, network = 0 }
+why = "Attendre que le GPU termine tout son travail, ou attendre immédiatement une fence fraîchement soumise, peut empêcher le chevauchement entre préparation CPU et exécution GPU."
+fix = "Conserver plusieurs jeux de ressources en vol et attendre seulement la fence du jeu à réutiliser. Garder les dépendances, la synchronisation de présentation et la gestion des erreurs."
+when_not_to_fix = "Une attente globale peut être nécessaire au démontage ou à la recréation de ressources hors du chemin normal. Vérifier les contraintes de latence et de mémoire et mesurer les chronologies CPU et GPU à cadence comparable."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = [], other = ["https://docs.vulkan.org/samples/latest/samples/performance/wait_idle/README.html"] }
+
+[[examples]]
+language = "c"
+framework = "Vulkan, slots de ressources et fences déjà initialisés"
+bad = '''
+while (keep_running()) {
+    record_frame(slot);
+    submit_frame(slot);
+    vkQueueWaitIdle(queue);
+}
+'''
+good = '''
+while (keep_running()) {
+    wait_and_reset_slot(slot);
+    record_frame(slot);
+    submit_frame(slot);
+    slot = (slot + 1) % frame_slots;
+}
+'''
+
+[[examples]]
+language = "cpp"
+framework = "Vulkan, slots de ressources et fences déjà initialisés"
+bad = '''
+void drawFrame() {
+    record_frame(slot);
+    submit_frame(slot);
+    vkDeviceWaitIdle(device);
+}
+'''
+good = '''
+void drawFrame() {
+    wait_and_reset_slot(slot);
+    record_frame(slot);
+    submit_frame(slot);
+    slot = (slot + 1) % frame_slots;
+}
+'''

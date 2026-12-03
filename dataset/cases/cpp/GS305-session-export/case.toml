@@ -1,0 +1,16 @@
+rule = "GS305"
+language = "cpp"
+title = "Exporter les sessions d'un musée"
+description = "Écrire un export TSV et vérifier le checksum des octets effectivement écrits."
+runnable = true
+bench_n = [5000, 64000, 240000]
+default_n = 64000
+timeout_s = 10
+build = "g++"
+myth = false
+note = "Fichier temporaire réel, tampon de la bibliothèque standard et durée incluant la fermeture. Mesure GCC 16.2.1, -O2, 5 exécutions par variante : noyau ×4.84 à N=64000, ×4.74 à N=240000."
+
+[[expected]]
+file = "bad.cpp"
+line = 13
+rule = "GS305"

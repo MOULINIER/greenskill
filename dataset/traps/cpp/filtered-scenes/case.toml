@@ -1,0 +1,3 @@
+language = "cpp"
+trap_for = ["GS202"]
+why_ok = "La taille de sortie dépend d'un filtre non prévisible à partir de la taille de l'entrée."

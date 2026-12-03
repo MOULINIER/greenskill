@@ -1,0 +1,27 @@
+id = "GS117"
+title = "Copie d'un conteneur en paramètre de lecture"
+title_en = "Copying a read-only container parameter"
+category = "cpu"
+severity = "major"
+detection = "heuristic"
+languages = ["cpp"]
+complexity = "Copie d'une lvalue en O(n) → emprunt en O(1)"
+impact = { cpu = 2, memory = 2, io = 0, network = 0 }
+why = "Un paramètre conteneur par valeur peut recopier tous ses éléments à l'appel. Le scanner cible des paramètres const dont le corps lit uniquement des propriétés scalaires."
+fix = "Passer le paramètre par référence constante si sa copie indépendante est inutile. Adapter les déclarations, les types de fonction et les appels concernés."
+when_not_to_fix = "Conserver la valeur si la fonction prend possession de l'objet ou a besoin d'un instantané. Une prvalue peut être construite directement dans le paramètre en C++17. Une chaîne courte peut être copiée sans allocation grâce à la SSO. Vérifier les contraintes d'ABI et les interfaces virtuelles."
+measured = ""
+refs = { creedengo = [], rgesn = [], bp115 = [], linters = ["clang-tidy:performance-unnecessary-value-param"], other = ["https://clang.llvm.org/extra/clang-tidy/checks/performance/unnecessary-value-param.html", "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#f16-for-in-parameters-pass-cheaply-copied-types-by-value-and-others-by-reference-to-const"] }
+
+[[examples]]
+language = "cpp"
+bad = '''
+bool has_entries(const std::vector<Entry> entries) {
+    return !entries.empty();
+}
+'''
+good = '''
+bool has_entries(const std::vector<Entry>& entries) {
+    return !entries.empty();
+}
+'''
