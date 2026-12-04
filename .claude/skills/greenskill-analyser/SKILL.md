@@ -34,8 +34,10 @@ les commandes (chaque appel Bash repart d'un shell neuf). Le shell est déjà à
 - **Mode** :
   - `$ARGUMENTS` vide (aucune demande explicite) ou « audit / analyse / sans modifier / `--audit` » →
     *audit seul* (étapes 0-4 puis rapport, aucune modification ni écriture dans `.greenskill/` ; préciser
-    dans le rapport que le mode audit seul a été choisi par défaut et proposer d'appliquer les corrections
-    en fin de rapport) ;
+    dans le rapport que le mode audit seul a été choisi par défaut, puis **terminer obligatoirement par la
+    question de l'étape 7** : appliquer les corrections ?) ;
+  - réponse « oui » (ou liste de numéros) à cette question → *corriger*, limité aux problèmes choisis : reprendre
+    à l'étape 1 en mode corriger (baseline JSON), réutiliser le tri déjà fait (ne pas refaire 2-4), puis 5-7 ;
   - demande explicite (« réduis / optimise / corrige ») → *corriger* ;
   - `--changed` (diff ou PR) → *revue de diff* (seulement les nouveaux problèmes introduits).
 - Dossier de travail : `.greenskill/` (créé par `--json-out` / `-o`). En mode *corriger* uniquement,
@@ -121,8 +123,20 @@ En mode *corriger*, calcule le score après : `greenscan.py <PORTÉE> --format j
 (champ `score` : grade A-G, valeur et `representative`). Rédige le rapport selon `references/report-template.md` :
 couverture du scanner (ne jamais afficher un grade nu si la couverture est < 50 %), tableau (problème, règle,
 fichier:ligne, correction, gain mesuré ou « non mesuré »), score avant → après, recommandations non
-appliquées, ce qui a été volontairement laissé et pourquoi. En mode *audit seul* par défaut, précise
-qu'aucune modification n'a été effectuée et propose d'appliquer les corrections à la fin. En français, concis.
+appliquées, ce qui a été volontairement laissé et pourquoi. En français, concis.
+
+En mode *audit seul*, précise en tête qu'aucun fichier n'a été modifié, numérote les problèmes détectés, et
+**termine toujours le message par cette question, seule, après le rapport** (rien après elle) :
+
+```markdown
+---
+**Voulez-vous que j'applique les corrections ?**
+Répondez « oui » pour tout corriger, ou donnez les numéros à corriger (par exemple « 1, 3 »).
+Chaque correction sera vérifiée (résultat identique) puis mesurée.
+```
+
+Si l'outil `AskUserQuestion` est disponible, pose la même question avec lui (options : « Tout corriger »,
+« Choisir les corrections », « Non, garder l'audit »). Ne modifie aucun fichier avant la réponse.
 
 ## Règles
 

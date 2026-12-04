@@ -37,7 +37,9 @@ avant/après ; énergie et CO₂ = estimations ±50 %, intensité carbone FR).
 Variantes :
 - **Audit seul** : pas de colonne « Gain mesuré » ; remplacer « Corrections appliquées » par
   « Problèmes détectés (par priorité) » avec une colonne « Correction proposée » et un effort (S/M/L).
-  Si déclenché sans argument, préciser en tête que le mode audit seul s'applique par défaut (aucun fichier
-  modifié) et proposer de passer en mode *corriger* en fin de rapport.
+  Numéroter les problèmes (colonne « # »). Si déclenché sans argument, préciser en tête que le mode audit
+  seul s'applique par défaut (aucun fichier modifié). Le message se termine **toujours** par la question
+  de l'étape 7 de SKILL.md (« **Voulez-vous que j'applique les corrections ?** » + « oui » ou numéros),
+  seule, sans rien après.
 - **Revue de diff/PR** : en tête « Delta de score : <avant> → <après> », puis seulement les **nouveaux**
   findings introduits par le diff (`--baseline`) ; signaler aussi ceux que le diff supprime.
